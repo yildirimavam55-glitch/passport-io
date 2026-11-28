@@ -237,7 +237,9 @@
     "apPhone": "Telefon (isteğe bağlı)",
     "apNote": "Not (isteğe bağlı)",
     "apHint": "Devam edince giriş yaparsın; fiyat ve uygunluk sunucuda kontrol edilir. Voucher genellikle birkaç saat içinde hesabına gelir.",
-    "apContinue": "Devam et"
+    "apContinue": "Devam et",
+    "rephraseHint": "Hiçbiri değil mi? Sorunu biraz daha ayrıntılı yaz – örneğin telefon modeli, ülke veya hata mesajıyla.",
+    "rephraseBtn": "Soruyu ayrıntılı yaz"
   },
   "en": {
     "metaTitle": "passport.io – eSIM, lounge and Fast Track for your trip",
@@ -477,7 +479,9 @@
     "apPhone": "Phone (optional)",
     "apNote": "Note (optional)",
     "apHint": "Next you sign in; price and availability are checked on our server. The voucher usually reaches your account within a few hours.",
-    "apContinue": "Continue"
+    "apContinue": "Continue",
+    "rephraseHint": "None of these? Ask your question in a bit more detail – for example with your phone model, country or error message.",
+    "rephraseBtn": "Ask in more detail"
   },
   "de": {
     "metaTitle": "passport.io – eSIM, Lounge & Fast Track für deine Reise",
@@ -717,7 +721,9 @@
     "apPhone": "Telefon (optional)",
     "apNote": "Hinweis (optional)",
     "apHint": "Danach meldest du dich an; Preis und Verfügbarkeit prüft unser Server. Der Voucher ist meist innerhalb weniger Stunden in deinem Konto.",
-    "apContinue": "Weiter"
+    "apContinue": "Weiter",
+    "rephraseHint": "Nichts dabei? Stell deine Frage etwas genauer – zum Beispiel mit Handymodell, Land oder Fehlermeldung.",
+    "rephraseBtn": "Frage genauer stellen"
   },
   "ar": {
     "metaTitle": "passport.io – شريحة eSIM وصالات المطار والمسار السريع لرحلتك",
@@ -945,7 +951,21 @@
     "hbTeam": "تواصل مع فريقنا",
     "bestValue": "أفضل قيمة",
     "perGb": "{p}/GB",
-    "findPackage": "ابحث عن باقتك"
+    "findPackage": "ابحث عن باقتك",
+    "rephraseHint": "ليس من بينها؟ اكتب سؤالك بتفصيل أكثر – مثل طراز الهاتف أو الدولة أو رسالة الخطأ.",
+    "rephraseBtn": "اكتب السؤال بتفصيل",
+    "apNone": "لا يوجد حاليًا عرض صالة أو مسار سريع لـ {ap}. جرّب مطارًا آخر أو راسلنا.",
+    "apLead": "احجز قبل الإقلاع بـ {h} ساعة على الأقل · تصل القسيمة/رمز QR إلى حسابك",
+    "apPerPerson": "للشخص",
+    "apTotal": "{n} أشخاص: {price}",
+    "apBook": "احجز الآن",
+    "apTime": "وقت الإقلاع",
+    "apFlight": "رقم الرحلة",
+    "apName": "المسافر {n} (الاسم كما في الجواز)",
+    "apPhone": "الهاتف (اختياري)",
+    "apNote": "ملاحظة (اختياري)",
+    "apHint": "بعد ذلك تسجّل الدخول؛ يتحقق خادمنا من السعر والتوفر. تصل القسيمة عادةً إلى حسابك خلال ساعات قليلة.",
+    "apContinue": "متابعة"
   },
   "ru": {
     "metaTitle": "passport.io – eSIM, бизнес-залы и Fast Track для вашей поездки",
@@ -1173,7 +1193,21 @@
     "hbTeam": "Связаться с командой",
     "bestValue": "Выгодно",
     "perGb": "{p}/ГБ",
-    "findPackage": "Найти тариф"
+    "findPackage": "Найти тариф",
+    "rephraseHint": "Ничего не подходит? Задайте вопрос подробнее – например, укажите модель телефона, страну или текст ошибки.",
+    "rephraseBtn": "Уточнить вопрос",
+    "apNone": "Для {ap} сейчас нет предложений бизнес-залов или Fast Track. Попробуйте другой аэропорт или напишите нам.",
+    "apLead": "Бронируйте минимум за {h} ч до вылета · ваучер/QR-код придёт в ваш аккаунт",
+    "apPerPerson": "за человека",
+    "apTotal": "{n} чел.: {price}",
+    "apBook": "Забронировать",
+    "apTime": "Время вылета",
+    "apFlight": "Номер рейса",
+    "apName": "Пассажир {n} (имя как в паспорте)",
+    "apPhone": "Телефон (необязательно)",
+    "apNote": "Комментарий (необязательно)",
+    "apHint": "Далее вы войдёте в аккаунт; цену и наличие проверяет наш сервер. Ваучер обычно приходит в аккаунт в течение нескольких часов.",
+    "apContinue": "Продолжить"
   },
   "fr": {
     "metaTitle": "passport.io – eSIM, salons et Fast Track pour votre voyage",
@@ -1401,7 +1435,21 @@
     "hbTeam": "Contacter l'équipe",
     "bestValue": "Meilleur rapport",
     "perGb": "{p}/Go",
-    "findPackage": "Trouver mon forfait"
+    "findPackage": "Trouver mon forfait",
+    "rephraseHint": "Rien ne correspond ? Pose ta question plus précisément – par exemple avec le modèle de téléphone, le pays ou le message d'erreur.",
+    "rephraseBtn": "Préciser ma question",
+    "apNone": "Aucune offre salon ou Fast Track pour {ap} pour le moment. Essaie un autre aéroport ou écris-nous.",
+    "apLead": "Réserve au moins {h} h avant le départ · le voucher/QR code arrive dans ton compte",
+    "apPerPerson": "par personne",
+    "apTotal": "{n} personnes : {price}",
+    "apBook": "Réserver",
+    "apTime": "Heure de départ",
+    "apFlight": "Numéro de vol",
+    "apName": "Voyageur {n} (nom comme sur le passeport)",
+    "apPhone": "Téléphone (facultatif)",
+    "apNote": "Remarque (facultatif)",
+    "apHint": "Ensuite, tu te connectes ; le prix et la disponibilité sont vérifiés sur notre serveur. Le voucher arrive généralement dans ton compte en quelques heures.",
+    "apContinue": "Continuer"
   },
   "es": {
     "metaTitle": "passport.io – eSIM, salas VIP y Fast Track para tu viaje",
@@ -1629,7 +1677,21 @@
     "hbTeam": "Contactar con el equipo",
     "bestValue": "Mejor precio",
     "perGb": "{p}/GB",
-    "findPackage": "Encuentra tu plan"
+    "findPackage": "Encuentra tu plan",
+    "rephraseHint": "¿Ninguna? Haz tu pregunta con más detalle, por ejemplo con el modelo de móvil, el país o el mensaje de error.",
+    "rephraseBtn": "Preguntar con más detalle",
+    "apNone": "Ahora mismo no hay oferta de sala VIP ni Fast Track para {ap}. Prueba otro aeropuerto o escríbenos.",
+    "apLead": "Reserva al menos {h} h antes de la salida · el voucher/código QR llega a tu cuenta",
+    "apPerPerson": "por persona",
+    "apTotal": "{n} personas: {price}",
+    "apBook": "Reservar",
+    "apTime": "Hora de salida",
+    "apFlight": "Número de vuelo",
+    "apName": "Viajero {n} (nombre como en el pasaporte)",
+    "apPhone": "Teléfono (opcional)",
+    "apNote": "Nota (opcional)",
+    "apHint": "Después inicias sesión; nuestro servidor comprueba precio y disponibilidad. El voucher suele llegar a tu cuenta en pocas horas.",
+    "apContinue": "Continuar"
   },
   "it": {
     "metaTitle": "passport.io – eSIM, lounge e Fast Track per il tuo viaggio",
@@ -1857,7 +1919,21 @@
     "hbTeam": "Contatta il team",
     "bestValue": "Miglior prezzo",
     "perGb": "{p}/GB",
-    "findPackage": "Trova il tuo pacchetto"
+    "findPackage": "Trova il tuo pacchetto",
+    "rephraseHint": "Nessuna di queste? Fai la domanda in modo più preciso, ad esempio con modello di telefono, paese o messaggio di errore.",
+    "rephraseBtn": "Precisa la domanda",
+    "apNone": "Al momento non ci sono offerte lounge o Fast Track per {ap}. Prova un altro aeroporto o scrivici.",
+    "apLead": "Prenota almeno {h} ore prima della partenza · il voucher/codice QR arriva nel tuo account",
+    "apPerPerson": "a persona",
+    "apTotal": "{n} persone: {price}",
+    "apBook": "Prenota",
+    "apTime": "Orario di partenza",
+    "apFlight": "Numero di volo",
+    "apName": "Viaggiatore {n} (nome come sul passaporto)",
+    "apPhone": "Telefono (facoltativo)",
+    "apNote": "Nota (facoltativa)",
+    "apHint": "Poi accedi; prezzo e disponibilità vengono verificati sul nostro server. Il voucher arriva di solito nel tuo account entro poche ore.",
+    "apContinue": "Continua"
   },
   "pt": {
     "metaTitle": "passport.io – eSIM, sala VIP e Fast Track para sua viagem",
@@ -2085,7 +2161,21 @@
     "hbTeam": "Falar com a equipe",
     "bestValue": "Melhor custo-benefício",
     "perGb": "{p}/GB",
-    "findPackage": "Encontre seu pacote"
+    "findPackage": "Encontre seu pacote",
+    "rephraseHint": "Nenhuma delas? Faça a pergunta com mais detalhes – por exemplo, com o modelo do celular, o país ou a mensagem de erro.",
+    "rephraseBtn": "Perguntar com mais detalhes",
+    "apNone": "No momento não há oferta de sala VIP ou Fast Track para {ap}. Tente outro aeroporto ou fale com a gente.",
+    "apLead": "Reserve pelo menos {h} h antes da partida · o voucher/QR code chega na sua conta",
+    "apPerPerson": "por pessoa",
+    "apTotal": "{n} pessoas: {price}",
+    "apBook": "Reservar",
+    "apTime": "Horário de partida",
+    "apFlight": "Número do voo",
+    "apName": "Viajante {n} (nome como no passaporte)",
+    "apPhone": "Telefone (opcional)",
+    "apNote": "Observação (opcional)",
+    "apHint": "Depois você entra na conta; preço e disponibilidade são verificados no nosso servidor. O voucher costuma chegar na sua conta em poucas horas.",
+    "apContinue": "Continuar"
   },
   "nl": {
     "metaTitle": "passport.io – eSIM, lounge en Fast Track voor je reis",
@@ -2313,7 +2403,21 @@
     "hbTeam": "Neem contact op met ons team",
     "bestValue": "Beste prijs",
     "perGb": "{p}/GB",
-    "findPackage": "Vind je bundel"
+    "findPackage": "Vind je bundel",
+    "rephraseHint": "Niets passends? Stel je vraag wat preciezer – bijvoorbeeld met je telefoonmodel, land of foutmelding.",
+    "rephraseBtn": "Vraag preciezer stellen",
+    "apNone": "Voor {ap} is er nu geen lounge- of Fast Track-aanbod. Probeer een andere luchthaven of stuur ons een bericht.",
+    "apLead": "Boek minstens {h} uur voor vertrek · voucher/QR-code komt in je account",
+    "apPerPerson": "per persoon",
+    "apTotal": "{n} personen: {price}",
+    "apBook": "Nu boeken",
+    "apTime": "Vertrektijd",
+    "apFlight": "Vluchtnummer",
+    "apName": "Reiziger {n} (naam zoals in paspoort)",
+    "apPhone": "Telefoon (optioneel)",
+    "apNote": "Opmerking (optioneel)",
+    "apHint": "Daarna log je in; prijs en beschikbaarheid controleert onze server. De voucher staat meestal binnen een paar uur in je account.",
+    "apContinue": "Verder"
   },
   "pl": {
     "metaTitle": "passport.io – eSIM, saloniki i Fast Track na Twoją podróż",
@@ -2541,7 +2645,21 @@
     "hbTeam": "Skontaktuj się z zespołem",
     "bestValue": "Najlepsza cena",
     "perGb": "{p}/GB",
-    "findPackage": "Znajdź swój pakiet"
+    "findPackage": "Znajdź swój pakiet",
+    "rephraseHint": "Nic z tego? Zadaj pytanie dokładniej – np. podając model telefonu, kraj lub komunikat błędu.",
+    "rephraseBtn": "Doprecyzuj pytanie",
+    "apNone": "Dla {ap} nie ma teraz oferty saloniku ani Fast Track. Spróbuj innego lotniska lub napisz do nas.",
+    "apLead": "Rezerwuj co najmniej {h} godz. przed odlotem · voucher/kod QR trafi na Twoje konto",
+    "apPerPerson": "za osobę",
+    "apTotal": "{n} os.: {price}",
+    "apBook": "Zarezerwuj",
+    "apTime": "Godzina odlotu",
+    "apFlight": "Numer lotu",
+    "apName": "Podróżny {n} (imię i nazwisko jak w paszporcie)",
+    "apPhone": "Telefon (opcjonalnie)",
+    "apNote": "Uwaga (opcjonalnie)",
+    "apHint": "Następnie się logujesz; cenę i dostępność sprawdza nasz serwer. Voucher zwykle trafia na konto w ciągu kilku godzin.",
+    "apContinue": "Dalej"
   },
   "ja": {
     "metaTitle": "passport.io – 旅行のためのeSIM、ラウンジ、ファストトラック",
@@ -2769,7 +2887,21 @@
     "hbTeam": "チームに問い合わせる",
     "bestValue": "コスパ最強",
     "perGb": "{p}/GB",
-    "findPackage": "プランを探す"
+    "findPackage": "プランを探す",
+    "rephraseHint": "該当なし？スマホの機種、国、エラーメッセージなどを添えて、もう少し詳しく質問してください。",
+    "rephraseBtn": "詳しく質問する",
+    "apNone": "{ap}のラウンジ・ファストトラックは現在ありません。別の空港をお試しいただくか、お問い合わせください。",
+    "apLead": "出発の{h}時間前までに予約 · バウチャー／QRコードはアカウントに届きます",
+    "apPerPerson": "1名あたり",
+    "apTotal": "{n}名：{price}",
+    "apBook": "予約する",
+    "apTime": "出発時刻",
+    "apFlight": "便名",
+    "apName": "旅行者{n}（パスポート表記の氏名）",
+    "apPhone": "電話番号（任意）",
+    "apNote": "備考（任意）",
+    "apHint": "次にログインします。料金と空き状況はサーバーで確認します。バウチャーは通常数時間以内にアカウントに届きます。",
+    "apContinue": "次へ"
   },
   "ko": {
     "metaTitle": "passport.io – 여행을 위한 eSIM, 라운지, 패스트트랙",
@@ -2997,6 +3129,20 @@
     "hbTeam": "팀에 문의하기",
     "bestValue": "가성비",
     "perGb": "{p}/GB",
-    "findPackage": "요금제 찾기"
+    "findPackage": "요금제 찾기",
+    "rephraseHint": "해당하는 게 없나요? 휴대폰 모델, 국가, 오류 메시지 등을 넣어 조금 더 자세히 질문해 주세요.",
+    "rephraseBtn": "더 자세히 질문하기",
+    "apNone": "현재 {ap}에는 라운지나 패스트트랙 상품이 없습니다. 다른 공항을 선택하거나 문의해 주세요.",
+    "apLead": "출발 {h}시간 전까지 예약 · 바우처/QR 코드는 계정으로 전달됩니다",
+    "apPerPerson": "1인당",
+    "apTotal": "{n}명: {price}",
+    "apBook": "예약하기",
+    "apTime": "출발 시간",
+    "apFlight": "항공편 번호",
+    "apName": "여행자 {n} (여권상 이름)",
+    "apPhone": "전화번호 (선택)",
+    "apNote": "메모 (선택)",
+    "apHint": "다음 단계에서 로그인합니다. 가격과 가능 여부는 서버에서 확인합니다. 바우처는 보통 몇 시간 안에 계정으로 전달됩니다.",
+    "apContinue": "계속"
   }
 }

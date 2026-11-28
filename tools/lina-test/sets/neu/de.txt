@@ -1,0 +1,9 @@
+wo finde ich meinen lounge voucher | voucher-where,lounge-access
+lounge voucher noch nicht da | voucher-where
+falsches land gekauft kann ich tauschen | change-package,refund-how,refund
+kann ich den qr code auch für meine frau nutzen | qr-reuse
+esim zuhause installiert aber kein internet | test-before
+kann ich die esim vor der reise ausprobieren | test-before
+mit welchem netz verbindet sich die esim | networks-which,coverage-countries
+gibt es bei euch auch die österreich vignette | vignette
+ich bin influencer und möchte kooperieren | reseller

@@ -1,0 +1,9 @@
+lounge voucherım hala gelmedi | voucher-where
+lounge qr kodunu nerede bulurum | voucher-where,lounge-access
+yanlış ülkenin paketini aldım değiştirebilir miyim | change-package,refund-how,refund
+qr kodu eşimin telefonunda da kullanabilir miyim | qr-reuse
+evde kurdum ama internet yok normal mi | test-before
+gitmeden önce esimi deneyebilir miyim | test-before
+hangi operatöre bağlanıyor | networks-which,coverage-countries
+avusturya vinyeti var mı | vignette
+seyahat acentesiyim iş birliği yapmak istiyorum | reseller,business

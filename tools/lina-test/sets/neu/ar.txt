@@ -1,0 +1,5 @@
+أين قسيمة الصالة | voucher-where,lounge-access
+اشتريت باقة خطأ هل يمكن التغيير | change-package,refund-how,refund
+هل يمكن استخدام رمز qr على هاتفين | qr-reuse
+هل يمكن تجربة الشريحة قبل السفر | test-before
+هل تبيعون فينييت النمسا | vignette

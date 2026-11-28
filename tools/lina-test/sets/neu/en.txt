@@ -1,0 +1,9 @@
+where can i find my lounge voucher | voucher-where,lounge-access
+my lounge voucher hasn't arrived | voucher-where
+i bought the wrong country can i switch | change-package,refund-how,refund
+can i scan the qr code on my wife's phone too | qr-reuse
+installed at home but no internet is that normal | test-before
+can i try the esim before my trip | test-before
+which carrier will my esim use | networks-which,coverage-countries
+do you sell the swiss vignette | vignette
+i run a travel agency and want to partner | reseller,business

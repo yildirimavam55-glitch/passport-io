@@ -4890,51 +4890,199 @@
   },
   "apNone": {
    "en": "c4e846beea00",
-   "de": "c4e846beea00"
+   "de": "c4e846beea00",
+   "ar": "c4e846beea00",
+   "ru": "c4e846beea00",
+   "fr": "c4e846beea00",
+   "es": "c4e846beea00",
+   "it": "c4e846beea00",
+   "pt": "c4e846beea00",
+   "nl": "c4e846beea00",
+   "pl": "c4e846beea00",
+   "ja": "c4e846beea00",
+   "ko": "c4e846beea00"
   },
   "apLead": {
    "en": "edd4e49007bc",
-   "de": "edd4e49007bc"
+   "de": "edd4e49007bc",
+   "ar": "edd4e49007bc",
+   "ru": "edd4e49007bc",
+   "fr": "edd4e49007bc",
+   "es": "edd4e49007bc",
+   "it": "edd4e49007bc",
+   "pt": "edd4e49007bc",
+   "nl": "edd4e49007bc",
+   "pl": "edd4e49007bc",
+   "ja": "edd4e49007bc",
+   "ko": "edd4e49007bc"
   },
   "apPerPerson": {
    "en": "a588001506be",
-   "de": "a588001506be"
+   "de": "a588001506be",
+   "ar": "a588001506be",
+   "ru": "a588001506be",
+   "fr": "a588001506be",
+   "es": "a588001506be",
+   "it": "a588001506be",
+   "pt": "a588001506be",
+   "nl": "a588001506be",
+   "pl": "a588001506be",
+   "ja": "a588001506be",
+   "ko": "a588001506be"
   },
   "apTotal": {
    "en": "dc69bd2b850c",
-   "de": "dc69bd2b850c"
+   "de": "dc69bd2b850c",
+   "ar": "dc69bd2b850c",
+   "ru": "dc69bd2b850c",
+   "fr": "dc69bd2b850c",
+   "es": "dc69bd2b850c",
+   "it": "dc69bd2b850c",
+   "pt": "dc69bd2b850c",
+   "nl": "dc69bd2b850c",
+   "pl": "dc69bd2b850c",
+   "ja": "dc69bd2b850c",
+   "ko": "dc69bd2b850c"
   },
   "apBook": {
    "en": "d0e7270c480a",
-   "de": "d0e7270c480a"
+   "de": "d0e7270c480a",
+   "ar": "d0e7270c480a",
+   "ru": "d0e7270c480a",
+   "fr": "d0e7270c480a",
+   "es": "d0e7270c480a",
+   "it": "d0e7270c480a",
+   "pt": "d0e7270c480a",
+   "nl": "d0e7270c480a",
+   "pl": "d0e7270c480a",
+   "ja": "d0e7270c480a",
+   "ko": "d0e7270c480a"
   },
   "apTime": {
    "en": "7d5635930579",
-   "de": "7d5635930579"
+   "de": "7d5635930579",
+   "ar": "7d5635930579",
+   "ru": "7d5635930579",
+   "fr": "7d5635930579",
+   "es": "7d5635930579",
+   "it": "7d5635930579",
+   "pt": "7d5635930579",
+   "nl": "7d5635930579",
+   "pl": "7d5635930579",
+   "ja": "7d5635930579",
+   "ko": "7d5635930579"
   },
   "apFlight": {
    "en": "bbbd72c2a654",
-   "de": "bbbd72c2a654"
+   "de": "bbbd72c2a654",
+   "ar": "bbbd72c2a654",
+   "ru": "bbbd72c2a654",
+   "fr": "bbbd72c2a654",
+   "es": "bbbd72c2a654",
+   "it": "bbbd72c2a654",
+   "pt": "bbbd72c2a654",
+   "nl": "bbbd72c2a654",
+   "pl": "bbbd72c2a654",
+   "ja": "bbbd72c2a654",
+   "ko": "bbbd72c2a654"
   },
   "apName": {
    "en": "9c57e2661d12",
-   "de": "9c57e2661d12"
+   "de": "9c57e2661d12",
+   "ar": "9c57e2661d12",
+   "ru": "9c57e2661d12",
+   "fr": "9c57e2661d12",
+   "es": "9c57e2661d12",
+   "it": "9c57e2661d12",
+   "pt": "9c57e2661d12",
+   "nl": "9c57e2661d12",
+   "pl": "9c57e2661d12",
+   "ja": "9c57e2661d12",
+   "ko": "9c57e2661d12"
   },
   "apPhone": {
    "en": "0efa860e913a",
-   "de": "0efa860e913a"
+   "de": "0efa860e913a",
+   "ar": "0efa860e913a",
+   "ru": "0efa860e913a",
+   "fr": "0efa860e913a",
+   "es": "0efa860e913a",
+   "it": "0efa860e913a",
+   "pt": "0efa860e913a",
+   "nl": "0efa860e913a",
+   "pl": "0efa860e913a",
+   "ja": "0efa860e913a",
+   "ko": "0efa860e913a"
   },
   "apNote": {
    "en": "60caec7d80fe",
-   "de": "60caec7d80fe"
+   "de": "60caec7d80fe",
+   "ar": "60caec7d80fe",
+   "ru": "60caec7d80fe",
+   "fr": "60caec7d80fe",
+   "es": "60caec7d80fe",
+   "it": "60caec7d80fe",
+   "pt": "60caec7d80fe",
+   "nl": "60caec7d80fe",
+   "pl": "60caec7d80fe",
+   "ja": "60caec7d80fe",
+   "ko": "60caec7d80fe"
   },
   "apHint": {
    "en": "b8828f93128f",
-   "de": "b8828f93128f"
+   "de": "b8828f93128f",
+   "ar": "b8828f93128f",
+   "ru": "b8828f93128f",
+   "fr": "b8828f93128f",
+   "es": "b8828f93128f",
+   "it": "b8828f93128f",
+   "pt": "b8828f93128f",
+   "nl": "b8828f93128f",
+   "pl": "b8828f93128f",
+   "ja": "b8828f93128f",
+   "ko": "b8828f93128f"
   },
   "apContinue": {
    "en": "ba789d8b04af",
-   "de": "ba789d8b04af"
+   "de": "ba789d8b04af",
+   "ar": "ba789d8b04af",
+   "ru": "ba789d8b04af",
+   "fr": "ba789d8b04af",
+   "es": "ba789d8b04af",
+   "it": "ba789d8b04af",
+   "pt": "ba789d8b04af",
+   "nl": "ba789d8b04af",
+   "pl": "ba789d8b04af",
+   "ja": "ba789d8b04af",
+   "ko": "ba789d8b04af"
+  },
+  "rephraseHint": {
+   "en": "97e70509e42b",
+   "de": "97e70509e42b",
+   "ar": "97e70509e42b",
+   "ru": "97e70509e42b",
+   "fr": "97e70509e42b",
+   "es": "97e70509e42b",
+   "it": "97e70509e42b",
+   "pt": "97e70509e42b",
+   "nl": "97e70509e42b",
+   "pl": "97e70509e42b",
+   "ja": "97e70509e42b",
+   "ko": "97e70509e42b"
+  },
+  "rephraseBtn": {
+   "en": "952aaf49ff8a",
+   "de": "952aaf49ff8a",
+   "ar": "952aaf49ff8a",
+   "ru": "952aaf49ff8a",
+   "fr": "952aaf49ff8a",
+   "es": "952aaf49ff8a",
+   "it": "952aaf49ff8a",
+   "pt": "952aaf49ff8a",
+   "nl": "952aaf49ff8a",
+   "pl": "952aaf49ff8a",
+   "ja": "952aaf49ff8a",
+   "ko": "952aaf49ff8a"
   }
  },
  "content/account.json": {
@@ -6858,59 +7006,199 @@
   },
   "bkTitle": {
    "en": "7e5e0f3946ba",
-   "de": "7e5e0f3946ba"
+   "de": "7e5e0f3946ba",
+   "ar": "7e5e0f3946ba",
+   "ru": "7e5e0f3946ba",
+   "fr": "7e5e0f3946ba",
+   "es": "7e5e0f3946ba",
+   "it": "7e5e0f3946ba",
+   "pt": "7e5e0f3946ba",
+   "nl": "7e5e0f3946ba",
+   "pl": "7e5e0f3946ba",
+   "ja": "7e5e0f3946ba",
+   "ko": "7e5e0f3946ba"
   },
   "bk_new": {
    "en": "fbfb28f76665",
-   "de": "fbfb28f76665"
+   "de": "fbfb28f76665",
+   "ar": "fbfb28f76665",
+   "ru": "fbfb28f76665",
+   "fr": "fbfb28f76665",
+   "es": "fbfb28f76665",
+   "it": "fbfb28f76665",
+   "pt": "fbfb28f76665",
+   "nl": "fbfb28f76665",
+   "pl": "fbfb28f76665",
+   "ja": "fbfb28f76665",
+   "ko": "fbfb28f76665"
   },
   "bk_sent": {
    "en": "59f53b0c69c9",
-   "de": "59f53b0c69c9"
+   "de": "59f53b0c69c9",
+   "ar": "59f53b0c69c9",
+   "ru": "59f53b0c69c9",
+   "fr": "59f53b0c69c9",
+   "es": "59f53b0c69c9",
+   "it": "59f53b0c69c9",
+   "pt": "59f53b0c69c9",
+   "nl": "59f53b0c69c9",
+   "pl": "59f53b0c69c9",
+   "ja": "59f53b0c69c9",
+   "ko": "59f53b0c69c9"
   },
   "bk_accepted": {
    "en": "59f53b0c69c9",
-   "de": "59f53b0c69c9"
+   "de": "59f53b0c69c9",
+   "ar": "59f53b0c69c9",
+   "ru": "59f53b0c69c9",
+   "fr": "59f53b0c69c9",
+   "es": "59f53b0c69c9",
+   "it": "59f53b0c69c9",
+   "pt": "59f53b0c69c9",
+   "nl": "59f53b0c69c9",
+   "pl": "59f53b0c69c9",
+   "ja": "59f53b0c69c9",
+   "ko": "59f53b0c69c9"
   },
   "bk_declined": {
    "en": "fbfb28f76665",
-   "de": "fbfb28f76665"
+   "de": "fbfb28f76665",
+   "ar": "fbfb28f76665",
+   "ru": "fbfb28f76665",
+   "fr": "fbfb28f76665",
+   "es": "fbfb28f76665",
+   "it": "fbfb28f76665",
+   "pt": "fbfb28f76665",
+   "nl": "fbfb28f76665",
+   "pl": "fbfb28f76665",
+   "ja": "fbfb28f76665",
+   "ko": "fbfb28f76665"
   },
   "bk_delivered": {
    "en": "e42bdbb3a52a",
-   "de": "e42bdbb3a52a"
+   "de": "e42bdbb3a52a",
+   "ar": "e42bdbb3a52a",
+   "ru": "e42bdbb3a52a",
+   "fr": "e42bdbb3a52a",
+   "es": "e42bdbb3a52a",
+   "it": "e42bdbb3a52a",
+   "pt": "e42bdbb3a52a",
+   "nl": "e42bdbb3a52a",
+   "pl": "e42bdbb3a52a",
+   "ja": "e42bdbb3a52a",
+   "ko": "e42bdbb3a52a"
   },
   "bk_failed": {
    "en": "ec0f21e59d58",
-   "de": "ec0f21e59d58"
+   "de": "ec0f21e59d58",
+   "ar": "ec0f21e59d58",
+   "ru": "ec0f21e59d58",
+   "fr": "ec0f21e59d58",
+   "es": "ec0f21e59d58",
+   "it": "ec0f21e59d58",
+   "pt": "ec0f21e59d58",
+   "nl": "ec0f21e59d58",
+   "pl": "ec0f21e59d58",
+   "ja": "ec0f21e59d58",
+   "ko": "ec0f21e59d58"
   },
   "bk_cancelled": {
    "en": "e15ad036b198",
-   "de": "e15ad036b198"
+   "de": "e15ad036b198",
+   "ar": "e15ad036b198",
+   "ru": "e15ad036b198",
+   "fr": "e15ad036b198",
+   "es": "e15ad036b198",
+   "it": "e15ad036b198",
+   "pt": "e15ad036b198",
+   "nl": "e15ad036b198",
+   "pl": "e15ad036b198",
+   "ja": "e15ad036b198",
+   "ko": "e15ad036b198"
   },
   "voucherOpen": {
    "en": "75975bba96fd",
-   "de": "75975bba96fd"
+   "de": "75975bba96fd",
+   "ar": "75975bba96fd",
+   "ru": "75975bba96fd",
+   "fr": "75975bba96fd",
+   "es": "75975bba96fd",
+   "it": "75975bba96fd",
+   "pt": "75975bba96fd",
+   "nl": "75975bba96fd",
+   "pl": "75975bba96fd",
+   "ja": "75975bba96fd",
+   "ko": "75975bba96fd"
   },
   "voucherHint": {
    "en": "ab0a01c17f11",
-   "de": "ab0a01c17f11"
+   "de": "ab0a01c17f11",
+   "ar": "ab0a01c17f11",
+   "ru": "ab0a01c17f11",
+   "fr": "ab0a01c17f11",
+   "es": "ab0a01c17f11",
+   "it": "ab0a01c17f11",
+   "pt": "ab0a01c17f11",
+   "nl": "ab0a01c17f11",
+   "pl": "ab0a01c17f11",
+   "ja": "ab0a01c17f11",
+   "ko": "ab0a01c17f11"
   },
   "bookingDone": {
    "en": "5f853cbaa9a3",
-   "de": "5f853cbaa9a3"
+   "de": "5f853cbaa9a3",
+   "ar": "5f853cbaa9a3",
+   "ru": "5f853cbaa9a3",
+   "fr": "5f853cbaa9a3",
+   "es": "5f853cbaa9a3",
+   "it": "5f853cbaa9a3",
+   "pt": "5f853cbaa9a3",
+   "nl": "5f853cbaa9a3",
+   "pl": "5f853cbaa9a3",
+   "ja": "5f853cbaa9a3",
+   "ko": "5f853cbaa9a3"
   },
   "bookingTooSoon": {
    "en": "4d00855f7af1",
-   "de": "4d00855f7af1"
+   "de": "4d00855f7af1",
+   "ar": "4d00855f7af1",
+   "ru": "4d00855f7af1",
+   "fr": "4d00855f7af1",
+   "es": "4d00855f7af1",
+   "it": "4d00855f7af1",
+   "pt": "4d00855f7af1",
+   "nl": "4d00855f7af1",
+   "pl": "4d00855f7af1",
+   "ja": "4d00855f7af1",
+   "ko": "4d00855f7af1"
   },
   "bookingInvalid": {
    "en": "4adda9116150",
-   "de": "4adda9116150"
+   "de": "4adda9116150",
+   "ar": "4adda9116150",
+   "ru": "4adda9116150",
+   "fr": "4adda9116150",
+   "es": "4adda9116150",
+   "it": "4adda9116150",
+   "pt": "4adda9116150",
+   "nl": "4adda9116150",
+   "pl": "4adda9116150",
+   "ja": "4adda9116150",
+   "ko": "4adda9116150"
   },
   "bookingUnavailable": {
    "en": "f427c519d6ba",
-   "de": "f427c519d6ba"
+   "de": "f427c519d6ba",
+   "ar": "f427c519d6ba",
+   "ru": "f427c519d6ba",
+   "fr": "f427c519d6ba",
+   "es": "f427c519d6ba",
+   "it": "f427c519d6ba",
+   "pt": "f427c519d6ba",
+   "nl": "f427c519d6ba",
+   "pl": "f427c519d6ba",
+   "ja": "f427c519d6ba",
+   "ko": "f427c519d6ba"
   }
  },
  "content/install.json": {

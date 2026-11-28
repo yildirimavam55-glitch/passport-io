@@ -1,0 +1,5 @@
+где мой ваучер в бизнес зал | voucher-where,lounge-access
+купил не тот пакет можно поменять | change-package,refund-how,refund
+можно ли установить qr код на два телефона | qr-reuse
+можно ли проверить esim дома до поездки | test-before
+какой оператор будет у esim | networks-which,coverage-countries

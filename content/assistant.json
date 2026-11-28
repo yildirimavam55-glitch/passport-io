@@ -257,7 +257,7 @@
         "id": "lounge-access",
         "category": "lounge",
         "question": "Lounge erişimimi nasıl alırım?",
-        "answer": "Rezervasyondan hemen sonra dijital voucher'ın e-postana ve hesabına gelir. Lounge girişinde QR kodu ve biniş kartını göstermen yeterli.",
+        "answer": "Ana sayfada **Havalimanı** bölümünde havalimanını, uçuş tarihini ve kişi sayısını gir. Uygun Lounge/Fast Track teklifleri fiyatıyla görünür.\n\n**Rezervasyon yap**'a dokun, kalkış saatini, uçuş numarasını ve yolcuların adlarını (pasaporttaki gibi) gir, giriş yap ve öde. Voucher/QR kod genellikle birkaç saat içinde **Hesabım → Siparişlerim**'e gelir.\n\nÖnemli: Her teklifte kalkıştan en geç kaç saat önce rezervasyon yapman gerektiği yazar. Havalimanın listede yoksa henüz teklif yoktur – bize yazabilirsin.\n\nLounge girişinde QR kodu ve biniş kartını göster.",
         "keywords": [
           "erişim",
           "nasıl alırım",
@@ -269,9 +269,19 @@
           "voucher göster",
           "a nasil girilir",
           "a nasil girerim",
-          "voucher"
+          "voucher",
+          "lounge nasıl alınır",
+          "fast track rezervasyon",
+          "lounge satın almak",
+          "havalimanı lounge bul",
+          "lounge rezerve"
         ],
-        "views": 590
+        "views": 590,
+        "next": [
+          "voucher-where",
+          "lounge-what",
+          "lounge-hours"
+        ]
       },
       {
         "id": "lounge-hours",
@@ -1792,6 +1802,146 @@
           "farklı e posta"
         ],
         "views": 30
+      },
+      {
+        "id": "voucher-where",
+        "category": "lounge",
+        "question": "Lounge / Fast Track voucher'ım nerede? Ne zaman gelir?",
+        "answer": "Voucher'ın hazır olunca **Hesabım → Siparişlerim**'de **Voucher'ı aç** düğmesi görünür; ayrıca e-posta alırsın. Durum **Hazırlanıyor** ise ekibimiz rezervasyonunu işliyor – genellikle birkaç saat sürer.\n\nHavalimanında QR kodu telefonda veya çıktı olarak göster. Voucher zamanında hazır olmazsa ücretin tamamen iade edilir.",
+        "keywords": [
+          "voucher nerede",
+          "voucher gelmedi",
+          "lounge qr kodu nerede",
+          "lounge kodu gelmedi",
+          "hazırlanıyor ne demek",
+          "voucherım gelmedi",
+          "voucher hala gelmedi",
+          "voucher ne zaman gelir"
+        ],
+        "views": 40,
+        "next": [
+          "lounge-access",
+          "lounge-denied"
+        ]
+      },
+      {
+        "id": "change-package",
+        "category": "zahlung",
+        "question": "Satın aldığım paketi değiştirebilir miyim?",
+        "answer": "Paket doğrudan değiştirilemez. eSIM'i **henüz kullanmadıysan**: Hesabım'dan iade talebi oluştur ve doğru paketi yeniden al. eSIM'i zaten kullandıysan, istediğin zaman ek olarak yeni bir paket alabilirsin.",
+        "keywords": [
+          "paketi değiştirmek",
+          "yanlış paket aldım",
+          "yanlış ülke seçtim",
+          "paket değişikliği",
+          "başka paket istiyorum",
+          "yanlış ülke aldım",
+          "paketi değiştir",
+          "başka paketle değiştirmek"
+        ],
+        "views": 40,
+        "next": [
+          "refund-how",
+          "topup"
+        ]
+      },
+      {
+        "id": "qr-reuse",
+        "category": "esim",
+        "question": "QR kodu iki kez veya iki telefonda kullanabilir miyim?",
+        "answer": "Hayır. QR kod **tek kullanımlıktır** ve eSIM yalnızca **bir cihaza** kurulabilir. Okuttuktan sonra kod geçersiz olur. Bu yüzden kurulu eSIM'i silme – yanlışlıkla sildiysen bize yaz. İki cihaz için iki paket gerekir.",
+        "keywords": [
+          "qr kodu tekrar",
+          "iki telefona kurmak",
+          "qr kodu yeniden okutmak",
+          "ikinci cihaz",
+          "eşime de kurmak",
+          "eşimin telefonunda",
+          "başka telefonda da",
+          "qr kodu başkasına",
+          "iki kişi kullanmak"
+        ],
+        "views": 40,
+        "next": [
+          "deleted-esim",
+          "new-phone"
+        ]
+      },
+      {
+        "id": "test-before",
+        "category": "esim",
+        "question": "eSIM'i yolculuktan önce evde test edebilir miyim?",
+        "answer": "Kurulumu evde yapabilirsin – hattın listede görünmesi kurulumun başarılı olduğunu gösterir. İnternet bağlantısı ise genellikle **varış ülkesinde** başlar; evde bağlanmaması normaldir.\n\nÇoğu pakette süre, varış ülkesindeki ilk bağlantıyla başlar; bunu paket detaylarında görürsün. Varınca eSIM hattını ve veri dolaşımını açman yeterli.",
+        "keywords": [
+          "evde test",
+          "önceden denemek",
+          "kurdum ama bağlanmıyor evde",
+          "gitmeden test",
+          "türkiyede çalışmıyor",
+          "evde kurdum",
+          "evde internet yok",
+          "gitmeden önce denemek",
+          "gitmeden deneyebilir",
+          "önceden deneyebilir miyim"
+        ],
+        "views": 40,
+        "next": [
+          "when-activate",
+          "buy-when"
+        ]
+      },
+      {
+        "id": "networks-which",
+        "category": "esim",
+        "question": "Hangi operatörün şebekesini kullanacağım?",
+        "answer": "Paket detaylarında her ülke için **hangi yerel şebekelere** bağlanabileceğin yazar. Telefonun varışta otomatik olarak en iyi şebekeyi seçer; çekim zayıfsa şebekeyi elle de seçebilirsin.\n\nNot: passport.io bu operatörlerle bağlantılı değildir; eSIM'ler onların şebekelerini kullanır.",
+        "keywords": [
+          "hangi operatör",
+          "hangi şebeke",
+          "turkcell mi vodafone mu",
+          "hangi hatta bağlanır",
+          "operatör listesi",
+          "hangi operatöre bağlanıyor",
+          "hangi operatörü kullanıyor"
+        ],
+        "views": 40,
+        "next": [
+          "network-select",
+          "slow-internet"
+        ]
+      },
+      {
+        "id": "vignette",
+        "category": "allgemein",
+        "question": "Otoyol vinyeti (vignette) satıyor musunuz?",
+        "answer": "Vinyet satışı **yakında** geliyor. Şu an eSIM ve havalimanı hizmetleri (Lounge, Fast Track) sunuyoruz. Haberdar olmak için bültene kaydolabilirsin.",
+        "keywords": [
+          "vinyet",
+          "otoyol pulu",
+          "vignette almak",
+          "avusturya vinyeti",
+          "otoban ücreti"
+        ],
+        "views": 40
+      },
+      {
+        "id": "reseller",
+        "category": "allgemein",
+        "question": "Bayi, seyahat acentesi veya influencer olarak iş birliği yapabilir miyim?",
+        "answer": "Evet, iş birliklerine açığız – seyahat acenteleri, dernekler, içerik üreticileri ve şirketler için. **İletişim formundan** kısaca kendini ve fikrini yaz, ekibimiz sana dönsün. Şirket için toplu eSIM ayrıca mümkündür.",
+        "keywords": [
+          "bayilik",
+          "acente iş birliği",
+          "influencer iş birliği",
+          "ortaklık",
+          "satış ortağı",
+          "affiliate"
+        ],
+        "views": 40,
+        "next": [
+          "business",
+          "contact"
+        ]
       }
     ],
     "devices": [
@@ -2222,7 +2372,7 @@
       {
         "id": "lounge-access",
         "question": "How do I get my lounge access?",
-        "answer": "Right after booking you receive a digital voucher by email and in your account. At the lounge entrance, simply show the QR code and your boarding pass.",
+        "answer": "On the homepage, go to the **Airport** section and enter the airport, flight date and number of persons. Available lounge/fast track offers appear with their price.\n\nTap **Book now**, enter your departure time, flight number and the passengers' names (as in the passport), sign in and pay. The voucher/QR code usually arrives in **My account → Orders** within a few hours.\n\nImportant: each offer shows how many hours before departure you must book at the latest. If your airport isn't listed, there is no offer yet – feel free to write to us.\n\nAt the lounge entrance, show the QR code and your boarding pass.",
         "keywords": [
           "access",
           "how do i get",
@@ -2230,7 +2380,12 @@
           "lounge booking",
           "lounge voucher",
           "lounge access",
-          "voucher"
+          "voucher",
+          "book lounge",
+          "buy lounge access",
+          "book fast track",
+          "reserve lounge",
+          "how to get lounge"
         ]
       },
       {
@@ -3416,6 +3571,108 @@
           "update my email",
           "update email"
         ]
+      },
+      {
+        "id": "voucher-where",
+        "question": "Where is my lounge / fast track voucher? When does it arrive?",
+        "answer": "As soon as your voucher is ready, an **Open voucher** button appears in **My account → Orders**, and you also get an email. If the status says **Being prepared**, our team is processing your booking – this usually takes a few hours.\n\nShow the QR code at the airport on your phone or printed. If the voucher isn't ready in time, you get a full refund.",
+        "keywords": [
+          "where is my voucher",
+          "voucher not received",
+          "lounge qr code where",
+          "lounge code missing",
+          "being prepared status",
+          "voucher hasn't arrived",
+          "voucher not arrived",
+          "didn't get my voucher",
+          "when does voucher arrive"
+        ]
+      },
+      {
+        "id": "change-package",
+        "question": "Can I change the package I bought?",
+        "answer": "A package can't be swapped directly. If you **haven't used the eSIM yet**, request a refund in My account and buy the right package again. If you've already used it, you can buy an additional package at any time.",
+        "keywords": [
+          "change package",
+          "wrong package",
+          "bought wrong country",
+          "switch plan",
+          "exchange package",
+          "bought the wrong country",
+          "wrong country",
+          "switch package",
+          "change my plan"
+        ]
+      },
+      {
+        "id": "qr-reuse",
+        "question": "Can I use the QR code twice or on two phones?",
+        "answer": "No. The QR code is **single-use** and the eSIM can only be installed on **one device**. Once scanned, the code is no longer valid. So don't delete the installed eSIM – if you did by mistake, write to us. Two devices need two packages.",
+        "keywords": [
+          "use qr code twice",
+          "install on two phones",
+          "scan qr again",
+          "second device",
+          "share esim",
+          "on my wife's phone",
+          "another phone too",
+          "qr code for my partner",
+          "two people use"
+        ]
+      },
+      {
+        "id": "test-before",
+        "question": "Can I test the eSIM at home before my trip?",
+        "answer": "You can install it at home – if the line shows up in your settings, the installation worked. The internet connection usually only starts **in your destination country**, so it's normal that it doesn't connect at home.\n\nFor most packages the validity starts with the first connection in the destination; you'll see this in the package details. On arrival, just turn on the eSIM line and data roaming.",
+        "keywords": [
+          "test at home",
+          "try before trip",
+          "installed but not working at home",
+          "test before travel",
+          "installed at home",
+          "at home no internet",
+          "try before my trip",
+          "try the esim before",
+          "test it before"
+        ]
+      },
+      {
+        "id": "networks-which",
+        "question": "Which network will I use?",
+        "answer": "The package details list **which local networks** you can connect to in each country. Your phone automatically picks the best network on arrival; if the signal is weak, you can also select a network manually.\n\nNote: passport.io is not affiliated with these operators; the eSIMs use their networks.",
+        "keywords": [
+          "which network",
+          "which operator",
+          "which carrier",
+          "network list",
+          "what network does it use",
+          "which carrier will",
+          "what carrier"
+        ]
+      },
+      {
+        "id": "vignette",
+        "question": "Do you sell motorway vignettes?",
+        "answer": "Vignettes are **coming soon**. Right now we offer eSIMs and airport services (lounge, fast track). Sign up for the newsletter to be notified.",
+        "keywords": [
+          "vignette",
+          "motorway vignette",
+          "toll sticker",
+          "austria vignette",
+          "highway toll"
+        ]
+      },
+      {
+        "id": "reseller",
+        "question": "Can I partner with you as a reseller, travel agency or influencer?",
+        "answer": "Yes, we're open to partnerships – for travel agencies, associations, creators and companies. Use the **contact form** to briefly tell us about yourself and your idea, and our team will get back to you. Bulk eSIMs for companies are also possible.",
+        "keywords": [
+          "reseller",
+          "partnership",
+          "affiliate",
+          "travel agency cooperation",
+          "influencer collaboration"
+        ]
       }
     ]
   },
@@ -3598,7 +3855,7 @@
       {
         "id": "lounge-access",
         "question": "Wie bekomme ich meinen Lounge-Zugang?",
-        "answer": "Nach der Buchung erhältst du sofort einen digitalen Voucher per E-Mail und in deinem Konto. Am Lounge-Eingang zeigst du einfach den QR-Code und deine Bordkarte vor.",
+        "answer": "Gib auf der Startseite im Bereich **Flughafen** den Flughafen, das Flugdatum und die Personenzahl ein. Passende Lounge-/Fast-Track-Angebote erscheinen mit Preis.\n\nTippe auf **Jetzt buchen**, trag Abflugzeit, Flugnummer und die Namen der Reisenden (wie im Pass) ein, melde dich an und bezahle. Der Voucher/QR-Code kommt meist innerhalb weniger Stunden in **Mein Konto → Bestellungen**.\n\nWichtig: Bei jedem Angebot steht, wie viele Stunden vor Abflug du spätestens buchen musst. Fehlt dein Flughafen, gibt es dort noch kein Angebot – schreib uns gern.\n\nAm Lounge-Eingang zeigst du den QR-Code und deine Bordkarte vor.",
         "keywords": [
           "zugang",
           "wie bekomme",
@@ -3608,7 +3865,12 @@
           "lounge voucher",
           "voucher lounge",
           "kaufen am flughafen",
-          "voucher"
+          "voucher",
+          "fast track buchen",
+          "lounge reservieren",
+          "lounge kaufen",
+          "wie buche ich lounge",
+          "lounge zugang kaufen"
         ]
       },
       {
@@ -4826,6 +5088,110 @@
           "e mail wechseln",
           "tauschen"
         ]
+      },
+      {
+        "id": "voucher-where",
+        "question": "Wo ist mein Lounge-/Fast-Track-Voucher? Wann kommt er?",
+        "answer": "Sobald dein Voucher fertig ist, erscheint in **Mein Konto → Bestellungen** der Knopf **Voucher öffnen**; zusätzlich bekommst du eine E-Mail. Steht dort **Wird vorbereitet**, bearbeitet unser Team deine Buchung – das dauert meist wenige Stunden.\n\nZeig den QR-Code am Flughafen auf dem Handy oder ausgedruckt. Ist der Voucher nicht rechtzeitig fertig, bekommst du dein Geld komplett zurück.",
+        "keywords": [
+          "wo ist mein voucher",
+          "voucher nicht bekommen",
+          "lounge qr code wo",
+          "lounge code fehlt",
+          "wird vorbereitet",
+          "voucher noch nicht da",
+          "voucher nicht angekommen",
+          "voucher wann",
+          "voucher kommt nicht"
+        ]
+      },
+      {
+        "id": "change-package",
+        "question": "Kann ich mein gekauftes Paket ändern?",
+        "answer": "Ein Paket lässt sich nicht direkt tauschen. Hast du die eSIM **noch nicht genutzt**, stellst du in Mein Konto einen Erstattungsantrag und kaufst das richtige Paket neu. Ist sie schon genutzt, kannst du jederzeit zusätzlich ein neues Paket kaufen.",
+        "keywords": [
+          "paket ändern",
+          "falsches paket gekauft",
+          "falsches land gewählt",
+          "paket tauschen",
+          "anderes paket",
+          "falsches land gekauft",
+          "land tauschen",
+          "paket umtauschen",
+          "anderes land statt"
+        ]
+      },
+      {
+        "id": "qr-reuse",
+        "question": "Kann ich den QR-Code zweimal oder auf zwei Handys nutzen?",
+        "answer": "Nein. Der QR-Code ist **nur einmal gültig**, und die eSIM lässt sich nur auf **einem Gerät** installieren. Nach dem Scannen ist der Code verbraucht. Lösch die installierte eSIM deshalb nicht – falls doch passiert, schreib uns. Für zwei Geräte brauchst du zwei Pakete.",
+        "keywords": [
+          "qr code zweimal",
+          "auf zwei handys",
+          "qr code nochmal scannen",
+          "zweites gerät",
+          "esim teilen",
+          "qr code auch für",
+          "für meine frau",
+          "auf anderem handy auch",
+          "zwei personen nutzen"
+        ]
+      },
+      {
+        "id": "test-before",
+        "question": "Kann ich die eSIM vor der Reise zu Hause testen?",
+        "answer": "Installieren kannst du sie zu Hause – erscheint die Leitung in den Einstellungen, hat die Installation geklappt. Die Internetverbindung startet aber meist erst **im Zielland**; dass sie zu Hause nicht verbindet, ist normal.\n\nBei den meisten Paketen beginnt die Laufzeit mit der ersten Verbindung im Zielland – das steht in den Paketdetails. Nach der Landung nur die eSIM-Leitung und Daten-Roaming einschalten.",
+        "keywords": [
+          "zu hause testen",
+          "vorher ausprobieren",
+          "installiert aber zuhause kein netz",
+          "vor der reise testen",
+          "funktioniert in deutschland nicht",
+          "zuhause installiert",
+          "zu hause kein internet",
+          "vor der reise ausprobieren",
+          "vorher testen",
+          "zuhause ausprobieren"
+        ]
+      },
+      {
+        "id": "networks-which",
+        "question": "Welches Netz nutze ich?",
+        "answer": "In den Paketdetails steht für jedes Land, **mit welchen lokalen Netzen** du dich verbinden kannst. Dein Handy wählt nach der Landung automatisch das beste Netz; ist der Empfang schwach, kannst du das Netz auch manuell wählen.\n\nHinweis: passport.io ist nicht mit diesen Betreibern verbunden; die eSIMs nutzen deren Netze.",
+        "keywords": [
+          "welches netz",
+          "welcher anbieter",
+          "welcher netzbetreiber",
+          "telekom oder vodafone",
+          "netz liste",
+          "mit welchem netz",
+          "welches netz verbindet"
+        ]
+      },
+      {
+        "id": "vignette",
+        "question": "Verkauft ihr Autobahn-Vignetten?",
+        "answer": "Vignetten kommen **bald**. Aktuell bieten wir eSIMs und Flughafen-Services (Lounge, Fast Track) an. Melde dich zum Newsletter an, dann sagen wir dir Bescheid.",
+        "keywords": [
+          "vignette",
+          "autobahn vignette",
+          "maut",
+          "österreich vignette",
+          "pickerl"
+        ]
+      },
+      {
+        "id": "reseller",
+        "question": "Kann ich als Wiederverkäufer, Reisebüro oder Influencer mit euch zusammenarbeiten?",
+        "answer": "Ja, wir sind offen für Partnerschaften – mit Reisebüros, Vereinen, Creatorn und Firmen. Schreib uns über das **Kontaktformular** kurz, wer du bist und was du vorhast; unser Team meldet sich. Sammel-eSIMs für Firmen sind ebenfalls möglich.",
+        "keywords": [
+          "wiederverkäufer",
+          "partnerschaft",
+          "affiliate",
+          "reisebüro kooperation",
+          "influencer kooperation",
+          "zusammenarbeit"
+        ]
       }
     ]
   },
@@ -4999,7 +5365,7 @@
       {
         "id": "lounge-access",
         "question": "كيف أحصل على دخول الصالة؟",
-        "answer": "بعد الحجز مباشرةً تصلك قسيمة رقمية عبر البريد وفي حسابك. عند مدخل الصالة اعرض رمز QR وبطاقة الصعود فقط.",
+        "answer": "في الصفحة الرئيسية، اذهب إلى قسم **المطار** وأدخل المطار وتاريخ الرحلة وعدد الأشخاص. ستظهر عروض الصالة/المسار السريع المتاحة مع السعر.\n\nاضغط **احجز الآن**، وأدخل وقت الإقلاع ورقم الرحلة وأسماء المسافرين (كما في جواز السفر)، ثم سجّل الدخول وادفع. تصل القسيمة/رمز QR عادةً خلال ساعات قليلة إلى **حسابي ← الطلبات**.\n\nمهم: يوضح كل عرض آخر موعد للحجز قبل الإقلاع بالساعات. إذا لم يكن مطارك مدرجًا فلا يوجد عرض بعد – راسلنا.\n\nعند مدخل الصالة اعرض رمز QR وبطاقة الصعود.",
         "keywords": [
           "مدخل",
           "lounge",
@@ -5007,7 +5373,11 @@
           "حجز",
           "ادخل الصاله",
           "الصاله ماذا اظهر",
-          "قسيمة"
+          "قسيمة",
+          "حجز لاونج",
+          "حجز المسار السريع",
+          "شراء دخول الصالة",
+          "كيف احجز صالة"
         ]
       },
       {
@@ -6051,6 +6421,86 @@
           "الايميل",
           "البريد"
         ]
+      },
+      {
+        "id": "voucher-where",
+        "question": "أين قسيمة الصالة / المسار السريع؟ متى تصل؟",
+        "answer": "عندما تجهز القسيمة يظهر زر **فتح القسيمة** في **حسابي ← الطلبات**، وتصلك رسالة بريد إلكتروني أيضًا. إذا كانت الحالة **قيد التحضير** فإن فريقنا يعالج حجزك – يستغرق ذلك عادةً بضع ساعات.\n\nاعرض رمز QR في المطار على هاتفك أو مطبوعًا. إذا لم تجهز القسيمة في الوقت المناسب تسترد المبلغ كاملًا.",
+        "keywords": [
+          "أين القسيمة",
+          "لم تصل القسيمة",
+          "رمز الصالة",
+          "قيد التحضير",
+          "القسيمة لم تصل"
+        ]
+      },
+      {
+        "id": "change-package",
+        "question": "هل يمكنني تغيير الباقة التي اشتريتها؟",
+        "answer": "لا يمكن استبدال الباقة مباشرة. إذا **لم تستخدم الشريحة بعد** فقدّم طلب استرداد من حسابي واشترِ الباقة الصحيحة. وإذا استخدمتها بالفعل يمكنك شراء باقة إضافية في أي وقت.",
+        "keywords": [
+          "تغيير الباقة",
+          "اشتريت باقة خطأ",
+          "اخترت دولة خطأ",
+          "استبدال الباقة",
+          "اشتريت دولة خطأ"
+        ]
+      },
+      {
+        "id": "qr-reuse",
+        "question": "هل يمكنني استخدام رمز QR مرتين أو على هاتفين؟",
+        "answer": "لا. رمز QR **يُستخدم مرة واحدة** ولا يمكن تثبيت الشريحة إلا على **جهاز واحد**. بعد المسح يصبح الرمز غير صالح، لذلك لا تحذف الشريحة المثبتة – وإن حذفتها بالخطأ فراسلنا. لجهازين تحتاج باقتين.",
+        "keywords": [
+          "رمز qr مرتين",
+          "تثبيت على هاتفين",
+          "مسح الرمز مرة أخرى",
+          "جهاز ثاني",
+          "هاتف زوجتي",
+          "هاتف آخر أيضا"
+        ]
+      },
+      {
+        "id": "test-before",
+        "question": "هل يمكنني تجربة الشريحة في المنزل قبل السفر؟",
+        "answer": "يمكنك تثبيتها في المنزل – ظهور الخط في الإعدادات يعني أن التثبيت نجح. أما الاتصال بالإنترنت فيبدأ عادةً **في بلد الوجهة**، لذلك من الطبيعي ألا تتصل في المنزل.\n\nفي معظم الباقات تبدأ المدة مع أول اتصال في الوجهة، وتجد ذلك في تفاصيل الباقة. عند الوصول فعّل خط الشريحة وتجوال البيانات.",
+        "keywords": [
+          "تجربة في المنزل",
+          "اختبار قبل السفر",
+          "لا تعمل في بلدي",
+          "تجربة قبل السفر",
+          "ثبتها في البيت"
+        ]
+      },
+      {
+        "id": "networks-which",
+        "question": "ما الشبكة التي سأستخدمها؟",
+        "answer": "تذكر تفاصيل الباقة **الشبكات المحلية** المتاحة في كل دولة. يختار هاتفك تلقائيًا أفضل شبكة عند الوصول، ويمكنك اختيارها يدويًا إذا كانت الإشارة ضعيفة.\n\nملاحظة: passport.io غير مرتبطة بهذه الشركات؛ الشرائح تستخدم شبكاتها.",
+        "keywords": [
+          "أي شبكة",
+          "أي مشغل",
+          "قائمة الشبكات"
+        ]
+      },
+      {
+        "id": "vignette",
+        "question": "هل تبيعون ملصق الطرق السريعة (فينييت)؟",
+        "answer": "الفينييت **قريبًا**. حاليًا نقدم شرائح eSIM وخدمات المطار (الصالات والمسار السريع). اشترك في النشرة لتصلك الأخبار.",
+        "keywords": [
+          "فينييت",
+          "ملصق الطريق السريع",
+          "رسوم الطرق"
+        ]
+      },
+      {
+        "id": "reseller",
+        "question": "هل يمكنني التعاون معكم كموزع أو وكالة سفر أو مؤثر؟",
+        "answer": "نعم، نرحب بالشراكات مع وكالات السفر والجمعيات وصناع المحتوى والشركات. اكتب لنا عبر **نموذج التواصل** نبذة عنك وعن فكرتك، وسيتواصل معك فريقنا. كما تتوفر شرائح بالجملة للشركات.",
+        "keywords": [
+          "موزع",
+          "شراكة",
+          "تعاون مؤثر",
+          "وكالة سفر"
+        ]
       }
     ]
   },
@@ -6217,14 +6667,19 @@
       {
         "id": "lounge-access",
         "question": "Как получить доступ в бизнес-зал?",
-        "answer": "Сразу после бронирования вы получаете цифровой ваучер на e-mail и в личном кабинете. На входе в зал просто покажите QR-код и посадочный талон.",
+        "answer": "На главной странице в разделе **Аэропорт** укажите аэропорт, дату рейса и число пассажиров. Появятся доступные предложения бизнес-залов/Fast Track с ценой.\n\nНажмите **Забронировать**, введите время вылета, номер рейса и имена пассажиров (как в паспорте), войдите и оплатите. Ваучер/QR-код обычно приходит в **Мой аккаунт → Заказы** в течение нескольких часов.\n\nВажно: в каждом предложении указано, за сколько часов до вылета нужно забронировать. Если вашего аэропорта нет в списке, предложений пока нет – напишите нам.\n\nНа входе в зал покажите QR-код и посадочный талон.",
         "keywords": [
           "бизнес-зал",
           "лаунж",
           "доступ",
           "ваучер",
           "забронировать лаунж",
-          "забронировать"
+          "забронировать",
+          "забронировать бизнес зал",
+          "купить лаунж",
+          "забронировать fast track",
+          "как попасть в бизнес зал",
+          "бронь лаунжа"
         ]
       },
       {
@@ -7249,6 +7704,87 @@
           "изменить почту",
           "сменить email"
         ]
+      },
+      {
+        "id": "voucher-where",
+        "question": "Где мой ваучер в бизнес-зал / Fast Track? Когда он придёт?",
+        "answer": "Когда ваучер готов, в разделе **Мой аккаунт → Заказы** появляется кнопка **Открыть ваучер**, а также приходит письмо. Если статус **Готовится**, наша команда обрабатывает бронь – обычно это занимает несколько часов.\n\nПокажите QR-код в аэропорту на телефоне или в распечатке. Если ваучер не будет готов вовремя, вы получите полный возврат.",
+        "keywords": [
+          "где мой ваучер",
+          "ваучер не пришёл",
+          "qr код бизнес зал",
+          "статус готовится",
+          "когда придёт ваучер"
+        ]
+      },
+      {
+        "id": "change-package",
+        "question": "Можно ли поменять купленный пакет?",
+        "answer": "Напрямую обменять пакет нельзя. Если вы **ещё не пользовались eSIM**, оформите возврат в аккаунте и купите нужный пакет заново. Если уже пользовались – можно в любой момент докупить новый пакет.",
+        "keywords": [
+          "поменять пакет",
+          "купил не тот пакет",
+          "выбрал не ту страну",
+          "сменить тариф",
+          "купил не ту страну"
+        ]
+      },
+      {
+        "id": "qr-reuse",
+        "question": "Можно ли использовать QR-код дважды или на двух телефонах?",
+        "answer": "Нет. QR-код **одноразовый**, и eSIM устанавливается только на **одно устройство**. После сканирования код больше не действует. Поэтому не удаляйте установленную eSIM – если удалили по ошибке, напишите нам. Для двух устройств нужны два пакета.",
+        "keywords": [
+          "qr код дважды",
+          "на два телефона",
+          "сканировать qr снова",
+          "второе устройство",
+          "на телефон жены",
+          "на другой телефон тоже"
+        ]
+      },
+      {
+        "id": "test-before",
+        "question": "Можно ли проверить eSIM дома до поездки?",
+        "answer": "Установить можно дома – если линия появилась в настройках, установка прошла успешно. Подключение к интернету обычно начинается только **в стране назначения**, поэтому дома связи может не быть – это нормально.\n\nУ большинства пакетов срок начинается с первого подключения в стране поездки – это указано в деталях пакета. По прилёте включите линию eSIM и роуминг данных.",
+        "keywords": [
+          "проверить дома",
+          "протестировать до поездки",
+          "дома не работает",
+          "установил дома",
+          "проверить до поездки"
+        ]
+      },
+      {
+        "id": "networks-which",
+        "question": "Какую сеть я буду использовать?",
+        "answer": "В деталях пакета для каждой страны указано, **к каким местным сетям** можно подключиться. Телефон по прилёте сам выбирает лучшую сеть; при слабом сигнале сеть можно выбрать вручную.\n\nПримечание: passport.io не связан с этими операторами; eSIM используют их сети.",
+        "keywords": [
+          "какая сеть",
+          "какой оператор",
+          "список операторов",
+          "какой оператор будет"
+        ]
+      },
+      {
+        "id": "vignette",
+        "question": "Продаёте ли вы виньетки для автобанов?",
+        "answer": "Виньетки появятся **скоро**. Сейчас мы предлагаем eSIM и услуги в аэропорту (бизнес-залы, Fast Track). Подпишитесь на рассылку, чтобы узнать первыми.",
+        "keywords": [
+          "виньетка",
+          "оплата автобана",
+          "платная дорога"
+        ]
+      },
+      {
+        "id": "reseller",
+        "question": "Можно ли сотрудничать с вами как реселлер, турагентство или блогер?",
+        "answer": "Да, мы открыты к партнёрству – с турагентствами, сообществами, блогерами и компаниями. Напишите через **форму обратной связи** коротко о себе и идее, и мы свяжемся с вами. Также возможны корпоративные eSIM оптом.",
+        "keywords": [
+          "реселлер",
+          "партнёрство",
+          "сотрудничество",
+          "турагентство"
+        ]
       }
     ]
   },
@@ -7405,12 +7941,17 @@
       {
         "id": "lounge-access",
         "question": "Comment obtenir mon accès au salon ?",
-        "answer": "Juste après la réservation, vous recevez un voucher numérique par e-mail et dans votre compte. À l'entrée du salon, présentez simplement le QR code et votre carte d'embarquement.",
+        "answer": "Sur la page d'accueil, dans la section **Aéroport**, indique l'aéroport, la date du vol et le nombre de personnes. Les offres salon/Fast Track disponibles s'affichent avec leur prix.\n\nAppuie sur **Réserver**, saisis l'heure de départ, le numéro de vol et les noms des voyageurs (comme sur le passeport), connecte-toi et paie. Le voucher/QR code arrive généralement en quelques heures dans **Mon compte → Commandes**.\n\nImportant : chaque offre indique combien d'heures avant le départ il faut réserver au plus tard. Si ton aéroport n'apparaît pas, il n'y a pas encore d'offre – écris-nous.\n\nÀ l'entrée du salon, présente le QR code et ta carte d'embarquement.",
         "keywords": [
           "accès",
           "voucher",
           "réserver un salon",
-          "réservation salon"
+          "réservation salon",
+          "réserver salon",
+          "réserver lounge",
+          "réserver fast track",
+          "acheter accès salon",
+          "comment avoir le salon"
         ]
       },
       {
@@ -8423,6 +8964,86 @@
           "autre adresse e mail",
           "erreur dans l'e mail"
         ]
+      },
+      {
+        "id": "voucher-where",
+        "question": "Où est mon voucher salon / Fast Track ? Quand arrive-t-il ?",
+        "answer": "Dès que ton voucher est prêt, un bouton **Ouvrir le voucher** apparaît dans **Mon compte → Commandes**, et tu reçois aussi un e-mail. Si le statut indique **En préparation**, notre équipe traite ta réservation – cela prend généralement quelques heures.\n\nMontre le QR code à l'aéroport sur ton téléphone ou imprimé. Si le voucher n'est pas prêt à temps, tu es intégralement remboursé.",
+        "keywords": [
+          "où est mon voucher",
+          "voucher pas reçu",
+          "qr code salon",
+          "en préparation",
+          "voucher pas arrivé"
+        ]
+      },
+      {
+        "id": "change-package",
+        "question": "Puis-je changer le forfait acheté ?",
+        "answer": "Un forfait ne peut pas être échangé directement. Si tu **n'as pas encore utilisé l'eSIM**, fais une demande de remboursement dans Mon compte et rachète le bon forfait. Si tu l'as déjà utilisée, tu peux acheter un forfait supplémentaire à tout moment.",
+        "keywords": [
+          "changer de forfait",
+          "mauvais forfait",
+          "mauvais pays",
+          "échanger forfait",
+          "acheté le mauvais pays"
+        ]
+      },
+      {
+        "id": "qr-reuse",
+        "question": "Puis-je utiliser le QR code deux fois ou sur deux téléphones ?",
+        "answer": "Non. Le QR code est **à usage unique** et l'eSIM ne s'installe que sur **un seul appareil**. Une fois scanné, le code n'est plus valable. Ne supprime donc pas l'eSIM installée – si c'est arrivé, écris-nous. Deux appareils = deux forfaits.",
+        "keywords": [
+          "qr code deux fois",
+          "deux téléphones",
+          "rescanner qr",
+          "deuxième appareil",
+          "téléphone de ma femme",
+          "autre téléphone aussi"
+        ]
+      },
+      {
+        "id": "test-before",
+        "question": "Puis-je tester l'eSIM chez moi avant le voyage ?",
+        "answer": "Tu peux l'installer chez toi – si la ligne apparaît dans les réglages, l'installation a réussi. La connexion internet ne démarre en général **qu'à destination** ; il est normal qu'elle ne se connecte pas chez toi.\n\nPour la plupart des forfaits, la validité démarre à la première connexion à destination (voir détails du forfait). À l'arrivée, active la ligne eSIM et l'itinérance des données.",
+        "keywords": [
+          "tester chez moi",
+          "essayer avant le voyage",
+          "ne marche pas chez moi",
+          "installée chez moi",
+          "essayer avant le départ"
+        ]
+      },
+      {
+        "id": "networks-which",
+        "question": "Quel réseau vais-je utiliser ?",
+        "answer": "Les détails du forfait indiquent pour chaque pays **à quels réseaux locaux** tu peux te connecter. Ton téléphone choisit automatiquement le meilleur réseau à l'arrivée ; si le signal est faible, tu peux aussi le choisir manuellement.\n\nRemarque : passport.io n'est pas lié à ces opérateurs ; les eSIM utilisent leurs réseaux.",
+        "keywords": [
+          "quel réseau",
+          "quel opérateur",
+          "liste des réseaux"
+        ]
+      },
+      {
+        "id": "vignette",
+        "question": "Vendez-vous des vignettes autoroutières ?",
+        "answer": "Les vignettes arrivent **bientôt**. Pour l'instant, nous proposons des eSIM et des services aéroport (salons, Fast Track). Inscris-toi à la newsletter pour être prévenu.",
+        "keywords": [
+          "vignette",
+          "vignette autoroute",
+          "péage"
+        ]
+      },
+      {
+        "id": "reseller",
+        "question": "Puis-je collaborer avec vous comme revendeur, agence ou influenceur ?",
+        "answer": "Oui, nous sommes ouverts aux partenariats – agences de voyage, associations, créateurs et entreprises. Écris-nous via le **formulaire de contact** en présentant brièvement ton idée ; notre équipe te répondra. Des eSIM en volume pour entreprises sont aussi possibles.",
+        "keywords": [
+          "revendeur",
+          "partenariat",
+          "affiliation",
+          "agence de voyage"
+        ]
       }
     ]
   },
@@ -8585,12 +9206,16 @@
       {
         "id": "lounge-access",
         "question": "¿Cómo obtengo el acceso a la sala VIP?",
-        "answer": "Justo después de reservar recibes un bono digital por e-mail y en tu cuenta. En la entrada de la sala solo tienes que mostrar el código QR y tu tarjeta de embarque.",
+        "answer": "En la página de inicio, en la sección **Aeropuerto**, indica el aeropuerto, la fecha del vuelo y el número de personas. Verás las ofertas de sala VIP/Fast Track disponibles con su precio.\n\nPulsa **Reservar**, introduce la hora de salida, el número de vuelo y los nombres de los viajeros (como en el pasaporte), inicia sesión y paga. El voucher/código QR suele llegar en pocas horas a **Mi cuenta → Pedidos**.\n\nImportante: cada oferta indica con cuántas horas de antelación a la salida hay que reservar como mínimo. Si tu aeropuerto no aparece, aún no hay oferta – escríbenos.\n\nEn la entrada de la sala, muestra el código QR y tu tarjeta de embarque.",
         "keywords": [
           "acceso",
           "bono",
           "reservar sala vip",
-          "sala vip"
+          "sala vip",
+          "reservar lounge",
+          "reservar fast track",
+          "comprar acceso sala",
+          "como reservo la sala"
         ]
       },
       {
@@ -9611,6 +10236,85 @@
           "cambiar dirección de correo",
           "mal mi correo"
         ]
+      },
+      {
+        "id": "voucher-where",
+        "question": "¿Dónde está mi voucher de sala VIP / Fast Track? ¿Cuándo llega?",
+        "answer": "Cuando tu voucher está listo, aparece el botón **Abrir voucher** en **Mi cuenta → Pedidos** y además recibes un correo. Si el estado dice **En preparación**, nuestro equipo está tramitando tu reserva; suele tardar unas horas.\n\nMuestra el código QR en el aeropuerto en el móvil o impreso. Si el voucher no está listo a tiempo, te devolvemos todo el importe.",
+        "keywords": [
+          "dónde está mi voucher",
+          "no me llegó el voucher",
+          "código qr sala vip",
+          "en preparación",
+          "voucher no ha llegado"
+        ]
+      },
+      {
+        "id": "change-package",
+        "question": "¿Puedo cambiar el paquete que compré?",
+        "answer": "Un paquete no se puede cambiar directamente. Si **aún no has usado la eSIM**, solicita el reembolso en Mi cuenta y compra el paquete correcto. Si ya la usaste, puedes comprar un paquete adicional cuando quieras.",
+        "keywords": [
+          "cambiar paquete",
+          "compré el paquete equivocado",
+          "país equivocado",
+          "cambiar plan",
+          "compré el país equivocado"
+        ]
+      },
+      {
+        "id": "qr-reuse",
+        "question": "¿Puedo usar el código QR dos veces o en dos móviles?",
+        "answer": "No. El código QR es **de un solo uso** y la eSIM solo se puede instalar en **un dispositivo**. Una vez escaneado, el código deja de ser válido. Por eso no borres la eSIM instalada; si te pasó por error, escríbenos. Para dos dispositivos necesitas dos paquetes.",
+        "keywords": [
+          "qr dos veces",
+          "en dos móviles",
+          "escanear qr otra vez",
+          "segundo dispositivo",
+          "móvil de mi pareja",
+          "otro móvil también"
+        ]
+      },
+      {
+        "id": "test-before",
+        "question": "¿Puedo probar la eSIM en casa antes del viaje?",
+        "answer": "Puedes instalarla en casa: si la línea aparece en los ajustes, la instalación funcionó. La conexión a internet suele empezar **en el país de destino**, así que es normal que en casa no conecte.\n\nEn la mayoría de paquetes la validez empieza con la primera conexión en destino (lo ves en los detalles). Al llegar, activa la línea eSIM y la itinerancia de datos.",
+        "keywords": [
+          "probar en casa",
+          "probar antes del viaje",
+          "no funciona en casa",
+          "instalada en casa"
+        ]
+      },
+      {
+        "id": "networks-which",
+        "question": "¿Qué red voy a usar?",
+        "answer": "En los detalles del paquete aparece, para cada país, **a qué redes locales** puedes conectarte. Tu móvil elige automáticamente la mejor red al llegar; si la señal es débil, también puedes elegirla manualmente.\n\nNota: passport.io no está vinculado a estos operadores; las eSIM usan sus redes.",
+        "keywords": [
+          "qué red",
+          "qué operador",
+          "lista de redes"
+        ]
+      },
+      {
+        "id": "vignette",
+        "question": "¿Venden viñetas de autopista?",
+        "answer": "Las viñetas llegarán **pronto**. Ahora ofrecemos eSIM y servicios de aeropuerto (salas VIP, Fast Track). Suscríbete al boletín para enterarte.",
+        "keywords": [
+          "viñeta",
+          "viñeta autopista",
+          "peaje"
+        ]
+      },
+      {
+        "id": "reseller",
+        "question": "¿Puedo colaborar con ustedes como revendedor, agencia o influencer?",
+        "answer": "Sí, estamos abiertos a colaboraciones con agencias de viaje, asociaciones, creadores y empresas. Escríbenos por el **formulario de contacto** contándonos brevemente quién eres y tu idea, y te responderemos. También hay eSIM por volumen para empresas.",
+        "keywords": [
+          "revendedor",
+          "colaboración",
+          "afiliado",
+          "agencia de viajes"
+        ]
       }
     ]
   },
@@ -9773,14 +10477,19 @@
       {
         "id": "lounge-access",
         "question": "Come ottengo l'accesso alla lounge?",
-        "answer": "Subito dopo la prenotazione ricevi un voucher digitale via email e nel tuo account. All'ingresso della lounge mostra semplicemente il codice QR e la carta d'imbarco.",
+        "answer": "Nella home, nella sezione **Aeroporto**, inserisci aeroporto, data del volo e numero di persone. Compaiono le offerte lounge/Fast Track disponibili con il prezzo.\n\nTocca **Prenota**, inserisci orario di partenza, numero di volo e nomi dei viaggiatori (come sul passaporto), accedi e paga. Il voucher/codice QR arriva di solito entro poche ore in **Il mio account → Ordini**.\n\nImportante: ogni offerta indica entro quante ore prima della partenza bisogna prenotare. Se il tuo aeroporto non c'è, non c'è ancora un'offerta – scrivici.\n\nAll'ingresso della lounge mostra il codice QR e la carta d'imbarco.",
         "keywords": [
           "accesso lounge",
           "entrare in lounge",
           "voucher lounge",
           "cosa mostrare in lounge",
           "come funziona la lounge",
-          "come entro in"
+          "come entro in",
+          "prenotare lounge",
+          "prenotare fast track",
+          "comprare accesso lounge",
+          "come prenoto la lounge",
+          "prenotazione lounge"
         ]
       },
       {
@@ -10687,6 +11396,85 @@
           "modificare la email",
           "modificare l email"
         ]
+      },
+      {
+        "id": "voucher-where",
+        "question": "Dov'è il mio voucher lounge / Fast Track? Quando arriva?",
+        "answer": "Quando il voucher è pronto, in **Il mio account → Ordini** compare il pulsante **Apri voucher** e ricevi anche un'e-mail. Se lo stato è **In preparazione**, il nostro team sta gestendo la prenotazione – di solito servono poche ore.\n\nMostra il codice QR in aeroporto sul telefono o stampato. Se il voucher non è pronto in tempo, ricevi il rimborso completo.",
+        "keywords": [
+          "dov'è il voucher",
+          "voucher non arrivato",
+          "codice qr lounge",
+          "in preparazione",
+          "voucher non è arrivato"
+        ]
+      },
+      {
+        "id": "change-package",
+        "question": "Posso cambiare il pacchetto acquistato?",
+        "answer": "Un pacchetto non si può sostituire direttamente. Se **non hai ancora usato l'eSIM**, richiedi il rimborso in Il mio account e acquista il pacchetto giusto. Se l'hai già usata, puoi comprare un pacchetto aggiuntivo in qualsiasi momento.",
+        "keywords": [
+          "cambiare pacchetto",
+          "pacchetto sbagliato",
+          "paese sbagliato",
+          "sostituire piano",
+          "comprato il paese sbagliato"
+        ]
+      },
+      {
+        "id": "qr-reuse",
+        "question": "Posso usare il codice QR due volte o su due telefoni?",
+        "answer": "No. Il codice QR è **monouso** e l'eSIM si installa su **un solo dispositivo**. Dopo la scansione il codice non è più valido. Quindi non eliminare l'eSIM installata – se è successo per errore, scrivici. Per due dispositivi servono due pacchetti.",
+        "keywords": [
+          "qr due volte",
+          "due telefoni",
+          "scansionare di nuovo",
+          "secondo dispositivo",
+          "telefono di mia moglie"
+        ]
+      },
+      {
+        "id": "test-before",
+        "question": "Posso provare l'eSIM a casa prima del viaggio?",
+        "answer": "Puoi installarla a casa: se la linea compare nelle impostazioni, l'installazione è riuscita. La connessione internet di solito parte solo **nel paese di destinazione**, quindi è normale che a casa non si connetta.\n\nPer la maggior parte dei pacchetti la validità inizia con la prima connessione a destinazione (vedi dettagli). All'arrivo attiva la linea eSIM e il roaming dati.",
+        "keywords": [
+          "provare a casa",
+          "testare prima del viaggio",
+          "a casa non funziona",
+          "installata a casa",
+          "provare prima del viaggio"
+        ]
+      },
+      {
+        "id": "networks-which",
+        "question": "Quale rete userò?",
+        "answer": "Nei dettagli del pacchetto trovi per ogni paese **a quali reti locali** puoi connetterti. Il telefono sceglie automaticamente la rete migliore all'arrivo; se il segnale è debole puoi sceglierla anche manualmente.\n\nNota: passport.io non è collegato a questi operatori; le eSIM usano le loro reti.",
+        "keywords": [
+          "quale rete",
+          "quale operatore",
+          "elenco reti"
+        ]
+      },
+      {
+        "id": "vignette",
+        "question": "Vendete vignette autostradali?",
+        "answer": "Le vignette arriveranno **presto**. Per ora offriamo eSIM e servizi aeroportuali (lounge, Fast Track). Iscriviti alla newsletter per essere avvisato.",
+        "keywords": [
+          "vignetta",
+          "vignetta autostradale",
+          "pedaggio"
+        ]
+      },
+      {
+        "id": "reseller",
+        "question": "Posso collaborare con voi come rivenditore, agenzia o influencer?",
+        "answer": "Sì, siamo aperti a collaborazioni con agenzie di viaggio, associazioni, creator e aziende. Scrivici tramite il **modulo di contatto** presentando brevemente te e la tua idea; il team ti risponderà. Sono possibili anche eSIM in blocco per aziende.",
+        "keywords": [
+          "rivenditore",
+          "collaborazione",
+          "affiliazione",
+          "agenzia viaggi"
+        ]
       }
     ]
   },
@@ -10849,14 +11637,19 @@
       {
         "id": "lounge-access",
         "question": "Como recebo meu acesso à sala VIP?",
-        "answer": "Logo após a reserva, você recebe um voucher digital por e-mail e na sua conta. Na entrada da sala VIP, basta mostrar o QR code e o cartão de embarque.",
+        "answer": "Na página inicial, na seção **Aeroporto**, informe o aeroporto, a data do voo e o número de pessoas. As ofertas de sala VIP/Fast Track disponíveis aparecem com o preço.\n\nToque em **Reservar**, informe o horário de partida, o número do voo e os nomes dos viajantes (como no passaporte), entre na conta e pague. O voucher/QR code costuma chegar em poucas horas em **Minha conta → Pedidos**.\n\nImportante: cada oferta mostra com quantas horas de antecedência é preciso reservar. Se o seu aeroporto não aparece, ainda não há oferta – fale com a gente.\n\nNa entrada da sala, mostre o QR code e o cartão de embarque.",
         "keywords": [
           "acesso sala vip",
           "entrar na sala vip",
           "voucher sala vip",
           "o que mostrar na sala vip",
           "como funciona a sala vip",
-          "como entro na"
+          "como entro na",
+          "reservar sala vip",
+          "reservar lounge",
+          "reservar fast track",
+          "comprar acesso sala vip",
+          "como reservo a sala"
         ]
       },
       {
@@ -11750,6 +12543,83 @@
           "e-mail errado",
           "digitei o e-mail errado"
         ]
+      },
+      {
+        "id": "voucher-where",
+        "question": "Onde está meu voucher de sala VIP / Fast Track? Quando chega?",
+        "answer": "Quando o voucher estiver pronto, aparece o botão **Abrir voucher** em **Minha conta → Pedidos**, e você também recebe um e-mail. Se o status for **Em preparação**, nossa equipe está processando sua reserva – geralmente leva algumas horas.\n\nMostre o QR code no aeroporto no celular ou impresso. Se o voucher não ficar pronto a tempo, você recebe o reembolso total.",
+        "keywords": [
+          "onde está meu voucher",
+          "voucher não chegou",
+          "qr code sala vip",
+          "em preparação"
+        ]
+      },
+      {
+        "id": "change-package",
+        "question": "Posso trocar o pacote que comprei?",
+        "answer": "Não é possível trocar o pacote diretamente. Se você **ainda não usou o eSIM**, peça o reembolso em Minha conta e compre o pacote certo. Se já usou, pode comprar um pacote adicional a qualquer momento.",
+        "keywords": [
+          "trocar pacote",
+          "comprei o pacote errado",
+          "país errado",
+          "mudar plano",
+          "comprei o país errado"
+        ]
+      },
+      {
+        "id": "qr-reuse",
+        "question": "Posso usar o QR code duas vezes ou em dois celulares?",
+        "answer": "Não. O QR code é **de uso único** e o eSIM só pode ser instalado em **um aparelho**. Depois de escaneado, o código deixa de valer. Por isso não apague o eSIM instalado – se apagou sem querer, fale com a gente. Para dois aparelhos são necessários dois pacotes.",
+        "keywords": [
+          "qr code duas vezes",
+          "dois celulares",
+          "escanear de novo",
+          "segundo aparelho",
+          "celular da minha esposa"
+        ]
+      },
+      {
+        "id": "test-before",
+        "question": "Posso testar o eSIM em casa antes da viagem?",
+        "answer": "Você pode instalar em casa – se a linha aparecer nos ajustes, a instalação deu certo. A conexão com a internet geralmente só começa **no país de destino**, então é normal não conectar em casa.\n\nNa maioria dos pacotes a validade começa na primeira conexão no destino (veja os detalhes). Ao chegar, ative a linha do eSIM e o roaming de dados.",
+        "keywords": [
+          "testar em casa",
+          "testar antes da viagem",
+          "não funciona em casa",
+          "instalei em casa"
+        ]
+      },
+      {
+        "id": "networks-which",
+        "question": "Qual rede vou usar?",
+        "answer": "Os detalhes do pacote mostram, para cada país, **a quais redes locais** você pode se conectar. O celular escolhe automaticamente a melhor rede ao chegar; se o sinal estiver fraco, você também pode escolher manualmente.\n\nObs.: a passport.io não tem vínculo com essas operadoras; os eSIMs usam as redes delas.",
+        "keywords": [
+          "qual rede",
+          "qual operadora",
+          "lista de redes"
+        ]
+      },
+      {
+        "id": "vignette",
+        "question": "Vocês vendem vinheta de autoestrada?",
+        "answer": "As vinhetas chegam **em breve**. Por enquanto oferecemos eSIM e serviços de aeroporto (salas VIP, Fast Track). Assine a newsletter para ser avisado.",
+        "keywords": [
+          "vinheta",
+          "pedágio",
+          "vinheta autoestrada"
+        ]
+      },
+      {
+        "id": "reseller",
+        "question": "Posso ser parceiro como revendedor, agência ou influenciador?",
+        "answer": "Sim, estamos abertos a parcerias com agências de viagem, associações, criadores e empresas. Escreva pelo **formulário de contato** contando quem você é e sua ideia, e nossa equipe responde. Também há eSIM em volume para empresas.",
+        "keywords": [
+          "revendedor",
+          "parceria",
+          "afiliado",
+          "agência de viagens"
+        ]
       }
     ]
   },
@@ -11910,13 +12780,18 @@
       {
         "id": "lounge-access",
         "question": "Hoe krijg ik toegang tot de lounge?",
-        "answer": "Direct na het boeken ontvang je een digitale voucher per e-mail en in je account. Laat bij de ingang van de lounge gewoon de QR-code en je instapkaart zien.",
+        "answer": "Vul op de homepage bij **Luchthaven** de luchthaven, vluchtdatum en het aantal personen in. Beschikbare lounge-/Fast Track-aanbiedingen verschijnen met prijs.\n\nTik op **Nu boeken**, vul vertrektijd, vluchtnummer en de namen van de reizigers (zoals in het paspoort) in, log in en betaal. De voucher/QR-code staat meestal binnen een paar uur in **Mijn account → Bestellingen**.\n\nBelangrijk: bij elk aanbod staat hoeveel uur vóór vertrek je uiterlijk moet boeken. Staat je luchthaven er niet bij, dan is er nog geen aanbod – stuur ons gerust een bericht.\n\nLaat bij de ingang van de lounge de QR-code en je instapkaart zien.",
         "keywords": [
           "toegang lounge",
           "lounge in",
           "loungevoucher",
           "wat laten zien bij lounge",
-          "hoe werkt de lounge"
+          "hoe werkt de lounge",
+          "lounge boeken",
+          "fast track boeken",
+          "lounge reserveren",
+          "lounge toegang kopen",
+          "hoe boek ik lounge"
         ]
       },
       {
@@ -12812,6 +13687,84 @@
           "verkeerde e-mail",
           "typfout in e-mail"
         ]
+      },
+      {
+        "id": "voucher-where",
+        "question": "Waar is mijn lounge-/Fast Track-voucher? Wanneer komt hij?",
+        "answer": "Zodra je voucher klaar is, verschijnt in **Mijn account → Bestellingen** de knop **Voucher openen** en krijg je ook een e-mail. Staat er **Wordt voorbereid**, dan verwerkt ons team je boeking – dat duurt meestal een paar uur.\n\nLaat de QR-code op het vliegveld zien op je telefoon of geprint. Is de voucher niet op tijd klaar, dan krijg je je geld volledig terug.",
+        "keywords": [
+          "waar is mijn voucher",
+          "voucher niet ontvangen",
+          "qr code lounge",
+          "wordt voorbereid"
+        ]
+      },
+      {
+        "id": "change-package",
+        "question": "Kan ik mijn gekochte bundel wijzigen?",
+        "answer": "Een bundel kan niet direct worden omgeruild. Heb je de eSIM **nog niet gebruikt**, vraag dan in Mijn account een terugbetaling aan en koop de juiste bundel opnieuw. Al gebruikt? Dan kun je altijd een extra bundel kopen.",
+        "keywords": [
+          "bundel wijzigen",
+          "verkeerde bundel gekocht",
+          "verkeerd land",
+          "pakket ruilen",
+          "verkeerd land gekocht"
+        ]
+      },
+      {
+        "id": "qr-reuse",
+        "question": "Kan ik de QR-code twee keer of op twee telefoons gebruiken?",
+        "answer": "Nee. De QR-code is **eenmalig** en de eSIM kan maar op **één toestel** worden geïnstalleerd. Na het scannen is de code verbruikt. Verwijder de geïnstalleerde eSIM dus niet – is dat toch gebeurd, stuur ons een bericht. Voor twee toestellen heb je twee bundels nodig.",
+        "keywords": [
+          "qr code twee keer",
+          "twee telefoons",
+          "opnieuw scannen",
+          "tweede toestel",
+          "telefoon van mijn vrouw"
+        ]
+      },
+      {
+        "id": "test-before",
+        "question": "Kan ik de eSIM thuis testen vóór de reis?",
+        "answer": "Installeren kan thuis – verschijnt de lijn in je instellingen, dan is de installatie gelukt. De internetverbinding start meestal pas **in het land van bestemming**; dat hij thuis niet verbindt is normaal.\n\nBij de meeste bundels begint de looptijd bij de eerste verbinding op je bestemming (zie bundeldetails). Bij aankomst zet je de eSIM-lijn en dataroaming aan.",
+        "keywords": [
+          "thuis testen",
+          "testen voor de reis",
+          "werkt thuis niet",
+          "thuis geïnstalleerd",
+          "testen voor vertrek"
+        ]
+      },
+      {
+        "id": "networks-which",
+        "question": "Welk netwerk gebruik ik?",
+        "answer": "In de bundeldetails staat per land **met welke lokale netwerken** je verbinding kunt maken. Je telefoon kiest bij aankomst automatisch het beste netwerk; bij zwak bereik kun je ook handmatig kiezen.\n\nLet op: passport.io is niet verbonden aan deze providers; de eSIMs gebruiken hun netwerken.",
+        "keywords": [
+          "welk netwerk",
+          "welke provider",
+          "netwerk lijst"
+        ]
+      },
+      {
+        "id": "vignette",
+        "question": "Verkopen jullie tolvignetten?",
+        "answer": "Vignetten komen **binnenkort**. Nu bieden we eSIMs en luchthavendiensten (lounge, Fast Track). Schrijf je in voor de nieuwsbrief om op de hoogte te blijven.",
+        "keywords": [
+          "vignet",
+          "tolvignet",
+          "tol"
+        ]
+      },
+      {
+        "id": "reseller",
+        "question": "Kan ik samenwerken als wederverkoper, reisbureau of influencer?",
+        "answer": "Ja, we staan open voor samenwerkingen met reisbureaus, verenigingen, creators en bedrijven. Stuur ons via het **contactformulier** een korte introductie en je idee; ons team neemt contact op. Bulk-eSIMs voor bedrijven zijn ook mogelijk.",
+        "keywords": [
+          "wederverkoper",
+          "samenwerking",
+          "affiliate",
+          "reisbureau"
+        ]
       }
     ]
   },
@@ -12970,13 +13923,18 @@
       {
         "id": "lounge-access",
         "question": "Jak dostanę wstęp do salonika?",
-        "answer": "Zaraz po rezerwacji dostajesz cyfrowy voucher e-mailem i na konto. Przy wejściu do salonika pokaż po prostu kod QR i kartę pokładową.",
+        "answer": "Na stronie głównej w sekcji **Lotnisko** wpisz lotnisko, datę lotu i liczbę osób. Pojawią się dostępne oferty saloniku/Fast Track z ceną.\n\nKliknij **Zarezerwuj**, podaj godzinę odlotu, numer lotu i imiona i nazwiska podróżnych (jak w paszporcie), zaloguj się i zapłać. Voucher/kod QR zwykle trafia w ciągu kilku godzin do **Moje konto → Zamówienia**.\n\nWażne: przy każdej ofercie widać, najpóźniej ile godzin przed odlotem trzeba zarezerwować. Jeśli Twojego lotniska nie ma na liście, oferty jeszcze nie ma – napisz do nas.\n\nPrzy wejściu do saloniku pokaż kod QR i kartę pokładową.",
         "keywords": [
           "wstęp do salonika",
           "wejście do salonika",
           "voucher do salonika",
           "co pokazać w saloniku",
-          "jak działa salonik"
+          "jak działa salonik",
+          "zarezerwować salonik",
+          "rezerwacja saloniku",
+          "zarezerwować fast track",
+          "kupić wejście do saloniku",
+          "jak zarezerwować lounge"
         ]
       },
       {
@@ -13885,6 +14843,85 @@
           "zły e-mail",
           "literówka w e-mailu"
         ]
+      },
+      {
+        "id": "voucher-where",
+        "question": "Gdzie jest mój voucher do saloniku / Fast Track? Kiedy przyjdzie?",
+        "answer": "Gdy voucher jest gotowy, w **Moje konto → Zamówienia** pojawia się przycisk **Otwórz voucher**, a dodatkowo dostajesz e-mail. Jeśli status to **W przygotowaniu**, nasz zespół realizuje rezerwację – zwykle trwa to kilka godzin.\n\nPokaż kod QR na lotnisku w telefonie lub wydrukowany. Jeśli voucher nie będzie gotowy na czas, otrzymasz pełny zwrot.",
+        "keywords": [
+          "gdzie jest voucher",
+          "nie dostałem vouchera",
+          "kod qr salonik",
+          "w przygotowaniu",
+          "voucher nie przyszedł"
+        ]
+      },
+      {
+        "id": "change-package",
+        "question": "Czy mogę zmienić kupiony pakiet?",
+        "answer": "Pakietu nie można wymienić bezpośrednio. Jeśli **jeszcze nie korzystałeś z eSIM**, złóż w Moim koncie wniosek o zwrot i kup właściwy pakiet. Jeśli już korzystałeś, w każdej chwili możesz dokupić nowy pakiet.",
+        "keywords": [
+          "zmienić pakiet",
+          "kupiłem zły pakiet",
+          "zły kraj",
+          "wymienić pakiet",
+          "kupiłem zły kraj"
+        ]
+      },
+      {
+        "id": "qr-reuse",
+        "question": "Czy mogę użyć kodu QR dwa razy lub na dwóch telefonach?",
+        "answer": "Nie. Kod QR jest **jednorazowy**, a eSIM można zainstalować tylko na **jednym urządzeniu**. Po zeskanowaniu kod jest nieważny. Dlatego nie usuwaj zainstalowanej eSIM – jeśli zdarzyło się to przez pomyłkę, napisz do nas. Na dwa urządzenia potrzebne są dwa pakiety.",
+        "keywords": [
+          "kod qr dwa razy",
+          "dwa telefony",
+          "zeskanować ponownie",
+          "drugie urządzenie",
+          "telefon żony"
+        ]
+      },
+      {
+        "id": "test-before",
+        "question": "Czy mogę przetestować eSIM w domu przed podróżą?",
+        "answer": "Zainstalować możesz w domu – jeśli linia pojawi się w ustawieniach, instalacja się udała. Połączenie z internetem zwykle startuje dopiero **w kraju docelowym**, więc brak połączenia w domu jest normalny.\n\nW większości pakietów ważność zaczyna się od pierwszego połączenia w kraju docelowym (patrz szczegóły pakietu). Po przylocie włącz linię eSIM i roaming danych.",
+        "keywords": [
+          "test w domu",
+          "sprawdzić przed podróżą",
+          "w domu nie działa",
+          "zainstalowałem w domu",
+          "przetestować przed wyjazdem"
+        ]
+      },
+      {
+        "id": "networks-which",
+        "question": "Z jakiej sieci będę korzystać?",
+        "answer": "W szczegółach pakietu dla każdego kraju podano, **z jakimi lokalnymi sieciami** możesz się połączyć. Telefon po przylocie sam wybiera najlepszą sieć; przy słabym zasięgu możesz wybrać ją ręcznie.\n\nUwaga: passport.io nie jest powiązany z tymi operatorami; eSIM korzystają z ich sieci.",
+        "keywords": [
+          "jaka sieć",
+          "jaki operator",
+          "lista sieci"
+        ]
+      },
+      {
+        "id": "vignette",
+        "question": "Czy sprzedajecie winiety autostradowe?",
+        "answer": "Winiety pojawią się **wkrótce**. Obecnie oferujemy eSIM i usługi lotniskowe (saloniki, Fast Track). Zapisz się do newslettera, aby dostać powiadomienie.",
+        "keywords": [
+          "winieta",
+          "winieta autostradowa",
+          "opłata drogowa"
+        ]
+      },
+      {
+        "id": "reseller",
+        "question": "Czy mogę współpracować jako sprzedawca, biuro podróży lub influencer?",
+        "answer": "Tak, jesteśmy otwarci na współpracę z biurami podróży, stowarzyszeniami, twórcami i firmami. Napisz przez **formularz kontaktowy** kilka słów o sobie i pomyśle – nasz zespół się odezwie. Możliwe są też hurtowe eSIM dla firm.",
+        "keywords": [
+          "sprzedawca",
+          "współpraca",
+          "afiliacja",
+          "biuro podróży"
+        ]
       }
     ]
   },
@@ -14048,13 +15085,18 @@
       {
         "id": "lounge-access",
         "question": "ラウンジはどうやって利用しますか？",
-        "answer": "予約後すぐに、デジタルバウチャーがメールとアカウントに届きます。ラウンジの入口でQRコードと搭乗券を見せるだけです。",
+        "answer": "トップページの**空港**セクションで、空港・搭乗日・人数を入力してください。利用できるラウンジ／ファストトラックが料金付きで表示されます。\n\n**予約する**をタップし、出発時刻・便名・旅行者の氏名（パスポート表記）を入力してログインし、お支払いください。バウチャー／QRコードは通常数時間以内に**マイアカウント → 注文**に届きます。\n\n重要：各プランに、出発の何時間前までに予約が必要かが表示されています。空港が見つからない場合はまだプランがありません。お気軽にお問い合わせください。\n\nラウンジの入口でQRコードと搭乗券を提示してください。",
         "keywords": [
           "ラウンジの利用方法",
           "ラウンジに入る",
           "ラウンジのバウチャー",
           "ラウンジで何を見せる",
-          "ラウンジの使い方"
+          "ラウンジの使い方",
+          "ラウンジ予約",
+          "ラウンジを予約",
+          "ファストトラック予約",
+          "ラウンジ購入",
+          "ラウンジ予約方法"
         ]
       },
       {
@@ -14971,6 +16013,80 @@
           "メールアドレスを間違えた",
           "打ち間違い"
         ]
+      },
+      {
+        "id": "voucher-where",
+        "question": "ラウンジ／ファストトラックのバウチャーはどこ？いつ届きますか？",
+        "answer": "バウチャーの準備ができると、**マイアカウント → 注文**に**バウチャーを開く**ボタンが表示され、メールも届きます。ステータスが**準備中**の場合はチームが予約を手配中で、通常数時間かかります。\n\n空港ではQRコードをスマホまたは印刷して提示してください。期限までにバウチャーが用意できない場合は全額返金します。",
+        "keywords": [
+          "バウチャーどこ",
+          "バウチャー届かな",
+          "ラウンジQR",
+          "準備中"
+        ]
+      },
+      {
+        "id": "change-package",
+        "question": "購入したプランを変更できますか？",
+        "answer": "プランを直接交換することはできません。eSIMを**まだ使っていない**場合は、マイアカウントから返金を申請し、正しいプランを購入し直してください。すでに使った場合は、いつでも追加でプランを購入できます。",
+        "keywords": [
+          "プラン変更",
+          "間違えて購入",
+          "国を間違え",
+          "プランを変え"
+        ]
+      },
+      {
+        "id": "qr-reuse",
+        "question": "QRコードを2回、または2台のスマホで使えますか？",
+        "answer": "いいえ。QRコードは**1回限り**で、eSIMは**1台の端末**にしかインストールできません。読み取った後はコードが無効になります。インストール済みのeSIMは削除しないでください。誤って削除した場合はご連絡ください。2台なら2つのプランが必要です。",
+        "keywords": [
+          "QR2回",
+          "2台のスマホ",
+          "もう一度読み取",
+          "別の端末"
+        ]
+      },
+      {
+        "id": "test-before",
+        "question": "出発前に自宅でeSIMをテストできますか？",
+        "answer": "インストールは自宅でできます。設定に回線が表示されればインストールは成功です。インターネット接続は通常**渡航先の国**で始まるため、自宅でつながらないのは正常です。\n\n多くのプランでは、渡航先での最初の接続から有効期間が始まります（プラン詳細に記載）。到着したらeSIM回線とデータローミングをオンにしてください。",
+        "keywords": [
+          "自宅でテスト",
+          "出発前に試",
+          "家でつながらな"
+        ]
+      },
+      {
+        "id": "networks-which",
+        "question": "どの通信会社のネットワークを使いますか？",
+        "answer": "プラン詳細に、国ごとに**接続できる現地ネットワーク**が記載されています。到着後、スマホが自動で最適なネットワークを選びます。電波が弱い場合は手動で選ぶこともできます。\n\n注：passport.ioはこれらの通信会社とは提携していません。eSIMは各社のネットワークを利用します。",
+        "keywords": [
+          "どのネットワーク",
+          "どの通信会社",
+          "キャリア一覧"
+        ]
+      },
+      {
+        "id": "vignette",
+        "question": "高速道路のビニエットは販売していますか？",
+        "answer": "ビニエットは**近日販売予定**です。現在はeSIMと空港サービス（ラウンジ、ファストトラック）を提供しています。ニュースレターに登録するとお知らせします。",
+        "keywords": [
+          "ビニエット",
+          "高速道路料金",
+          "通行券"
+        ]
+      },
+      {
+        "id": "reseller",
+        "question": "代理店・旅行会社・インフルエンサーとして提携できますか？",
+        "answer": "はい、旅行会社、団体、クリエイター、企業との提携を歓迎しています。**お問い合わせフォーム**から簡単な自己紹介とご提案をお送りください。担当チームからご連絡します。法人向けのまとめ買いも可能です。",
+        "keywords": [
+          "代理店",
+          "提携",
+          "アフィリエイト",
+          "旅行会社"
+        ]
       }
     ]
   },
@@ -15135,7 +16251,7 @@
       {
         "id": "lounge-access",
         "question": "라운지 이용권은 어떻게 받나요?",
-        "answer": "예약 직후 이메일과 계정으로 디지털 바우처를 받아요. 라운지 입구에서 QR 코드와 탑승권만 보여 주면 돼요.",
+        "answer": "홈페이지의 **공항** 섹션에서 공항, 비행 날짜, 인원을 입력하세요. 이용 가능한 라운지/패스트트랙 상품이 가격과 함께 표시됩니다.\n\n**예약하기**를 누르고 출발 시간, 항공편 번호, 여행자 이름(여권과 동일)을 입력한 뒤 로그인하고 결제하세요. 바우처/QR 코드는 보통 몇 시간 안에 **내 계정 → 주문**에 도착합니다.\n\n중요: 상품마다 출발 몇 시간 전까지 예약해야 하는지 표시되어 있습니다. 공항이 목록에 없으면 아직 상품이 없는 것이니 문의해 주세요.\n\n라운지 입구에서 QR 코드와 탑승권을 보여 주세요.",
         "keywords": [
           "라운지 이용 방법",
           "라운지 입장",
@@ -15143,7 +16259,12 @@
           "라운지에서 뭘 보여주나",
           "라운지 이용",
           "라운지 들어가",
-          "라운지에서 뭘 보여"
+          "라운지에서 뭘 보여",
+          "라운지 예약",
+          "라운지 예약하",
+          "패스트트랙 예약",
+          "라운지 구매",
+          "라운지 어떻게 예약"
         ]
       },
       {
@@ -16096,6 +17217,80 @@
           "이메일 바꾸기",
           "이메일 잘못 입력",
           "오타"
+        ]
+      },
+      {
+        "id": "voucher-where",
+        "question": "라운지 / 패스트트랙 바우처는 어디 있나요? 언제 오나요?",
+        "answer": "바우처가 준비되면 **내 계정 → 주문**에 **바우처 열기** 버튼이 나타나고 이메일도 받습니다. 상태가 **준비 중**이면 팀이 예약을 처리하는 중이며 보통 몇 시간 걸립니다.\n\n공항에서는 QR 코드를 휴대폰이나 인쇄본으로 보여 주세요. 바우처가 제때 준비되지 않으면 전액 환불됩니다.",
+        "keywords": [
+          "바우처 어디",
+          "바우처 안 와",
+          "라운지 QR",
+          "준비 중"
+        ]
+      },
+      {
+        "id": "change-package",
+        "question": "구매한 요금제를 변경할 수 있나요?",
+        "answer": "요금제를 바로 교환할 수는 없습니다. eSIM을 **아직 사용하지 않았다면** 내 계정에서 환불을 신청하고 맞는 요금제를 다시 구매하세요. 이미 사용했다면 언제든 새 요금제를 추가로 구매할 수 있습니다.",
+        "keywords": [
+          "요금제 변경",
+          "잘못 구매",
+          "나라 잘못",
+          "요금제 바꾸"
+        ]
+      },
+      {
+        "id": "qr-reuse",
+        "question": "QR 코드를 두 번 또는 휴대폰 두 대에 쓸 수 있나요?",
+        "answer": "아니요. QR 코드는 **1회용**이며 eSIM은 **기기 한 대**에만 설치할 수 있습니다. 스캔 후에는 코드가 더 이상 유효하지 않습니다. 설치된 eSIM은 삭제하지 마세요. 실수로 삭제했다면 문의해 주세요. 기기 두 대에는 요금제 두 개가 필요합니다.",
+        "keywords": [
+          "QR 두 번",
+          "휴대폰 두 대",
+          "다시 스캔",
+          "다른 기기"
+        ]
+      },
+      {
+        "id": "test-before",
+        "question": "출발 전에 집에서 eSIM을 테스트할 수 있나요?",
+        "answer": "설치는 집에서 할 수 있습니다. 설정에 회선이 보이면 설치가 성공한 것입니다. 인터넷 연결은 보통 **도착 국가**에서 시작되므로 집에서 연결되지 않는 것은 정상입니다.\n\n대부분의 요금제는 도착지에서 처음 연결될 때 기간이 시작됩니다(요금제 상세 참고). 도착하면 eSIM 회선과 데이터 로밍을 켜세요.",
+        "keywords": [
+          "집에서 테스트",
+          "출발 전 테스트",
+          "집에서 안 돼"
+        ]
+      },
+      {
+        "id": "networks-which",
+        "question": "어떤 통신사 네트워크를 쓰나요?",
+        "answer": "요금제 상세에 나라별로 **연결 가능한 현지 네트워크**가 나와 있습니다. 도착하면 휴대폰이 자동으로 가장 좋은 네트워크를 선택하며, 신호가 약하면 직접 선택할 수도 있습니다.\n\n참고: passport.io는 이 통신사들과 제휴 관계가 아니며, eSIM은 해당 통신사의 네트워크를 사용합니다.",
+        "keywords": [
+          "어떤 네트워크",
+          "어떤 통신사",
+          "통신사 목록"
+        ]
+      },
+      {
+        "id": "vignette",
+        "question": "고속도로 비넷을 판매하나요?",
+        "answer": "비넷은 **곧** 출시됩니다. 현재는 eSIM과 공항 서비스(라운지, 패스트트랙)를 제공합니다. 뉴스레터를 구독하시면 알려 드립니다.",
+        "keywords": [
+          "비넷",
+          "고속도로 통행권",
+          "통행료"
+        ]
+      },
+      {
+        "id": "reseller",
+        "question": "리셀러, 여행사, 인플루언서로 제휴할 수 있나요?",
+        "answer": "네, 여행사, 단체, 크리에이터, 기업과의 제휴를 환영합니다. **문의 양식**으로 간단한 소개와 아이디어를 보내 주시면 팀이 연락드립니다. 기업용 대량 eSIM도 가능합니다.",
+        "keywords": [
+          "리셀러",
+          "제휴",
+          "제휴 마케팅",
+          "여행사"
         ]
       }
     ]

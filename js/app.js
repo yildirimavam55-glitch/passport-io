@@ -2063,6 +2063,15 @@
       } catch (_) { return null; } finally { clearTimeout(timer); }
     };
 
+    // 3 Vorschläge: zuerst die Treffer der Suche, aufgefüllt mit den meistgefragten Themen
+    const POPULAR = (packOf("tr").data.faqs || []).slice().sort((a, b) => (b.views || 0) - (a.views || 0)).map((f) => f.id);
+    function unsure(P, ranked, skip = "") {
+      const pick = ranked.filter((r) => r.s > 0 && r.f.id !== skip).map((r) => r.f);
+      for (const id of POPULAR) { if (pick.length >= 3) break; const f = P.byId[id]; if (f && f.id !== skip && !pick.some((x) => x.id === id)) pick.push(f); }
+      const btns = pick.slice(0, 3).map((f) => `<button type="button" data-faq="${esc(f.id)}" data-lang="${esc(P.code)}">${esc(f.question)}</button>`).join("");
+      return `${esc(tx(P, "didYouMean"))}<div class="msg__related">${btns}</div><p class="msg__else">${esc(tx(P, "rephraseHint"))}</p>`
+        + `<div class="msg__action"><button class="btn btn--line btn--sm" type="button" data-rephrase>${icon("search")} ${esc(tx(P, "rephraseBtn"))}</button><button class="btn btn--dark btn--sm" type="button" data-handoff>${icon("chat")} ${esc(tx(P, "talkTeam"))}</button></div>`;
+    }
     function respond(text, forced, forcedLang) {
       const dots = typing();
       const hit = forced ? { p: packOf(forcedLang), r: [{ f: forced, s: 99 }] } : search(text);
@@ -2078,9 +2087,9 @@
           const rel = [...steps, ...ranked.filter((r) => r.s >= 2).map((r) => r.f)].filter((f, i, a) => f.id !== ai.faq && a.findIndex((x) => x.id === f.id) === i).slice(0, 4);
           const btns = rel.map((f) => `<button type="button" data-faq="${esc(f.id)}" data-lang="${esc(PA.code)}">${esc(f.question)}</button>`).join("");
           add(md(String(ai.answer).replace(/</g, "‹"))
-            + (btns ? `<div class="msg__related">${btns}</div>` : "")
+            + (btns && !ai.handoff ? `<div class="msg__related">${btns}</div>` : "")
             + (ai.handoff
-              ? `<div class="msg__action"><button class="btn btn--dark btn--sm" type="button" data-handoff>${icon("chat")} ${esc(tx(PA, "talkTeam"))}</button></div>`
+              ? unsure(PA, ranked, ai.faq)
               : `<div class="msg__feedback">${esc(tx(PA, "helpful"))} <button type="button" data-fb="yes">${esc(tx(PA, "yes"))}</button><button type="button" data-fb="no">${esc(tx(PA, "no"))}</button></div>`), "bot", PA);
           track(ai.handoff ? "assistant_unanswered" : "assistant_answer", { faq_id: ai.faq || "", lang: PA.code, ai: 1, ...(ai.handoff ? { question: text } : {}) });
           return;
@@ -2103,11 +2112,8 @@
             + `<div class="msg__feedback">${esc(tx(P, "helpful"))} <button type="button" data-fb="yes">${esc(tx(P, "yes"))}</button><button type="button" data-fb="no">${esc(tx(P, "no"))}</button></div>`, "bot", P);
           track("assistant_answer", { faq_id: best.f.id, lang: P.code });
         } else {
-          // Keine sichere Antwort: die naheliegendsten Fragen anbieten, bevor es zum Team geht
-          const near = ranked.filter((r) => r.s >= 1).slice(0, 3);
-          const fb = P.data.fallback || AI.fallback;
-          add((near.length ? `${esc(tx(P, "didYouMean"))}<div class="msg__related">${near.map((r) => btn(r.f)).join("")}</div><p class="msg__else">${esc(fb)}</p>` : esc(fb))
-            + `<div class="msg__action"><button class="btn btn--dark btn--sm" type="button" data-handoff>${icon("chat")} ${esc(tx(P, "talkTeam"))}</button></div>`, "bot", P);
+          // Keine sichere Antwort: genau 3 Vorschläge („Meintest du …?“) + Bitte, die Frage genauer zu stellen
+          add(unsure(P, ranked), "bot", P);
           track("assistant_unanswered", { question: text, lang: P.code });
         }
       }, Math.max(0, 450 + Math.random() * 450 - (Date.now() - started))));
@@ -2122,7 +2128,8 @@
       const p = e.target.closest("[data-plans]"); if (p) { openPlans(ESIM.countries.find((c) => c.code === p.dataset.plans)); return; }
       const s = e.target.closest("[data-suggest]"); if (s) { const q = s.dataset.suggest || s.textContent.trim(); setTimeout(() => ask(q), fromBand ? 350 : 0); return; }
       const fb = e.target.closest("[data-fb]");
-      if (fb) { fb.parentElement.innerHTML = fb.dataset.fb === "yes" ? esc(t("thanksFeedback")) : `${esc(t("pity"))} <button type="button" data-handoff>${esc(t("talkTeam"))}</button>`; return; }
+      if (fb) { fb.parentElement.innerHTML = fb.dataset.fb === "yes" ? esc(t("thanksFeedback")) : `${esc(t("pity"))} <button type="button" data-rephrase>${esc(t("rephraseBtn"))}</button> <button type="button" data-handoff>${esc(t("talkTeam"))}</button>`; return; }
+      if (e.target.closest("[data-rephrase]")) { const i = $("#assistant-input", el); if (i) { i.focus(); i.placeholder = t("rephraseHint"); } return; }
       if (e.target.closest("[data-handoff]")) { add(esc(t("talkTeam")), "user"); setTimeout(contact, 350); return; }
       const b = e.target.closest("[data-action]");
       if (b) {
