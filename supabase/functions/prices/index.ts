@@ -93,7 +93,7 @@ async function esim(): Promise<Esim | null> {
   const toEur = (n: number, cur: string) => { cur = (cur || "EUR").toUpperCase(); if (cur === "EUR") return n; const r = fx?.rates?.[cur]; return r ? n / r : null; };
   const [a, g] = await Promise.all([
     cachedCatalog("cat:esimaccess5", 3600, () => esimAccessCatalog(toEur)),
-    cachedCatalog(`cat:esimgo10-${goTier()}`, 6 * 3600, () => esimGoCatalog(toEur)),
+    cachedCatalog(`cat:esimgo11-${goTier()}`, 6 * 3600, () => esimGoCatalog(toEur)),
   ]);
   if (!a && !g) throw new Error("Kein eSIM-Katalog verfügbar");
   return mergeCatalogs(a, g) as Esim;
@@ -172,7 +172,7 @@ Deno.serve(async (req) => {
     // Noch kein Anbieter angebunden → Testdaten (auf der Seite als „Testdaten“ gekennzeichnet)
     body = { ...structuredClone(MOCK), source: "mock" };
   } else {
-    const { data: row } = await db.from("price_cache").select("body, updated_at").eq("id", "current8").maybeSingle();
+    const { data: row } = await db.from("price_cache").select("body, updated_at").eq("id", "current9").maybeSingle();
     body = row?.body ?? null;
     const age = row ? (Date.now() - new Date(row.updated_at).getTime()) / 1000 : Infinity;
     // Leerer Katalog (z. B. Schlüssel falsch) → nach 60 s erneut versuchen statt 15 min warten
@@ -183,7 +183,7 @@ Deno.serve(async (req) => {
     if (!body || age > CACHE_SECONDS || ((empty || pending) && age > 60)) {
       try {
         body = await fetchAll(body);
-        await db.from("price_cache").upsert({ id: "current8", body, updated_at: new Date().toISOString() });
+        await db.from("price_cache").upsert({ id: "current9", body, updated_at: new Date().toISOString() });
       } catch (err) {
         console.error(err);
         if (!body) return json({ error: "prices_unavailable" }, 503);

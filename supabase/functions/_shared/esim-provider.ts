@@ -156,6 +156,11 @@ export async function esimGoCatalog(toEur: (n: number, cur: string) => number | 
       const days = Number(b.duration), cost = toEur(Number(b.price), cur);
       if (!(days > 0) || !cost) continue;
       const isos = (b.countries ?? []).map((c: any) => String(c.iso ?? c.country?.iso ?? "").toLowerCase()).filter(Boolean);
+      // Regionen führt eSIM Go oft als ein „Land“ (z. B. "Europe+"); die echten Länder stehen dann in roamingEnabled
+      const roam = (b.roamingEnabled ?? []).map((r: any) => String(typeof r === "string" ? r : r?.iso ?? r?.country?.iso ?? "").toLowerCase()).filter((x: string) => ISO2.test(x));
+      const realIsos = isos.filter((x: string) => ISO2.test(x));
+      // nur wenn kein echtes Land angegeben ist – Länderpakete mit Roaming-Nachbarn bleiben Länderpakete
+      const cover = realIsos.length > 1 ? realIsos : realIsos.length === 0 && roam.length > 1 ? roam : [];
       const al = (b.allowances ?? []) as any[];
       const data = al.find((a) => a.type === "DATA");
       const nets = netsOf(b);
@@ -179,21 +184,21 @@ export async function esimGoCatalog(toEur: (n: number, cur: string) => number | 
       const tf = tier ? TIER_FUP[tier] : undefined;
       const meta: PlanMeta = {
         spd: (b.speed ?? []).join("/") || undefined,
-        net: isos.length === 1 ? [...new Map(nets.map((o: any) => [o.n, o])).values()].slice(0, 8) as any : undefined,
+        net: isos.length === 1 && ISO2.test(isos[0]) && !cover.length ? [...new Map(nets.map((o: any) => [o.n, o])).values()].slice(0, 8) as any : undefined,
         fup: fupTxt ?? tf?.[1] ?? null,
         hs: hsGb ?? tf?.[0] ?? null, hsDay: !!(code || hsm || tf), tier: tier ?? undefined,
         act: b.autostart ? "network" : "install",
         top: true, ip: null,
         sms: al.some((a) => a.type === "SMS"), voice: al.some((a) => a.type === "VOICE"),
         desc: [b.description, data?.description].filter(Boolean).join(" · ").slice(0, 300),
-        loc: isos.length > 1 ? [...new Set(isos.filter((x: string) => ISO2.test(x)).map((x: string) => x.toUpperCase()))].sort() as string[] : undefined,
+        loc: cover.length ? [...new Set(cover.map((x: string) => x.toUpperCase()))].sort() as string[] : undefined,
       };
       const plan: CatalogPlan = { id: `eg:${b.name}`, gb: 0, days, price: Math.round(cost * 100) / 100, unlimited: true, meta };
       // Ein Land nur bei echtem 2-Buchstaben-Code – eSIM Go führt Regionen teils als „Land“ (z. B. "Europe+", "Middle East")
-      if (isos.length === 1 && ISO2.test(isos[0])) add(cat, "country", isos[0], plan);
+      if (isos.length === 1 && ISO2.test(isos[0]) && !cover.length) add(cat, "country", isos[0], plan);
       else {
         const reg = regionOf(`${b.description ?? ""} ${b.name ?? ""} ${isos.join(" ")} ${(b.countries ?? [])[0]?.region ?? ""}`);
-        const n = isos.filter((x: string) => ISO2.test(x)).length || (b.roamingEnabled ?? []).length || undefined;
+        const n = cover.length || (b.roamingEnabled ?? []).length || undefined;
         if (reg) add(cat, reg === "global" ? "global" : "region", reg, { ...plan, name: b.description, countries: n });
       }
     }

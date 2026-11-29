@@ -73,7 +73,7 @@ Prüfen: GitHub-Workflow `check-secrets.yml` (nur Namen) – `gh workflow run ch
 - Push auf main → `gh run watch` → Jobs: Seite bauen, GitHub Pages, Supabase (Migrationen + Funktionen).
 - Lokal: `.claude/launch.json` „passport“ (node server.js, Port 5173). Lokale Seite nutzt Live-Supabase.
 - Syntaxcheck TS: Datei nach `$TEMP/x.mts` kopieren, `node --check`.
-- Caches: `prices` nutzt price_cache-IDs `current8`, `cat:esimaccess5`, `cat:esimgo10-<tier>` – bei Formatänderungen Nummer erhöhen.
+- Caches: `prices` nutzt price_cache-IDs `current9`, `cat:esimaccess5`, `cat:esimgo11-<tier>` – bei Formatänderungen Nummer erhöhen.
 - **Fallen:** In Node-`String.replace` wird `$$` zu `$` → Ersatz als Funktion übergeben. Backslashes in Regex gehen in Bash-Heredocs/Template-Strings verloren → `[.]`, `[/]` statt `\.`/`\/` verwenden oder Edit-Tool nutzen.
 
 ## Offen
