@@ -1,0 +1,16 @@
+esimi 3 ay önce alsam geçerli olur mu | activation-deadline,buy-when
+esimin seri numarası nerede | iccid
+dizüstü bilgisayarımda internet için esim kullanabilir miyim | laptop
+lte simgesi var ama whatsapp gitmiyor | lte-no-internet,no-internet
+esim almak için kimlik vermem gerekiyor mu | id-registration
+facetime eski numaramla çalışır mı | imessage
+birisi beni arayınca hangi hattan çalar | default-voice,calls,keep-number
+yunanistan ve italya ya gideceğim tek paket var mı | multi-country,coverage-countries
+telefonumu servise vereceğim esim ne olur | factory-reset
+kredi kartına taksit yapılıyor mu | installments
+site ingilizce açılıyor türkçeye nasıl çeviririm | change-language
+bilgilerimi üçüncü kişilerle paylaşıyor musunuz | privacy
+yunanistan paketini türkiyede kullanabilir miyim | use-home
+3 çocuğum var hepsine ayrı esim mi lazım | family-multiple,qr-reuse
+uçuşum iptal oldu lounge parası iade olur mu | lounge-cancel,lounge-delay
+çift hat açınca şarj daha hızlı biter mi | battery

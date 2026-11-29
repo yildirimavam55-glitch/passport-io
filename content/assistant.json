@@ -318,7 +318,7 @@
         "id": "refund",
         "category": "zahlung",
         "question": "Rezervasyonum için iade alabilir miyim?",
-        "answer": "**eSIM:** eSIM kurulmadığı sürece 30 gün içinde ücretin tamamını iade ediyoruz.\n**Lounge ve Fast Track:** Rezerve edilen zamandan 24 saat öncesine kadar ücretsiz iptal.",
+        "answer": "**eSIM:** eSIM kurulmadığı sürece 30 gün içinde ücretin tamamını iade ediyoruz.\n**Lounge & Fast Track:** Voucher teslim edilene kadar iade talep edebilirsin; teslimden sonra iade yapılamaz.",
         "keywords": [
           "iade",
           "geri ödeme",
@@ -1856,10 +1856,10 @@
           "qr kodu yeniden okutmak",
           "ikinci cihaz",
           "eşime de kurmak",
-          "eşimin telefonunda",
-          "başka telefonda da",
           "qr kodu başkasına",
-          "iki kişi kullanmak"
+          "iki kişi kullanmak",
+          "qr kodu eşimin telefonunda",
+          "qr kodu başka telefonda"
         ],
         "views": 40,
         "next": [
@@ -1941,6 +1941,369 @@
         "next": [
           "business",
           "contact"
+        ]
+      },
+      {
+        "id": "activation-deadline",
+        "category": "esim",
+        "question": "eSIM'i ne zamana kadar kullanmaya başlamam gerekir?",
+        "answer": "Satın aldığın eSIM'i hemen kullanmak zorunda değilsin. Her paketin detaylarında **kurulum/aktivasyon için kaç gün** olduğu yazar – süre çoğu zaman birkaç aydır. Bu süre içinde ilk kez bağlanırsan paketin süresi o zaman başlar.",
+        "keywords": [
+          "ne zamana kadar aktif etmeliyim",
+          "aktivasyon süresi",
+          "erken alırsam süresi dolar mı",
+          "kaç gün içinde kullanmalıyım",
+          "son kullanma",
+          "ne zamana kadar aktif",
+          "ne zamana kadar kullanmalıyım",
+          "erken alırsam bozulur mu",
+          "erken almak sorun mu",
+          "aktif etme süresi",
+          "kullanmazsam ne olur",
+          "önceden alsam geçerli olur mu",
+          "aylar önce almak"
+        ],
+        "views": 30,
+        "next": [
+          "when-activate",
+          "buy-when"
+        ]
+      },
+      {
+        "id": "iccid",
+        "category": "esim",
+        "question": "ICCID nedir, nerede bulurum?",
+        "answer": "ICCID, eSIM'inin benzersiz numarasıdır (genellikle 89 ile başlar). **Hesabım → eSIM'lerim**'de her eSIM'in altında görürsün. Telefonda: iPhone'da Ayarlar → Genel → Hakkında, Android'de Ayarlar → Telefon hakkında → SIM durumu. Destek talebinde bu numarayı vermek işi hızlandırır.",
+        "keywords": [
+          "iccid nedir",
+          "iccid nerede",
+          "esim numarası",
+          "sim numarası nerede",
+          "89 ile başlayan numara",
+          "iccid numarası",
+          "iccid nerede yazıyor",
+          "sim kart numarası",
+          "seri numarası",
+          "esimin seri numarası"
+        ],
+        "views": 30,
+        "next": [
+          "my-esims",
+          "contact"
+        ]
+      },
+      {
+        "id": "laptop",
+        "category": "esim",
+        "question": "eSIM'i dizüstü bilgisayarda (Windows/MacBook) kullanabilir miyim?",
+        "answer": "Yalnızca eSIM destekli bazı **Windows dizüstüler** (ör. bazı Surface, Lenovo, Dell modelleri) kullanabilir: Ayarlar → Ağ ve İnternet → Hücresel → eSIM profilleri → Profil ekle. **MacBook'larda eSIM yoktur.** Alternatif: eSIM'i telefona kurup **Kişisel Erişim Noktası** ile bilgisayarı bağla.",
+        "keywords": [
+          "laptopta esim",
+          "bilgisayarda esim",
+          "macbook esim",
+          "windows esim",
+          "dizüstü internet",
+          "macbookta esim",
+          "laptopa esim kurmak",
+          "bilgisayara esim",
+          "macbook"
+        ],
+        "views": 30,
+        "next": [
+          "tablet-watch",
+          "device-compatible"
+        ]
+      },
+      {
+        "id": "lte-no-internet",
+        "category": "probleme",
+        "question": "LTE/5G görünüyor ama internet yok – ne yapmalıyım?",
+        "answer": "Sırayla dene:\n1. **Wi‑Fi'ı kapat** ve **VPN'i** devre dışı bırak.\n2. eSIM'in **mobil veri hattı** olarak seçili olduğundan emin ol.\n3. eSIM'de **veri dolaşımı** açık olsun.\n4. **Uçak modunu** 30 saniye aç-kapa, gerekirse telefonu yeniden başlat.\n5. Hesabında **kalan veri** var mı kontrol et.\n6. Hâlâ olmuyorsa **APN** ayarını kontrol et.",
+        "keywords": [
+          "lte var internet yok",
+          "5g görünüyor çalışmıyor",
+          "sinyal var internet yok",
+          "çekiyor ama internet yok",
+          "4g yazıyor internet yok",
+          "4g yazıyor ama sayfalar açılmıyor",
+          "lte var ama açılmıyor",
+          "şebeke var internet yok",
+          "çekiyor ama sayfa açılmıyor"
+        ],
+        "views": 30,
+        "next": [
+          "data-line",
+          "data-roaming",
+          "apn"
+        ]
+      },
+      {
+        "id": "id-registration",
+        "category": "esim",
+        "question": "eSIM için kimlik veya pasaportla kayıt yaptırmam gerekir mi?",
+        "answer": "Paketlerimizin büyük çoğunluğunda **kimlik kaydı gerekmez** – satın al, kur, bağlan. Bir ülkenin kuralları kayıt gerektiriyorsa bu, paket detaylarında açıkça yazar.",
+        "keywords": [
+          "kimlik kaydı",
+          "pasaport gerekli mi",
+          "kayıt yaptırmak",
+          "kimlik bilgisi istiyor mu",
+          "registrasyon",
+          "pasaportumu yüklemem gerekiyor mu",
+          "kimlik yüklemek",
+          "kimlik doğrulama",
+          "pasaport fotoğrafı",
+          "kimlik vermem",
+          "kimlik istiyor",
+          "kimlik fotokopisi"
+        ],
+        "views": 30,
+        "next": [
+          "what-is-esim",
+          "how-to-buy"
+        ]
+      },
+      {
+        "id": "imessage",
+        "category": "esim",
+        "question": "iMessage ve FaceTime eSIM ile nasıl çalışır?",
+        "answer": "iMessage ve FaceTime internet üzerinden çalışır ve **normal numaranla** kalmaya devam eder. Ayarlar → Mesajlar → **Gönder ve Al**'da (FaceTime için de aynı) yalnızca ana numaranın seçili olduğundan emin ol. eSIM sadece interneti sağlar; ek ücret çıkmaz.",
+        "keywords": [
+          "imessage esim",
+          "facetime esim",
+          "imessage numara değişti",
+          "mesajlar yanlış numaradan",
+          "imessage çalışmıyor yurt dışı",
+          "imessage yanlış numara",
+          "imessage yanlış numaradan",
+          "facetime yanlış numara",
+          "facetime",
+          "imessage"
+        ],
+        "views": 30,
+        "next": [
+          "keep-number",
+          "whatsapp"
+        ]
+      },
+      {
+        "id": "default-voice",
+        "category": "esim",
+        "question": "Aramalarım yanlış hattan gidiyor – varsayılan hattı nasıl ayarlarım?",
+        "answer": "eSIM'lerimiz yalnızca internet içindir, bu yüzden **arama ve SMS için ana hattın** seçili olmalı.\n**iPhone:** Ayarlar → Hücresel → **Varsayılan Ses Hattı** → ana hat.\n**Android:** Ayarlar → SIM yöneticisi → **Aramalar** ve **SMS** → ana SIM. **Mobil veri** ise eSIM'de kalsın.",
+        "keywords": [
+          "varsayılan hat",
+          "aramalar yanlış hattan",
+          "arama hangi hattan",
+          "sms hangi hat",
+          "ses hattı ayarı",
+          "aramalar esim hattından",
+          "arama esimden gidiyor",
+          "sms esimden gidiyor",
+          "hangi hattan çalar",
+          "arayınca hangi hat"
+        ],
+        "views": 30,
+        "next": [
+          "calls",
+          "keep-number",
+          "data-line"
+        ]
+      },
+      {
+        "id": "multi-country",
+        "category": "esim",
+        "question": "Birden fazla ülkeye gidiyorum – hangi paketi almalıyım?",
+        "answer": "Birkaç ülke gezeceksen **bölgesel paket** (ör. Avrupa, Balkanlar, Orta Doğu, Asya) en pratik çözümdür: tek eSIM, sınırda otomatik şebeke değişimi. Hangi ülkelerin dahil olduğu paket detaylarında yazar. Yalnızca 2 ülke ise iki ayrı ülke paketi bazen daha ucuzdur.",
+        "keywords": [
+          "birden fazla ülke",
+          "birkaç ülke gezisi",
+          "bölgesel paket",
+          "avrupa turu esim",
+          "sınırı geçince",
+          "avrupa turu",
+          "tek esim birkaç ülke",
+          "interrail",
+          "balkan turu",
+          "tek paket iki ülke",
+          "iki ülke için",
+          "tek paket var mı"
+        ],
+        "views": 30,
+        "next": [
+          "coverage-countries",
+          "which-package"
+        ]
+      },
+      {
+        "id": "factory-reset",
+        "category": "esim",
+        "question": "Telefonu sıfırlarsam veya tamire verirsem eSIM silinir mi?",
+        "answer": "**Fabrika ayarlarına sıfırlama** eSIM'i silebilir. iPhone'da \"Tüm İçeriği ve Ayarları Sil\" sırasında **eSIM'i sakla**'yı seç; Android'de \"eSIM'leri sil\" seçeneğini işaretleme. Tamire vermeden önce de eSIM'i silme. Yalnızca **ağ ayarlarını sıfırlamak** eSIM'i silmez.",
+        "keywords": [
+          "telefonu sıfırlamak",
+          "fabrika ayarları esim",
+          "tamire vermek esim",
+          "sıfırlayınca esim gider mi",
+          "sıfırlarsam esim silinir mi",
+          "telefonu sıfırlarsam",
+          "sıfırlama yaparsam",
+          "format atarsam esim",
+          "servise vermek",
+          "tamire götürmek"
+        ],
+        "views": 30,
+        "next": [
+          "deleted-esim",
+          "reset-network"
+        ]
+      },
+      {
+        "id": "installments",
+        "category": "zahlung",
+        "question": "Taksitle ödeyebilir miyim?",
+        "answer": "Taksit seçenekleri ödeme sağlayıcısına ve kartına bağlıdır. Mümkünse **ödeme adımında** taksit seçenekleri gösterilir. Paket fiyatları düşük olduğu için çoğu zaman tek çekim önerilir.",
+        "keywords": [
+          "taksit var mı",
+          "taksitle ödeme",
+          "kaç taksit",
+          "taksit yapılıyor mu",
+          "taksit seçeneği",
+          "taksitli alabilir miyim",
+          "taksit",
+          "taksitle"
+        ],
+        "views": 30,
+        "next": [
+          "payment",
+          "payment-failed"
+        ]
+      },
+      {
+        "id": "change-language",
+        "category": "allgemein",
+        "question": "Sitenin dilini nasıl değiştiririm?",
+        "answer": "Site, telefonunun diline göre otomatik açılır. Değiştirmek için üstteki **bayrağa** dokun ve 13 dilden birini seç – seçimin kaydedilir. Para birimini de aynı yerden değiştirebilirsin.",
+        "keywords": [
+          "dil değiştirmek",
+          "site dili",
+          "türkçe yapmak",
+          "almanca yapmak",
+          "dili değiştir",
+          "siteyi almanca yapmak",
+          "siteyi türkçe yapmak",
+          "dil seçeneği"
+        ],
+        "views": 30,
+        "next": [
+          "currency"
+        ]
+      },
+      {
+        "id": "privacy",
+        "category": "allgemein",
+        "question": "Kişisel verilerime ne oluyor?",
+        "answer": "Yalnızca siparişin ve destek için gerekli verileri (ör. e-posta, sipariş bilgileri) saklarız ve **satmayız**. Kart bilgilerin bizde saklanmaz; ödemeyi ödeme sağlayıcısı işler. Ayrıntılar sayfanın altındaki **Gizlilik**'te. Hesabını istediğin zaman silebilirsin.",
+        "keywords": [
+          "kvkk",
+          "gizlilik",
+          "verilerimi satıyor musunuz",
+          "kişisel veri",
+          "kvkk kapsamında",
+          "verilerim nasıl korunuyor",
+          "verilerim güvende mi",
+          "verilerimi ne yapıyorsunuz",
+          "üçüncü kişilerle",
+          "bilgilerimi paylaşıyor"
+        ],
+        "views": 30,
+        "next": [
+          "safe",
+          "account-delete"
+        ]
+      },
+      {
+        "id": "use-home",
+        "category": "esim",
+        "question": "Paketi kendi ülkemde (Türkiye/Almanya) de kullanabilir miyim?",
+        "answer": "Paket yalnızca **detaylarında listelenen ülkelerde** çalışır. Örneğin bir Türkiye paketi Almanya'da çalışmaz. Bazı bölgesel paketler (ör. Avrupa) birden fazla ülkeyi kapsar – listeyi paket detaylarında kontrol et.",
+        "keywords": [
+          "kendi ülkemde kullanmak",
+          "evde kullanmak",
+          "ülkemde geçerli mi",
+          "türkiye paketini almanyada kullanmak",
+          "paketi evde kullanmak",
+          "kendi ülkemde çalışır mı"
+        ],
+        "views": 30,
+        "next": [
+          "coverage-countries",
+          "test-before"
+        ]
+      },
+      {
+        "id": "family-multiple",
+        "category": "zahlung",
+        "question": "Ailem için birden fazla eSIM alabilir miyim?",
+        "answer": "Evet. Her kişinin **kendi eSIM'i** gerekir (bir eSIM yalnızca bir telefona kurulur). Paketleri **sepete** ekle – tek seferde 10 pakete kadar alabilirsin. Her eSIM'in QR kodu hesabında ayrı görünür; ilgili telefonda okutman yeterli.",
+        "keywords": [
+          "aile için esim",
+          "4 kişi esim",
+          "eşim ve ben",
+          "tüm aile için esim",
+          "4 kişilik aile",
+          "hepsine ayrı esim",
+          "her birine ayrı",
+          "kişi başı esim"
+        ],
+        "views": 30,
+        "next": [
+          "gift",
+          "qr-reuse"
+        ]
+      },
+      {
+        "id": "lounge-cancel",
+        "category": "lounge",
+        "question": "Lounge / Fast Track rezervasyonunu iptal edebilir miyim?",
+        "answer": "Voucher **henüz teslim edilmediyse** Hesabım → Siparişlerim'den iade talebi oluşturabilirsin. Voucher teslim edildikten sonra iade yapılamaz, çünkü erişim o noktada satın alınmıştır. Uçuşun değiştiyse hemen bize yaz – mümkünse tarihi değiştirmeye çalışırız.",
+        "keywords": [
+          "lounge iptal",
+          "fast track iptal",
+          "rezervasyonu iptal",
+          "uçuşum değişti lounge",
+          "lounge iade",
+          "lounge rezervasyonunu iptal",
+          "lounge iptal etmek istiyorum",
+          "rezervasyonumu iptal",
+          "uçuşum iptal oldu lounge",
+          "lounge parası iade"
+        ],
+        "views": 30,
+        "next": [
+          "voucher-where",
+          "refund-how"
+        ]
+      },
+      {
+        "id": "battery",
+        "category": "esim",
+        "question": "eSIM pili daha hızlı bitirir mi?",
+        "answer": "Çok az. İki hat aynı anda açıkken telefon iki şebekeyi dinlediği için pil tüketimi **biraz** artabilir. Pil önemliyse yurt dışında ana hattını kapatıp yalnızca eSIM'i açık bırakabilirsin (o sırada normal numarandan arama alamazsın). Zayıf sinyal de pili daha çok tüketir.",
+        "keywords": [
+          "pil bitiriyor mu",
+          "şarj çabuk bitiyor esim",
+          "batarya tüketimi",
+          "pil daha hızlı",
+          "esim pili",
+          "esim şarjı çabuk bitirir",
+          "şarj daha hızlı biter",
+          "pil",
+          "şarj"
+        ],
+        "views": 30,
+        "next": [
+          "multiple-esims",
+          "remove-after"
         ]
       }
     ],
@@ -2417,7 +2780,7 @@
       {
         "id": "refund",
         "question": "Can I get a refund for my booking?",
-        "answer": "**eSIM:** as long as the eSIM hasn't been installed, we refund it in full within 30 days.\n**Lounge & Fast Track:** free cancellation up to 24 hours before the booked time.",
+        "answer": "**eSIM:** as long as the eSIM hasn't been installed, we refund it in full within 30 days.\n**Lounge & Fast Track:** You can request a refund until the voucher has been delivered; after delivery no refund is possible.",
         "keywords": [
           "refund",
           "cancel",
@@ -3673,6 +4036,268 @@
           "travel agency cooperation",
           "influencer collaboration"
         ]
+      },
+      {
+        "id": "activation-deadline",
+        "question": "By when do I have to start using my eSIM?",
+        "answer": "You don't have to use the eSIM right away. Each package's details show **how many days you have to install/activate** it – often several months. If you connect for the first time within that window, the package validity starts then.",
+        "keywords": [
+          "activation deadline",
+          "by when must i activate",
+          "will it expire if i buy early",
+          "how long until i must use",
+          "activation window",
+          "how long do i have to activate",
+          "activate within",
+          "buy early will it expire",
+          "unused esim validity",
+          "how long is it valid before use",
+          "or will it expire",
+          "buy months in advance"
+        ]
+      },
+      {
+        "id": "iccid",
+        "question": "What is the ICCID and where do I find it?",
+        "answer": "The ICCID is your eSIM's unique number (usually starts with 89). You'll find it under each eSIM in **My account → My eSIMs**. On the phone: iPhone Settings → General → About; Android Settings → About phone → SIM status. Including it in a support request speeds things up.",
+        "keywords": [
+          "what is iccid",
+          "where is iccid",
+          "esim number",
+          "sim number",
+          "number starting with 89",
+          "iccid number",
+          "find the iccid",
+          "serial number",
+          "esim serial"
+        ]
+      },
+      {
+        "id": "laptop",
+        "question": "Can I use the eSIM on a laptop (Windows/MacBook)?",
+        "answer": "Only some eSIM-capable **Windows laptops** (e.g. certain Surface, Lenovo, Dell models) can: Settings → Network & Internet → Cellular → eSIM profiles → Add profile. **MacBooks don't have eSIM.** Alternative: install the eSIM on your phone and connect the laptop via **Personal Hotspot**.",
+        "keywords": [
+          "esim on laptop",
+          "esim computer",
+          "macbook esim",
+          "windows esim",
+          "laptop internet",
+          "esim on my macbook",
+          "laptop esim",
+          "notebook esim",
+          "surface",
+          "macbook"
+        ]
+      },
+      {
+        "id": "lte-no-internet",
+        "question": "It shows LTE/5G but there's no internet – what do I do?",
+        "answer": "Try in this order:\n1. **Turn off Wi‑Fi** and disable any **VPN**.\n2. Make sure the eSIM is selected as the **mobile data line**.\n3. Turn on **data roaming** for the eSIM.\n4. Toggle **airplane mode** for 30 seconds, restart the phone if needed.\n5. Check in your account that you have **data left**.\n6. Still nothing? Check the **APN** setting.",
+        "keywords": [
+          "lte but no internet",
+          "5g shown not working",
+          "signal but no internet",
+          "full bars no internet",
+          "4g no data",
+          "shows 4g but pages won't load",
+          "lte but pages not loading",
+          "signal bars but no data",
+          "connected but no internet"
+        ]
+      },
+      {
+        "id": "id-registration",
+        "question": "Do I need to register with an ID or passport for the eSIM?",
+        "answer": "For the vast majority of our packages **no ID registration is needed** – buy, install, connect. If a country's rules require registration, it's clearly stated in the package details.",
+        "keywords": [
+          "id registration",
+          "passport needed",
+          "do i need to register",
+          "kyc",
+          "identity verification",
+          "upload my passport",
+          "upload id",
+          "verify my identity",
+          "need my passport",
+          "copy of my id",
+          "id document",
+          "need my id"
+        ]
+      },
+      {
+        "id": "imessage",
+        "question": "How do iMessage and FaceTime work with the eSIM?",
+        "answer": "iMessage and FaceTime run over the internet and keep using **your regular number**. In Settings → Messages → **Send & Receive** (and the same in FaceTime), make sure only your main number is selected. The eSIM just provides the data; there are no extra charges.",
+        "keywords": [
+          "imessage esim",
+          "facetime esim",
+          "imessage wrong number",
+          "messages from wrong number",
+          "imessage abroad",
+          "imessage sending from wrong number",
+          "imessage from the esim number",
+          "facetime",
+          "imessage"
+        ]
+      },
+      {
+        "id": "default-voice",
+        "question": "My calls go through the wrong line – how do I set the default line?",
+        "answer": "Our eSIMs are data-only, so your **main line should be selected for calls and SMS**.\n**iPhone:** Settings → Mobile Data → **Default Voice Line** → main line.\n**Android:** Settings → SIM manager → **Calls** and **SMS** → main SIM. Keep **mobile data** on the eSIM.",
+        "keywords": [
+          "default voice line",
+          "calls wrong line",
+          "which line for calls",
+          "sms wrong sim",
+          "set default line",
+          "calls going through the esim",
+          "calls via esim line",
+          "texts from esim line",
+          "which line rings",
+          "line rings when"
+        ]
+      },
+      {
+        "id": "multi-country",
+        "question": "I'm visiting several countries – which package should I get?",
+        "answer": "For several countries a **regional package** (e.g. Europe, Balkans, Middle East, Asia) is easiest: one eSIM, automatic network switch at the border. The package details list all included countries. If it's just 2 countries, two separate country packages are sometimes cheaper.",
+        "keywords": [
+          "several countries",
+          "multiple countries trip",
+          "regional package",
+          "europe trip esim",
+          "crossing borders",
+          "backpacking through europe",
+          "interrail esim",
+          "one esim for several countries",
+          "europe tour esim",
+          "one plan for both",
+          "two countries one plan",
+          "plan for both"
+        ]
+      },
+      {
+        "id": "factory-reset",
+        "question": "Will the eSIM be deleted if I reset or repair my phone?",
+        "answer": "A **factory reset** can delete the eSIM. On iPhone choose **Keep eSIM** during \"Erase All Content and Settings\"; on Android don't tick \"Erase eSIMs\". Don't delete the eSIM before a repair either. Only **resetting network settings** does not delete the eSIM.",
+        "keywords": [
+          "factory reset esim",
+          "reset phone esim",
+          "phone repair esim",
+          "will reset delete esim",
+          "factory reset delete my esim",
+          "reset my phone esim",
+          "wipe phone esim",
+          "phone for repair",
+          "repair shop esim"
+        ]
+      },
+      {
+        "id": "installments",
+        "question": "Can I pay in installments?",
+        "answer": "Installment options depend on the payment provider and your card. If available, they're shown **at the payment step**. Since package prices are low, a single payment is usually the simplest.",
+        "keywords": [
+          "pay in installments",
+          "installment payment",
+          "pay later",
+          "monthly payments",
+          "installment option",
+          "pay monthly",
+          "instalments",
+          "installments"
+        ]
+      },
+      {
+        "id": "change-language",
+        "question": "How do I change the website language?",
+        "answer": "The site opens in your phone's language automatically. To change it, tap the **flag** at the top and pick one of 13 languages – your choice is saved. You can change the currency in the same place.",
+        "keywords": [
+          "change language",
+          "website language",
+          "switch to english",
+          "language setting",
+          "different language",
+          "switch the site to english",
+          "change site language",
+          "site in german"
+        ]
+      },
+      {
+        "id": "privacy",
+        "question": "What happens to my personal data?",
+        "answer": "We only store what's needed for your order and support (e.g. email, order details) and **never sell it**. We don't store your card details – the payment provider handles payment. Details are in **Privacy** at the bottom of the page. You can delete your account at any time.",
+        "keywords": [
+          "privacy",
+          "gdpr",
+          "do you sell my data",
+          "personal data",
+          "what do you do with my personal data",
+          "is my data safe",
+          "data protection",
+          "personal data privacy",
+          "third parties",
+          "share my information"
+        ]
+      },
+      {
+        "id": "use-home",
+        "question": "Can I use the package in my home country too?",
+        "answer": "A package only works in the **countries listed in its details**. For example, a Turkey package won't work in Germany. Some regional packages (e.g. Europe) cover several countries – check the list in the package details.",
+        "keywords": [
+          "use in home country",
+          "works at home",
+          "use in my country",
+          "valid in my country",
+          "use the package at home",
+          "turkey package in germany",
+          "use it in my home country"
+        ]
+      },
+      {
+        "id": "family-multiple",
+        "question": "Can I buy several eSIMs for my family?",
+        "answer": "Yes. Each person needs **their own eSIM** (one eSIM installs on one phone only). Add the packages to your **cart** – up to 10 at once. Each eSIM's QR code appears separately in your account; just scan it on the right phone.",
+        "keywords": [
+          "esim for 4 people",
+          "me and my wife",
+          "esims for my whole family",
+          "esim for the whole family",
+          "family of four esim",
+          "everyone need their own esim",
+          "each person own esim",
+          "four people esim"
+        ]
+      },
+      {
+        "id": "lounge-cancel",
+        "question": "Can I cancel my lounge / fast track booking?",
+        "answer": "If the voucher **hasn't been delivered yet**, request a refund in My account → Orders. Once the voucher is delivered it can't be refunded, because the access has been purchased at that point. If your flight changed, write to us right away – we'll try to move the date if possible.",
+        "keywords": [
+          "cancel lounge",
+          "cancel fast track",
+          "cancel booking",
+          "flight changed lounge",
+          "lounge refund",
+          "cancel my lounge booking",
+          "cancel lounge reservation",
+          "flight cancelled lounge",
+          "lounge money back"
+        ]
+      },
+      {
+        "id": "battery",
+        "question": "Does the eSIM drain my battery faster?",
+        "answer": "Only slightly. With two lines on, the phone listens to two networks, so battery use can increase **a little**. If battery matters, you can turn off your main line abroad and keep only the eSIM on (you won't get calls on your regular number then). Weak signal also uses more battery.",
+        "keywords": [
+          "battery drain",
+          "battery faster esim",
+          "battery usage",
+          "drains battery",
+          "esim battery",
+          "esim drain battery",
+          "battery",
+          "drain my battery"
+        ]
       }
     ]
   },
@@ -3902,7 +4527,7 @@
       {
         "id": "refund",
         "question": "Kann ich meine Buchung erstatten lassen?",
-        "answer": "**eSIM:** Solange die eSIM nicht installiert wurde, erstatten wir sie innerhalb von 30 Tagen vollständig.\n**Lounge & Fast Track:** Kostenlos stornierbar bis 24 Stunden vor dem gebuchten Zeitpunkt.",
+        "answer": "**eSIM:** Solange die eSIM nicht installiert wurde, erstatten wir sie innerhalb von 30 Tagen vollständig.\n**Lounge & Fast Track:** Erstattung möglich, bis der Voucher zugestellt ist; danach ist keine Erstattung mehr möglich.",
         "keywords": [
           "erstattung",
           "erstatten",
@@ -5192,6 +5817,263 @@
           "influencer kooperation",
           "zusammenarbeit"
         ]
+      },
+      {
+        "id": "activation-deadline",
+        "question": "Bis wann muss ich die eSIM nutzen?",
+        "answer": "Du musst die eSIM nicht sofort nutzen. In den Paketdetails steht, **wie viele Tage du für Installation/Aktivierung** hast – oft mehrere Monate. Verbindest du dich innerhalb dieser Frist zum ersten Mal, beginnt erst dann die Laufzeit.",
+        "keywords": [
+          "bis wann aktivieren",
+          "aktivierungsfrist",
+          "verfällt sie wenn ich früh kaufe",
+          "wie lange gültig bis zur nutzung",
+          "frist für aktivierung",
+          "bis wann muss ich aktivieren",
+          "wie lange habe ich zum aktivieren",
+          "früh kaufen verfällt",
+          "wie lange ist die esim gültig ungenutzt",
+          "aktivierung frist",
+          "verfällt sie",
+          "jetzt schon für den sommer kaufen"
+        ]
+      },
+      {
+        "id": "iccid",
+        "question": "Was ist die ICCID und wo finde ich sie?",
+        "answer": "Die ICCID ist die eindeutige Nummer deiner eSIM (beginnt meist mit 89). Du findest sie unter jeder eSIM in **Mein Konto → Meine eSIMs**. Am Handy: iPhone Einstellungen → Allgemein → Info, Android Einstellungen → Telefoninfo → SIM-Status. Gibst du sie bei einer Support-Anfrage an, geht es schneller.",
+        "keywords": [
+          "was ist iccid",
+          "wo finde ich iccid",
+          "esim nummer",
+          "sim nummer",
+          "nummer mit 89",
+          "wo steht die iccid",
+          "iccid nummer",
+          "seriennummer",
+          "seriennummer der esim"
+        ]
+      },
+      {
+        "id": "laptop",
+        "question": "Kann ich die eSIM im Laptop (Windows/MacBook) nutzen?",
+        "answer": "Nur manche eSIM-fähigen **Windows-Laptops** (z. B. einige Surface-, Lenovo-, Dell-Modelle): Einstellungen → Netzwerk und Internet → Mobilfunk → eSIM-Profile → Profil hinzufügen. **MacBooks haben keine eSIM.** Alternative: eSIM aufs Handy und den Laptop per **Persönlichem Hotspot** verbinden.",
+        "keywords": [
+          "esim im laptop",
+          "esim am computer",
+          "macbook esim",
+          "windows esim",
+          "laptop internet",
+          "esim im macbook",
+          "laptop mit esim",
+          "notebook esim",
+          "surface",
+          "macbook"
+        ]
+      },
+      {
+        "id": "lte-no-internet",
+        "question": "LTE/5G wird angezeigt, aber kein Internet – was tun?",
+        "answer": "Probier es in dieser Reihenfolge:\n1. **WLAN ausschalten** und **VPN** deaktivieren.\n2. Prüfen, ob die eSIM als **Leitung für mobile Daten** gewählt ist.\n3. **Daten-Roaming** für die eSIM einschalten.\n4. **Flugmodus** 30 Sekunden an und aus, notfalls Handy neu starten.\n5. Im Konto prüfen, ob noch **Volumen übrig** ist.\n6. Immer noch nichts? **APN** prüfen.",
+        "keywords": [
+          "lte aber kein internet",
+          "5g angezeigt geht nicht",
+          "empfang aber kein internet",
+          "volle balken kein internet",
+          "4g steht da aber nichts lädt",
+          "4g wird angezeigt aber nichts lädt",
+          "lte da aber seiten laden nicht",
+          "netz da aber kein internet",
+          "balken aber kein internet"
+        ]
+      },
+      {
+        "id": "id-registration",
+        "question": "Muss ich mich für die eSIM mit Ausweis oder Pass registrieren?",
+        "answer": "Bei den allermeisten Paketen ist **keine Registrierung mit Ausweis nötig** – kaufen, installieren, verbinden. Schreibt ein Land eine Registrierung vor, steht das deutlich in den Paketdetails.",
+        "keywords": [
+          "registrierung mit ausweis",
+          "pass nötig",
+          "muss ich mich registrieren",
+          "ausweis hochladen",
+          "identität prüfen",
+          "muss ich meinen pass hochladen",
+          "identitätsprüfung",
+          "personalausweis nötig",
+          "personalausweis",
+          "ausweis kopie",
+          "braucht ihr meinen ausweis"
+        ]
+      },
+      {
+        "id": "imessage",
+        "question": "Wie funktionieren iMessage und FaceTime mit der eSIM?",
+        "answer": "iMessage und FaceTime laufen übers Internet und bleiben bei **deiner normalen Nummer**. Unter Einstellungen → Nachrichten → **Senden & Empfangen** (genauso bei FaceTime) sollte nur deine Hauptnummer ausgewählt sein. Die eSIM liefert nur die Daten – es fallen keine Zusatzkosten an.",
+        "keywords": [
+          "imessage esim",
+          "facetime esim",
+          "imessage falsche nummer",
+          "nachrichten von falscher nummer",
+          "imessage im ausland",
+          "imessage von falscher nummer",
+          "imessage kommt von der falschen nummer",
+          "facetime",
+          "imessage"
+        ]
+      },
+      {
+        "id": "default-voice",
+        "question": "Meine Anrufe laufen über die falsche Leitung – wie stelle ich die Standardleitung ein?",
+        "answer": "Unsere eSIMs sind nur für Daten, daher sollte für **Anrufe und SMS deine Hauptleitung** gewählt sein.\n**iPhone:** Einstellungen → Mobilfunk → **Standardsprachleitung** → Hauptleitung.\n**Android:** Einstellungen → SIM-Verwaltung → **Anrufe** und **SMS** → Haupt-SIM. **Mobile Daten** bleiben auf der eSIM.",
+        "keywords": [
+          "standardleitung",
+          "anrufe falsche leitung",
+          "welche leitung für anrufe",
+          "sms falsche sim",
+          "standardsprachleitung",
+          "anrufe gehen über die esim",
+          "anrufe über esim statt meiner nummer",
+          "sms über die esim",
+          "welche leitung klingelt",
+          "über welche leitung klingelt"
+        ]
+      },
+      {
+        "id": "multi-country",
+        "question": "Ich reise in mehrere Länder – welches Paket?",
+        "answer": "Für mehrere Länder ist ein **Regionalpaket** (z. B. Europa, Balkan, Naher Osten, Asien) am einfachsten: eine eSIM, automatischer Netzwechsel an der Grenze. Welche Länder enthalten sind, steht in den Paketdetails. Bei nur 2 Ländern sind zwei einzelne Länderpakete manchmal günstiger.",
+        "keywords": [
+          "mehrere länder",
+          "rundreise esim",
+          "regionalpaket",
+          "europareise esim",
+          "grenze überqueren",
+          "rundreise durch europa",
+          "interrail esim",
+          "mehrere länder eine esim",
+          "balkan rundreise",
+          "paket für beide",
+          "zwei länder ein paket",
+          "für beide länder"
+        ]
+      },
+      {
+        "id": "factory-reset",
+        "question": "Wird die eSIM gelöscht, wenn ich das Handy zurücksetze oder reparieren lasse?",
+        "answer": "Ein **Zurücksetzen auf Werkseinstellungen** kann die eSIM löschen. Am iPhone bei \"Alle Inhalte & Einstellungen löschen\" **eSIM behalten** wählen; bei Android \"eSIMs löschen\" nicht anhaken. Auch vor einer Reparatur die eSIM nicht löschen. Nur **Netzwerkeinstellungen zurücksetzen** löscht die eSIM nicht.",
+        "keywords": [
+          "werkseinstellungen esim",
+          "handy zurücksetzen esim",
+          "reparatur esim",
+          "löscht zurücksetzen die esim",
+          "handy zurücksetze esim weg",
+          "wenn ich das handy zurücksetze",
+          "handy formatieren esim",
+          "handy in reparatur"
+        ]
+      },
+      {
+        "id": "installments",
+        "question": "Kann ich in Raten zahlen?",
+        "answer": "Ratenzahlung hängt vom Zahlungsanbieter und deiner Karte ab. Wenn möglich, siehst du die Optionen **im Zahlungsschritt**. Da die Pakete günstig sind, ist eine Einmalzahlung meist am einfachsten.",
+        "keywords": [
+          "ratenzahlung",
+          "in raten zahlen",
+          "später bezahlen",
+          "monatlich zahlen",
+          "raten zahlen",
+          "in raten",
+          "raten",
+          "auf raten"
+        ]
+      },
+      {
+        "id": "change-language",
+        "question": "Wie ändere ich die Sprache der Seite?",
+        "answer": "Die Seite öffnet sich automatisch in der Sprache deines Handys. Zum Ändern tippe oben auf die **Flagge** und wähle eine von 13 Sprachen – die Wahl wird gespeichert. Die Währung änderst du an derselben Stelle.",
+        "keywords": [
+          "sprache ändern",
+          "seite auf deutsch",
+          "andere sprache",
+          "sprache umstellen",
+          "auf türkisch umstellen",
+          "seite auf türkisch stellen",
+          "seite auf englisch",
+          "sprache wechseln"
+        ]
+      },
+      {
+        "id": "privacy",
+        "question": "Was passiert mit meinen persönlichen Daten?",
+        "answer": "Wir speichern nur, was für Bestellung und Support nötig ist (z. B. E-Mail, Bestelldaten), und **verkaufen nichts**. Kartendaten speichern wir nicht – die Zahlung läuft über den Zahlungsanbieter. Details unter **Datenschutz** unten auf der Seite. Dein Konto kannst du jederzeit löschen.",
+        "keywords": [
+          "datenschutz",
+          "dsgvo",
+          "verkauft ihr meine daten",
+          "persönliche daten",
+          "was macht ihr mit meinen daten",
+          "sind meine daten sicher",
+          "datenschutz bei euch",
+          "persönliche daten sicher",
+          "an dritte weiter",
+          "daten an dritte"
+        ]
+      },
+      {
+        "id": "use-home",
+        "question": "Kann ich das Paket auch zu Hause (Deutschland/Türkei) nutzen?",
+        "answer": "Ein Paket funktioniert nur in den **Ländern, die in den Paketdetails stehen**. Ein Türkei-Paket geht also z. B. nicht in Deutschland. Manche Regionalpakete (z. B. Europa) decken mehrere Länder ab – prüf die Liste in den Paketdetails.",
+        "keywords": [
+          "zu hause nutzen",
+          "im heimatland nutzen",
+          "türkei paket auch in deutschland nutzen",
+          "paket zuhause nutzen",
+          "auch daheim nutzen"
+        ]
+      },
+      {
+        "id": "family-multiple",
+        "question": "Kann ich mehrere eSIMs für meine Familie kaufen?",
+        "answer": "Ja. Jede Person braucht **eine eigene eSIM** (eine eSIM lässt sich nur auf einem Handy installieren). Leg die Pakete in den **Warenkorb** – bis zu 10 auf einmal. Die QR-Codes erscheinen einzeln in deinem Konto; einfach am jeweiligen Handy scannen.",
+        "keywords": [
+          "esim für 4 personen",
+          "für mich und meine frau",
+          "esims für die ganze familie",
+          "für alle familienmitglieder",
+          "jeder eine eigene esim",
+          "vier personen esim",
+          "pro person eine esim"
+        ]
+      },
+      {
+        "id": "lounge-cancel",
+        "question": "Kann ich meine Lounge-/Fast-Track-Buchung stornieren?",
+        "answer": "Ist der Voucher **noch nicht zugestellt**, stellst du in Mein Konto → Bestellungen einen Erstattungsantrag. Nach der Zustellung ist keine Erstattung mehr möglich, weil der Zugang dann bereits gekauft ist. Hat sich dein Flug geändert, schreib uns sofort – wenn möglich verlegen wir das Datum.",
+        "keywords": [
+          "lounge stornieren",
+          "fast track stornieren",
+          "buchung stornieren",
+          "flug geändert lounge",
+          "lounge erstattung",
+          "lounge buchung stornieren",
+          "lounge stornieren möchte",
+          "flug gestrichen lounge",
+          "lounge geld zurück"
+        ]
+      },
+      {
+        "id": "battery",
+        "question": "Verbraucht die eSIM mehr Akku?",
+        "answer": "Nur wenig. Mit zwei aktiven Leitungen hört das Handy zwei Netze ab, der Verbrauch kann also **etwas** steigen. Ist dir Akku wichtig, schalte im Ausland die Hauptleitung aus und lass nur die eSIM an (dann bist du unter deiner Nummer nicht erreichbar). Auch schwacher Empfang kostet mehr Akku.",
+        "keywords": [
+          "mehr akku",
+          "akku leer esim",
+          "akkuverbrauch",
+          "batterie schneller leer",
+          "esim akku",
+          "esim mehr akku",
+          "akku",
+          "akku schneller leer"
+        ]
       }
     ]
   },
@@ -5407,7 +6289,7 @@
       {
         "id": "refund",
         "question": "هل يمكن استرداد مبلغ حجزي؟",
-        "answer": "**eSIM:** ما دامت الشريحة غير مثبّتة، نعيد المبلغ كاملاً خلال 30 يومًا.\n**الصالات والمسار السريع:** إلغاء مجاني حتى 24 ساعة قبل الموعد المحجوز.",
+        "answer": "**eSIM:** ما دامت الشريحة غير مثبّتة، نعيد المبلغ كاملاً خلال 30 يومًا.\n**الصالات والمسار السريع:** يمكنك طلب الاسترداد حتى تسليم القسيمة؛ بعد التسليم لا يمكن الاسترداد.",
         "keywords": [
           "استرداد",
           "استرجاع",
@@ -6501,6 +7383,195 @@
           "تعاون مؤثر",
           "وكالة سفر"
         ]
+      },
+      {
+        "id": "activation-deadline",
+        "question": "حتى متى يجب أن أبدأ استخدام الشريحة؟",
+        "answer": "لا يلزمك استخدام الشريحة فورًا. تذكر تفاصيل كل باقة **عدد الأيام المتاحة للتثبيت/التفعيل** – غالبًا عدة أشهر. إذا اتصلت لأول مرة خلال هذه المدة تبدأ صلاحية الباقة حينها.",
+        "keywords": [
+          "مهلة التفعيل",
+          "متى يجب التفعيل",
+          "هل تنتهي إذا اشتريت مبكرا",
+          "متى يجب تفعيل الشريحة",
+          "صلاحية قبل التفعيل"
+        ]
+      },
+      {
+        "id": "iccid",
+        "question": "ما هو ICCID وأين أجده؟",
+        "answer": "ICCID هو الرقم الفريد لشريحتك (يبدأ عادةً بـ 89). تجده تحت كل شريحة في **حسابي ← شرائحي**. على الهاتف: آيفون الإعدادات ← عام ← حول؛ أندرويد الإعدادات ← حول الهاتف ← حالة SIM. ذكره في طلب الدعم يسرّع المساعدة.",
+        "keywords": [
+          "ما هو iccid",
+          "أين iccid",
+          "رقم الشريحة",
+          "رقم iccid",
+          "الرقم التسلسلي"
+        ]
+      },
+      {
+        "id": "laptop",
+        "question": "هل يمكنني استخدام الشريحة على حاسوب محمول (ويندوز/ماك بوك)؟",
+        "answer": "فقط بعض **حواسيب ويندوز** التي تدعم eSIM (مثل بعض أجهزة Surface وLenovo وDell): الإعدادات ← الشبكة والإنترنت ← خلوي ← ملفات eSIM ← إضافة. **أجهزة MacBook لا تدعم eSIM.** البديل: ثبّت الشريحة على الهاتف واستخدم **نقطة الاتصال الشخصية**.",
+        "keywords": [
+          "شريحة على اللابتوب",
+          "ماك بوك esim",
+          "ويندوز esim",
+          "ماك بوك",
+          "الحاسوب المحمول"
+        ]
+      },
+      {
+        "id": "lte-no-internet",
+        "question": "يظهر LTE/5G لكن لا يوجد إنترنت – ماذا أفعل؟",
+        "answer": "جرّب بالترتيب:\n1. **أوقف الواي فاي** وعطّل أي **VPN**.\n2. تأكد أن الشريحة مختارة **كخط بيانات الجوال**.\n3. فعّل **تجوال البيانات** للشريحة.\n4. شغّل **وضع الطيران** 30 ثانية ثم أوقفه، وأعد تشغيل الهاتف إن لزم.\n5. تحقق في حسابك من **البيانات المتبقية**.\n6. إن استمرت المشكلة فتحقق من إعداد **APN**.",
+        "keywords": [
+          "يظهر lte ولا يوجد انترنت",
+          "اشارة بدون انترنت",
+          "5g لا يعمل",
+          "تظهر 4g ولا تفتح الصفحات"
+        ]
+      },
+      {
+        "id": "id-registration",
+        "question": "هل أحتاج للتسجيل بالهوية أو جواز السفر للشريحة؟",
+        "answer": "في معظم باقاتنا **لا يلزم تسجيل الهوية** – اشترِ وثبّت واتصل. إذا كانت قوانين دولة ما تتطلب التسجيل فسيكون ذلك مذكورًا بوضوح في تفاصيل الباقة.",
+        "keywords": [
+          "تسجيل الهوية",
+          "هل يلزم جواز السفر",
+          "التحقق من الهوية",
+          "جواز السفر للتسجيل",
+          "رفع الهوية",
+          "نسخة الهوية"
+        ]
+      },
+      {
+        "id": "imessage",
+        "question": "كيف يعمل iMessage وFaceTime مع الشريحة؟",
+        "answer": "يعمل iMessage وFaceTime عبر الإنترنت ويبقيان على **رقمك المعتاد**. في الإعدادات ← الرسائل ← **الإرسال والاستقبال** (وكذلك FaceTime) تأكد أن رقمك الرئيسي فقط هو المحدد. الشريحة توفر البيانات فقط دون رسوم إضافية.",
+        "keywords": [
+          "imessage مع الشريحة",
+          "facetime الشريحة",
+          "imessage رقم خطأ",
+          "imessage من رقم خطأ",
+          "facetime",
+          "imessage"
+        ]
+      },
+      {
+        "id": "default-voice",
+        "question": "مكالماتي تمر عبر الخط الخطأ – كيف أضبط الخط الافتراضي؟",
+        "answer": "شرائحنا للبيانات فقط، لذا يجب اختيار **خطك الرئيسي للمكالمات والرسائل**.\n**آيفون:** الإعدادات ← الخلوي ← **خط الصوت الافتراضي** ← الخط الرئيسي.\n**أندرويد:** الإعدادات ← مدير SIM ← **المكالمات** و**الرسائل** ← الشريحة الرئيسية. أبقِ **بيانات الجوال** على الشريحة.",
+        "keywords": [
+          "الخط الافتراضي",
+          "المكالمات من الخط الخطأ",
+          "خط الصوت",
+          "المكالمات عبر الشريحة",
+          "أي خط يرن"
+        ]
+      },
+      {
+        "id": "multi-country",
+        "question": "سأزور عدة دول – أي باقة أختار؟",
+        "answer": "لعدة دول تكون **الباقة الإقليمية** (مثل أوروبا، البلقان، الشرق الأوسط، آسيا) الأسهل: شريحة واحدة وتبديل تلقائي للشبكة عند الحدود. الدول المشمولة مذكورة في تفاصيل الباقة. لدولتين فقط قد تكون باقتان منفصلتان أرخص.",
+        "keywords": [
+          "عدة دول",
+          "باقة إقليمية",
+          "رحلة أوروبا",
+          "عدة دول أوروبا",
+          "جولة أوروبا",
+          "باقة لدولتين"
+        ]
+      },
+      {
+        "id": "factory-reset",
+        "question": "هل تُحذف الشريحة إذا أعدت ضبط الهاتف أو أرسلته للتصليح؟",
+        "answer": "قد تحذف **إعادة ضبط المصنع** الشريحة. في آيفون اختر **الاحتفاظ بـ eSIM** أثناء \"مسح كل المحتوى والإعدادات\"؛ وفي أندرويد لا تحدد \"مسح شرائح eSIM\". ولا تحذف الشريحة قبل التصليح. أما **إعادة ضبط الشبكة** فقط فلا تحذفها.",
+        "keywords": [
+          "اعادة ضبط المصنع",
+          "تصليح الهاتف الشريحة",
+          "فورمات الهاتف",
+          "اعادة ضبط الهاتف",
+          "تصليح الهاتف"
+        ]
+      },
+      {
+        "id": "installments",
+        "question": "هل يمكنني الدفع بالتقسيط؟",
+        "answer": "يعتمد التقسيط على مزوّد الدفع وبطاقتك. إن كان متاحًا تظهر الخيارات **في خطوة الدفع**. لأن أسعار الباقات منخفضة، فالدفع مرة واحدة هو الأبسط عادةً.",
+        "keywords": [
+          "الدفع بالتقسيط",
+          "تقسيط",
+          "الدفع لاحقا"
+        ]
+      },
+      {
+        "id": "change-language",
+        "question": "كيف أغيّر لغة الموقع؟",
+        "answer": "يفتح الموقع تلقائيًا بلغة هاتفك. لتغييرها اضغط على **العلم** في الأعلى واختر إحدى 13 لغة – يتم حفظ اختيارك. ويمكنك تغيير العملة من المكان نفسه.",
+        "keywords": [
+          "تغيير اللغة",
+          "لغة الموقع",
+          "اجعل الموقع بالعربي",
+          "تغيير لغة الموقع"
+        ]
+      },
+      {
+        "id": "privacy",
+        "question": "ماذا يحدث لبياناتي الشخصية؟",
+        "answer": "نحفظ فقط ما يلزم للطلب والدعم (مثل البريد وبيانات الطلب) و**لا نبيعها أبدًا**. لا نخزن بيانات بطاقتك؛ مزوّد الدفع يعالج الدفع. التفاصيل في **الخصوصية** أسفل الصفحة، ويمكنك حذف حسابك في أي وقت.",
+        "keywords": [
+          "الخصوصية",
+          "هل تبيعون بياناتي",
+          "ماذا تفعلون ببياناتي",
+          "حماية البيانات",
+          "طرف ثالث"
+        ]
+      },
+      {
+        "id": "use-home",
+        "question": "هل يمكنني استخدام الباقة في بلدي أيضًا؟",
+        "answer": "تعمل الباقة فقط في **الدول المذكورة في تفاصيلها**. مثلًا باقة تركيا لا تعمل في ألمانيا. بعض الباقات الإقليمية (مثل أوروبا) تشمل عدة دول – راجع القائمة في التفاصيل.",
+        "keywords": [
+          "استخدام في بلدي",
+          "هل تعمل في بلدي",
+          "صالحة في بلدي",
+          "استخدام الباقة في بلدي"
+        ]
+      },
+      {
+        "id": "family-multiple",
+        "question": "هل يمكنني شراء عدة شرائح لعائلتي؟",
+        "answer": "نعم. كل شخص يحتاج **شريحته الخاصة** (الشريحة تُثبت على هاتف واحد فقط). أضف الباقات إلى **السلة** – حتى 10 مرة واحدة. يظهر رمز QR لكل شريحة منفصلًا في حسابك.",
+        "keywords": [
+          "شرائح للعائلة",
+          "لأطفالي",
+          "شرائح لكل العائلة",
+          "كل شخص شريحة"
+        ]
+      },
+      {
+        "id": "lounge-cancel",
+        "question": "هل يمكنني إلغاء حجز الصالة / المسار السريع؟",
+        "answer": "إذا **لم تُسلَّم القسيمة بعد** فقدّم طلب استرداد من حسابي ← الطلبات. بعد تسليم القسيمة لا يمكن الاسترداد لأن الدخول يكون قد اشتُري. إذا تغيّرت رحلتك راسلنا فورًا – سنحاول تغيير التاريخ إن أمكن.",
+        "keywords": [
+          "إلغاء الصالة",
+          "إلغاء الحجز",
+          "تغيرت رحلتي",
+          "إلغاء حجز الصالة",
+          "اريد الغاء الصالة"
+        ]
+      },
+      {
+        "id": "battery",
+        "question": "هل تستهلك الشريحة البطارية أسرع؟",
+        "answer": "بشكل طفيف فقط. مع تشغيل خطين يراقب الهاتف شبكتين، فقد يزيد الاستهلاك **قليلًا**. إذا كانت البطارية مهمة يمكنك إيقاف خطك الرئيسي في الخارج وترك الشريحة فقط (لن تصلك مكالمات رقمك المعتاد حينها). الإشارة الضعيفة تستهلك أكثر أيضًا.",
+        "keywords": [
+          "البطارية تنفد",
+          "استهلاك البطارية",
+          "الشحن يخلص بسرعة",
+          "تستهلك الشريحة البطارية",
+          "البطارية"
+        ]
       }
     ]
   },
@@ -6706,7 +7777,7 @@
       {
         "id": "refund",
         "question": "Можно ли вернуть деньги за заказ?",
-        "answer": "**eSIM:** пока eSIM не установлена, мы вернём полную стоимость в течение 30 дней.\n**Бизнес-залы и Fast Track:** бесплатная отмена до 24 часов до забронированного времени.",
+        "answer": "**eSIM:** пока eSIM не установлена, мы вернём полную стоимость в течение 30 дней.\n**Бизнес-залы и Fast Track:** возврат возможен, пока ваучер не выдан; после выдачи возврат невозможен.",
         "keywords": [
           "возврат",
           "вернуть деньги",
@@ -7785,6 +8856,200 @@
           "сотрудничество",
           "турагентство"
         ]
+      },
+      {
+        "id": "activation-deadline",
+        "question": "До какого срока нужно начать пользоваться eSIM?",
+        "answer": "Использовать eSIM сразу не обязательно. В деталях каждого пакета указано, **сколько дней есть на установку/активацию** – часто несколько месяцев. Если подключиться впервые в этот срок, действие пакета начнётся тогда.",
+        "keywords": [
+          "срок активации",
+          "до когда активировать",
+          "сгорит ли если купить заранее",
+          "сколько времени на активацию",
+          "срок до активации",
+          "купить заранее сгорит"
+        ]
+      },
+      {
+        "id": "iccid",
+        "question": "Что такое ICCID и где его найти?",
+        "answer": "ICCID – уникальный номер вашей eSIM (обычно начинается с 89). Он указан под каждой eSIM в **Мой аккаунт → Мои eSIM**. В телефоне: iPhone Настройки → Основные → Об этом устройстве; Android Настройки → О телефоне → Статус SIM. Укажите его в обращении – так поможем быстрее.",
+        "keywords": [
+          "что такое iccid",
+          "где iccid",
+          "номер esim",
+          "номер iccid",
+          "серийный номер"
+        ]
+      },
+      {
+        "id": "laptop",
+        "question": "Можно ли использовать eSIM в ноутбуке (Windows/MacBook)?",
+        "answer": "Только в некоторых **ноутбуках на Windows** с eSIM (например, отдельные Surface, Lenovo, Dell): Параметры → Сеть и Интернет → Сотовая сеть → Профили eSIM → Добавить. **В MacBook eSIM нет.** Альтернатива: установите eSIM в телефон и раздайте интернет через **режим модема**.",
+        "keywords": [
+          "esim в ноутбуке",
+          "macbook esim",
+          "windows esim",
+          "esim на ноутбук",
+          "макбук esim",
+          "макбук"
+        ]
+      },
+      {
+        "id": "lte-no-internet",
+        "question": "Показывает LTE/5G, но интернета нет – что делать?",
+        "answer": "Попробуйте по порядку:\n1. **Выключите Wi‑Fi** и отключите **VPN**.\n2. Убедитесь, что eSIM выбрана **линией для мобильных данных**.\n3. Включите **роуминг данных** для eSIM.\n4. Включите и выключите **авиарежим** через 30 секунд, при необходимости перезагрузите телефон.\n5. Проверьте в аккаунте **остаток трафика**.\n6. Не помогло? Проверьте **APN**.",
+        "keywords": [
+          "lte есть интернета нет",
+          "показывает 5g не работает",
+          "есть сигнал нет интернета",
+          "4g есть но страницы не грузятся"
+        ]
+      },
+      {
+        "id": "id-registration",
+        "question": "Нужна ли регистрация eSIM по паспорту?",
+        "answer": "Для подавляющего большинства наших пакетов **регистрация по документам не нужна** – купили, установили, подключились. Если правила страны требуют регистрации, это прямо указано в деталях пакета.",
+        "keywords": [
+          "регистрация по паспорту",
+          "нужен ли паспорт",
+          "верификация личности",
+          "нужна ли регистрация по паспорту",
+          "загрузить паспорт",
+          "копия паспорта"
+        ]
+      },
+      {
+        "id": "imessage",
+        "question": "Как работают iMessage и FaceTime с eSIM?",
+        "answer": "iMessage и FaceTime работают через интернет и остаются на **вашем обычном номере**. В Настройки → Сообщения → **Отправка/приём** (и так же в FaceTime) должен быть выбран только основной номер. eSIM лишь даёт интернет – доплат нет.",
+        "keywords": [
+          "imessage esim",
+          "facetime esim",
+          "imessage не тот номер",
+          "imessage с другого номера",
+          "facetime",
+          "imessage"
+        ]
+      },
+      {
+        "id": "default-voice",
+        "question": "Звонки идут не с той линии – как выбрать линию по умолчанию?",
+        "answer": "Наши eSIM только для интернета, поэтому для **звонков и SMS выберите основную линию**.\n**iPhone:** Настройки → Сотовая связь → **Голосовая линия по умолчанию** → основная.\n**Android:** Настройки → Диспетчер SIM → **Звонки** и **SMS** → основная SIM. **Мобильные данные** оставьте на eSIM.",
+        "keywords": [
+          "линия по умолчанию",
+          "звонки не с той линии",
+          "голосовая линия",
+          "звонки идут через esim",
+          "какая линия звонит"
+        ]
+      },
+      {
+        "id": "multi-country",
+        "question": "Еду в несколько стран – какой пакет выбрать?",
+        "answer": "Для нескольких стран удобнее всего **региональный пакет** (Европа, Балканы, Ближний Восток, Азия): одна eSIM, автоматическая смена сети на границе. Список стран – в деталях пакета. Для двух стран иногда дешевле два отдельных пакета.",
+        "keywords": [
+          "несколько стран",
+          "региональный пакет",
+          "поездка по европе",
+          "несколько стран европы",
+          "тур по европе",
+          "один пакет на две страны"
+        ]
+      },
+      {
+        "id": "factory-reset",
+        "question": "Удалится ли eSIM при сбросе или ремонте телефона?",
+        "answer": "**Сброс до заводских настроек** может удалить eSIM. На iPhone при «Стереть контент и настройки» выберите **Сохранить eSIM**; на Android не отмечайте «Удалить eSIM». Перед ремонтом eSIM тоже не удаляйте. **Сброс настроек сети** eSIM не удаляет.",
+        "keywords": [
+          "сброс до заводских esim",
+          "ремонт телефона esim",
+          "удалится ли esim при сбросе",
+          "сброс до заводских удалится",
+          "отдаю телефон в ремонт"
+        ]
+      },
+      {
+        "id": "installments",
+        "question": "Можно ли оплатить в рассрочку?",
+        "answer": "Рассрочка зависит от платёжного провайдера и вашей карты. Если доступна, варианты показываются **на этапе оплаты**. Пакеты недорогие, поэтому обычно проще оплатить сразу.",
+        "keywords": [
+          "рассрочка",
+          "оплата частями",
+          "оплатить позже",
+          "оплатить в рассрочку",
+          "рассрочку"
+        ]
+      },
+      {
+        "id": "change-language",
+        "question": "Как сменить язык сайта?",
+        "answer": "Сайт автоматически открывается на языке вашего телефона. Чтобы сменить его, нажмите на **флаг** вверху и выберите один из 13 языков – выбор сохранится. Там же меняется валюта.",
+        "keywords": [
+          "сменить язык",
+          "язык сайта",
+          "на русском",
+          "переключить язык сайта"
+        ]
+      },
+      {
+        "id": "privacy",
+        "question": "Что происходит с моими персональными данными?",
+        "answer": "Мы храним только то, что нужно для заказа и поддержки (email, данные заказа), и **не продаём их**. Данные карты мы не храним – оплату обрабатывает платёжный провайдер. Подробности – в разделе **Конфиденциальность** внизу страницы. Аккаунт можно удалить в любой момент.",
+        "keywords": [
+          "конфиденциальность",
+          "продаёте ли данные",
+          "что вы делаете с моими данными",
+          "защита данных",
+          "третьим лицам"
+        ]
+      },
+      {
+        "id": "use-home",
+        "question": "Можно ли пользоваться пакетом в своей стране?",
+        "answer": "Пакет работает только в **странах, указанных в его деталях**. Например, пакет для Турции не работает в Германии. Некоторые региональные пакеты (например, Европа) покрывают несколько стран – проверьте список.",
+        "keywords": [
+          "в своей стране",
+          "работает ли дома",
+          "действует в моей стране",
+          "пакет дома использовать"
+        ]
+      },
+      {
+        "id": "family-multiple",
+        "question": "Можно ли купить несколько eSIM для семьи?",
+        "answer": "Да. Каждому нужна **своя eSIM** (одна eSIM ставится только на один телефон). Добавьте пакеты в **корзину** – до 10 за раз. QR-код каждой eSIM отображается в аккаунте отдельно.",
+        "keywords": [
+          "esim для семьи",
+          "для детей",
+          "esim для всей семьи",
+          "каждому своя esim"
+        ]
+      },
+      {
+        "id": "lounge-cancel",
+        "question": "Можно ли отменить бронь бизнес-зала / Fast Track?",
+        "answer": "Если ваучер **ещё не выдан**, оформите возврат в Мой аккаунт → Заказы. После выдачи ваучера возврат невозможен – доступ уже куплен. Если рейс изменился, сразу напишите нам – по возможности перенесём дату.",
+        "keywords": [
+          "отменить бизнес зал",
+          "отменить бронь",
+          "рейс изменился",
+          "отменить бронь бизнес зала",
+          "рейс отменили бизнес зал"
+        ]
+      },
+      {
+        "id": "battery",
+        "question": "eSIM быстрее разряжает батарею?",
+        "answer": "Незначительно. С двумя активными линиями телефон слушает две сети, поэтому расход может **немного** вырасти. Если важен заряд, отключите за границей основную линию и оставьте только eSIM (звонки на обычный номер тогда не придут). Слабый сигнал тоже расходует больше.",
+        "keywords": [
+          "разряжает батарею",
+          "расход батареи",
+          "быстро садится",
+          "esim батарея",
+          "батарея",
+          "аккумулятор"
+        ]
       }
     ]
   },
@@ -7979,7 +9244,7 @@
       {
         "id": "refund",
         "question": "Puis-je me faire rembourser ma réservation ?",
-        "answer": "**eSIM :** tant que l'eSIM n'a pas été installée, nous la remboursons intégralement sous 30 jours.\n**Salons et Fast Track :** annulation gratuite jusqu'à 24 heures avant l'heure réservée.",
+        "answer": "**eSIM :** tant que l'eSIM n'a pas été installée, nous la remboursons intégralement sous 30 jours.\n**Salons & Fast Track :** remboursement possible jusqu'à la livraison du voucher ; ensuite, aucun remboursement.",
         "keywords": [
           "rembourser",
           "remboursement",
@@ -9044,6 +10309,187 @@
           "affiliation",
           "agence de voyage"
         ]
+      },
+      {
+        "id": "activation-deadline",
+        "question": "Jusqu'à quand dois-je commencer à utiliser l'eSIM ?",
+        "answer": "Tu n'es pas obligé d'utiliser l'eSIM tout de suite. Les détails de chaque forfait indiquent **combien de jours tu as pour l'installer/l'activer** – souvent plusieurs mois. Si tu te connectes pour la première fois dans ce délai, la validité démarre à ce moment-là.",
+        "keywords": [
+          "délai d'activation",
+          "jusqu'à quand activer",
+          "expire si j'achète tôt",
+          "combien de temps pour activer",
+          "acheter des mois avant"
+        ]
+      },
+      {
+        "id": "iccid",
+        "question": "Qu'est-ce que l'ICCID et où le trouver ?",
+        "answer": "L'ICCID est le numéro unique de ton eSIM (il commence généralement par 89). Tu le trouves sous chaque eSIM dans **Mon compte → Mes eSIM**. Sur le téléphone : iPhone Réglages → Général → Informations ; Android Paramètres → À propos du téléphone → État de la SIM. L'indiquer au support accélère l'aide.",
+        "keywords": [
+          "c'est quoi iccid",
+          "où trouver iccid",
+          "numéro esim",
+          "numéro de série"
+        ]
+      },
+      {
+        "id": "laptop",
+        "question": "Puis-je utiliser l'eSIM sur un ordinateur portable (Windows/MacBook) ?",
+        "answer": "Seulement sur certains **PC portables Windows** compatibles eSIM (ex. certains Surface, Lenovo, Dell) : Paramètres → Réseau et Internet → Cellulaire → Profils eSIM → Ajouter. **Les MacBook n'ont pas d'eSIM.** Alternative : installe l'eSIM sur ton téléphone et connecte l'ordinateur via le **partage de connexion**.",
+        "keywords": [
+          "esim ordinateur portable",
+          "macbook esim",
+          "windows esim",
+          "esim sur macbook",
+          "macbook"
+        ]
+      },
+      {
+        "id": "lte-no-internet",
+        "question": "LTE/5G s'affiche mais pas d'internet – que faire ?",
+        "answer": "Essaie dans cet ordre :\n1. **Coupe le Wi‑Fi** et désactive tout **VPN**.\n2. Vérifie que l'eSIM est choisie comme **ligne de données mobiles**.\n3. Active l'**itinérance des données** pour l'eSIM.\n4. Active le **mode avion** 30 secondes puis désactive-le, redémarre si besoin.\n5. Vérifie dans ton compte qu'il te reste des **données**.\n6. Toujours rien ? Vérifie l'**APN**.",
+        "keywords": [
+          "lte mais pas internet",
+          "5g affiché ne marche pas",
+          "réseau mais pas internet",
+          "4g affiché mais rien ne charge"
+        ]
+      },
+      {
+        "id": "id-registration",
+        "question": "Dois-je m'enregistrer avec une pièce d'identité pour l'eSIM ?",
+        "answer": "Pour la grande majorité de nos forfaits, **aucun enregistrement d'identité n'est nécessaire** – achète, installe, connecte-toi. Si un pays l'exige, c'est clairement indiqué dans les détails du forfait.",
+        "keywords": [
+          "enregistrement identité",
+          "passeport nécessaire",
+          "vérification identité",
+          "télécharger mon passeport",
+          "pièce d'identité"
+        ]
+      },
+      {
+        "id": "imessage",
+        "question": "Comment fonctionnent iMessage et FaceTime avec l'eSIM ?",
+        "answer": "iMessage et FaceTime passent par internet et restent sur **ton numéro habituel**. Dans Réglages → Messages → **Envoi et réception** (idem pour FaceTime), seul ton numéro principal doit être coché. L'eSIM fournit seulement les données, sans frais supplémentaires.",
+        "keywords": [
+          "imessage esim",
+          "facetime esim",
+          "imessage mauvais numéro",
+          "facetime",
+          "imessage"
+        ]
+      },
+      {
+        "id": "default-voice",
+        "question": "Mes appels passent par la mauvaise ligne – comment définir la ligne par défaut ?",
+        "answer": "Nos eSIM sont uniquement data, donc ta **ligne principale doit être choisie pour les appels et SMS**.\n**iPhone :** Réglages → Données cellulaires → **Ligne vocale par défaut** → ligne principale.\n**Android :** Paramètres → Gestionnaire SIM → **Appels** et **SMS** → SIM principale. Garde les **données mobiles** sur l'eSIM.",
+        "keywords": [
+          "ligne par défaut",
+          "appels mauvaise ligne",
+          "ligne vocale"
+        ]
+      },
+      {
+        "id": "multi-country",
+        "question": "Je visite plusieurs pays – quel forfait choisir ?",
+        "answer": "Pour plusieurs pays, un **forfait régional** (Europe, Balkans, Moyen-Orient, Asie) est le plus simple : une seule eSIM, changement de réseau automatique à la frontière. Les pays inclus sont listés dans les détails. Pour 2 pays seulement, deux forfaits séparés sont parfois moins chers.",
+        "keywords": [
+          "plusieurs pays",
+          "forfait régional",
+          "voyage europe esim",
+          "tour d'europe esim",
+          "un forfait pour les deux"
+        ]
+      },
+      {
+        "id": "factory-reset",
+        "question": "L'eSIM est-elle supprimée si je réinitialise ou fais réparer mon téléphone ?",
+        "answer": "Une **réinitialisation d'usine** peut supprimer l'eSIM. Sur iPhone, choisis **Conserver l'eSIM** lors de « Effacer contenu et réglages » ; sur Android, ne coche pas « Effacer les eSIM ». Ne supprime pas l'eSIM avant une réparation. **Réinitialiser les réglages réseau** ne la supprime pas.",
+        "keywords": [
+          "réinitialisation usine esim",
+          "réparation téléphone esim",
+          "reset efface esim",
+          "réinitialiser téléphone esim",
+          "téléphone en réparation"
+        ]
+      },
+      {
+        "id": "installments",
+        "question": "Puis-je payer en plusieurs fois ?",
+        "answer": "Le paiement en plusieurs fois dépend du prestataire de paiement et de ta carte. S'il est disponible, il s'affiche **à l'étape du paiement**. Les forfaits étant peu chers, un paiement unique est souvent le plus simple.",
+        "keywords": [
+          "payer en plusieurs fois",
+          "paiement échelonné",
+          "payer plus tard",
+          "plusieurs fois"
+        ]
+      },
+      {
+        "id": "change-language",
+        "question": "Comment changer la langue du site ?",
+        "answer": "Le site s'ouvre automatiquement dans la langue de ton téléphone. Pour la changer, appuie sur le **drapeau** en haut et choisis parmi 13 langues – ton choix est enregistré. La devise se change au même endroit.",
+        "keywords": [
+          "changer la langue",
+          "langue du site",
+          "mettre en français"
+        ]
+      },
+      {
+        "id": "privacy",
+        "question": "Que deviennent mes données personnelles ?",
+        "answer": "Nous ne conservons que ce qui est nécessaire à la commande et au support (e-mail, détails de commande) et ne les **vendons jamais**. Nous ne stockons pas tes données de carte – le prestataire de paiement s'en charge. Détails dans **Confidentialité** en bas de page. Tu peux supprimer ton compte à tout moment.",
+        "keywords": [
+          "confidentialité",
+          "rgpd",
+          "vendez-vous mes données",
+          "que faites-vous de mes données",
+          "protection des données",
+          "tiers"
+        ]
+      },
+      {
+        "id": "use-home",
+        "question": "Puis-je utiliser le forfait dans mon pays aussi ?",
+        "answer": "Un forfait ne fonctionne que dans les **pays indiqués dans ses détails**. Un forfait Turquie ne marche pas en Allemagne, par exemple. Certains forfaits régionaux (ex. Europe) couvrent plusieurs pays – vérifie la liste.",
+        "keywords": [
+          "utiliser dans mon pays",
+          "marche chez moi",
+          "valable dans mon pays"
+        ]
+      },
+      {
+        "id": "family-multiple",
+        "question": "Puis-je acheter plusieurs eSIM pour ma famille ?",
+        "answer": "Oui. Chaque personne a besoin de **sa propre eSIM** (une eSIM ne s'installe que sur un téléphone). Ajoute les forfaits au **panier** – jusqu'à 10 d'un coup. Chaque QR code apparaît séparément dans ton compte.",
+        "keywords": [
+          "esim famille",
+          "pour mes enfants",
+          "esim pour toute la famille",
+          "chacun sa propre esim"
+        ]
+      },
+      {
+        "id": "lounge-cancel",
+        "question": "Puis-je annuler ma réservation salon / Fast Track ?",
+        "answer": "Si le voucher **n'a pas encore été livré**, fais une demande de remboursement dans Mon compte → Commandes. Une fois le voucher livré, aucun remboursement n'est possible car l'accès a été acheté. Si ton vol a changé, écris-nous tout de suite – nous essaierons de déplacer la date.",
+        "keywords": [
+          "annuler salon",
+          "annuler réservation",
+          "vol changé salon",
+          "annuler ma réservation salon"
+        ]
+      },
+      {
+        "id": "battery",
+        "question": "L'eSIM vide-t-elle la batterie plus vite ?",
+        "answer": "Très peu. Avec deux lignes actives, le téléphone écoute deux réseaux, donc la consommation peut augmenter **légèrement**. Si la batterie compte, coupe ta ligne principale à l'étranger et garde seulement l'eSIM (tu ne recevras plus d'appels sur ton numéro habituel). Un signal faible consomme aussi plus.",
+        "keywords": [
+          "batterie se vide",
+          "consommation batterie",
+          "batterie plus vite",
+          "batterie"
+        ]
       }
     ]
   },
@@ -9243,7 +10689,7 @@
       {
         "id": "refund",
         "question": "¿Puedo pedir el reembolso de mi reserva?",
-        "answer": "**eSIM:** mientras no se haya instalado, te devolvemos el importe íntegro en un plazo de 30 días.\n**Salas VIP y Fast Track:** cancelación gratuita hasta 24 horas antes de la hora reservada.",
+        "answer": "**eSIM:** mientras no se haya instalado, te devolvemos el importe íntegro en un plazo de 30 días.\n**Salas VIP y Fast Track:** puedes pedir el reembolso hasta que se entregue el voucher; después no es posible.",
         "keywords": [
           "reembolso",
           "devolución",
@@ -10315,6 +11761,188 @@
           "afiliado",
           "agencia de viajes"
         ]
+      },
+      {
+        "id": "activation-deadline",
+        "question": "¿Hasta cuándo tengo que empezar a usar la eSIM?",
+        "answer": "No tienes que usarla de inmediato. En los detalles de cada paquete aparece **cuántos días tienes para instalarla/activarla**, a menudo varios meses. Si te conectas por primera vez dentro de ese plazo, la validez empieza entonces.",
+        "keywords": [
+          "plazo de activación",
+          "hasta cuándo activar",
+          "caduca si compro antes",
+          "cuánto tiempo para activar",
+          "comprar con meses de antelación"
+        ]
+      },
+      {
+        "id": "iccid",
+        "question": "¿Qué es el ICCID y dónde lo encuentro?",
+        "answer": "El ICCID es el número único de tu eSIM (suele empezar por 89). Lo encontrarás bajo cada eSIM en **Mi cuenta → Mis eSIM**. En el móvil: iPhone Ajustes → General → Información; Android Ajustes → Información del teléfono → Estado de la SIM. Indicarlo al soporte agiliza la ayuda.",
+        "keywords": [
+          "qué es iccid",
+          "dónde está iccid",
+          "número de esim",
+          "número de serie"
+        ]
+      },
+      {
+        "id": "laptop",
+        "question": "¿Puedo usar la eSIM en un portátil (Windows/MacBook)?",
+        "answer": "Solo en algunos **portátiles Windows** con eSIM (p. ej. ciertos Surface, Lenovo, Dell): Configuración → Red e Internet → Datos móviles → Perfiles eSIM → Agregar. **Los MacBook no tienen eSIM.** Alternativa: instala la eSIM en el móvil y comparte la conexión con el **punto de acceso personal**.",
+        "keywords": [
+          "esim en portátil",
+          "macbook esim",
+          "windows esim",
+          "esim en macbook",
+          "macbook"
+        ]
+      },
+      {
+        "id": "lte-no-internet",
+        "question": "Aparece LTE/5G pero no hay internet, ¿qué hago?",
+        "answer": "Prueba en este orden:\n1. **Desactiva el Wi‑Fi** y cualquier **VPN**.\n2. Comprueba que la eSIM es la **línea de datos móviles**.\n3. Activa la **itinerancia de datos** de la eSIM.\n4. Activa el **modo avión** 30 segundos y desactívalo; reinicia si hace falta.\n5. Mira en tu cuenta si te quedan **datos**.\n6. ¿Nada? Revisa el **APN**.",
+        "keywords": [
+          "lte pero sin internet",
+          "sale 5g no funciona",
+          "tengo señal pero no internet",
+          "sale 4g pero no carga"
+        ]
+      },
+      {
+        "id": "id-registration",
+        "question": "¿Tengo que registrarme con DNI o pasaporte para la eSIM?",
+        "answer": "En la gran mayoría de nuestros paquetes **no hace falta registro con documento**: compra, instala y conéctate. Si las normas de un país lo exigen, se indica claramente en los detalles del paquete.",
+        "keywords": [
+          "registro con pasaporte",
+          "necesito dni",
+          "verificación de identidad",
+          "subir mi pasaporte",
+          "copia del dni"
+        ]
+      },
+      {
+        "id": "imessage",
+        "question": "¿Cómo funcionan iMessage y FaceTime con la eSIM?",
+        "answer": "iMessage y FaceTime funcionan por internet y siguen con **tu número habitual**. En Ajustes → Mensajes → **Enviar y recibir** (igual en FaceTime), deja marcado solo tu número principal. La eSIM solo aporta los datos; no hay cargos extra.",
+        "keywords": [
+          "imessage esim",
+          "facetime esim",
+          "imessage número equivocado",
+          "facetime",
+          "imessage"
+        ]
+      },
+      {
+        "id": "default-voice",
+        "question": "Mis llamadas salen por la línea equivocada, ¿cómo pongo la línea predeterminada?",
+        "answer": "Nuestras eSIM son solo de datos, así que tu **línea principal debe estar elegida para llamadas y SMS**.\n**iPhone:** Ajustes → Datos móviles → **Línea de voz predeterminada** → principal.\n**Android:** Ajustes → Administrador de SIM → **Llamadas** y **SMS** → SIM principal. Deja los **datos móviles** en la eSIM.",
+        "keywords": [
+          "línea predeterminada",
+          "llamadas por la línea equivocada",
+          "línea de voz"
+        ]
+      },
+      {
+        "id": "multi-country",
+        "question": "Voy a varios países, ¿qué paquete elijo?",
+        "answer": "Para varios países lo más fácil es un **paquete regional** (Europa, Balcanes, Oriente Medio, Asia): una sola eSIM y cambio de red automático en la frontera. Los países incluidos aparecen en los detalles. Para solo 2 países, dos paquetes separados a veces salen más baratos.",
+        "keywords": [
+          "varios países",
+          "paquete regional",
+          "viaje por europa esim",
+          "recorrer europa esim",
+          "un plan para los dos"
+        ]
+      },
+      {
+        "id": "factory-reset",
+        "question": "¿Se borra la eSIM si restablezco o reparo el móvil?",
+        "answer": "Un **restablecimiento de fábrica** puede borrar la eSIM. En iPhone elige **Conservar eSIM** en «Borrar contenidos y ajustes»; en Android no marques «Borrar eSIM». Tampoco la borres antes de una reparación. **Restablecer ajustes de red** no la borra.",
+        "keywords": [
+          "restablecer fábrica esim",
+          "reparar móvil esim",
+          "se borra la esim",
+          "restablecer el móvil esim",
+          "móvil a reparar"
+        ]
+      },
+      {
+        "id": "installments",
+        "question": "¿Puedo pagar a plazos?",
+        "answer": "El pago a plazos depende del proveedor de pagos y de tu tarjeta. Si está disponible, aparece **en el paso de pago**. Como los paquetes son baratos, normalmente lo más sencillo es un pago único.",
+        "keywords": [
+          "pagar a plazos",
+          "pago en cuotas",
+          "pagar después",
+          "a plazos",
+          "cuotas"
+        ]
+      },
+      {
+        "id": "change-language",
+        "question": "¿Cómo cambio el idioma de la web?",
+        "answer": "La web se abre automáticamente en el idioma de tu móvil. Para cambiarlo, toca la **bandera** de arriba y elige uno de 13 idiomas; se guarda tu elección. La moneda se cambia en el mismo sitio.",
+        "keywords": [
+          "cambiar idioma",
+          "idioma de la web",
+          "poner en español"
+        ]
+      },
+      {
+        "id": "privacy",
+        "question": "¿Qué pasa con mis datos personales?",
+        "answer": "Solo guardamos lo necesario para el pedido y el soporte (email, datos del pedido) y **nunca los vendemos**. No guardamos los datos de tu tarjeta; el pago lo gestiona el proveedor. Detalles en **Privacidad** al pie de la página. Puedes borrar tu cuenta cuando quieras.",
+        "keywords": [
+          "privacidad",
+          "rgpd",
+          "venden mis datos",
+          "qué hacen con mis datos",
+          "protección de datos",
+          "terceros"
+        ]
+      },
+      {
+        "id": "use-home",
+        "question": "¿Puedo usar el paquete también en mi país?",
+        "answer": "Un paquete solo funciona en los **países que aparecen en sus detalles**. Por ejemplo, uno de Turquía no funciona en Alemania. Algunos paquetes regionales (p. ej. Europa) cubren varios países: revisa la lista.",
+        "keywords": [
+          "usar en mi país",
+          "funciona en casa",
+          "válido en mi país"
+        ]
+      },
+      {
+        "id": "family-multiple",
+        "question": "¿Puedo comprar varias eSIM para mi familia?",
+        "answer": "Sí. Cada persona necesita **su propia eSIM** (una eSIM solo se instala en un móvil). Añade los paquetes al **carrito**, hasta 10 a la vez. El QR de cada eSIM aparece por separado en tu cuenta.",
+        "keywords": [
+          "esim familia",
+          "para mis hijos",
+          "esim para toda la familia",
+          "cada uno su esim"
+        ]
+      },
+      {
+        "id": "lounge-cancel",
+        "question": "¿Puedo cancelar mi reserva de sala VIP / Fast Track?",
+        "answer": "Si el voucher **aún no se ha entregado**, solicita el reembolso en Mi cuenta → Pedidos. Una vez entregado no hay reembolso, porque el acceso ya se ha comprado. Si cambió tu vuelo, escríbenos enseguida: intentaremos cambiar la fecha.",
+        "keywords": [
+          "cancelar sala vip",
+          "cancelar reserva",
+          "cambió mi vuelo",
+          "cancelar mi reserva de sala"
+        ]
+      },
+      {
+        "id": "battery",
+        "question": "¿La eSIM gasta más batería?",
+        "answer": "Muy poco. Con dos líneas activas el móvil escucha dos redes, así que el consumo puede subir **un poco**. Si te importa la batería, apaga tu línea principal en el extranjero y deja solo la eSIM (no recibirás llamadas a tu número). La señal débil también gasta más.",
+        "keywords": [
+          "gasta batería",
+          "consumo de batería",
+          "batería dura menos",
+          "batería"
+        ]
       }
     ]
   },
@@ -10518,7 +12146,7 @@
       {
         "id": "refund",
         "question": "Posso avere un rimborso della prenotazione?",
-        "answer": "**eSIM:** finché la eSIM non è stata installata, la rimborsiamo per intero entro 30 giorni.\n**Lounge e Fast Track:** cancellazione gratuita fino a 24 ore prima dell'orario prenotato.",
+        "answer": "**eSIM:** finché la eSIM non è stata installata, la rimborsiamo per intero entro 30 giorni.\n**Lounge & Fast Track:** rimborso possibile fino alla consegna del voucher; dopo non è più possibile.",
         "keywords": [
           "rimborso",
           "annullare",
@@ -11475,6 +13103,187 @@
           "affiliazione",
           "agenzia viaggi"
         ]
+      },
+      {
+        "id": "activation-deadline",
+        "question": "Entro quando devo iniziare a usare l'eSIM?",
+        "answer": "Non devi usarla subito. Nei dettagli di ogni pacchetto è indicato **quanti giorni hai per installarla/attivarla** – spesso diversi mesi. Se ti connetti per la prima volta entro questo termine, la validità parte allora.",
+        "keywords": [
+          "termine di attivazione",
+          "entro quando attivare",
+          "scade se compro prima",
+          "quanto tempo per attivare",
+          "comprare mesi prima"
+        ]
+      },
+      {
+        "id": "iccid",
+        "question": "Cos'è l'ICCID e dove lo trovo?",
+        "answer": "L'ICCID è il numero univoco della tua eSIM (di solito inizia con 89). Lo trovi sotto ogni eSIM in **Il mio account → Le mie eSIM**. Sul telefono: iPhone Impostazioni → Generali → Info; Android Impostazioni → Info telefono → Stato SIM. Indicarlo al supporto velocizza l'aiuto.",
+        "keywords": [
+          "cos'è iccid",
+          "dove trovo iccid",
+          "numero esim",
+          "numero di serie"
+        ]
+      },
+      {
+        "id": "laptop",
+        "question": "Posso usare l'eSIM sul portatile (Windows/MacBook)?",
+        "answer": "Solo su alcuni **portatili Windows** con eSIM (es. alcuni Surface, Lenovo, Dell): Impostazioni → Rete e Internet → Rete cellulare → Profili eSIM → Aggiungi. **I MacBook non hanno eSIM.** Alternativa: installa l'eSIM sul telefono e collega il portatile con l'**hotspot personale**.",
+        "keywords": [
+          "esim sul portatile",
+          "macbook esim",
+          "windows esim",
+          "esim su macbook",
+          "macbook"
+        ]
+      },
+      {
+        "id": "lte-no-internet",
+        "question": "Vedo LTE/5G ma niente internet – cosa faccio?",
+        "answer": "Prova in quest'ordine:\n1. **Disattiva il Wi‑Fi** e qualsiasi **VPN**.\n2. Verifica che l'eSIM sia la **linea dati cellulare**.\n3. Attiva il **roaming dati** per l'eSIM.\n4. Attiva la **modalità aereo** per 30 secondi e disattivala; riavvia se serve.\n5. Controlla nell'account di avere **dati residui**.\n6. Ancora niente? Controlla l'**APN**.",
+        "keywords": [
+          "lte ma niente internet",
+          "5g ma non funziona",
+          "segnale ma niente internet",
+          "4g ma non carica nulla"
+        ]
+      },
+      {
+        "id": "id-registration",
+        "question": "Devo registrarmi con documento o passaporto per l'eSIM?",
+        "answer": "Per la grande maggioranza dei nostri pacchetti **non serve alcuna registrazione con documento**: acquista, installa, connettiti. Se le regole di un paese lo richiedono, è indicato chiaramente nei dettagli.",
+        "keywords": [
+          "registrazione documento",
+          "serve il passaporto",
+          "verifica identità",
+          "caricare il passaporto",
+          "documento d'identità"
+        ]
+      },
+      {
+        "id": "imessage",
+        "question": "Come funzionano iMessage e FaceTime con l'eSIM?",
+        "answer": "iMessage e FaceTime funzionano via internet e restano sul **tuo numero abituale**. In Impostazioni → Messaggi → **Invia e ricevi** (lo stesso per FaceTime) deve essere selezionato solo il numero principale. L'eSIM fornisce solo i dati, senza costi aggiuntivi.",
+        "keywords": [
+          "imessage esim",
+          "facetime esim",
+          "imessage numero sbagliato",
+          "facetime",
+          "imessage"
+        ]
+      },
+      {
+        "id": "default-voice",
+        "question": "Le chiamate partono dalla linea sbagliata – come imposto la linea predefinita?",
+        "answer": "Le nostre eSIM sono solo dati, quindi per **chiamate ed SMS va scelta la linea principale**.\n**iPhone:** Impostazioni → Cellulare → **Linea vocale predefinita** → principale.\n**Android:** Impostazioni → Gestione SIM → **Chiamate** e **SMS** → SIM principale. Lascia i **dati mobili** sull'eSIM.",
+        "keywords": [
+          "linea predefinita",
+          "chiamate linea sbagliata",
+          "linea vocale"
+        ]
+      },
+      {
+        "id": "multi-country",
+        "question": "Visito più paesi – quale pacchetto scelgo?",
+        "answer": "Per più paesi il più comodo è un **pacchetto regionale** (Europa, Balcani, Medio Oriente, Asia): una sola eSIM, cambio rete automatico al confine. I paesi inclusi sono nei dettagli. Per soli 2 paesi, due pacchetti separati a volte costano meno.",
+        "keywords": [
+          "più paesi",
+          "pacchetto regionale",
+          "viaggio in europa esim",
+          "giro dell'europa esim",
+          "un piano per entrambi"
+        ]
+      },
+      {
+        "id": "factory-reset",
+        "question": "L'eSIM viene cancellata se ripristino o riparo il telefono?",
+        "answer": "Un **ripristino di fabbrica** può cancellare l'eSIM. Su iPhone scegli **Mantieni eSIM** in «Inizializza contenuto e impostazioni»; su Android non spuntare «Cancella eSIM». Non eliminarla prima di una riparazione. **Ripristinare le impostazioni di rete** non la cancella.",
+        "keywords": [
+          "ripristino fabbrica esim",
+          "riparazione telefono esim",
+          "reset cancella esim",
+          "ripristinare il telefono esim",
+          "telefono in riparazione"
+        ]
+      },
+      {
+        "id": "installments",
+        "question": "Posso pagare a rate?",
+        "answer": "Il pagamento a rate dipende dal fornitore di pagamenti e dalla carta. Se disponibile, lo vedi **nel passaggio di pagamento**. Dato che i pacchetti costano poco, di solito conviene il pagamento unico.",
+        "keywords": [
+          "pagare a rate",
+          "pagamento rateale",
+          "pagare dopo",
+          "a rate"
+        ]
+      },
+      {
+        "id": "change-language",
+        "question": "Come cambio la lingua del sito?",
+        "answer": "Il sito si apre automaticamente nella lingua del telefono. Per cambiarla tocca la **bandiera** in alto e scegli tra 13 lingue: la scelta viene salvata. La valuta si cambia nello stesso punto.",
+        "keywords": [
+          "cambiare lingua",
+          "lingua del sito",
+          "mettere in italiano"
+        ]
+      },
+      {
+        "id": "privacy",
+        "question": "Cosa succede ai miei dati personali?",
+        "answer": "Conserviamo solo ciò che serve per ordine e assistenza (e-mail, dati dell'ordine) e **non li vendiamo mai**. Non salviamo i dati della carta: il pagamento è gestito dal fornitore. Dettagli in **Privacy** in fondo alla pagina. Puoi eliminare l'account quando vuoi.",
+        "keywords": [
+          "privacy",
+          "gdpr",
+          "vendete i miei dati",
+          "cosa fate con i miei dati",
+          "protezione dei dati",
+          "terze parti"
+        ]
+      },
+      {
+        "id": "use-home",
+        "question": "Posso usare il pacchetto anche nel mio paese?",
+        "answer": "Un pacchetto funziona solo nei **paesi indicati nei dettagli**. Ad esempio un pacchetto Turchia non funziona in Germania. Alcuni pacchetti regionali (es. Europa) coprono più paesi: controlla l'elenco.",
+        "keywords": [
+          "usare nel mio paese",
+          "funziona a casa",
+          "valido nel mio paese"
+        ]
+      },
+      {
+        "id": "family-multiple",
+        "question": "Posso comprare più eSIM per la mia famiglia?",
+        "answer": "Sì. Ogni persona ha bisogno della **propria eSIM** (una eSIM si installa su un solo telefono). Aggiungi i pacchetti al **carrello**, fino a 10 alla volta. Ogni codice QR compare separatamente nel tuo account.",
+        "keywords": [
+          "esim famiglia",
+          "per i miei figli",
+          "esim per tutta la famiglia",
+          "ognuno la sua esim"
+        ]
+      },
+      {
+        "id": "lounge-cancel",
+        "question": "Posso annullare la prenotazione lounge / Fast Track?",
+        "answer": "Se il voucher **non è ancora stato consegnato**, richiedi il rimborso in Il mio account → Ordini. Dopo la consegna non è più possibile, perché l'accesso è già stato acquistato. Se il volo è cambiato scrivici subito: proveremo a spostare la data.",
+        "keywords": [
+          "annullare lounge",
+          "annullare prenotazione",
+          "volo cambiato",
+          "annullare la prenotazione lounge"
+        ]
+      },
+      {
+        "id": "battery",
+        "question": "L'eSIM consuma più batteria?",
+        "answer": "Di poco. Con due linee attive il telefono ascolta due reti, quindi il consumo può aumentare **leggermente**. Se la batteria è importante, spegni la linea principale all'estero e lascia solo l'eSIM (non riceverai chiamate sul tuo numero). Anche il segnale debole consuma di più.",
+        "keywords": [
+          "consuma batteria",
+          "consumo batteria",
+          "batteria dura meno",
+          "batteria"
+        ]
       }
     ]
   },
@@ -11677,7 +13486,7 @@
       {
         "id": "refund",
         "question": "Posso pedir reembolso da minha reserva?",
-        "answer": "**eSIM:** enquanto o eSIM não for instalado, reembolsamos o valor total em até 30 dias.\n**Sala VIP e Fast Track:** cancelamento grátis até 24 horas antes do horário reservado.",
+        "answer": "**eSIM:** enquanto o eSIM não for instalado, reembolsamos o valor total em até 30 dias.\n**Salas VIP e Fast Track:** reembolso possível até a entrega do voucher; depois disso não há reembolso.",
         "keywords": [
           "reembolso",
           "cancelar",
@@ -12620,6 +14429,188 @@
           "afiliado",
           "agência de viagens"
         ]
+      },
+      {
+        "id": "activation-deadline",
+        "question": "Até quando preciso começar a usar o eSIM?",
+        "answer": "Você não precisa usar o eSIM na hora. Os detalhes de cada pacote mostram **quantos dias você tem para instalar/ativar** – muitas vezes vários meses. Se conectar pela primeira vez dentro desse prazo, a validade começa nesse momento.",
+        "keywords": [
+          "prazo de ativação",
+          "até quando ativar",
+          "vence se comprar antes",
+          "quanto tempo para ativar",
+          "comprar meses antes"
+        ]
+      },
+      {
+        "id": "iccid",
+        "question": "O que é o ICCID e onde encontro?",
+        "answer": "O ICCID é o número único do seu eSIM (geralmente começa com 89). Ele aparece abaixo de cada eSIM em **Minha conta → Meus eSIMs**. No celular: iPhone Ajustes → Geral → Sobre; Android Configurações → Sobre o telefone → Status do SIM. Informar ao suporte agiliza o atendimento.",
+        "keywords": [
+          "o que é iccid",
+          "onde fica iccid",
+          "número do esim",
+          "número de série"
+        ]
+      },
+      {
+        "id": "laptop",
+        "question": "Posso usar o eSIM no notebook (Windows/MacBook)?",
+        "answer": "Só em alguns **notebooks Windows** com eSIM (ex.: certos Surface, Lenovo, Dell): Configurações → Rede e Internet → Celular → Perfis eSIM → Adicionar. **MacBooks não têm eSIM.** Alternativa: instale o eSIM no celular e conecte o notebook pelo **ponto de acesso pessoal**.",
+        "keywords": [
+          "esim no notebook",
+          "macbook esim",
+          "windows esim",
+          "esim no macbook",
+          "macbook"
+        ]
+      },
+      {
+        "id": "lte-no-internet",
+        "question": "Aparece LTE/5G, mas não tem internet – o que faço?",
+        "answer": "Tente nesta ordem:\n1. **Desligue o Wi‑Fi** e qualquer **VPN**.\n2. Confirme que o eSIM é a **linha de dados móveis**.\n3. Ative o **roaming de dados** do eSIM.\n4. Ative o **modo avião** por 30 segundos e desative; reinicie se precisar.\n5. Veja na conta se ainda há **dados**.\n6. Nada ainda? Verifique o **APN**.",
+        "keywords": [
+          "lte mas sem internet",
+          "aparece 5g não funciona",
+          "tem sinal mas sem internet",
+          "aparece 4g mas não carrega"
+        ]
+      },
+      {
+        "id": "id-registration",
+        "question": "Preciso me registrar com documento ou passaporte para o eSIM?",
+        "answer": "Na grande maioria dos nossos pacotes **não é necessário registro com documento** – compre, instale e conecte. Se as regras de um país exigirem, isso aparece claramente nos detalhes do pacote.",
+        "keywords": [
+          "registro com documento",
+          "precisa de passaporte",
+          "verificação de identidade",
+          "enviar meu passaporte",
+          "documento de identidade"
+        ]
+      },
+      {
+        "id": "imessage",
+        "question": "Como funcionam o iMessage e o FaceTime com o eSIM?",
+        "answer": "iMessage e FaceTime funcionam pela internet e continuam no **seu número de sempre**. Em Ajustes → Mensagens → **Enviar e Receber** (o mesmo no FaceTime), deixe marcado só o número principal. O eSIM só fornece os dados, sem custo extra.",
+        "keywords": [
+          "imessage esim",
+          "facetime esim",
+          "imessage número errado",
+          "facetime",
+          "imessage"
+        ]
+      },
+      {
+        "id": "default-voice",
+        "question": "Minhas ligações saem pela linha errada – como defino a linha padrão?",
+        "answer": "Nossos eSIMs são só de dados, então a **linha principal deve estar escolhida para ligações e SMS**.\n**iPhone:** Ajustes → Celular → **Linha de Voz Padrão** → principal.\n**Android:** Configurações → Gerenciador de SIM → **Chamadas** e **SMS** → SIM principal. Deixe os **dados móveis** no eSIM.",
+        "keywords": [
+          "linha padrão",
+          "ligações pela linha errada",
+          "linha de voz"
+        ]
+      },
+      {
+        "id": "multi-country",
+        "question": "Vou visitar vários países – qual pacote escolho?",
+        "answer": "Para vários países, o mais fácil é um **pacote regional** (Europa, Bálcãs, Oriente Médio, Ásia): um só eSIM e troca automática de rede na fronteira. Os países incluídos estão nos detalhes. Para só 2 países, dois pacotes separados às vezes saem mais baratos.",
+        "keywords": [
+          "vários países",
+          "pacote regional",
+          "viagem pela europa esim",
+          "mochilão europa esim",
+          "um plano para os dois"
+        ]
+      },
+      {
+        "id": "factory-reset",
+        "question": "O eSIM é apagado se eu restaurar ou consertar o celular?",
+        "answer": "Uma **restauração de fábrica** pode apagar o eSIM. No iPhone escolha **Manter eSIM** em «Apagar Conteúdo e Ajustes»; no Android não marque «Apagar eSIMs». Também não apague antes de um conserto. **Redefinir ajustes de rede** não apaga o eSIM.",
+        "keywords": [
+          "restaurar fábrica esim",
+          "conserto celular esim",
+          "reset apaga esim",
+          "resetar celular esim",
+          "celular no conserto"
+        ]
+      },
+      {
+        "id": "installments",
+        "question": "Posso parcelar?",
+        "answer": "O parcelamento depende do provedor de pagamento e do seu cartão. Se estiver disponível, aparece **na etapa de pagamento**. Como os pacotes são baratos, o pagamento à vista costuma ser o mais simples.",
+        "keywords": [
+          "parcelar",
+          "pagamento parcelado",
+          "pagar depois",
+          "parcelado",
+          "parcelas"
+        ]
+      },
+      {
+        "id": "change-language",
+        "question": "Como mudo o idioma do site?",
+        "answer": "O site abre automaticamente no idioma do seu celular. Para mudar, toque na **bandeira** no topo e escolha um dos 13 idiomas – a escolha fica salva. A moeda muda no mesmo lugar.",
+        "keywords": [
+          "mudar idioma",
+          "idioma do site",
+          "colocar em português"
+        ]
+      },
+      {
+        "id": "privacy",
+        "question": "O que acontece com meus dados pessoais?",
+        "answer": "Guardamos só o necessário para o pedido e o suporte (e-mail, dados do pedido) e **nunca vendemos**. Não armazenamos os dados do cartão – o pagamento é feito pelo provedor. Detalhes em **Privacidade** no rodapé. Você pode excluir sua conta quando quiser.",
+        "keywords": [
+          "privacidade",
+          "lgpd",
+          "vendem meus dados",
+          "o que fazem com meus dados",
+          "proteção de dados",
+          "terceiros"
+        ]
+      },
+      {
+        "id": "use-home",
+        "question": "Posso usar o pacote no meu país também?",
+        "answer": "O pacote só funciona nos **países listados nos detalhes**. Por exemplo, um pacote da Turquia não funciona na Alemanha. Alguns pacotes regionais (ex.: Europa) cobrem vários países – confira a lista.",
+        "keywords": [
+          "usar no meu país",
+          "funciona em casa",
+          "vale no meu país"
+        ]
+      },
+      {
+        "id": "family-multiple",
+        "question": "Posso comprar vários eSIMs para minha família?",
+        "answer": "Sim. Cada pessoa precisa do **próprio eSIM** (um eSIM só instala em um celular). Coloque os pacotes no **carrinho** – até 10 de uma vez. O QR de cada eSIM aparece separado na sua conta.",
+        "keywords": [
+          "esim família",
+          "para meus filhos",
+          "esim para a família toda",
+          "cada um seu esim"
+        ]
+      },
+      {
+        "id": "lounge-cancel",
+        "question": "Posso cancelar minha reserva de sala VIP / Fast Track?",
+        "answer": "Se o voucher **ainda não foi entregue**, peça o reembolso em Minha conta → Pedidos. Depois da entrega não há reembolso, pois o acesso já foi comprado. Se o voo mudou, fale com a gente na hora – tentaremos mudar a data.",
+        "keywords": [
+          "cancelar sala vip",
+          "cancelar reserva",
+          "voo mudou",
+          "cancelar minha reserva de sala"
+        ]
+      },
+      {
+        "id": "battery",
+        "question": "O eSIM gasta mais bateria?",
+        "answer": "Bem pouco. Com duas linhas ativas o celular escuta duas redes, então o consumo pode aumentar **um pouco**. Se a bateria importa, desligue a linha principal no exterior e deixe só o eSIM (você não recebe ligações no seu número). Sinal fraco também gasta mais.",
+        "keywords": [
+          "gasta bateria",
+          "consumo de bateria",
+          "bateria acaba rápido",
+          "bateria"
+        ]
       }
     ]
   },
@@ -12819,7 +14810,7 @@
       {
         "id": "refund",
         "question": "Kan ik mijn boeking terugbetaald krijgen?",
-        "answer": "**eSIM:** zolang de eSIM niet is geïnstalleerd, betalen we hem binnen 30 dagen volledig terug.\n**Lounge en Fast Track:** gratis annuleren tot 24 uur voor het geboekte tijdstip.",
+        "answer": "**eSIM:** zolang de eSIM niet is geïnstalleerd, betalen we hem binnen 30 dagen volledig terug.\n**Lounge & Fast Track:** terugbetaling mogelijk tot de voucher is geleverd; daarna niet meer.",
         "keywords": [
           "terugbetaling",
           "annuleren",
@@ -13765,6 +15756,187 @@
           "affiliate",
           "reisbureau"
         ]
+      },
+      {
+        "id": "activation-deadline",
+        "question": "Tot wanneer moet ik de eSIM in gebruik nemen?",
+        "answer": "Je hoeft de eSIM niet meteen te gebruiken. In de bundeldetails staat **hoeveel dagen je hebt om hem te installeren/activeren** – vaak meerdere maanden. Maak je binnen die termijn voor het eerst verbinding, dan begint de looptijd pas dan.",
+        "keywords": [
+          "activatietermijn",
+          "tot wanneer activeren",
+          "verloopt hij als ik vroeg koop",
+          "hoe lang om te activeren",
+          "maanden van tevoren kopen"
+        ]
+      },
+      {
+        "id": "iccid",
+        "question": "Wat is de ICCID en waar vind ik die?",
+        "answer": "De ICCID is het unieke nummer van je eSIM (begint meestal met 89). Je vindt hem onder elke eSIM in **Mijn account → Mijn eSIMs**. Op de telefoon: iPhone Instellingen → Algemeen → Info; Android Instellingen → Over de telefoon → Simstatus. Vermeld hem bij een supportvraag, dan gaat het sneller.",
+        "keywords": [
+          "wat is iccid",
+          "waar vind ik iccid",
+          "esim nummer",
+          "serienummer"
+        ]
+      },
+      {
+        "id": "laptop",
+        "question": "Kan ik de eSIM in een laptop (Windows/MacBook) gebruiken?",
+        "answer": "Alleen in sommige **Windows-laptops** met eSIM (bijv. bepaalde Surface-, Lenovo-, Dell-modellen): Instellingen → Netwerk en internet → Mobiel → eSIM-profielen → Profiel toevoegen. **MacBooks hebben geen eSIM.** Alternatief: zet de eSIM op je telefoon en verbind de laptop via **persoonlijke hotspot**.",
+        "keywords": [
+          "esim in laptop",
+          "macbook esim",
+          "windows esim",
+          "esim op macbook",
+          "macbook"
+        ]
+      },
+      {
+        "id": "lte-no-internet",
+        "question": "Ik zie LTE/5G maar heb geen internet – wat nu?",
+        "answer": "Probeer in deze volgorde:\n1. **Zet wifi uit** en schakel **VPN** uit.\n2. Controleer of de eSIM is gekozen als **lijn voor mobiele data**.\n3. Zet **dataroaming** aan voor de eSIM.\n4. Zet de **vliegtuigmodus** 30 seconden aan en uit; herstart zo nodig.\n5. Controleer in je account of je nog **data** hebt.\n6. Nog steeds niets? Controleer de **APN**.",
+        "keywords": [
+          "lte maar geen internet",
+          "5g zichtbaar werkt niet",
+          "bereik maar geen internet",
+          "4g maar laadt niets"
+        ]
+      },
+      {
+        "id": "id-registration",
+        "question": "Moet ik me met id of paspoort registreren voor de eSIM?",
+        "answer": "Bij verreweg de meeste bundels is **geen registratie met id nodig** – kopen, installeren, verbinden. Schrijft een land registratie voor, dan staat dat duidelijk in de bundeldetails.",
+        "keywords": [
+          "registratie met id",
+          "paspoort nodig",
+          "identiteit verifiëren",
+          "paspoort uploaden",
+          "kopie id"
+        ]
+      },
+      {
+        "id": "imessage",
+        "question": "Hoe werken iMessage en FaceTime met de eSIM?",
+        "answer": "iMessage en FaceTime werken via internet en blijven op **je gewone nummer**. Zorg dat bij Instellingen → Berichten → **Stuur en ontvang** (en bij FaceTime) alleen je hoofdnummer is geselecteerd. De eSIM levert alleen data; er zijn geen extra kosten.",
+        "keywords": [
+          "imessage esim",
+          "facetime esim",
+          "imessage verkeerd nummer",
+          "facetime",
+          "imessage"
+        ]
+      },
+      {
+        "id": "default-voice",
+        "question": "Mijn gesprekken gaan via de verkeerde lijn – hoe stel ik de standaardlijn in?",
+        "answer": "Onze eSIMs zijn alleen voor data, dus voor **bellen en sms moet je hoofdlijn** gekozen zijn.\n**iPhone:** Instellingen → Mobiel netwerk → **Standaardspraaklijn** → hoofdlijn.\n**Android:** Instellingen → Simbeheer → **Gesprekken** en **Sms** → hoofd-sim. Laat **mobiele data** op de eSIM.",
+        "keywords": [
+          "standaardlijn",
+          "bellen via verkeerde lijn",
+          "spraaklijn"
+        ]
+      },
+      {
+        "id": "multi-country",
+        "question": "Ik reis naar meerdere landen – welke bundel?",
+        "answer": "Voor meerdere landen is een **regiobundel** (Europa, Balkan, Midden-Oosten, Azië) het makkelijkst: één eSIM, automatisch netwerkwissel bij de grens. Welke landen erin zitten staat in de details. Bij maar 2 landen zijn twee losse bundels soms goedkoper.",
+        "keywords": [
+          "meerdere landen",
+          "regiobundel",
+          "rondreis europa esim",
+          "één bundel voor beide"
+        ]
+      },
+      {
+        "id": "factory-reset",
+        "question": "Wordt de eSIM gewist als ik mijn telefoon reset of laat repareren?",
+        "answer": "Een **fabrieksreset** kan de eSIM wissen. Kies op iPhone bij \"Wis alle inhoud en instellingen\" **eSIM behouden**; vink op Android \"eSIMs wissen\" niet aan. Verwijder de eSIM ook niet voor een reparatie. Alleen **netwerkinstellingen resetten** wist de eSIM niet.",
+        "keywords": [
+          "fabrieksreset esim",
+          "reparatie telefoon esim",
+          "reset wist esim",
+          "telefoon resetten esim",
+          "telefoon in reparatie"
+        ]
+      },
+      {
+        "id": "installments",
+        "question": "Kan ik in termijnen betalen?",
+        "answer": "Betalen in termijnen hangt af van de betaalprovider en je kaart. Als het kan, zie je de opties **bij de betaalstap**. Omdat de bundels goedkoop zijn, is één betaling meestal het makkelijkst.",
+        "keywords": [
+          "in termijnen betalen",
+          "gespreid betalen",
+          "achteraf betalen",
+          "termijnen"
+        ]
+      },
+      {
+        "id": "change-language",
+        "question": "Hoe verander ik de taal van de site?",
+        "answer": "De site opent automatisch in de taal van je telefoon. Tik bovenaan op de **vlag** en kies een van de 13 talen – je keuze wordt bewaard. De valuta wijzig je op dezelfde plek.",
+        "keywords": [
+          "taal wijzigen",
+          "taal van de site",
+          "in het nederlands"
+        ]
+      },
+      {
+        "id": "privacy",
+        "question": "Wat gebeurt er met mijn persoonsgegevens?",
+        "answer": "We bewaren alleen wat nodig is voor bestelling en support (e-mail, bestelgegevens) en **verkopen niets**. Kaartgegevens slaan we niet op – de betaalprovider verwerkt de betaling. Details onder **Privacy** onderaan de pagina. Je kunt je account altijd verwijderen.",
+        "keywords": [
+          "privacy",
+          "avg",
+          "verkopen jullie mijn gegevens",
+          "wat doen jullie met mijn gegevens",
+          "gegevensbescherming",
+          "derden"
+        ]
+      },
+      {
+        "id": "use-home",
+        "question": "Kan ik de bundel ook in mijn eigen land gebruiken?",
+        "answer": "Een bundel werkt alleen in de **landen die in de details staan**. Een Turkije-bundel werkt bijvoorbeeld niet in Duitsland. Sommige regiobundels (bijv. Europa) dekken meerdere landen – controleer de lijst.",
+        "keywords": [
+          "in eigen land gebruiken",
+          "werkt thuis",
+          "geldig in mijn land"
+        ]
+      },
+      {
+        "id": "family-multiple",
+        "question": "Kan ik meerdere eSIMs voor mijn gezin kopen?",
+        "answer": "Ja. Iedereen heeft **een eigen eSIM** nodig (één eSIM werkt maar op één telefoon). Zet de bundels in je **winkelwagen** – tot 10 tegelijk. Elke QR-code staat apart in je account.",
+        "keywords": [
+          "esim gezin",
+          "voor mijn kinderen",
+          "esim voor het hele gezin",
+          "iedereen eigen esim"
+        ]
+      },
+      {
+        "id": "lounge-cancel",
+        "question": "Kan ik mijn lounge-/Fast Track-boeking annuleren?",
+        "answer": "Is de voucher **nog niet geleverd**, vraag dan in Mijn account → Bestellingen een terugbetaling aan. Na levering is terugbetalen niet meer mogelijk, omdat de toegang dan al is gekocht. Is je vlucht gewijzigd, stuur ons meteen een bericht – we proberen de datum te verzetten.",
+        "keywords": [
+          "lounge annuleren",
+          "boeking annuleren",
+          "vlucht gewijzigd",
+          "lounge boeking annuleren"
+        ]
+      },
+      {
+        "id": "battery",
+        "question": "Kost de eSIM meer batterij?",
+        "answer": "Een beetje. Met twee actieve lijnen luistert de telefoon naar twee netwerken, dus het verbruik kan **iets** stijgen. Is batterij belangrijk, zet dan in het buitenland je hoofdlijn uit en laat alleen de eSIM aan (je bent dan niet bereikbaar op je eigen nummer). Zwak bereik kost ook meer.",
+        "keywords": [
+          "meer batterij",
+          "batterijverbruik",
+          "batterij sneller leeg",
+          "batterij",
+          "accu"
+        ]
       }
     ]
   },
@@ -13962,7 +16134,7 @@
       {
         "id": "refund",
         "question": "Czy mogę dostać zwrot za rezerwację?",
-        "answer": "**eSIM:** dopóki eSIM nie zostanie zainstalowany, zwracamy pełną kwotę w ciągu 30 dni.\n**Saloniki i Fast Track:** bezpłatne anulowanie do 24 godzin przed zarezerwowanym terminem.",
+        "answer": "**eSIM:** dopóki eSIM nie zostanie zainstalowany, zwracamy pełną kwotę w ciągu 30 dni.\n**Saloniki i Fast Track:** zwrot możliwy do momentu dostarczenia vouchera; potem nie jest możliwy.",
         "keywords": [
           "zwrot",
           "anulować",
@@ -14922,6 +17094,186 @@
           "afiliacja",
           "biuro podróży"
         ]
+      },
+      {
+        "id": "activation-deadline",
+        "question": "Do kiedy muszę zacząć korzystać z eSIM?",
+        "answer": "Nie musisz używać eSIM od razu. W szczegółach każdego pakietu podano, **ile dni masz na instalację/aktywację** – często kilka miesięcy. Jeśli połączysz się po raz pierwszy w tym czasie, ważność zacznie się wtedy.",
+        "keywords": [
+          "termin aktywacji",
+          "do kiedy aktywować",
+          "czy wygaśnie jeśli kupię wcześniej",
+          "ile czasu na aktywację",
+          "kupić miesiące wcześniej"
+        ]
+      },
+      {
+        "id": "iccid",
+        "question": "Co to jest ICCID i gdzie go znajdę?",
+        "answer": "ICCID to unikalny numer Twojej eSIM (zwykle zaczyna się od 89). Znajdziesz go pod każdą eSIM w **Moje konto → Moje eSIM**. W telefonie: iPhone Ustawienia → Ogólne → To urządzenie; Android Ustawienia → Informacje o telefonie → Stan karty SIM. Podanie go w zgłoszeniu przyspiesza pomoc.",
+        "keywords": [
+          "co to iccid",
+          "gdzie iccid",
+          "numer esim",
+          "numer seryjny"
+        ]
+      },
+      {
+        "id": "laptop",
+        "question": "Czy mogę używać eSIM w laptopie (Windows/MacBook)?",
+        "answer": "Tylko w niektórych **laptopach z Windows** obsługujących eSIM (np. wybrane Surface, Lenovo, Dell): Ustawienia → Sieć i Internet → Sieć komórkowa → Profile eSIM → Dodaj profil. **MacBooki nie mają eSIM.** Alternatywa: zainstaluj eSIM w telefonie i udostępnij internet przez **hotspot osobisty**.",
+        "keywords": [
+          "esim w laptopie",
+          "macbook esim",
+          "windows esim",
+          "esim na macbooku",
+          "macbook"
+        ]
+      },
+      {
+        "id": "lte-no-internet",
+        "question": "Widać LTE/5G, ale nie ma internetu – co robić?",
+        "answer": "Spróbuj po kolei:\n1. **Wyłącz Wi‑Fi** i każdy **VPN**.\n2. Sprawdź, czy eSIM jest wybrana jako **linia danych komórkowych**.\n3. Włącz **roaming danych** dla eSIM.\n4. Włącz **tryb samolotowy** na 30 sekund i wyłącz; w razie potrzeby uruchom telefon ponownie.\n5. Sprawdź na koncie, czy masz **pozostałe dane**.\n6. Dalej nic? Sprawdź **APN**.",
+        "keywords": [
+          "lte ale brak internetu",
+          "widać 5g nie działa",
+          "jest zasięg nie ma internetu",
+          "4g ale nic się nie ładuje"
+        ]
+      },
+      {
+        "id": "id-registration",
+        "question": "Czy muszę rejestrować eSIM dowodem lub paszportem?",
+        "answer": "W zdecydowanej większości naszych pakietów **rejestracja z dokumentem nie jest potrzebna** – kup, zainstaluj, połącz się. Jeśli przepisy kraju jej wymagają, jest to wyraźnie podane w szczegółach pakietu.",
+        "keywords": [
+          "rejestracja z dowodem",
+          "czy potrzebny paszport",
+          "weryfikacja tożsamości",
+          "przesłać paszport",
+          "kopia dowodu"
+        ]
+      },
+      {
+        "id": "imessage",
+        "question": "Jak działają iMessage i FaceTime z eSIM?",
+        "answer": "iMessage i FaceTime działają przez internet i zostają przy **Twoim zwykłym numerze**. W Ustawienia → Wiadomości → **Wyślij i odbierz** (tak samo w FaceTime) zaznacz tylko numer główny. eSIM zapewnia tylko dane – bez dodatkowych opłat.",
+        "keywords": [
+          "imessage esim",
+          "facetime esim",
+          "imessage zły numer",
+          "facetime",
+          "imessage"
+        ]
+      },
+      {
+        "id": "default-voice",
+        "question": "Połączenia idą przez złą linię – jak ustawić linię domyślną?",
+        "answer": "Nasze eSIM służą tylko do danych, więc do **połączeń i SMS wybierz linię główną**.\n**iPhone:** Ustawienia → Sieć komórkowa → **Domyślna linia głosowa** → główna.\n**Android:** Ustawienia → Menedżer SIM → **Połączenia** i **SMS** → główna karta. **Dane komórkowe** zostaw na eSIM.",
+        "keywords": [
+          "linia domyślna",
+          "połączenia z złej linii",
+          "linia głosowa"
+        ]
+      },
+      {
+        "id": "multi-country",
+        "question": "Jadę do kilku krajów – jaki pakiet wybrać?",
+        "answer": "Na kilka krajów najwygodniejszy jest **pakiet regionalny** (Europa, Bałkany, Bliski Wschód, Azja): jedna eSIM i automatyczna zmiana sieci na granicy. Lista krajów jest w szczegółach. Przy 2 krajach dwa osobne pakiety bywają tańsze.",
+        "keywords": [
+          "kilka krajów",
+          "pakiet regionalny",
+          "podróż po europie esim",
+          "objazd po europie esim",
+          "jeden pakiet na oba"
+        ]
+      },
+      {
+        "id": "factory-reset",
+        "question": "Czy eSIM zniknie po resecie lub naprawie telefonu?",
+        "answer": "**Przywrócenie ustawień fabrycznych** może usunąć eSIM. Na iPhonie wybierz **Zachowaj eSIM** przy „Wymaż zawartość i ustawienia”; na Androidzie nie zaznaczaj „Usuń eSIM”. Nie usuwaj eSIM przed naprawą. Samo **zresetowanie ustawień sieci** jej nie usuwa.",
+        "keywords": [
+          "reset fabryczny esim",
+          "naprawa telefonu esim",
+          "czy reset usunie esim",
+          "zresetować telefon esim",
+          "telefon do naprawy"
+        ]
+      },
+      {
+        "id": "installments",
+        "question": "Czy mogę zapłacić w ratach?",
+        "answer": "Raty zależą od operatora płatności i Twojej karty. Jeśli są dostępne, zobaczysz je **na etapie płatności**. Pakiety są tanie, więc zwykle najprościej zapłacić od razu.",
+        "keywords": [
+          "płatność w ratach",
+          "raty",
+          "zapłacić później"
+        ]
+      },
+      {
+        "id": "change-language",
+        "question": "Jak zmienić język strony?",
+        "answer": "Strona otwiera się automatycznie w języku telefonu. Aby go zmienić, dotknij **flagi** u góry i wybierz jeden z 13 języków – wybór zostanie zapisany. Walutę zmienisz w tym samym miejscu.",
+        "keywords": [
+          "zmienić język",
+          "język strony",
+          "po polsku"
+        ]
+      },
+      {
+        "id": "privacy",
+        "question": "Co dzieje się z moimi danymi osobowymi?",
+        "answer": "Przechowujemy tylko to, co potrzebne do zamówienia i wsparcia (e-mail, dane zamówienia), i **nigdy ich nie sprzedajemy**. Nie przechowujemy danych karty – płatność obsługuje operator płatności. Szczegóły w **Prywatności** na dole strony. Konto możesz usunąć w każdej chwili.",
+        "keywords": [
+          "prywatność",
+          "rodo",
+          "czy sprzedajecie dane",
+          "co robicie z moimi danymi",
+          "ochrona danych",
+          "osobom trzecim"
+        ]
+      },
+      {
+        "id": "use-home",
+        "question": "Czy mogę używać pakietu także w swoim kraju?",
+        "answer": "Pakiet działa tylko w **krajach wymienionych w szczegółach**. Np. pakiet na Turcję nie działa w Niemczech. Niektóre pakiety regionalne (np. Europa) obejmują kilka krajów – sprawdź listę.",
+        "keywords": [
+          "używać w swoim kraju",
+          "działa w domu",
+          "ważny w moim kraju"
+        ]
+      },
+      {
+        "id": "family-multiple",
+        "question": "Czy mogę kupić kilka eSIM dla rodziny?",
+        "answer": "Tak. Każda osoba potrzebuje **własnej eSIM** (jedna eSIM działa tylko na jednym telefonie). Dodaj pakiety do **koszyka** – do 10 naraz. Kod QR każdej eSIM pojawi się osobno na koncie.",
+        "keywords": [
+          "esim dla rodziny",
+          "dla dzieci",
+          "esim dla całej rodziny",
+          "każdy własną esim"
+        ]
+      },
+      {
+        "id": "lounge-cancel",
+        "question": "Czy mogę anulować rezerwację saloniku / Fast Track?",
+        "answer": "Jeśli voucher **nie został jeszcze dostarczony**, złóż wniosek o zwrot w Moje konto → Zamówienia. Po dostarczeniu zwrot nie jest możliwy, bo dostęp został już kupiony. Jeśli zmienił się lot, napisz od razu – spróbujemy przesunąć datę.",
+        "keywords": [
+          "anulować salonik",
+          "anulować rezerwację",
+          "zmiana lotu",
+          "anulować rezerwację saloniku"
+        ]
+      },
+      {
+        "id": "battery",
+        "question": "Czy eSIM szybciej rozładowuje baterię?",
+        "answer": "Nieznacznie. Przy dwóch aktywnych liniach telefon nasłuchuje dwóch sieci, więc zużycie może **trochę** wzrosnąć. Jeśli bateria jest ważna, za granicą wyłącz linię główną i zostaw tylko eSIM (nie odbierzesz wtedy połączeń na swój numer). Słaby zasięg też zużywa więcej.",
+        "keywords": [
+          "rozładowuje baterię",
+          "zużycie baterii",
+          "bateria szybciej",
+          "bateria"
+        ]
       }
     ]
   },
@@ -15128,7 +17480,7 @@
       {
         "id": "refund",
         "question": "予約を返金してもらえますか？",
-        "answer": "**eSIM：** eSIMをインストールしていなければ、30日以内なら全額返金します。\n**ラウンジとファストトラック：** 予約時刻の24時間前まで無料でキャンセルできます。",
+        "answer": "**eSIM：** eSIMをインストールしていなければ、30日以内なら全額返金します。\n**ラウンジ＆ファストトラック：**バウチャーのお届け前まで返金を申請できます。お届け後は返金できません。",
         "keywords": [
           "返金",
           "キャンセル",
@@ -16087,6 +18439,189 @@
           "アフィリエイト",
           "旅行会社"
         ]
+      },
+      {
+        "id": "activation-deadline",
+        "question": "eSIMはいつまでに使い始める必要がありますか？",
+        "answer": "購入後すぐに使う必要はありません。各プランの詳細に**インストール／有効化までの日数**が記載されています（多くは数か月）。その期間内に初めて接続すると、そこから有効期間が始まります。",
+        "keywords": [
+          "いつまでに有効化",
+          "有効化期限",
+          "早く買うと期限切れ",
+          "いつまでに使",
+          "有効化まで何日"
+        ]
+      },
+      {
+        "id": "iccid",
+        "question": "ICCIDとは？どこで確認できますか？",
+        "answer": "ICCIDはeSIM固有の番号です（通常89から始まります）。**マイアカウント → マイeSIM**の各eSIMの下に表示されます。スマホでは、iPhoneは設定 → 一般 → 情報、Androidは設定 → デバイス情報 → SIMのステータスで確認できます。お問い合わせ時に伝えると対応が早くなります。",
+        "keywords": [
+          "ICCIDとは",
+          "ICCIDどこ",
+          "eSIM番号",
+          "シリアル番号"
+        ]
+      },
+      {
+        "id": "laptop",
+        "question": "ノートPC（Windows/MacBook）でeSIMを使えますか？",
+        "answer": "eSIM対応の一部の**Windowsノート**（Surface、Lenovo、Dellの一部モデルなど）のみ利用できます：設定 → ネットワークとインターネット → 携帯電話 → eSIMプロファイル → 追加。**MacBookにはeSIMがありません。**代わりに、スマホにeSIMを入れて**インターネット共有**でPCをつなげます。",
+        "keywords": [
+          "ノートPCでeSIM",
+          "MacBook eSIM",
+          "Windows eSIM",
+          "MacBookでeSIM",
+          "ノートパソコン",
+          "MacBook"
+        ]
+      },
+      {
+        "id": "lte-no-internet",
+        "question": "LTE/5Gと表示されるのにネットにつながりません",
+        "answer": "次の順番で試してください：\n1. **Wi‑Fiをオフ**にし、**VPN**も無効にする。\n2. eSIMが**モバイルデータ通信の回線**に選ばれているか確認。\n3. eSIMの**データローミング**をオン。\n4. **機内モード**を30秒オンにしてオフ、必要なら再起動。\n5. アカウントで**データ残量**を確認。\n6. それでもダメなら**APN**を確認。",
+        "keywords": [
+          "LTE表示なのにネット",
+          "5Gなのにつながらな",
+          "電波あるのにネット",
+          "4Gなのに読み込まな"
+        ]
+      },
+      {
+        "id": "id-registration",
+        "question": "eSIMの利用に身分証やパスポートの登録は必要ですか？",
+        "answer": "ほとんどのプランで**本人確認書類の登録は不要**です。購入・インストール・接続するだけ。国の規則で登録が必要な場合は、プラン詳細に明記しています。",
+        "keywords": [
+          "本人確認必要",
+          "パスポート登録",
+          "身分証いる",
+          "パスポートをアップロード",
+          "身分証のコピー"
+        ]
+      },
+      {
+        "id": "imessage",
+        "question": "iMessageやFaceTimeはeSIMでどうなりますか？",
+        "answer": "iMessageとFaceTimeはインターネットで動作し、**いつもの電話番号**のまま使えます。設定 → メッセージ → **送受信**（FaceTimeも同様）で、メイン番号だけが選ばれているか確認してください。eSIMはデータ通信のみで、追加料金はかかりません。",
+        "keywords": [
+          "iMessage eSIM",
+          "FaceTime eSIM",
+          "iMessage番号が",
+          "facetime",
+          "imessage"
+        ]
+      },
+      {
+        "id": "default-voice",
+        "question": "電話が違う回線からかかります。デフォルト回線の設定は？",
+        "answer": "当社のeSIMはデータ専用なので、**通話とSMSはメイン回線**を選んでください。\n**iPhone：**設定 → モバイル通信 → **デフォルトの音声回線** → メイン回線。\n**Android：**設定 → SIMマネージャー → **通話**と**SMS** → メインSIM。**モバイルデータ**はeSIMのままにします。",
+        "keywords": [
+          "デフォルト回線",
+          "違う回線から電話",
+          "音声回線"
+        ]
+      },
+      {
+        "id": "multi-country",
+        "question": "複数の国を回ります。どのプランが良いですか？",
+        "answer": "複数国なら**地域プラン**（ヨーロッパ、バルカン、中東、アジアなど）が便利です。eSIM1枚で、国境で自動的にネットワークが切り替わります。対象国はプラン詳細に記載。2か国だけなら国別プラン2つの方が安いこともあります。",
+        "keywords": [
+          "複数の国",
+          "地域プラン",
+          "周遊eSIM",
+          "ヨーロッパ周遊",
+          "2か国で1つ"
+        ]
+      },
+      {
+        "id": "factory-reset",
+        "question": "スマホを初期化・修理に出すとeSIMは消えますか？",
+        "answer": "**初期化（工場出荷時リセット）**でeSIMが消えることがあります。iPhoneでは「すべてのコンテンツと設定を消去」の際に**eSIMを残す**を選択、Androidでは「eSIMを消去」にチェックを入れないでください。修理前にeSIMを削除しないでください。**ネットワーク設定のリセット**だけならeSIMは消えません。",
+        "keywords": [
+          "初期化 eSIM",
+          "修理 eSIM",
+          "リセットで消え",
+          "初期化したらeSIM",
+          "修理に出す"
+        ]
+      },
+      {
+        "id": "installments",
+        "question": "分割払いはできますか？",
+        "answer": "分割払いは決済サービスとカードによります。利用できる場合は**お支払い画面**に表示されます。プランは低価格なので、通常は一括払いが簡単です。",
+        "keywords": [
+          "分割払い",
+          "分割できる",
+          "後払い",
+          "分割"
+        ]
+      },
+      {
+        "id": "change-language",
+        "question": "サイトの言語はどう変えますか？",
+        "answer": "サイトはスマホの言語で自動的に表示されます。変更するには上部の**国旗**をタップし、13言語から選んでください。選択は保存されます。通貨も同じ場所で変更できます。",
+        "keywords": [
+          "言語を変更",
+          "サイトの言語",
+          "日本語にした"
+        ]
+      },
+      {
+        "id": "privacy",
+        "question": "個人情報はどう扱われますか？",
+        "answer": "注文とサポートに必要な情報（メール、注文内容など）のみを保存し、**販売することはありません**。カード情報は保存せず、決済は決済サービスが処理します。詳細はページ下部の**プライバシー**をご覧ください。アカウントはいつでも削除できます。",
+        "keywords": [
+          "個人情報",
+          "プライバシー",
+          "データを売",
+          "個人データの扱い",
+          "データ保護",
+          "第三者"
+        ]
+      },
+      {
+        "id": "use-home",
+        "question": "自国でもプランを使えますか？",
+        "answer": "プランは**詳細に記載された国**でのみ利用できます。たとえばトルコのプランはドイツでは使えません。一部の地域プラン（ヨーロッパなど）は複数の国に対応しています。プラン詳細で国一覧をご確認ください。",
+        "keywords": [
+          "自国で使え",
+          "日本で使え",
+          "自分の国で"
+        ]
+      },
+      {
+        "id": "family-multiple",
+        "question": "家族の分のeSIMをまとめて買えますか？",
+        "answer": "はい。eSIMは1台にしか入らないため、**1人に1つ**必要です。プランを**カート**に入れれば一度に10個まで購入できます。各eSIMのQRコードはアカウントに個別に表示されます。",
+        "keywords": [
+          "家族のeSIM",
+          "子供の分",
+          "家族全員のeSIM",
+          "一人ずつeSIM"
+        ]
+      },
+      {
+        "id": "lounge-cancel",
+        "question": "ラウンジ／ファストトラックの予約はキャンセルできますか？",
+        "answer": "バウチャーが**まだ届いていない**場合は、マイアカウント → 注文から返金を申請できます。バウチャーのお届け後は利用権を購入済みのため返金できません。フライトが変更になった場合はすぐにご連絡ください。可能なら日付を変更します。",
+        "keywords": [
+          "ラウンジキャンセル",
+          "予約キャンセル",
+          "フライト変更",
+          "ラウンジ予約をキャンセル"
+        ]
+      },
+      {
+        "id": "battery",
+        "question": "eSIMでバッテリーの減りは早くなりますか？",
+        "answer": "わずかです。2回線をオンにすると2つのネットワークを待ち受けるため、消費が**少し**増えることがあります。バッテリーを優先するなら、海外ではメイン回線をオフにしてeSIMだけを使う方法もあります（その間は通常の番号への着信は受けられません）。電波が弱い場所でも消費が増えます。",
+        "keywords": [
+          "バッテリーの減り",
+          "電池消費",
+          "充電すぐなくな",
+          "バッテリー",
+          "電池"
+        ]
       }
     ]
   },
@@ -16292,7 +18827,7 @@
       {
         "id": "refund",
         "question": "예약을 환불받을 수 있나요?",
-        "answer": "**eSIM:** eSIM을 설치하지 않았다면 30일 이내 전액 환불해 드려요.\n**라운지 및 패스트트랙:** 예약 시간 24시간 전까지 무료 취소할 수 있어요.",
+        "answer": "**eSIM:** eSIM을 설치하지 않았다면 30일 이내 전액 환불해 드려요.\n**라운지 & 패스트트랙:** 바우처가 전달되기 전까지 환불을 신청할 수 있으며, 전달 후에는 환불되지 않습니다.",
         "keywords": [
           "환불",
           "취소",
@@ -17291,6 +19826,188 @@
           "제휴",
           "제휴 마케팅",
           "여행사"
+        ]
+      },
+      {
+        "id": "activation-deadline",
+        "question": "eSIM은 언제까지 사용을 시작해야 하나요?",
+        "answer": "바로 사용할 필요는 없습니다. 요금제 상세에 **설치/활성화까지 가능한 일수**가 나와 있으며 보통 몇 달입니다. 그 기간 안에 처음 연결하면 그때부터 기간이 시작됩니다.",
+        "keywords": [
+          "언제까지 활성화",
+          "활성화 기한",
+          "미리 사면 만료",
+          "언제까지 써야",
+          "활성화까지 며칠"
+        ]
+      },
+      {
+        "id": "iccid",
+        "question": "ICCID가 뭐고 어디서 확인하나요?",
+        "answer": "ICCID는 eSIM의 고유 번호입니다(보통 89로 시작). **내 계정 → 내 eSIM**에서 각 eSIM 아래에 표시됩니다. 휴대폰에서는 iPhone 설정 → 일반 → 정보, Android 설정 → 휴대전화 정보 → SIM 상태에서 볼 수 있습니다. 문의 시 알려 주시면 더 빨리 도와드릴 수 있습니다.",
+        "keywords": [
+          "ICCID 뭐",
+          "ICCID 어디",
+          "eSIM 번호",
+          "일련번호"
+        ]
+      },
+      {
+        "id": "laptop",
+        "question": "노트북(Windows/MacBook)에서 eSIM을 쓸 수 있나요?",
+        "answer": "eSIM을 지원하는 일부 **Windows 노트북**(일부 Surface, Lenovo, Dell 모델 등)만 가능합니다: 설정 → 네트워크 및 인터넷 → 셀룰러 → eSIM 프로필 → 프로필 추가. **MacBook에는 eSIM이 없습니다.** 대신 휴대폰에 eSIM을 설치하고 **개인용 핫스팟**으로 노트북을 연결하세요.",
+        "keywords": [
+          "노트북 eSIM",
+          "맥북 eSIM",
+          "윈도우 eSIM",
+          "맥북에서 eSIM",
+          "노트북에서",
+          "맥북"
+        ]
+      },
+      {
+        "id": "lte-no-internet",
+        "question": "LTE/5G는 뜨는데 인터넷이 안 돼요",
+        "answer": "다음 순서로 해 보세요:\n1. **Wi‑Fi를 끄고** **VPN**도 해제하세요.\n2. eSIM이 **모바일 데이터 회선**으로 선택됐는지 확인하세요.\n3. eSIM의 **데이터 로밍**을 켜세요.\n4. **비행기 모드**를 30초 켰다 끄고, 필요하면 재부팅하세요.\n5. 계정에서 **남은 데이터**를 확인하세요.\n6. 그래도 안 되면 **APN**을 확인하세요.",
+        "keywords": [
+          "LTE 뜨는데 인터넷",
+          "5G인데 안 돼",
+          "신호는 있는데 인터넷",
+          "4G인데 안 열려"
+        ]
+      },
+      {
+        "id": "id-registration",
+        "question": "eSIM 사용에 신분증이나 여권 등록이 필요한가요?",
+        "answer": "대부분의 요금제는 **신분증 등록이 필요 없습니다**. 구매하고 설치한 뒤 연결하면 됩니다. 국가 규정상 등록이 필요한 경우 요금제 상세에 명확히 표시됩니다.",
+        "keywords": [
+          "신분증 등록",
+          "여권 필요",
+          "본인 인증 필요",
+          "여권 업로드",
+          "신분증 사본"
+        ]
+      },
+      {
+        "id": "imessage",
+        "question": "eSIM을 쓰는 동안 iMessage와 FaceTime도 되나요?",
+        "answer": "iMessage와 FaceTime은 인터넷으로 작동하며 **원래 번호**를 그대로 사용합니다. 설정 → 메시지 → **보내기 및 받기**(FaceTime도 동일)에서 기본 번호만 선택돼 있는지 확인하세요. eSIM은 데이터만 제공하며 추가 요금은 없습니다.",
+        "keywords": [
+          "iMessage eSIM",
+          "FaceTime eSIM",
+          "iMessage 번호",
+          "facetime",
+          "imessage"
+        ]
+      },
+      {
+        "id": "default-voice",
+        "question": "전화가 다른 회선으로 걸려요. 기본 회선은 어떻게 설정하나요?",
+        "answer": "저희 eSIM은 데이터 전용이므로 **통화와 SMS는 기본 회선**을 선택해야 합니다.\n**iPhone:** 설정 → 셀룰러 → **기본 음성 회선** → 기본 회선.\n**Android:** 설정 → SIM 관리자 → **통화**와 **SMS** → 기본 SIM. **모바일 데이터**는 eSIM으로 두세요.",
+        "keywords": [
+          "기본 회선",
+          "다른 회선으로 전화",
+          "음성 회선"
+        ]
+      },
+      {
+        "id": "multi-country",
+        "question": "여러 나라를 여행해요. 어떤 요금제가 좋나요?",
+        "answer": "여러 나라라면 **지역 요금제**(유럽, 발칸, 중동, 아시아 등)가 가장 편합니다. eSIM 하나로 국경에서 자동으로 네트워크가 바뀝니다. 포함 국가는 요금제 상세에 있습니다. 두 나라뿐이라면 국가별 요금제 두 개가 더 저렴할 때도 있습니다.",
+        "keywords": [
+          "여러 나라",
+          "지역 요금제",
+          "유럽 여행 eSIM",
+          "유럽 일주",
+          "두 나라 하나"
+        ]
+      },
+      {
+        "id": "factory-reset",
+        "question": "휴대폰을 초기화하거나 수리 맡기면 eSIM이 삭제되나요?",
+        "answer": "**공장 초기화**를 하면 eSIM이 삭제될 수 있습니다. iPhone은 \"모든 콘텐츠 및 설정 지우기\"에서 **eSIM 유지**를, Android는 \"eSIM 삭제\"를 체크하지 마세요. 수리 전에도 eSIM을 지우지 마세요. **네트워크 설정 재설정**만으로는 삭제되지 않습니다.",
+        "keywords": [
+          "초기화 eSIM",
+          "수리 eSIM",
+          "초기화하면 삭제",
+          "초기화하면 eSIM",
+          "수리 맡기"
+        ]
+      },
+      {
+        "id": "installments",
+        "question": "할부 결제가 되나요?",
+        "answer": "할부는 결제 대행사와 카드에 따라 다릅니다. 가능하면 **결제 단계**에서 옵션이 표시됩니다. 요금제 가격이 낮아 보통 일시불이 가장 간단합니다.",
+        "keywords": [
+          "할부 결제",
+          "할부 되나요",
+          "나중에 결제",
+          "할부"
+        ]
+      },
+      {
+        "id": "change-language",
+        "question": "사이트 언어는 어떻게 바꾸나요?",
+        "answer": "사이트는 휴대폰 언어로 자동으로 열립니다. 바꾸려면 상단의 **국기**를 눌러 13개 언어 중 하나를 선택하세요. 선택은 저장됩니다. 통화도 같은 곳에서 바꿀 수 있습니다.",
+        "keywords": [
+          "언어 변경",
+          "사이트 언어",
+          "한국어로 바꾸"
+        ]
+      },
+      {
+        "id": "privacy",
+        "question": "제 개인정보는 어떻게 처리되나요?",
+        "answer": "주문과 고객 지원에 필요한 정보(이메일, 주문 정보 등)만 저장하며 **절대 판매하지 않습니다**. 카드 정보는 저장하지 않으며 결제는 결제 대행사가 처리합니다. 자세한 내용은 페이지 하단 **개인정보 처리방침**을 확인하세요. 계정은 언제든 삭제할 수 있습니다.",
+        "keywords": [
+          "개인정보",
+          "프라이버시",
+          "데이터 판매",
+          "개인정보 어떻게",
+          "데이터 보호",
+          "제3자"
+        ]
+      },
+      {
+        "id": "use-home",
+        "question": "우리나라에서도 요금제를 쓸 수 있나요?",
+        "answer": "요금제는 **상세에 나온 국가**에서만 작동합니다. 예를 들어 튀르키예 요금제는 독일에서 작동하지 않습니다. 일부 지역 요금제(예: 유럽)는 여러 국가를 포함하니 목록을 확인하세요.",
+        "keywords": [
+          "우리나라에서 사용",
+          "한국에서 되",
+          "자국에서 사용"
+        ]
+      },
+      {
+        "id": "family-multiple",
+        "question": "가족용 eSIM을 여러 개 살 수 있나요?",
+        "answer": "네. eSIM은 휴대폰 한 대에만 설치되므로 **한 사람당 하나**가 필요합니다. 요금제를 **장바구니**에 담으면 한 번에 10개까지 구매할 수 있습니다. 각 eSIM의 QR 코드는 계정에 따로 표시됩니다.",
+        "keywords": [
+          "가족 eSIM",
+          "아이들 것",
+          "가족 모두 eSIM",
+          "각자 eSIM"
+        ]
+      },
+      {
+        "id": "lounge-cancel",
+        "question": "라운지/패스트트랙 예약을 취소할 수 있나요?",
+        "answer": "바우처가 **아직 전달되지 않았다면** 내 계정 → 주문에서 환불을 신청하세요. 바우처가 전달된 후에는 이용권이 이미 구매되어 환불되지 않습니다. 항공편이 바뀌었다면 바로 연락 주세요. 가능하면 날짜를 변경해 드립니다.",
+        "keywords": [
+          "라운지 취소",
+          "예약 취소",
+          "항공편 변경",
+          "라운지 예약 취소"
+        ]
+      },
+      {
+        "id": "battery",
+        "question": "eSIM을 쓰면 배터리가 빨리 닳나요?",
+        "answer": "조금만 그렇습니다. 두 회선을 켜 두면 두 네트워크를 대기하므로 소모가 **약간** 늘 수 있습니다. 배터리가 중요하면 해외에서 기본 회선을 끄고 eSIM만 켜 두세요(이때는 원래 번호로 전화를 받을 수 없습니다). 신호가 약해도 소모가 늘어납니다.",
+        "keywords": [
+          "배터리 빨리 닳",
+          "배터리 소모",
+          "충전 빨리 떨어",
+          "배터리"
         ]
       }
     ]

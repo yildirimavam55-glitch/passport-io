@@ -1,0 +1,16 @@
+kann ich die esim schon jetzt für den sommer kaufen oder verfällt sie | activation-deadline,buy-when
+wo finde ich die seriennummer der esim | iccid
+geht das auch auf meinem surface laptop | laptop
+oben steht lte aber whatsapp lädt nicht | lte-no-internet,no-internet
+braucht ihr meinen personalausweis | id-registration
+klappt facetime weiter mit meiner alten nummer | imessage
+über welche leitung klingelt mein handy wenn mich jemand anruft | default-voice,calls,keep-number
+ich fahre nach italien und frankreich gibt es ein paket für beide | multi-country,coverage-countries
+mein handy geht in reparatur was ist mit der esim | factory-reset
+gibt es eine zahlung auf raten | installments
+die seite ist auf englisch wie bekomme ich deutsch | change-language
+gebt ihr meine daten an dritte weiter | privacy
+geht das griechenland paket auch in der türkei | use-home
+wir sind vier personen braucht jeder eine eigene esim | family-multiple,qr-reuse
+flug gestrichen bekomme ich das geld für die lounge zurück | lounge-cancel,lounge-delay
+wird der akku mit zwei sims schneller leer | battery

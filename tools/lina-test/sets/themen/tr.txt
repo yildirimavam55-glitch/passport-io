@@ -1,0 +1,18 @@
+esimi ne zamana kadar aktif etmem lazım | activation-deadline,when-activate,buy-when
+erken alırsam paket bozulur mu | activation-deadline,buy-when
+iccid numarası nerede yazıyor | iccid
+macbookta esim kullanabilir miyim | laptop
+windows laptopa esim kurulur mu | laptop
+4g yazıyor ama sayfalar açılmıyor | lte-no-internet,no-internet
+pasaportumu yüklemem gerekiyor mu | id-registration
+imessage yanlış numaradan gidiyor | imessage
+aramalar esim hattından gidiyor | default-voice
+avrupa turu yapacağım tek esim olur mu | multi-country
+telefonu sıfırlarsam esim silinir mi | factory-reset
+taksit seçeneği var mı | installments
+siteyi almanca yapmak istiyorum | change-language
+kvkk kapsamında verilerim nasıl korunuyor | privacy
+türkiye paketini almanyada kullanabilir miyim | use-home
+4 kişilik aile için esim almak istiyorum | family-multiple
+lounge rezervasyonumu iptal etmek istiyorum | lounge-cancel
+esim pili çabuk bitiriyor mu | battery

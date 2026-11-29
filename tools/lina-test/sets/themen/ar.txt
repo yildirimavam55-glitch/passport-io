@@ -1,0 +1,6 @@
+أين أجد رقم iccid | iccid
+هل تعمل الشريحة على ماك بوك | laptop
+يظهر lte ولا يوجد انترنت | lte-no-internet,no-internet
+هل أحتاج جواز السفر للتسجيل | id-registration
+أريد إلغاء حجز الصالة | lounge-cancel
+هل تستهلك الشريحة البطارية | battery

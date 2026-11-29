@@ -1,0 +1,16 @@
+bis wann muss ich die esim aktivieren | activation-deadline,when-activate,buy-when
+wo steht die iccid | iccid
+geht die esim im macbook | laptop
+4g wird angezeigt aber nichts lädt | lte-no-internet,no-internet
+muss ich meinen ausweis hochladen | id-registration
+imessage kommt von der falschen nummer | imessage
+anrufe gehen über die esim statt meine nummer | default-voice
+wir machen eine rundreise durch europa welche esim | multi-country
+wenn ich das handy zurücksetze ist die esim dann weg | factory-reset
+kann ich in raten zahlen | installments
+wie stelle ich die seite auf türkisch | change-language
+was macht ihr mit meinen daten datenschutz | privacy
+kann ich das türkei paket auch in deutschland nutzen | use-home
+ich brauche esims für die ganze familie | family-multiple
+lounge buchung stornieren | lounge-cancel
+verbraucht die esim mehr akku | battery

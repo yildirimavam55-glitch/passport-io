@@ -1,0 +1,16 @@
+geçen ay aldım hala kullanmadım iptal olur mu | activation-deadline,buy-when,refund
+destek iccid istedi nereden bakarım | iccid
+ipad değil bilgisayar için esim lazım | laptop,tablet-watch
+şebeke çekiyor ama hiçbir uygulama açılmıyor | lte-no-internet,no-internet
+satın alırken pasaport bilgisi istiyor musunuz | id-registration
+imessage ile mesaj atınca karşı taraf farklı numara görüyor | imessage
+whatsapp aramaları değil normal aramalar hangi hattan | default-voice,calls
+balkan turu için tek esim | multi-country
+telefonu sıfırlayacağım esimi kaybetmemek için ne yapmalıyım | factory-reset
+ödemeyi 3 taksitte yapabilir miyim | installments
+dili nasıl değiştiririm | change-language
+kişisel verilerimi kimseye satıyor musunuz | privacy
+fransa paketini almanyada kullanırsam çalışır mı | use-home
+eşim ve iki çocuğum için 4 esim alacağım | family-multiple
+lounge rezervasyonundan vazgeçtim | lounge-cancel
+esim telefonu ısıtır mı pil yer mi | battery

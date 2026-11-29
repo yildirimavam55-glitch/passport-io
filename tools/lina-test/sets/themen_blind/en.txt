@@ -1,0 +1,16 @@
+can i buy now for a trip in summer or will it expire | activation-deadline,buy-when
+where's the serial number of my esim | iccid
+does it work on my surface laptop | laptop
+it says lte but whatsapp won't send | lte-no-internet,no-internet
+do you need a copy of my id | id-registration
+will facetime still use my old number | imessage
+which line rings when someone calls me | default-voice,calls,keep-number
+going to italy and france is there one plan for both | multi-country,coverage-countries
+sending my phone for repair what happens to the esim | factory-reset
+do you offer payment in instalments | installments
+the site opened in german how do i get english | change-language
+do you share my information with third parties | privacy
+does the greece plan also work in turkey | use-home
+we are four people does everyone need their own esim | family-multiple,qr-reuse
+my flight was cancelled can i get the lounge money back | lounge-cancel,lounge-delay
+will having two sims drain my battery quicker | battery

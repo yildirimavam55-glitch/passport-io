@@ -1,0 +1,16 @@
+how long do i have to activate the esim | activation-deadline,when-activate,buy-when
+where do i find the iccid | iccid
+can i use the esim on my macbook | laptop
+shows 4g but pages won't load | lte-no-internet,no-internet
+do i need to upload my passport | id-registration
+imessage is sending from the wrong number | imessage
+calls are going through the esim line | default-voice
+backpacking through europe which esim | multi-country
+will a factory reset delete my esim | factory-reset
+can i pay in installments | installments
+how do i switch the site to english | change-language
+what do you do with my personal data | privacy
+can i use the turkey package at home in germany | use-home
+buying esims for my whole family | family-multiple
+i want to cancel my lounge booking | lounge-cancel
+does the esim drain my battery | battery

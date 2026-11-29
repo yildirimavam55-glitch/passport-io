@@ -1,0 +1,16 @@
+bought it a month ago haven't used it is it still valid | activation-deadline,buy-when
+support asked for my iccid where do i see it | iccid
+i need it for my computer not my ipad | laptop,tablet-watch
+signal is fine but no app loads | lte-no-internet,no-internet
+do you ask for passport details at checkout | id-registration
+imessage shows a strange number to my friends | imessage
+regular calls go through which line | default-voice,calls
+one esim for the whole balkans | multi-country
+i want to reset my phone without losing the esim | factory-reset
+can i split the payment into three | installments
+where do i change the language | change-language
+do you sell my personal data | privacy
+will the france plan work in germany too | use-home
+buying 4 esims for me my wife and kids | family-multiple
+i don't want the lounge anymore | lounge-cancel
+does the esim use a lot of battery | battery
