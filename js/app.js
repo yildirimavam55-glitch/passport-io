@@ -551,7 +551,6 @@
               ${regions.map((r, i) => `
                 <div class="wdetail" data-detail="${i}" ${i === 0 ? "" : "hidden"}>
                   ${r.kind === "global" ? `
-                    <p class="kicker kicker--dark">${esc(c.globalKicker)}</p>
                     <h3>${esc(globalTitle(r.title))}</h3>
                     <p class="wdetail__note">${esc(r.note)}</p>
                     <ul class="wdetail__facts">${globalFacts()}</ul>
@@ -560,7 +559,6 @@
                       <span class="wdetail__price">${P("global", t("priceFrom"))}</span>
                       <button class="btn btn--dark" type="button" data-region="global" data-name="${esc(r.name)}">${esc(t("viewPlans"))} ${icon("arrow")}</button>
                     </div>` : `
-                    <p class="kicker kicker--dark">${esc(t("regionalPackage"))}</p>
                     <h3>${esc(r.name)}</h3>
                     <p class="wdetail__note">${esc(r.note)}</p>
                     <ul class="wdetail__facts"><li><b>${esc(coverText("region:" + r.id, r.countries))}</b> ${esc(t("factCountries"))}</li><li><b>${esc(r.data)}</b> ${esc(t("factData"))}</li><li><b>${esc(t("factDaysUpTo"))}</b> ${esc(t("factDays"))}</li></ul>
@@ -616,7 +614,12 @@
         const ref = plans.find((p) => p.popular && d[p.id]?.loc) || plans.filter((p) => d[p.id]?.loc).sort((a, b) => (d[b.id].loc.length - d[a.id].loc.length))[0];
         if (!ref) return;
         const varies = new Set(plans.map((p) => Number(p.countries) || 0).filter(Boolean)).size > 1;
-        box.innerHTML = `<p class="wdetail__covhead">${esc(t(varies ? "covPopular" : "covAll", { n: d[ref.id].loc.length, vol: vol(ref) }))}</p>${countryListHtml(d[ref.id].loc, 10)}${varies ? `<p class="wdetail__covnote">${esc(t("covVaries"))}</p>` : ""}`;
+        // Kompakt: Länderliste aufklappbar (Pfeil), statt immer offen
+        const n = d[ref.id].loc.length;
+        box.innerHTML = `<details class="wcov"><summary>${icon("globe")}<span>${esc(t("covShow", { n }))}</span>${icon("chev-r")}</summary>
+          ${varies ? `<p class="wdetail__covhead">${esc(t("covPopular", { n, vol: vol(ref) }))}</p>` : ""}
+          <p class="wcov__all">${esc(countryNames(d[ref.id].loc).join(", "))}</p>
+          ${varies ? `<p class="wdetail__covnote">${esc(t("covVaries"))}</p>` : ""}</details>`;
       };
       const highlight = (i) => {
         fillCov(regions[i]);

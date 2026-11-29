@@ -1908,3 +1908,26 @@ html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
   .plan-buy { position: sticky; bottom: 10px; z-index: 3; box-shadow: 0 10px 0 10px #fff, 0 -14px 16px 4px #fff; }
   [data-theme="dark"] .plan-buy { box-shadow: 0 10px 0 10px var(--surface), 0 -14px 16px 4px var(--surface); }
 }
+
+/* Regionskarte kompakt: Länderliste hinter einem Aufklapp-Pfeil */
+.wcov { margin: 14px 0 0; border: 1px solid var(--line); border-radius: 12px; }
+.wcov > summary { display: flex; align-items: center; gap: 10px; padding: 11px 14px; cursor: pointer; list-style: none; font-weight: 600; font-size: 15px; }
+.wcov > summary::-webkit-details-marker { display: none; }
+.wcov > summary > svg { width: 18px; height: 18px; flex: none; }
+.wcov > summary > svg:first-child { color: var(--green); }
+.wcov > summary > span { flex: 1; }
+.wcov > summary > svg:last-child { transform: rotate(90deg); transition: transform .25s var(--ease); opacity: .7; }
+.wcov[open] > summary > svg:last-child { transform: rotate(-90deg); }
+.wcov > :not(summary) { margin-left: 14px; margin-right: 14px; }
+.wcov > :last-child { margin-bottom: 12px; }
+.wcov__all { margin-top: 2px; margin-bottom: 0; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+[dir="rtl"] .wcov > summary > svg:last-child { transform: rotate(90deg); }
+.wdetail__cov { margin: 0 0 14px; }
+@media (max-width: 640px) {
+  .wdetail h3 { font-size: 26px; }
+  .wdetail__note { font-size: 15px; margin-top: 4px; }
+  .wdetail__facts { margin-top: 12px; gap: 6px 16px; font-size: 13px; }
+  .wdetail__facts b { font-size: 16px; }
+  .wdetail__foot { flex-wrap: nowrap; padding-top: 14px; }
+  .wdetail__foot .btn { width: auto; flex: none; }
+}
