@@ -245,7 +245,8 @@
     "covPopular": "{vol} paketinde {n} ülke:",
     "covVaries": "Ülkeler pakete göre değişebilir – tam liste her paketin › detayında.",
     "countriesN": "{n} ülke",
-    "detCountries": "Ülkeler ({n})"
+    "detCountries": "Ülkeler ({n})",
+    "upToDays": "{n} güne"
   },
   "en": {
     "metaTitle": "passport.io – eSIM, lounge and Fast Track for your trip",
@@ -493,7 +494,8 @@
     "covPopular": "{vol} package covers {n} countries:",
     "covVaries": "Countries can differ by package – see the exact list under › for each package.",
     "countriesN": "{n} countries",
-    "detCountries": "Countries ({n})"
+    "detCountries": "Countries ({n})",
+    "upToDays": "up to {n}"
   },
   "de": {
     "metaTitle": "passport.io – eSIM, Lounge & Fast Track für deine Reise",
@@ -741,7 +743,8 @@
     "covPopular": "Im Paket {vol} enthalten ({n} Länder):",
     "covVaries": "Die Länder können je nach Paket abweichen – die genaue Liste steht bei jedem Paket unter ›.",
     "countriesN": "{n} Länder",
-    "detCountries": "Länder ({n})"
+    "detCountries": "Länder ({n})",
+    "upToDays": "bis {n}"
   },
   "ar": {
     "metaTitle": "passport.io – شريحة eSIM وصالات المطار والمسار السريع لرحلتك",
@@ -989,7 +992,8 @@
     "covPopular": "باقة {vol} تشمل {n} دولة:",
     "covVaries": "قد تختلف الدول حسب الباقة – القائمة الدقيقة تحت › لكل باقة.",
     "countriesN": "{n} دولة",
-    "detCountries": "الدول ({n})"
+    "detCountries": "الدول ({n})",
+    "upToDays": "حتى {n}"
   },
   "ru": {
     "metaTitle": "passport.io – eSIM, бизнес-залы и Fast Track для вашей поездки",
@@ -1237,7 +1241,8 @@
     "covPopular": "Пакет {vol} включает {n} стран:",
     "covVaries": "Страны могут отличаться в зависимости от пакета – точный список у каждого пакета под ›.",
     "countriesN": "{n} стран",
-    "detCountries": "Страны ({n})"
+    "detCountries": "Страны ({n})",
+    "upToDays": "до {n}"
   },
   "fr": {
     "metaTitle": "passport.io – eSIM, salons et Fast Track pour votre voyage",
@@ -1485,7 +1490,8 @@
     "covPopular": "Le forfait {vol} couvre {n} pays :",
     "covVaries": "Les pays peuvent varier selon le forfait – la liste exacte est sous › pour chaque forfait.",
     "countriesN": "{n} pays",
-    "detCountries": "Pays ({n})"
+    "detCountries": "Pays ({n})",
+    "upToDays": "jusqu'à {n}"
   },
   "es": {
     "metaTitle": "passport.io – eSIM, salas VIP y Fast Track para tu viaje",
@@ -1733,7 +1739,8 @@
     "covPopular": "El paquete {vol} cubre {n} países:",
     "covVaries": "Los países pueden variar según el paquete: la lista exacta está en › de cada paquete.",
     "countriesN": "{n} países",
-    "detCountries": "Países ({n})"
+    "detCountries": "Países ({n})",
+    "upToDays": "hasta {n}"
   },
   "it": {
     "metaTitle": "passport.io – eSIM, lounge e Fast Track per il tuo viaggio",
@@ -1981,7 +1988,8 @@
     "covPopular": "Il pacchetto {vol} copre {n} paesi:",
     "covVaries": "I paesi possono variare in base al pacchetto: l'elenco esatto è sotto › per ogni pacchetto.",
     "countriesN": "{n} paesi",
-    "detCountries": "Paesi ({n})"
+    "detCountries": "Paesi ({n})",
+    "upToDays": "fino a {n}"
   },
   "pt": {
     "metaTitle": "passport.io – eSIM, sala VIP e Fast Track para sua viagem",
@@ -2229,7 +2237,8 @@
     "covPopular": "O pacote {vol} cobre {n} países:",
     "covVaries": "Os países podem variar conforme o pacote – a lista exata está em › de cada pacote.",
     "countriesN": "{n} países",
-    "detCountries": "Países ({n})"
+    "detCountries": "Países ({n})",
+    "upToDays": "até {n}"
   },
   "nl": {
     "metaTitle": "passport.io – eSIM, lounge en Fast Track voor je reis",
@@ -2477,7 +2486,8 @@
     "covPopular": "Bundel {vol} dekt {n} landen:",
     "covVaries": "De landen kunnen per bundel verschillen – de exacte lijst staat bij elke bundel onder ›.",
     "countriesN": "{n} landen",
-    "detCountries": "Landen ({n})"
+    "detCountries": "Landen ({n})",
+    "upToDays": "tot {n}"
   },
   "pl": {
     "metaTitle": "passport.io – eSIM, saloniki i Fast Track na Twoją podróż",
@@ -2725,7 +2735,8 @@
     "covPopular": "Pakiet {vol} obejmuje {n} krajów:",
     "covVaries": "Kraje mogą się różnić w zależności od pakietu – dokładna lista przy każdym pakiecie pod ›.",
     "countriesN": "{n} krajów",
-    "detCountries": "Kraje ({n})"
+    "detCountries": "Kraje ({n})",
+    "upToDays": "do {n}"
   },
   "ja": {
     "metaTitle": "passport.io – 旅行のためのeSIM、ラウンジ、ファストトラック",
@@ -2973,7 +2984,8 @@
     "covPopular": "{vol}プランの対象国（{n}か国）：",
     "covVaries": "対象国はプランによって異なる場合があります。各プランの›で正確な一覧をご確認ください。",
     "countriesN": "{n}か国",
-    "detCountries": "対象国（{n}）"
+    "detCountries": "対象国（{n}）",
+    "upToDays": "最大{n}"
   },
   "ko": {
     "metaTitle": "passport.io – 여행을 위한 eSIM, 라운지, 패스트트랙",
@@ -3221,6 +3233,7 @@
     "covPopular": "{vol} 요금제 포함 국가({n}개국):",
     "covVaries": "국가는 요금제마다 다를 수 있습니다. 각 요금제의 ›에서 정확한 목록을 확인하세요.",
     "countriesN": "{n}개국",
-    "detCountries": "국가 ({n})"
+    "detCountries": "국가 ({n})",
+    "upToDays": "최대 {n}"
   }
 }

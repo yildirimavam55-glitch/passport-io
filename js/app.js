@@ -230,6 +230,19 @@
     return names.length <= shown ? `<span class="cov__names">${esc(head)}</span>`
       : `<details class="cov"><summary><span class="cov__names">${esc(head)}</span> <span class="cov__more">${esc(t("covMore", { n: names.length - shown }))}</span></summary><p class="cov__all">${esc(names.join(", "))}</p></details>`;
   };
+  // Global: Zahl im Titel („Eine eSIM für 120 Länder“) durch die Live-Zahl ersetzen; Kennzahlen wie bei Regionen
+  const globalTitle = (title) => {
+    const ns = plansOf("global").map((p) => Number(p.countries) || 0).filter(Boolean);
+    return ns.length && title ? String(title).replace(/[0-9]+/, String(Math.max(...ns))) : title || "";
+  };
+  const globalFacts = () => {
+    const ps = plansOf("global"), gbs = ps.filter((p) => !p.unlimited).map((p) => Number(p.gb));
+    const cov = coverText("global");
+    const days = Math.max(0, ...ps.map((p) => Number(p.days) || 0));
+    return [cov && `<li><b>${esc(cov)}</b> ${esc(t("factCountries"))}</li>`,
+      gbs.length && `<li><b>${esc(Math.min(...gbs) === Math.max(...gbs) ? `${gbs[0]} GB` : `${Math.min(...gbs)}–${Math.max(...gbs)} GB`)}</b> ${esc(t("factData"))}</li>`,
+      days && `<li><b>${esc(t("upToDays", { n: days }))}</b> ${esc(t("factDays"))}</li>`].filter(Boolean).join("");
+  };
   /* Preis zu einem Schlüssel: "esim" (günstigste eSIM), "lounge", "fasttrack", "vignette", "country:tr" … */
   const priceOf = (key) => {
     if (!PRICES || !key) return null;
@@ -508,14 +521,13 @@
                 <div class="wdetail" data-detail="${i}" ${i === 0 ? "" : "hidden"}>
                   ${r.kind === "global" ? `
                     <p class="kicker kicker--dark">${esc(c.globalKicker)}</p>
-                    <h3>${esc(r.title)}</h3>
+                    <h3>${esc(globalTitle(r.title))}</h3>
                     <p class="wdetail__note">${esc(r.note)}</p>
-                    <div class="gpicks gpicks--light">
-                      ${plansOf("global").map((g, k) => `
-                        <button class="gpick ${g.featured ? "gpick--featured" : ""}" type="button" data-global="${k}">
-                          ${g.featured ? `<span class="gpick__badge">${esc(t("bestseller"))}</span>` : ""}
-                          <b>${esc(vol(g))}</b><span>${esc(t("days", { n: g.days }))}</span><strong>${eur(g.price)}</strong>
-                        </button>`).join("")}
+                    <ul class="wdetail__facts">${globalFacts()}</ul>
+                    <div class="wdetail__cov" data-cov="global"></div>
+                    <div class="wdetail__foot">
+                      <span class="wdetail__price">${P("global", t("priceFrom"))}</span>
+                      <button class="btn btn--dark" type="button" data-region="global" data-name="${esc(r.name)}">${esc(t("viewPlans"))} ${icon("arrow")}</button>
                     </div>` : `
                     <p class="kicker kicker--dark">${esc(t("regionalPackage"))}</p>
                     <h3>${esc(r.name)}</h3>
@@ -564,11 +576,12 @@
 
       // Länder des „Beliebt“-Pakets (bzw. des umfassendsten) anzeigen; weichen Pakete ab, Hinweis dazu
       const fillCov = async (r) => {
-        const box = r && r.id !== "global" ? $(`[data-cov="${r.id}"]`, el) : null;
+        const box = r ? $(`[data-cov="${r.id}"]`, el) : null;
         if (!box || box.dataset.ready) return;
         box.dataset.ready = "1";
-        const plans = plansOf("region:" + r.id); if (!plans.length) return;
-        const d = await itemDetails("region:" + r.id);
+        const key = r.id === "global" ? "global" : "region:" + r.id;
+        const plans = plansOf(key); if (!plans.length) return;
+        const d = await itemDetails(key);
         const ref = plans.find((p) => p.popular && d[p.id]?.loc) || plans.filter((p) => d[p.id]?.loc).sort((a, b) => (d[b.id].loc.length - d[a.id].loc.length))[0];
         if (!ref) return;
         const varies = new Set(plans.map((p) => Number(p.countries) || 0).filter(Boolean)).size > 1;
@@ -610,7 +623,7 @@
 
       el.addEventListener("click", (e) => {
         const r = e.target.closest("[data-region]");
-        if (r) openPlans(ESIM.regional.find((x) => x.id === r.dataset.region));
+        if (r) openPlans(r.dataset.region === "global" ? { id: "global", name: r.dataset.name || "Global" } : ESIM.regional.find((x) => x.id === r.dataset.region));
         const g = e.target.closest("[data-global]");
         if (g) { const p = plansOf("global")[+g.dataset.global]; if (p?.id) cartAdd({ item: "global", plan: p.id }); }
       });
@@ -1785,9 +1798,10 @@
   /* ---------- Paketauswahl ---------- */
   function openPlans(item) {
     if (!item) return;
+    const KEY = item.code ? "country:" + item.code : item.id === "global" ? "global" : "region:" + item.id;
     // Pakete und Preise ausschließlich aus der Preis-Schnittstelle
     // Datenpakete zuerst (nach Preis), dann Unlimited (nach Laufzeit); Reiter nur, wenn es beides gibt
-    const all = plansOf(item.code ? "country:" + item.code : "region:" + item.id);
+    const all = plansOf(KEY);
     const plans = [
       ...all.filter((p) => !p.unlimited).sort((a, b) => a.gb - b.gb || a.days - b.days || a.price - b.price),
       ...all.filter((p) => p.unlimited).sort((a, b) => a.days - b.days || a.price - b.price),
@@ -1805,7 +1819,7 @@
           ${item.image ? `<img src="${img(item.image, 1000, 340)}" alt="">` : item.code ? `<img class="modal__hero-flag" src="img/flags/4x3/${esc(String(item.code).toLowerCase())}.svg" alt="">` : ""}
           <h3>${item.code ? `<img class="dest__flag" src="${flag(item.code)}" alt="">` : ""}${esc(item.name)}</h3>
         </div>
-        <p class="modal__lead">${!item.code && coverText("region:" + item.id) ? esc(t("modalCountries", { n: coverText("region:" + item.id) })) : ""}${esc(t("modalLead"))}</p>
+        <p class="modal__lead">${!item.code && coverText(KEY) ? esc(t("modalCountries", { n: coverText(KEY) })) : ""}${esc(t("modalLead"))}</p>
         ${plans.length ? `${hasData && hasUnl ? `<div class="plan-tabs" role="tablist">
             <button type="button" role="tab" class="plan-tab ${plans[pre].unlimited ? "" : "is-active"}" aria-selected="${!plans[pre].unlimited}" data-ptab="data">${esc(t("tabData"))}</button>
             <button type="button" role="tab" class="plan-tab ${plans[pre].unlimited ? "is-active" : ""}" aria-selected="${!!plans[pre].unlimited}" data-ptab="unl">${icon("wifi")} ${esc(t("tabUnlimited"))}</button>
@@ -1860,7 +1874,7 @@
       const plan = plans[+($("input[name=plan]:checked", modal)?.value ?? pre)];
       if (!plan) return;
       close();
-      cartAdd({ item: item.code ? "country:" + item.code : "region:" + item.id, plan: plan.id });
+      cartAdd({ item: KEY, plan: plan.id });
     });
     // Fokus auf den vorgewählten Tarif, ohne dass das Fenster nach unten springt – Land und Bild bleiben oben sichtbar
     const sel = $("input:checked", modal);
@@ -1870,7 +1884,7 @@
     if (pl && row) { pl.scrollTop = 0; const r = row.getBoundingClientRect(), b = pl.getBoundingClientRect(); if (r.bottom > b.bottom) pl.scrollTop = r.bottom - b.bottom + 12; }
 
     /* ---- Tarif-Details (aus der Anbieter-API, pro Land einmal nachgeladen) ---- */
-    const itemKey = item.code ? "country:" + item.code : "region:" + item.id;
+    const itemKey = KEY;
     const loadDetails = () => itemDetails(itemKey);
     const placeName = (code) => { const c = String(code).toUpperCase() === "UK" ? "GB" : String(code).toUpperCase(); try { return DN?.of(c) || c; } catch (_) { return c; } };
     const detailRows = (p, m) => {
