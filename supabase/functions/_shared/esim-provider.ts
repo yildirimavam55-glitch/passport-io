@@ -16,6 +16,7 @@ import { env } from "./http.ts";
 /** Tarif-Details aus der Anbieter-API (öffentlich unbedenklich, ohne Einkaufspreis) */
 export type PlanMeta = {
   spd?: string;                                   // Netzgeschwindigkeit, z. B. "4G/5G"
+  loc?: string[];                                 // Regionen/Global: abgedeckte Länder (ISO-2, groß), genau laut Anbieter
   net?: { n: string; t?: string }[];              // Netzbetreiber (Name, Technik)
   fup?: string | null;                            // Drosselung nach Verbrauch (Fair-Use), z. B. "384 Kbps"
   hs?: number | null;                             // Hochgeschwindigkeits-Volumen in GB (bei Unlimited: pro Tag, falls bekannt)
@@ -66,7 +67,9 @@ async function eg(path: string, init: RequestInit = {}) {
 /* ---------- Region aus dem Tarifnamen (unsere Regionen: eu, asia, na, me, latam, af, global) ---------- */
 const REGION_WORDS: [RegExp, string][] = [
   [/global|world|worldwide/i, "global"], [/middle east|mena|gulf/i, "me"], [/europe|\beu\b|euro/i, "eu"],
-  [/north america|usa? ?(&|and|\+) ?canada/i, "na"], [/latin|south america|central america|cenam|caribbean|americas/i, "latam"],
+  [/north america|usa? ?(&|and|\+) ?canada/i, "na"], [/latin|south america|central america|cenam|americas/i, "latam"],
+  // Karibik-Pakete decken nur Inseln ab (kein Brasilien, Argentinien …) – eigene Region, nicht als „Lateinamerika“ verkaufen
+  [/caribbean/i, "carib"],
   [/africa/i, "af"], [/asia|apac/i, "asia"],
 ];
 const ISO2 = /^[a-z]{2}$/i;
@@ -105,6 +108,7 @@ export async function esimAccessCatalog(toEur: (n: number, cur: string) => numbe
       top: Number(p.supportTopUpType) >= 2,
       ip: p.ipExport ? String(p.ipExport).toUpperCase() : null,
       sms: Number(p.smsStatus) > 0, voice: false,
+      loc: locs.length > 1 ? [...new Set(locs.map((x) => x.toUpperCase()).filter((x) => ISO2.test(x)))].sort() : undefined,
     };
     const plan: CatalogPlan = { id: `ea:${p.packageCode}`, gb, days, price: Math.round(cost * 100) / 100, meta };
     if (locs.length === 1 && ISO2.test(locs[0])) add(cat, "country", locs[0].toLowerCase(), plan);
@@ -182,13 +186,14 @@ export async function esimGoCatalog(toEur: (n: number, cur: string) => number | 
         top: true, ip: null,
         sms: al.some((a) => a.type === "SMS"), voice: al.some((a) => a.type === "VOICE"),
         desc: [b.description, data?.description].filter(Boolean).join(" · ").slice(0, 300),
+        loc: isos.length > 1 ? [...new Set(isos.filter((x: string) => ISO2.test(x)).map((x: string) => x.toUpperCase()))].sort() as string[] : undefined,
       };
       const plan: CatalogPlan = { id: `eg:${b.name}`, gb: 0, days, price: Math.round(cost * 100) / 100, unlimited: true, meta };
       // Ein Land nur bei echtem 2-Buchstaben-Code – eSIM Go führt Regionen teils als „Land“ (z. B. "Europe+", "Middle East")
       if (isos.length === 1 && ISO2.test(isos[0])) add(cat, "country", isos[0], plan);
       else {
         const reg = regionOf(`${b.description ?? ""} ${b.name ?? ""} ${isos.join(" ")} ${(b.countries ?? [])[0]?.region ?? ""}`);
-        const n = (b.roamingEnabled ?? []).length || isos.filter((x: string) => ISO2.test(x)).length || undefined;
+        const n = isos.filter((x: string) => ISO2.test(x)).length || (b.roamingEnabled ?? []).length || undefined;
         if (reg) add(cat, reg === "global" ? "global" : "region", reg, { ...plan, name: b.description, countries: n });
       }
     }

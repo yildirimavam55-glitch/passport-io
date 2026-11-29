@@ -44,7 +44,13 @@ const daysRank = (d: number) => (d === 30 ? 0 : d < 30 ? 1000 - d : 2000 + d);
 export function applyAssortment(body: any) {
   const pick = (plans: any[] | undefined, key = "") => {
     if (!plans?.length) return plans;
-    const data = plans.filter((p) => !p.unlimited), unl = plans.filter((p) => p.unlimited);
+    let data = plans.filter((p) => !p.unlimited), unl = plans.filter((p) => p.unlimited);
+    // Regionen: Pakete mit deutlich weniger Ländern als das umfassendste weglassen – sonst kauft man z. B.
+    // „Lateinamerika 50 GB“ und bekommt nur 6 Länder. Grenze: mind. 70 % der Länder des größten Pakets.
+    if (key.startsWith("region:")) {
+      const cover = (list: any[]) => { const max = Math.max(0, ...list.map((p) => Number(p.countries) || 0)); return max ? list.filter((p) => !p.countries || Number(p.countries) >= 0.7 * max) : list; };
+      data = cover(data); unl = cover(unl);
+    }
     const keepData: any[] = [];
     for (const gb of SIZES) {
       const ofSize = data.filter((p) => Number(p.gb) === gb);

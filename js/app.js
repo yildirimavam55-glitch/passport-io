@@ -201,6 +201,35 @@
     if (type === "global") return E.global?.plans || [];
     return [];
   };
+  /* Länder von Regionen – ausschließlich aus der Anbieter-API (pro Paket kann die Abdeckung abweichen) */
+  const coverText = (key, fallback = null) => {
+    const ns = plansOf(key).map((p) => Number(p.countries) || 0).filter(Boolean);
+    if (!ns.length) return fallback == null ? null : String(fallback);
+    const lo = Math.min(...ns), hi = Math.max(...ns);
+    return lo === hi ? String(hi) : `${lo}–${hi}`;
+  };
+  const countryName = (code) => { const c = String(code).toUpperCase() === "UK" ? "GB" : String(code).toUpperCase(); try { return DN?.of(c) || c; } catch (_) { return c; } };
+  const countryNames = (codes) => [...new Set(codes || [])].map(countryName).sort((a, b) => a.localeCompare(b, LOCALE));
+  // Anbieter-Details je Ziel (Netze, Länder …) – einmal pro Seite nachgeladen
+  const DETAILS = {};
+  const itemDetails = (key) => DETAILS[key] ??= (async () => {
+    try {
+      if (!SITE.api?.pricesUrl) return {};
+      const u = new URL(SITE.api.pricesUrl, location.href);
+      u.searchParams.set("item", key);
+      const r = await fetch(u, { headers: { Accept: "application/json" } });
+      const d = r.ok ? await r.json() : null;
+      return Object.fromEntries((d?.plans || []).map((x) => [x.id, x.meta || null]));
+    } catch (_) { return {}; }
+  })();
+  // Länderliste als aufklappbare Zeile: „Albanien, Belgien … +32 weitere“ → alle
+  const countryListHtml = (codes, shown = 8) => {
+    const names = countryNames(codes);
+    if (!names.length) return "";
+    const head = names.slice(0, shown).join(", ");
+    return names.length <= shown ? `<span class="cov__names">${esc(head)}</span>`
+      : `<details class="cov"><summary><span class="cov__names">${esc(head)}</span> <span class="cov__more">${esc(t("covMore", { n: names.length - shown }))}</span></summary><p class="cov__all">${esc(names.join(", "))}</p></details>`;
+  };
   /* Preis zu einem Schlüssel: "esim" (günstigste eSIM), "lounge", "fasttrack", "vignette", "country:tr" … */
   const priceOf = (key) => {
     if (!PRICES || !key) return null;
@@ -491,7 +520,8 @@
                     <p class="kicker kicker--dark">${esc(t("regionalPackage"))}</p>
                     <h3>${esc(r.name)}</h3>
                     <p class="wdetail__note">${esc(r.note)}</p>
-                    <ul class="wdetail__facts"><li><b>${r.countries}</b> ${esc(t("factCountries"))}</li><li><b>${esc(r.data)}</b> ${esc(t("factData"))}</li><li><b>${esc(t("factDaysUpTo"))}</b> ${esc(t("factDays"))}</li></ul>
+                    <ul class="wdetail__facts"><li><b>${esc(coverText("region:" + r.id, r.countries))}</b> ${esc(t("factCountries"))}</li><li><b>${esc(r.data)}</b> ${esc(t("factData"))}</li><li><b>${esc(t("factDaysUpTo"))}</b> ${esc(t("factDays"))}</li></ul>
+                    <div class="wdetail__cov" data-cov="${esc(r.id)}"></div>
                     <div class="wdetail__foot">
                       <span class="wdetail__price">${P("region:" + r.id, t("priceFrom"))}</span>
                       <button class="btn btn--dark" type="button" data-region="${esc(r.id)}">${esc(t("viewPlans"))} ${icon("arrow")}</button>
@@ -532,7 +562,20 @@
         } catch (err) { console.warn("Weltkarte konnte nicht geladen werden", err); el.classList.add("wmap--fallback"); }
       })();
 
+      // Länder des „Beliebt“-Pakets (bzw. des umfassendsten) anzeigen; weichen Pakete ab, Hinweis dazu
+      const fillCov = async (r) => {
+        const box = r && r.id !== "global" ? $(`[data-cov="${r.id}"]`, el) : null;
+        if (!box || box.dataset.ready) return;
+        box.dataset.ready = "1";
+        const plans = plansOf("region:" + r.id); if (!plans.length) return;
+        const d = await itemDetails("region:" + r.id);
+        const ref = plans.find((p) => p.popular && d[p.id]?.loc) || plans.filter((p) => d[p.id]?.loc).sort((a, b) => (d[b.id].loc.length - d[a.id].loc.length))[0];
+        if (!ref) return;
+        const varies = new Set(plans.map((p) => Number(p.countries) || 0).filter(Boolean)).size > 1;
+        box.innerHTML = `<p class="wdetail__covhead">${esc(t(varies ? "covPopular" : "covAll", { n: d[ref.id].loc.length, vol: vol(ref) }))}</p>${countryListHtml(d[ref.id].loc, 10)}${varies ? `<p class="wdetail__covnote">${esc(t("covVaries"))}</p>` : ""}`;
+      };
       const highlight = (i) => {
+        fillCov(regions[i]);
         if (!geo) return;
         const r = regions[i];
         const codes = r.id === "global" ? null : new Set(r.mapCodes || []);
@@ -1668,7 +1711,7 @@
   function wireSearch(form) {
     const index = [
       ...ESIM.countries.map((c) => ({ ...c, kind: t("kindCountry") })),
-      ...ESIM.regional.map((r) => ({ ...r, names: [norm(r.name)], kind: t("kindRegion", { n: r.countries }) })),
+      ...ESIM.regional.map((r) => ({ ...r, names: [norm(r.name)], kind: t("kindRegion", { n: coverText("region:" + r.id, r.countries) }) })),
     ];
     const input = $(".search__input", form), list = $(".search__results", form);
     let items = [], active = -1;
@@ -1762,7 +1805,7 @@
           ${item.image ? `<img src="${img(item.image, 1000, 340)}" alt="">` : item.code ? `<img class="modal__hero-flag" src="img/flags/4x3/${esc(String(item.code).toLowerCase())}.svg" alt="">` : ""}
           <h3>${item.code ? `<img class="dest__flag" src="${flag(item.code)}" alt="">` : ""}${esc(item.name)}</h3>
         </div>
-        <p class="modal__lead">${item.countries ? esc(t("modalCountries", { n: item.countries })) : ""}${esc(t("modalLead"))}</p>
+        <p class="modal__lead">${!item.code && coverText("region:" + item.id) ? esc(t("modalCountries", { n: coverText("region:" + item.id) })) : ""}${esc(t("modalLead"))}</p>
         ${plans.length ? `${hasData && hasUnl ? `<div class="plan-tabs" role="tablist">
             <button type="button" role="tab" class="plan-tab ${plans[pre].unlimited ? "" : "is-active"}" aria-selected="${!plans[pre].unlimited}" data-ptab="data">${esc(t("tabData"))}</button>
             <button type="button" role="tab" class="plan-tab ${plans[pre].unlimited ? "is-active" : ""}" aria-selected="${!!plans[pre].unlimited}" data-ptab="unl">${icon("wifi")} ${esc(t("tabUnlimited"))}</button>
@@ -1773,7 +1816,7 @@
             <div class="plan-row" data-kind="${p.unlimited ? "unl" : "data"}" ${hasData && hasUnl && !!p.unlimited !== !!plans[pre].unlimited ? "hidden" : ""}>
               <label class="plan ${i === pre ? "is-active" : ""} ${p.unlimited ? "plan--unl" : ""}">
                 <input type="radio" name="plan" value="${i}" ${i === pre ? "checked" : ""}>
-                <span class="plan__gb">${esc(vol(p))}</span><span class="plan__days">${esc(t("days", { n: p.days }))}</span>
+                <span class="plan__gb">${esc(vol(p))}</span><span class="plan__days">${esc(t("days", { n: p.days }))}${!item.code && p.countries ? ` · ${esc(t("countriesN", { n: p.countries }))}` : ""}</span>
                 ${p.popular ? `<span class="plan__pop">${esc(t("popular"))}</span>` : p === bestVal ? `<span class="plan__pop plan__pop--value">${esc(t("bestValue"))}</span>` : ""}
                 <span class="plan__price">${eur(p.price)}</span>
                 <button type="button" class="plan__info" data-info="${i}" aria-expanded="false" aria-controls="pd-${i}" aria-label="${esc(t("detToggle"))}" title="${esc(t("detToggle"))}">${icon("chev-r")}</button>
@@ -1828,17 +1871,7 @@
 
     /* ---- Tarif-Details (aus der Anbieter-API, pro Land einmal nachgeladen) ---- */
     const itemKey = item.code ? "country:" + item.code : "region:" + item.id;
-    let details = null;
-    const loadDetails = () => details ??= (async () => {
-      try {
-        if (!SITE.api?.pricesUrl) return {};
-        const u = new URL(SITE.api.pricesUrl, location.href);
-        u.searchParams.set("item", itemKey);
-        const r = await fetch(u, { headers: { Accept: "application/json" } });
-        const d = r.ok ? await r.json() : null;
-        return Object.fromEntries((d?.plans || []).map((x) => [x.id, x.meta || null]));
-      } catch (_) { return {}; }
-    })();
+    const loadDetails = () => itemDetails(itemKey);
     const placeName = (code) => { const c = String(code).toUpperCase() === "UK" ? "GB" : String(code).toUpperCase(); try { return DN?.of(c) || c; } catch (_) { return c; } };
     const detailRows = (p, m) => {
       const rows = [];
@@ -1855,6 +1888,7 @@
         if (typeof m.top === "boolean") add(t("detTopup"), t(m.top ? "yes" : "no"));
         if (!m.voice) add(t("detType"), t("detTypeTxt"));
       }
+      if (m?.loc?.length) rows.push(`<div class="plan-det__cov"><dt>${esc(t("detCountries", { n: m.loc.length }))}</dt><dd>${countryListHtml(m.loc, 6)}</dd></div>`);
       return `<dl class="plan-det__list">${rows.join("")}</dl>${m ? "" : `<p class="plan-det__none">${esc(t("detNone"))}</p>`}`;
     };
     // Einmal oben: Netzbetreiber, Technik und Geschwindigkeitsregel – passend zum gewählten Reiter
@@ -1873,6 +1907,11 @@
       rows.push(`<div><dt>${esc(t("infoLimit"))}</dt><dd>${esc(kind === "unl"
         ? (fupM ? t("sumUnl", { hs: String(fupM.hs).replace(".", ","), fup: fupM.fup }) : t("detDataUnlPlain"))
         : t(metas.some((m) => m.top === false) ? "infoNoLimitStop" : "infoNoLimit"))}</dd></div>`);
+      if (!item.code) {
+        const locs = metas.map((m) => (m.loc || []).join(",")).filter(Boolean);
+        if (locs.length && new Set(locs).size === 1) rows.push(`<div class="plan-det__cov"><dt>${esc(t("detCountries", { n: metas.find((m) => m.loc)?.loc.length }))}</dt><dd>${countryListHtml(metas.find((m) => m.loc).loc, 8)}</dd></div>`);
+        else if (locs.length) rows.push(`<div><dt>${esc(t("factCountries"))}</dt><dd>${esc(t("covVaries"))}</dd></div>`);
+      }
       box.innerHTML = `<dl>${rows.join("")}</dl>`;
       box.hidden = false;
     };

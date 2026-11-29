@@ -54,6 +54,7 @@ Reise-Shop: eSIM (live), Lounge/Fast Track (noch ohne Anbieter), Vignette (spät
 - Sortiment je Land: 1/7, 2/15, 3/15, 3/30, 5/30, 10/30, 20/30, 50/30, 50/180 (GB/Tage) + Unlimited 3/5/7/10/15/30 Tage. Staffel: kleineres Paket nie teurer als größeres.
 - „Beliebt“ je Ziel (`POPULAR_GB` in `_shared/assortment.ts`, Recherche 11/2026): Fernreisen/lange Aufenthalte (tr, ma, th, id, jp, us …) 10 GB, sonst 5 GB, Regionen 10 GB; fehlt die Größe → nächstgrößere. „Preis-Leistung“ (Frontend `valuePlan`): Datenpaket über „Beliebt“ mit dem niedrigsten Preis/GB – Länderkarten zeigen beide, Paketfenster markiert beide.
 - Einkauf nie öffentlich (debug-Felder werden in `prices` entfernt).
+- **Länder je Regionspaket** (11/2026): Anbieter liefert pro Paket eine eigene Länderliste (`meta.loc`, nur über `?item=`); Hauptantwort hat je Paket `countries` (Anzahl). Abdeckung schwankt stark (Europa 34–41). Webseite zeigt Länderzahl live (`coverText`, Spanne bei Abweichung), Regionskarte die Länder des „Beliebt“-Pakets (+ Hinweis bei Abweichung), Paketfenster je Paket „Länder (n)“ aufklappbar. Sortiment: Regionspakete mit < 70 % der Länder des größten werden ausgeblendet; Karibik-Pakete = eigene Region `carib` (nicht „Lateinamerika“). Feste `countries` in `content/esim.json` nur noch Ersatzwert ohne API.
 
 ## Sicherheit (Prüfung 28.11.2026)
 - Live geprüft mit öffentlichem Schlüssel: alle Tabellen leer/gesperrt (RLS), RPCs `use_discount`/`bump_usage` gesperrt, keine öffentlichen Buckets, Funktionen ohne Anmeldung 401, keine Einkaufspreise in `prices`.
@@ -72,7 +73,7 @@ Prüfen: GitHub-Workflow `check-secrets.yml` (nur Namen) – `gh workflow run ch
 - Push auf main → `gh run watch` → Jobs: Seite bauen, GitHub Pages, Supabase (Migrationen + Funktionen).
 - Lokal: `.claude/launch.json` „passport“ (node server.js, Port 5173). Lokale Seite nutzt Live-Supabase.
 - Syntaxcheck TS: Datei nach `$TEMP/x.mts` kopieren, `node --check`.
-- Caches: `prices` nutzt price_cache-IDs `current7`, `cat:esimaccess4`, `cat:esimgo9-<tier>` – bei Formatänderungen Nummer erhöhen.
+- Caches: `prices` nutzt price_cache-IDs `current8`, `cat:esimaccess5`, `cat:esimgo10-<tier>` – bei Formatänderungen Nummer erhöhen.
 - **Fallen:** In Node-`String.replace` wird `$$` zu `$` → Ersatz als Funktion übergeben. Backslashes in Regex gehen in Bash-Heredocs/Template-Strings verloren → `[.]`, `[/]` statt `\.`/`\/` verwenden oder Edit-Tool nutzen.
 
 ## Offen

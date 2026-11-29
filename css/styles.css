@@ -1882,3 +1882,16 @@ html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
   .hbanner__links :is(a, button) > svg:first-child { width: 18px; height: 18px; }
   [dir="rtl"] .hbanner__bubble::before { right: -11px; left: auto; }
 }
+
+/* Länderlisten bei Regionen (Daten aus der Anbieter-API) */
+.cov summary { cursor: pointer; list-style: none; }
+.cov summary::-webkit-details-marker { display: none; }
+.cov__more { color: var(--green); font-weight: 600; white-space: nowrap; }
+.cov[open] .cov__more { display: none; }
+.cov[open] summary .cov__names { display: none; }
+.cov__all { margin: 0; }
+.wdetail__cov { margin: 4px 0 14px; font-size: 14px; line-height: 1.55; color: inherit; }
+.wdetail__cov:empty { display: none; }
+.wdetail__covhead { margin: 0 0 4px; font-weight: 600; }
+.wdetail__covnote { margin: 6px 0 0; font-size: 13px; opacity: .7; }
+.plan-det__cov dd { line-height: 1.5; }

@@ -239,7 +239,13 @@
     "apHint": "Devam edince giriş yaparsın; fiyat ve uygunluk sunucuda kontrol edilir. Voucher genellikle birkaç saat içinde hesabına gelir.",
     "apContinue": "Devam et",
     "rephraseHint": "Hiçbiri değil mi? Sorunu biraz daha ayrıntılı yaz – örneğin telefon modeli, ülke veya hata mesajıyla.",
-    "rephraseBtn": "Soruyu ayrıntılı yaz"
+    "rephraseBtn": "Soruyu ayrıntılı yaz",
+    "covMore": "+{n} ülke daha",
+    "covAll": "Bu {n} ülkede geçerli:",
+    "covPopular": "{vol} paketinde {n} ülke:",
+    "covVaries": "Ülkeler pakete göre değişebilir – tam liste her paketin › detayında.",
+    "countriesN": "{n} ülke",
+    "detCountries": "Ülkeler ({n})"
   },
   "en": {
     "metaTitle": "passport.io – eSIM, lounge and Fast Track for your trip",
@@ -481,7 +487,13 @@
     "apHint": "Next you sign in; price and availability are checked on our server. The voucher usually reaches your account within a few hours.",
     "apContinue": "Continue",
     "rephraseHint": "None of these? Ask your question in a bit more detail – for example with your phone model, country or error message.",
-    "rephraseBtn": "Ask in more detail"
+    "rephraseBtn": "Ask in more detail",
+    "covMore": "+{n} more",
+    "covAll": "Valid in these {n} countries:",
+    "covPopular": "{vol} package covers {n} countries:",
+    "covVaries": "Countries can differ by package – see the exact list under › for each package.",
+    "countriesN": "{n} countries",
+    "detCountries": "Countries ({n})"
   },
   "de": {
     "metaTitle": "passport.io – eSIM, Lounge & Fast Track für deine Reise",
@@ -723,7 +735,13 @@
     "apHint": "Danach meldest du dich an; Preis und Verfügbarkeit prüft unser Server. Der Voucher ist meist innerhalb weniger Stunden in deinem Konto.",
     "apContinue": "Weiter",
     "rephraseHint": "Nichts dabei? Stell deine Frage etwas genauer – zum Beispiel mit Handymodell, Land oder Fehlermeldung.",
-    "rephraseBtn": "Frage genauer stellen"
+    "rephraseBtn": "Frage genauer stellen",
+    "covMore": "+{n} weitere",
+    "covAll": "Gilt in diesen {n} Ländern:",
+    "covPopular": "Im Paket {vol} enthalten ({n} Länder):",
+    "covVaries": "Die Länder können je nach Paket abweichen – die genaue Liste steht bei jedem Paket unter ›.",
+    "countriesN": "{n} Länder",
+    "detCountries": "Länder ({n})"
   },
   "ar": {
     "metaTitle": "passport.io – شريحة eSIM وصالات المطار والمسار السريع لرحلتك",
@@ -965,7 +983,13 @@
     "apPhone": "الهاتف (اختياري)",
     "apNote": "ملاحظة (اختياري)",
     "apHint": "بعد ذلك تسجّل الدخول؛ يتحقق خادمنا من السعر والتوفر. تصل القسيمة عادةً إلى حسابك خلال ساعات قليلة.",
-    "apContinue": "متابعة"
+    "apContinue": "متابعة",
+    "covMore": "+{n} أخرى",
+    "covAll": "صالحة في هذه الدول الـ {n}:",
+    "covPopular": "باقة {vol} تشمل {n} دولة:",
+    "covVaries": "قد تختلف الدول حسب الباقة – القائمة الدقيقة تحت › لكل باقة.",
+    "countriesN": "{n} دولة",
+    "detCountries": "الدول ({n})"
   },
   "ru": {
     "metaTitle": "passport.io – eSIM, бизнес-залы и Fast Track для вашей поездки",
@@ -1207,7 +1231,13 @@
     "apPhone": "Телефон (необязательно)",
     "apNote": "Комментарий (необязательно)",
     "apHint": "Далее вы войдёте в аккаунт; цену и наличие проверяет наш сервер. Ваучер обычно приходит в аккаунт в течение нескольких часов.",
-    "apContinue": "Продолжить"
+    "apContinue": "Продолжить",
+    "covMore": "+ещё {n}",
+    "covAll": "Действует в этих {n} странах:",
+    "covPopular": "Пакет {vol} включает {n} стран:",
+    "covVaries": "Страны могут отличаться в зависимости от пакета – точный список у каждого пакета под ›.",
+    "countriesN": "{n} стран",
+    "detCountries": "Страны ({n})"
   },
   "fr": {
     "metaTitle": "passport.io – eSIM, salons et Fast Track pour votre voyage",
@@ -1449,7 +1479,13 @@
     "apPhone": "Téléphone (facultatif)",
     "apNote": "Remarque (facultatif)",
     "apHint": "Ensuite, tu te connectes ; le prix et la disponibilité sont vérifiés sur notre serveur. Le voucher arrive généralement dans ton compte en quelques heures.",
-    "apContinue": "Continuer"
+    "apContinue": "Continuer",
+    "covMore": "+{n} autres",
+    "covAll": "Valable dans ces {n} pays :",
+    "covPopular": "Le forfait {vol} couvre {n} pays :",
+    "covVaries": "Les pays peuvent varier selon le forfait – la liste exacte est sous › pour chaque forfait.",
+    "countriesN": "{n} pays",
+    "detCountries": "Pays ({n})"
   },
   "es": {
     "metaTitle": "passport.io – eSIM, salas VIP y Fast Track para tu viaje",
@@ -1691,7 +1727,13 @@
     "apPhone": "Teléfono (opcional)",
     "apNote": "Nota (opcional)",
     "apHint": "Después inicias sesión; nuestro servidor comprueba precio y disponibilidad. El voucher suele llegar a tu cuenta en pocas horas.",
-    "apContinue": "Continuar"
+    "apContinue": "Continuar",
+    "covMore": "+{n} más",
+    "covAll": "Válido en estos {n} países:",
+    "covPopular": "El paquete {vol} cubre {n} países:",
+    "covVaries": "Los países pueden variar según el paquete: la lista exacta está en › de cada paquete.",
+    "countriesN": "{n} países",
+    "detCountries": "Países ({n})"
   },
   "it": {
     "metaTitle": "passport.io – eSIM, lounge e Fast Track per il tuo viaggio",
@@ -1933,7 +1975,13 @@
     "apPhone": "Telefono (facoltativo)",
     "apNote": "Nota (facoltativa)",
     "apHint": "Poi accedi; prezzo e disponibilità vengono verificati sul nostro server. Il voucher arriva di solito nel tuo account entro poche ore.",
-    "apContinue": "Continua"
+    "apContinue": "Continua",
+    "covMore": "+altri {n}",
+    "covAll": "Valido in questi {n} paesi:",
+    "covPopular": "Il pacchetto {vol} copre {n} paesi:",
+    "covVaries": "I paesi possono variare in base al pacchetto: l'elenco esatto è sotto › per ogni pacchetto.",
+    "countriesN": "{n} paesi",
+    "detCountries": "Paesi ({n})"
   },
   "pt": {
     "metaTitle": "passport.io – eSIM, sala VIP e Fast Track para sua viagem",
@@ -2175,7 +2223,13 @@
     "apPhone": "Telefone (opcional)",
     "apNote": "Observação (opcional)",
     "apHint": "Depois você entra na conta; preço e disponibilidade são verificados no nosso servidor. O voucher costuma chegar na sua conta em poucas horas.",
-    "apContinue": "Continuar"
+    "apContinue": "Continuar",
+    "covMore": "+{n} outros",
+    "covAll": "Válido nestes {n} países:",
+    "covPopular": "O pacote {vol} cobre {n} países:",
+    "covVaries": "Os países podem variar conforme o pacote – a lista exata está em › de cada pacote.",
+    "countriesN": "{n} países",
+    "detCountries": "Países ({n})"
   },
   "nl": {
     "metaTitle": "passport.io – eSIM, lounge en Fast Track voor je reis",
@@ -2417,7 +2471,13 @@
     "apPhone": "Telefoon (optioneel)",
     "apNote": "Opmerking (optioneel)",
     "apHint": "Daarna log je in; prijs en beschikbaarheid controleert onze server. De voucher staat meestal binnen een paar uur in je account.",
-    "apContinue": "Verder"
+    "apContinue": "Verder",
+    "covMore": "+{n} meer",
+    "covAll": "Geldig in deze {n} landen:",
+    "covPopular": "Bundel {vol} dekt {n} landen:",
+    "covVaries": "De landen kunnen per bundel verschillen – de exacte lijst staat bij elke bundel onder ›.",
+    "countriesN": "{n} landen",
+    "detCountries": "Landen ({n})"
   },
   "pl": {
     "metaTitle": "passport.io – eSIM, saloniki i Fast Track na Twoją podróż",
@@ -2659,7 +2719,13 @@
     "apPhone": "Telefon (opcjonalnie)",
     "apNote": "Uwaga (opcjonalnie)",
     "apHint": "Następnie się logujesz; cenę i dostępność sprawdza nasz serwer. Voucher zwykle trafia na konto w ciągu kilku godzin.",
-    "apContinue": "Dalej"
+    "apContinue": "Dalej",
+    "covMore": "+{n} więcej",
+    "covAll": "Działa w tych {n} krajach:",
+    "covPopular": "Pakiet {vol} obejmuje {n} krajów:",
+    "covVaries": "Kraje mogą się różnić w zależności od pakietu – dokładna lista przy każdym pakiecie pod ›.",
+    "countriesN": "{n} krajów",
+    "detCountries": "Kraje ({n})"
   },
   "ja": {
     "metaTitle": "passport.io – 旅行のためのeSIM、ラウンジ、ファストトラック",
@@ -2901,7 +2967,13 @@
     "apPhone": "電話番号（任意）",
     "apNote": "備考（任意）",
     "apHint": "次にログインします。料金と空き状況はサーバーで確認します。バウチャーは通常数時間以内にアカウントに届きます。",
-    "apContinue": "次へ"
+    "apContinue": "次へ",
+    "covMore": "ほか{n}か国",
+    "covAll": "次の{n}か国で利用できます：",
+    "covPopular": "{vol}プランの対象国（{n}か国）：",
+    "covVaries": "対象国はプランによって異なる場合があります。各プランの›で正確な一覧をご確認ください。",
+    "countriesN": "{n}か国",
+    "detCountries": "対象国（{n}）"
   },
   "ko": {
     "metaTitle": "passport.io – 여행을 위한 eSIM, 라운지, 패스트트랙",
@@ -3143,6 +3215,12 @@
     "apPhone": "전화번호 (선택)",
     "apNote": "메모 (선택)",
     "apHint": "다음 단계에서 로그인합니다. 가격과 가능 여부는 서버에서 확인합니다. 바우처는 보통 몇 시간 안에 계정으로 전달됩니다.",
-    "apContinue": "계속"
+    "apContinue": "계속",
+    "covMore": "외 {n}개국",
+    "covAll": "다음 {n}개국에서 사용 가능:",
+    "covPopular": "{vol} 요금제 포함 국가({n}개국):",
+    "covVaries": "국가는 요금제마다 다를 수 있습니다. 각 요금제의 ›에서 정확한 목록을 확인하세요.",
+    "countriesN": "{n}개국",
+    "detCountries": "국가 ({n})"
   }
 }
