@@ -266,6 +266,13 @@
     return `<span class="price${v == null ? " price--na" : ""}${inline ? " price--inline" : ""}" data-price="${esc(key)}" data-tpl="${esc(tpl)}">${v == null ? na : esc(withPrice(tpl, v))}</span>`;
   };
   /* Texte aus dem Admin dürfen Platzhalter enthalten: {fiyat:esim}, {price:lounge}, {preis:country:tr} … */
+  // Link auf einen im Panel ausgeschalteten Bereich (z. B. „#airport“) → Menüpunkt/Kachel ausblenden
+  const offLink = (url = "") => {
+    const id = /^#([a-z]+)$/i.exec(url || "")?.[1];
+    return !!id && (SITE.sections || []).some((x) => x.type === id && x.enabled === false);
+  };
+  // Dachzeile über Überschriften – leer gelassen im Panel = keine Zeile
+  const kick = (text, cls = "kicker") => (text ? `<p class="${cls}">${esc(text)}</p>` : "");
   const fill = (text = "") => esc(text).replace(/\{(?:preis|price|fiyat):([a-z]+(?::[a-z0-9-]+)?)\}/gi, (_, k) => P(k.toLowerCase(), "", true));
   /* Angebot sichtbar? Solange keine Preise da sind: ja (mit „Preis folgt“). Sonst nur, wenn die API es führt. */
   const offered = (key) => !PRICES || plansOf(key).length > 0;
@@ -273,7 +280,15 @@
   // Volumen-Beschriftung: „5 GB“ oder „Unbegrenzt“ (Unlimited-Tarife von eSIM Go)
   const vol = (p) => (p.unlimited ? t("unlimited") : `${p.gb} GB`);
   const volDays = (p) => (p.unlimited ? t("unlimitedDays", { days: p.days }) : t("gbDays", { gb: p.gb, days: p.days }));
+  /* Länderzahl live aus der Anbieter-API (auf 10 abgerundet, z. B. 213 → „210“); ohne API bleibt die Zahl aus dem Text */
+  const liveCountries = () => {
+    const n = Object.values(PRICES?.esim?.countries || {}).filter((c) => (c.plans || []).length).length;
+    return n >= 50 ? Math.floor(n / 10) * 10 : null;
+  };
+  const ccount = (html) => String(html).replace(/(?<![#0-9])[0-9]{2,3}(?![0-9;])/, (m) => `<data data-ccount>${liveCountries() ?? m}</data>`);
   function refreshPrices() {
+    const n = liveCountries();
+    if (n) $$("[data-ccount]").forEach((s) => { s.textContent = n; });
     $$("[data-price]").forEach((s) => {
       const v = priceOf(s.dataset.price);
       s.classList.toggle("price--na", v == null);
@@ -318,8 +333,8 @@
       <section class="hero" id="top">
         <div class="hero__bg" aria-hidden="true"><img class="hero__img" src="${img(c.image, 2200)}" alt="" fetchpriority="high" /><div class="hero__shade"></div></div>
         <div class="container hero__content">
-          <p class="kicker">${esc(c.kicker)}</p>
-          <h1 class="hero__title">${fill(c.title)}<span>${fill(c.subtitle)}</span></h1>
+          ${kick(c.kicker, "kicker")}
+          <h1 class="hero__title">${ccount(fill(c.title))}<span>${fill(c.subtitle)}</span></h1>
           ${searchForm("search--hero", c.searchPlaceholder, c.searchButton)}
           <div class="hero__meta">
             <ul class="hero__facts">
@@ -330,8 +345,8 @@
         </div>
         <div class="strip">
           <div class="container strip__inner">
-            ${(c.products || []).map((p) => {
-              const inner = `<span class="strip__label">${esc(p.label)}</span><span class="strip__text">${fill(p.text)}</span><span class="strip__price">${p.comingSoon ? esc(p.soonText || "") : P(p.priceKey, t("priceFrom"))}</span>`;
+            ${(c.products || []).filter((p) => !offLink(p.url)).map((p) => {
+              const inner = `<span class="strip__label">${esc(p.label)}</span><span class="strip__text">${p.url === "#esim" ? ccount(fill(p.text)) : fill(p.text)}</span><span class="strip__price">${p.comingSoon ? esc(p.soonText || "") : P(p.priceKey, t("priceFrom"))}</span>`;
               return p.comingSoon || !p.url
                 ? `<div class="strip__item strip__item--soon" id="vignette">${inner}</div>`
                 : `<a href="${esc(p.url)}" class="strip__item">${inner}</a>`;
@@ -419,7 +434,7 @@
       <section class="section" id="esim">
         <div class="container">
           <div class="head-split">
-            <div><p class="kicker kicker--dark">${esc(c.kicker)}</p><h2 class="h2">${esc(c.title)}</h2></div>
+            <div>${kick(c.kicker, "kicker kicker--dark")}<h2 class="h2">${esc(c.title)}</h2></div>
             ${c.showSearch ? searchForm("search--inline", c.searchPlaceholder) : ""}
           </div>
         </div>
@@ -436,14 +451,13 @@
                 <span class="dest__price">${P("country:" + d.code, t("priceFrom"))}</span>
                 <span class="dest__more">
                   ${pop ? destPicks(plans, pop).map((p, k) => `<span class="dest__plan"><span class="dest__pl"><b>${esc(volDays(p))}</b>${k === 0 ? `<em>${esc(t("popular"))}</em>` : !p.unlimited ? `<em class="is-value">${esc(t("bestValue"))}</em>` : ""}</span><span class="dest__pp">${eur(p.price)}${perGb(p) && k > 0 ? `<small>${esc(perGb(p))}</small>` : ""}</span></span>`).join("") : ""}
-                  <span class="dest__feat">${esc(t("destFeatures"))}</span>
                   <span class="dest__cta">${esc(t("viewPlans"))} ${icon("arrow")}</span>
                 </span>
               </span>
             </button>`; }).join("")}
         </div>
         <div class="container rail-foot">
-          <span class="rail-foot__hint">${esc(c.hint)}</span>
+          <span class="rail-foot__hint">${esc(c.hint || t("destFeatures"))}</span>
           <div class="rail-nav">
             <button class="icon-btn" type="button" data-rail-prev aria-label="${esc(t("prev"))}">${icon("chev-l")}</button>
             <button class="icon-btn" type="button" data-rail-next aria-label="${esc(t("next"))}">${icon("chev-r")}</button>
@@ -467,9 +481,26 @@
         }
         openPlans(ESIM.countries.find((x) => x.code === d.dataset.country));
       });
+      // Handy: Die Karte, die gerade im Blick ist, ist aufgeklappt – beim Hereinkommen die erste,
+      // beim Wischen nach rechts jeweils die aktuelle (die am weitesten sichtbare Karte).
+      const phone = touch && matchMedia("(max-width: 760px)").matches;
+      if (phone && cards.length) {
+        const setOpen = (d) => cards.forEach((c) => { const on = c === d; if (c.classList.contains("is-open") !== on) { c.classList.toggle("is-open", on); c.setAttribute("aria-expanded", on); } });
+        const current = () => {
+          const b = rail.getBoundingClientRect();
+          let best = null, bestW = 0;
+          cards.forEach((c) => { const r = c.getBoundingClientRect(), w = Math.min(r.right, b.right) - Math.max(r.left, b.left); if (w > bestW + 1) { best = c; bestW = w; } });
+          return best;
+        };
+        let raf = 0;
+        const sync = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => setOpen(current())); };
+        rail.addEventListener("scroll", sync, { passive: true });
+        addEventListener("resize", sync, { passive: true });
+        new IntersectionObserver(([e]) => { if (e.isIntersecting) sync(); }, { threshold: 0.3 }).observe(rail);
+      }
       // Hinweis: Sobald die Reihe sichtbar ist, öffnen sich die ersten Karten einmal nacheinander
       // (zeigt, dass es Details gibt). Endet danach oder sobald der Kunde die Reihe berührt; aus bei „Bewegung reduzieren“.
-      if (cards.length > 1) {
+      if (cards.length > 1 && !phone) {
         const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
         let timer = null, step = 0, stopped = false;
         const peek = (d) => cards.forEach((c) => c.classList.toggle("is-peek", c === d));
@@ -505,7 +536,7 @@
       <section class="section section--paper" id="packages">
         <div class="container">
           <div class="head-split">
-            <div><p class="kicker kicker--dark">${esc(c.kicker)}</p><h2 class="h2">${esc(c.title)}</h2></div>
+            <div>${kick(c.kicker, "kicker kicker--dark")}<h2 class="h2">${esc(c.title)}</h2></div>
             <p class="head-split__note">${esc(c.note)}</p>
           </div>
           <div class="wmap">
@@ -649,7 +680,7 @@
       <section class="section" id="howto">
         <div class="container">
           <div class="how2__head">
-            <p class="kicker kicker--dark">${esc(c.kicker)}</p>
+            ${kick(c.kicker, "kicker kicker--dark")}
             <h2 class="h2">${esc(c.title)}</h2>
             <p class="lead">${esc(c.text)}</p>
           </div>
@@ -706,7 +737,7 @@
       <section class="section section--dark" id="airport">
         <div class="container">
           <div class="head-split">
-            <div><p class="kicker">${esc(c.kicker)}</p><h2 class="h2">${esc(c.title)}</h2></div>
+            <div>${kick(c.kicker, "kicker")}<h2 class="h2">${esc(c.title)}</h2></div>
             <p class="head-split__note head-split__note--light">${esc(c.note)}</p>
           </div>
           <div class="airport">
@@ -910,9 +941,10 @@
     const seen = new Set(), items = [];
     const push = (text, attr, ic) => { const k = String(text || "").trim().toLocaleLowerCase(LOCALE); if (!k || seen.has(k)) return; seen.add(k); items.push({ text, attr, ic }); };
     (AI.banners || []).forEach((b) => push(b.title, `data-action="${esc(b.action)}"`, b.icon || "chat"));
-    (AI.suggestions || []).forEach((s) => push(s, `data-suggest="${esc(s)}"`, "chat"));
     const linked = new Set((AI.banners || []).map((b) => b.action)); // FAQ, die schon ein Hilfe-Thema öffnet, nicht doppelt zeigen
     [...(AI.faqs || [])].filter((f) => !linked.has(f.id)).sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 10).forEach((f) => push(f.question, `data-faq="${esc(f.id)}"`, "chat"));
+    // Schnellfragen nur zum Auffüllen – sie sind meist dieselben Themen wie die FAQ und wirkten doppelt
+    if (items.length < 8) (AI.suggestions || []).slice(0, 8 - items.length).forEach((s) => push(s, `data-suggest="${esc(s)}"`, "chat"));
     if (!items.length) return "";
     const rows = [items.filter((_, i) => i % 2 === 0), items.filter((_, i) => i % 2 === 1)].filter((r) => r.length);
     const chip = (it, dup) => `<button type="button" class="qchip" ${it.attr}${dup ? ' tabindex="-1" aria-hidden="true"' : ""}>${icon(it.ic)}<span>${esc(it.text)}</span></button>`;
@@ -997,7 +1029,7 @@
           <section class="guide-hero mag-hero">
             <div class="container">
               <a class="guide-back" href="index.html">${icon("chev-l")} ${esc(t("home"))}</a>
-              <p class="kicker">${esc(SITE.blog?.kicker || "")}</p>
+              ${kick(SITE.blog?.kicker, "kicker")}
               <h1 class="guide-hero__title">${esc(SITE.blog?.title || "")}</h1>
               <p class="guide-hero__intro">${esc(t("blogIntro"))}</p>
             </div>
@@ -1117,7 +1149,7 @@
       <section class="section" id="blog">
         <div class="container">
           <div class="head-split">
-            <div><p class="kicker kicker--dark">${esc(c.kicker)}</p><h2 class="h2">${esc(c.title)}</h2></div>
+            <div>${kick(c.kicker, "kicker kicker--dark")}<h2 class="h2">${esc(c.title)}</h2></div>
             <a href="${esc(c.linkUrl)}" class="link-arrow">${esc(c.linkText)} ${icon("arrow")}</a>
           </div>
           <div class="blog">
@@ -1211,7 +1243,7 @@
       <section class="guide-hero">
         <div class="container">
           <a class="guide-back" href="index.html#assistant">${icon("chev-l")} ${esc(t("backHelp"))}</a>
-          <p class="kicker">${esc(c.kicker)}</p>
+          ${kick(c.kicker, "kicker")}
           <h1 class="guide-hero__title">${esc(c.title)}</h1>
           <p class="guide-hero__intro">${esc(c.intro)}</p>
           <div class="guide-tabs" role="tablist" aria-label="${esc(t("choosePhone"))}">
@@ -1381,7 +1413,7 @@
     <div class="nav__inner container">
       <a href="index.html" class="logo" aria-label="passport.io – ${esc(t("home"))}"><svg class="logo__mark"><use href="#i-pass"/></svg>${brand}</a>
       <nav class="nav__links" aria-label="${esc(t("mainNav"))}">
-        ${(SITE.nav || []).map((n) => `<a href="${esc(href(n.url))}">${esc(n.label)}${n.badge ? ` <small>${esc(n.badge)}</small>` : ""}</a>`).join("")}
+        ${(SITE.nav || []).filter((n) => !offLink(n.url)).map((n) => `<a href="${esc(href(n.url))}">${esc(n.label)}${n.badge ? ` <small>${esc(n.badge)}</small>` : ""}</a>`).join("")}
         <a href="account.html" class="nav__account">${esc(t(signedIn ? "myAccount" : "login"))}</a>
         <div class="nav__theme" role="group" aria-label="${esc(t("themeMode"))}"><span>${esc(t("themeMode"))}</span>
           <div class="nav__seg"><button type="button" data-theme-set="dark">${esc(t("themeDarkShort"))}</button><button type="button" data-theme-set="light">${esc(t("themeLightShort"))}</button></div>

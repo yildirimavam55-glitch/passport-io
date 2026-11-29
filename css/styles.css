@@ -928,6 +928,9 @@ a.strip__item:hover::after { opacity: 1; transform: none; }
 
   /* Reiseziele: nächste Karte schaut hervor */
   .rail { --dest-w: 66vw; --dest-h: 340px; gap: 10px; }
+  /* Handy: Karten rasten ein – die eingerastete Karte ist aufgeklappt (app.js) */
+  .rail { scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); }
+  .dest { scroll-snap-align: start; }
   .dest__name { font-size: 20px; }
   .rail-foot { margin-top: 10px; }
   .rail-foot__hint { font-size: 13px; }

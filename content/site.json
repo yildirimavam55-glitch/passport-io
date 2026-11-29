@@ -67,7 +67,7 @@
       },
       {
         "type": "reviews",
-        "enabled": true
+        "enabled": false
       },
       {
         "type": "assistant",
@@ -84,16 +84,12 @@
     ],
     "hero": {
       "kicker": "eSIM · Lounge · Fast Track",
-      "title": "190 ülkede mobil internet.1",
+      "title": "190 ülkede mobil internet.",
       "subtitle": "En uygun fiyat {fiyat:esim}, iki dakikada aktif.",
       "image": "https://images.unsplash.com/photo-1692029861107-991b13db6ad0",
       "searchPlaceholder": "Nereye seyahat ediyorsun?11",
       "searchButton": "eSIM bul",
       "facts": [
-        {
-          "icon": "trustpilot",
-          "text": "Trustpilot'ta 4,8"
-        },
         {
           "icon": "mail",
           "text": "QR kod anında hesabında"
@@ -113,7 +109,7 @@
         },
         {
           "label": "Lounge",
-          "text": "Dünya çapında 1.400 lounge",
+          "text": "Uçuş öncesi huzur",
           "url": "#airport",
           "comingSoon": false,
           "priceKey": "lounge"
@@ -141,10 +137,10 @@
       ]
     },
     "destinations": {
-      "kicker": "eSIM",
+      "kicker": "",
       "title": "Sıradaki durak neresi?",
       "searchPlaceholder": "Ülke veya bölge ara",
-      "hint": "Bu ay müşterilerimizin en çok tercih ettiği destinasyonlar"
+      "hint": ""
     },
     "packages": {
       "kicker": "Birden fazla ülke, tek eSIM",
@@ -158,7 +154,7 @@
       "globalNote": "120+ ülke"
     },
     "howto": {
-      "kicker": "eSIM'de yeni misin?",
+      "kicker": "",
       "title": "eSIM nedir?",
       "text": "eSIM, akıllı telefonuna yerleşik dijital bir SIM karttır. Plastik kart takmak yerine tarifeni QR kodla yüklersin. Normal numaran da aktif kalır.",
       "image": "https://images.unsplash.com/photo-1529775768124-fb874e73ac7e",
@@ -170,7 +166,7 @@
         },
         {
           "title": "QR kodu tara",
-          "text": "Kod anında e-postana gelir. En iyisi evde, Wi-Fi'dayken kurmak."
+          "text": "QR kod ödemeden hemen sonra hesabında. En iyisi evde, Wi-Fi'dayken kurmak."
         },
         {
           "title": "İn ve internete bağlan",
@@ -182,28 +178,28 @@
       "trustVariant": "c"
     },
     "airport": {
-      "kicker": "Havalimanında",
-      "title": "Daha az kuyruk. Uçuş öncesi daha fazla huzur.",
-      "note": "Sık uçan yolcu statüsü veya business bilet gerekmez. Voucher anında telefonunda.",
+      "kicker": "",
+      "title": "Havalimanı lounge ve fast track",
+      "note": "Sık uçan yolcu statüsü veya business bilet gerekmez. Voucher hesabına gelir – genellikle birkaç saat içinde.",
       "cards": [
         {
           "title": "Lounge erişimi",
-          "text": "Sessizlik, Wi-Fi, açık büfe ve içecekler – 650 havalimanında 1.400'den fazla lounge.",
+          "text": "Uçuş öncesi sessizlik, Wi-Fi, ikramlar ve içecekler. Havalimanı aramasında uygun lounge'ları görürsün.",
           "image": "https://images.unsplash.com/photo-1759038086545-a905cb519ae8",
           "ticks": [
-            "24 saat öncesine kadar ücretsiz iptal",
-            "3 saate kadar konaklama"
+            "Voucher teslim edilene kadar iade",
+            "Voucher QR kod olarak hesabında"
           ],
           "button": "Lounge bul",
           "priceKey": "lounge"
         },
         {
           "title": "Fast Track",
-          "text": "Güvenlik kontrolünde size özel şerit. Ortalama 20–40 dakika daha hızlı.",
+          "text": "Güvenlik kontrolünde sana özel şerit – tatil başlangıcında ve aktarmalarda ideal.",
           "image": "https://images.unsplash.com/photo-1767710096520-9246565a9d31",
           "ticks": [
-            "200'den fazla havalimanında",
-            "Tatil başlangıcında ve aktarmalarda ideal"
+            "Uygun havalimanlarını aramada görürsün",
+            "Voucher QR kod olarak hesabında"
           ],
           "button": "Fast Track al",
           "priceKey": "fasttrack"
@@ -244,8 +240,8 @@
       "image": "https://images.unsplash.com/photo-1577717903315-1691ae25ab3f"
     },
     "blog": {
-      "kicker": "Dergi",
-      "title": "Hazırlıklı seyahat et.",
+      "kicker": "",
+      "title": "Seyahat rehberi",
       "linkText": "Tüm yazılar",
       "linkUrl": "blog.html"
     },
@@ -390,9 +386,6 @@
       "searchButton": "Find eSIM",
       "facts": [
         {
-          "text": "Rated 4.8 on Trustpilot"
-        },
-        {
           "text": "QR code instantly in your account"
         },
         {
@@ -406,7 +399,7 @@
         },
         {
           "label": "Lounge",
-          "text": "1,400 lounges worldwide"
+          "text": "Calm before your flight"
         },
         {
           "label": "Fast Track",
@@ -421,10 +414,10 @@
       "paymentsLabel": "Pay with"
     },
     "destinations": {
-      "kicker": "eSIM",
+      "kicker": "",
       "title": "Where to next?",
       "searchPlaceholder": "Search country or region",
-      "hint": "Our customers' most popular destinations this month"
+      "hint": ""
     },
     "packages": {
       "kicker": "Several countries, one eSIM",
@@ -437,7 +430,7 @@
       "globalNote": "120+ countries"
     },
     "howto": {
-      "kicker": "New to eSIM?",
+      "kicker": "",
       "title": "What is an eSIM?",
       "text": "An eSIM is a SIM card built into your smartphone. Instead of inserting a plastic card, you download your plan with a QR code. Your regular number stays active.",
       "imageCaption": "Connected · 5G",
@@ -448,7 +441,7 @@
         },
         {
           "title": "Scan the QR code",
-          "text": "The code arrives instantly by email. Ideally install it at home on Wi-Fi."
+          "text": "Your QR code is in your account right after payment. Ideally install it at home on Wi-Fi."
         },
         {
           "title": "Land and go online",
@@ -459,25 +452,25 @@
       "guideLink": "Installation guide"
     },
     "airport": {
-      "kicker": "At the airport",
-      "title": "Less queuing. More calm before take-off.",
-      "note": "No frequent-flyer status or business ticket needed. Voucher straight to your phone.",
+      "kicker": "",
+      "title": "Airport lounges and fast track",
+      "note": "No frequent-flyer status or business ticket needed. The voucher arrives in your account – usually within a few hours.",
       "cards": [
         {
           "title": "Lounge access",
-          "text": "Peace and quiet, Wi-Fi, buffet and drinks – in more than 1,400 lounges at 650 airports.",
+          "text": "Quiet, Wi-Fi, snacks and drinks before your flight. The airport search shows you which lounges are available.",
           "ticks": [
-            "Free cancellation up to 24 h before",
-            "Stay up to 3 hours"
+            "Refund until the voucher is delivered",
+            "Voucher as a QR code in your account"
           ],
           "button": "Find a lounge"
         },
         {
           "title": "Fast Track",
-          "text": "Your own lane at security. On average 20 to 40 minutes faster.",
+          "text": "Your own lane at security – ideal at the start of the holidays and for connections.",
           "ticks": [
-            "At more than 200 airports",
-            "Ideal at the start of holidays and for connections"
+            "The search shows available airports",
+            "Voucher as a QR code in your account"
           ],
           "button": "Book Fast Track"
         }
@@ -515,8 +508,8 @@
       "faqText": "Sorted by what our customers ask most often."
     },
     "blog": {
-      "kicker": "Magazine",
-      "title": "Travel well prepared.",
+      "kicker": "",
+      "title": "Travel guides",
       "linkText": "All articles"
     },
     "newsletter": {
@@ -635,9 +628,6 @@
       "searchButton": "eSIM finden",
       "facts": [
         {
-          "text": "4,8 bei Trustpilot"
-        },
-        {
           "text": "QR-Code sofort in deinem Konto"
         },
         {
@@ -651,7 +641,7 @@
         },
         {
           "label": "Lounge",
-          "text": "1.400 Lounges weltweit"
+          "text": "Ruhe vor dem Abflug"
         },
         {
           "label": "Fast Track",
@@ -666,10 +656,10 @@
       "paymentsLabel": "Bezahle mit"
     },
     "destinations": {
-      "kicker": "eSIM",
+      "kicker": "",
       "title": "Wohin geht's als Nächstes?",
       "searchPlaceholder": "Land oder Region suchen",
-      "hint": "Die beliebtesten Ziele unserer Kunden diesen Monat"
+      "hint": ""
     },
     "packages": {
       "kicker": "Mehrere Länder, eine eSIM",
@@ -682,7 +672,7 @@
       "globalNote": "120+ Länder"
     },
     "howto": {
-      "kicker": "Neu bei eSIM?",
+      "kicker": "",
       "title": "Was ist eine eSIM?",
       "text": "Eine eSIM ist eine SIM-Karte, die fest in deinem Smartphone verbaut ist. Statt eine Plastikkarte einzulegen, lädst du deinen Tarif per QR-Code. Deine normale Nummer bleibt dabei aktiv.",
       "imageCaption": "Verbunden · 5G",
@@ -693,7 +683,7 @@
         },
         {
           "title": "QR-Code scannen",
-          "text": "Der Code kommt sofort per E-Mail. Am besten noch zu Hause im WLAN installieren."
+          "text": "Der QR-Code liegt direkt nach der Zahlung in deinem Konto. Am besten noch zu Hause im WLAN installieren."
         },
         {
           "title": "Landen und lossurfen",
@@ -704,25 +694,25 @@
       "guideLink": "Installationsanleitung"
     },
     "airport": {
-      "kicker": "Am Flughafen",
-      "title": "Weniger Schlange. Mehr Ruhe vor dem Abflug.",
-      "note": "Kein Vielfliegerstatus, kein Business-Ticket nötig. Voucher sofort aufs Handy.",
+      "kicker": "",
+      "title": "Lounges und Fast Track am Flughafen",
+      "note": "Kein Vielfliegerstatus, kein Business-Ticket nötig. Der Voucher kommt in dein Konto – meist innerhalb weniger Stunden.",
       "cards": [
         {
           "title": "Lounge-Zugang",
-          "text": "Ruhe, WLAN, Buffet und Getränke – in über 1.400 Lounges an 650 Flughäfen.",
+          "text": "Ruhe, WLAN, Snacks und Getränke vor dem Abflug. Welche Lounges verfügbar sind, zeigt dir die Flughafen-Suche.",
           "ticks": [
-            "Bis 24 h vorher kostenlos stornierbar",
-            "Bis zu 3 Stunden Aufenthalt"
+            "Erstattung, bis der Voucher zugestellt ist",
+            "Voucher als QR-Code in deinem Konto"
           ],
           "button": "Lounge finden"
         },
         {
           "title": "Fast Track",
-          "text": "Die eigene Spur an der Sicherheitskontrolle. Im Schnitt 20 bis 40 Minuten schneller.",
+          "text": "Die eigene Spur an der Sicherheitskontrolle – ideal zu Ferienbeginn und beim Umsteigen.",
           "ticks": [
-            "An über 200 Flughäfen",
-            "Ideal zu Ferienbeginn und beim Umsteigen"
+            "Verfügbare Flughäfen zeigt die Suche",
+            "Voucher als QR-Code in deinem Konto"
           ],
           "button": "Fast Track buchen"
         }
@@ -760,8 +750,8 @@
       "faqText": "Sortiert nach dem, was unsere Kunden am häufigsten fragen."
     },
     "blog": {
-      "kicker": "Magazin",
-      "title": "Gut vorbereitet reisen.",
+      "kicker": "",
+      "title": "Reise-Ratgeber",
       "linkText": "Alle Artikel"
     },
     "newsletter": {
@@ -880,9 +870,6 @@
       "searchButton": "ابحث عن eSIM",
       "facts": [
         {
-          "text": "تقييم 4.8 على Trustpilot"
-        },
-        {
           "text": "رمز QR فورًا في حسابك"
         },
         {
@@ -896,7 +883,7 @@
         },
         {
           "label": "الصالات",
-          "text": "1,400 صالة حول العالم"
+          "text": "هدوء قبل الرحلة"
         },
         {
           "label": "المسار السريع",
@@ -911,10 +898,10 @@
       "paymentsLabel": "ادفع بواسطة"
     },
     "destinations": {
-      "kicker": "eSIM",
+      "kicker": "",
       "title": "إلى أين وجهتك القادمة؟",
       "searchPlaceholder": "ابحث عن دولة أو منطقة",
-      "hint": "الوجهات الأكثر طلبًا لدى عملائنا هذا الشهر"
+      "hint": ""
     },
     "packages": {
       "kicker": "عدة دول، شريحة واحدة",
@@ -927,7 +914,7 @@
       "globalNote": "أكثر من 120 دولة"
     },
     "howto": {
-      "kicker": "جديد على eSIM؟",
+      "kicker": "",
       "title": "ما هي شريحة eSIM؟",
       "text": "شريحة eSIM هي شريحة اتصال مدمجة في هاتفك الذكي. بدلاً من إدخال بطاقة بلاستيكية، تحمّل باقتك عبر رمز QR. ويبقى رقمك المعتاد فعّالاً.",
       "imageCaption": "متصل · 5G",
@@ -938,7 +925,7 @@
         },
         {
           "title": "امسح رمز QR",
-          "text": "يصلك الرمز فورًا عبر البريد. يُفضّل التثبيت في المنزل عبر Wi-Fi."
+          "text": "رمز QR في حسابك فور الدفع. يُفضّل التثبيت في المنزل عبر Wi-Fi."
         },
         {
           "title": "اهبط واتصل بالإنترنت",
@@ -949,25 +936,25 @@
       "guideLink": "دليل التثبيت"
     },
     "airport": {
-      "kicker": "في المطار",
-      "title": "طوابير أقل. هدوء أكثر قبل الإقلاع.",
-      "note": "لا حاجة إلى عضوية مسافر دائم أو تذكرة درجة أعمال. القسيمة فورًا على هاتفك.",
+      "kicker": "",
+      "title": "صالات المطار والمسار السريع",
+      "note": "لا حاجة لعضوية المسافر الدائم أو تذكرة درجة رجال الأعمال. تصل القسيمة إلى حسابك – عادةً خلال ساعات قليلة.",
       "cards": [
         {
           "title": "دخول الصالات",
-          "text": "هدوء وWi-Fi وبوفيه ومشروبات – في أكثر من 1,400 صالة في 650 مطارًا.",
+          "text": "هدوء وواي فاي ووجبات خفيفة ومشروبات قبل الرحلة. يعرض لك البحث عن المطار الصالات المتاحة.",
           "ticks": [
-            "إلغاء مجاني حتى 24 ساعة قبل الموعد",
-            "إقامة حتى 3 ساعات"
+            "استرداد حتى تسليم القسيمة",
+            "القسيمة كرمز QR في حسابك"
           ],
           "button": "ابحث عن صالة"
         },
         {
           "title": "المسار السريع",
-          "text": "مسار خاص بك عند التفتيش الأمني. أسرع بـ20 إلى 40 دقيقة في المتوسط.",
+          "text": "مسارك الخاص عند التفتيش الأمني – مثالي في بداية العطلات وعند الترانزيت.",
           "ticks": [
-            "في أكثر من 200 مطار",
-            "مثالي في بداية العطلات وعند الترانزيت"
+            "يعرض البحث المطارات المتاحة",
+            "القسيمة كرمز QR في حسابك"
           ],
           "button": "احجز المسار السريع"
         }
@@ -1005,8 +992,8 @@
       "faqText": "مرتّبة حسب أكثر ما يسأل عنه عملاؤنا."
     },
     "blog": {
-      "kicker": "المجلة",
-      "title": "سافر وأنت مستعد.",
+      "kicker": "",
+      "title": "أدلة السفر",
       "linkText": "جميع المقالات"
     },
     "newsletter": {
@@ -1125,9 +1112,6 @@
       "searchButton": "Найти eSIM",
       "facts": [
         {
-          "text": "Оценка 4,8 на Trustpilot"
-        },
-        {
           "text": "QR-код сразу в личном кабинете"
         },
         {
@@ -1141,7 +1125,7 @@
         },
         {
           "label": "Бизнес-залы",
-          "text": "1 400 залов по всему миру"
+          "text": "Спокойствие перед вылетом"
         },
         {
           "label": "Fast Track",
@@ -1156,10 +1140,10 @@
       "paymentsLabel": "Оплата через"
     },
     "destinations": {
-      "kicker": "eSIM",
+      "kicker": "",
       "title": "Куда отправимся дальше?",
       "searchPlaceholder": "Поиск страны или региона",
-      "hint": "Самые популярные направления наших клиентов в этом месяце"
+      "hint": ""
     },
     "packages": {
       "kicker": "Несколько стран – одна eSIM",
@@ -1172,7 +1156,7 @@
       "globalNote": "120+ стран"
     },
     "howto": {
-      "kicker": "Впервые пользуетесь eSIM?",
+      "kicker": "",
       "title": "Что такое eSIM?",
       "text": "eSIM – это SIM-карта, встроенная в ваш смартфон. Вместо пластиковой карты вы загружаете тариф по QR-коду. Ваш обычный номер при этом остаётся активным.",
       "imageCaption": "Подключено · 5G",
@@ -1183,7 +1167,7 @@
         },
         {
           "title": "Отсканируйте QR-код",
-          "text": "Код сразу приходит на e-mail. Лучше установить его ещё дома через Wi-Fi."
+          "text": "QR-код появится в вашем аккаунте сразу после оплаты. Лучше установить его ещё дома через Wi-Fi."
         },
         {
           "title": "Приземлитесь и выходите в сеть",
@@ -1194,25 +1178,25 @@
       "guideLink": "Инструкция по установке"
     },
     "airport": {
-      "kicker": "В аэропорту",
-      "title": "Меньше очередей. Больше спокойствия перед вылетом.",
-      "note": "Не нужен статус часто летающего пассажира или билет бизнес-класса. Ваучер сразу на телефоне.",
+      "kicker": "",
+      "title": "Бизнес-залы и fast track в аэропорту",
+      "note": "Не нужен статус часто летающего пассажира или бизнес-билет. Ваучер приходит в аккаунт – обычно в течение нескольких часов.",
       "cards": [
         {
           "title": "Доступ в бизнес-зал",
-          "text": "Тишина, Wi-Fi, шведский стол и напитки – более 1 400 залов в 650 аэропортах.",
+          "text": "Тишина, Wi-Fi, закуски и напитки перед вылетом. Доступные залы покажет поиск по аэропорту.",
           "ticks": [
-            "Бесплатная отмена за 24 часа",
-            "Пребывание до 3 часов"
+            "Возврат, пока ваучер не выдан",
+            "Ваучер как QR-код в аккаунте"
           ],
           "button": "Найти бизнес-зал"
         },
         {
           "title": "Fast Track",
-          "text": "Отдельная полоса на досмотре. В среднем на 20–40 минут быстрее.",
+          "text": "Отдельная дорожка на досмотре – идеально в начале каникул и при пересадках.",
           "ticks": [
-            "Более чем в 200 аэропортах",
-            "Идеально в начале каникул и при пересадках"
+            "Доступные аэропорты покажет поиск",
+            "Ваучер как QR-код в аккаунте"
           ],
           "button": "Купить Fast Track"
         }
@@ -1250,8 +1234,8 @@
       "faqText": "Отсортированы по тому, что клиенты спрашивают чаще всего."
     },
     "blog": {
-      "kicker": "Журнал",
-      "title": "Путешествуйте подготовленными.",
+      "kicker": "",
+      "title": "Советы для путешествий",
       "linkText": "Все статьи"
     },
     "newsletter": {
@@ -1370,9 +1354,6 @@
       "searchButton": "Trouver une eSIM",
       "facts": [
         {
-          "text": "Noté 4,8 sur Trustpilot"
-        },
-        {
           "text": "QR code immédiat dans votre compte"
         },
         {
@@ -1386,7 +1367,7 @@
         },
         {
           "label": "Salons",
-          "text": "1 400 salons dans le monde"
+          "text": "Le calme avant le vol"
         },
         {
           "label": "Fast Track",
@@ -1401,10 +1382,10 @@
       "paymentsLabel": "Payez avec"
     },
     "destinations": {
-      "kicker": "eSIM",
+      "kicker": "",
       "title": "Prochaine destination ?",
       "searchPlaceholder": "Rechercher un pays ou une région",
-      "hint": "Les destinations préférées de nos clients ce mois-ci"
+      "hint": ""
     },
     "packages": {
       "kicker": "Plusieurs pays, une seule eSIM",
@@ -1417,7 +1398,7 @@
       "globalNote": "Plus de 120 pays"
     },
     "howto": {
-      "kicker": "Nouveau avec l'eSIM ?",
+      "kicker": "",
       "title": "Qu'est-ce qu'une eSIM ?",
       "text": "Une eSIM est une carte SIM intégrée à votre smartphone. Au lieu d'insérer une carte en plastique, vous téléchargez votre forfait via un QR code. Votre numéro habituel reste actif.",
       "imageCaption": "Connecté · 5G",
@@ -1428,7 +1409,7 @@
         },
         {
           "title": "Scannez le QR code",
-          "text": "Le code arrive immédiatement par e-mail. Idéalement, installez-le chez vous en Wi-Fi."
+          "text": "Votre QR code est dans votre compte juste après le paiement. Idéalement, installez-le chez vous en Wi-Fi."
         },
         {
           "title": "Atterrissez et surfez",
@@ -1439,25 +1420,25 @@
       "guideLink": "Guide d'installation"
     },
     "airport": {
-      "kicker": "À l'aéroport",
-      "title": "Moins de files. Plus de sérénité avant le décollage.",
-      "note": "Pas besoin de statut grand voyageur ni de billet en classe affaires. Le voucher arrive directement sur votre téléphone.",
+      "kicker": "",
+      "title": "Salons d'aéroport et coupe-file",
+      "note": "Pas besoin de statut grand voyageur ni de billet business. Le voucher arrive dans ton compte – généralement en quelques heures.",
       "cards": [
         {
           "title": "Accès aux salons",
-          "text": "Calme, Wi-Fi, buffet et boissons – dans plus de 1 400 salons de 650 aéroports.",
+          "text": "Calme, Wi-Fi, en-cas et boissons avant le vol. La recherche par aéroport t'indique les salons disponibles.",
           "ticks": [
-            "Annulation gratuite jusqu'à 24 h avant",
-            "Séjour jusqu'à 3 heures"
+            "Remboursement jusqu'à la livraison du voucher",
+            "Voucher en QR code dans ton compte"
           ],
           "button": "Trouver un salon"
         },
         {
           "title": "Fast Track",
-          "text": "Votre propre file au contrôle de sécurité. En moyenne 20 à 40 minutes plus rapide.",
+          "text": "Ta propre file au contrôle de sécurité – idéal au début des vacances et en correspondance.",
           "ticks": [
-            "Dans plus de 200 aéroports",
-            "Idéal en début de vacances et pour les correspondances"
+            "La recherche indique les aéroports disponibles",
+            "Voucher en QR code dans ton compte"
           ],
           "button": "Réserver le Fast Track"
         }
@@ -1495,8 +1476,8 @@
       "faqText": "Classées selon ce que nos clients demandent le plus."
     },
     "blog": {
-      "kicker": "Magazine",
-      "title": "Voyagez bien préparé.",
+      "kicker": "",
+      "title": "Guides de voyage",
       "linkText": "Tous les articles"
     },
     "newsletter": {
@@ -1615,9 +1596,6 @@
       "searchButton": "Buscar eSIM",
       "facts": [
         {
-          "text": "Valoración 4,8 en Trustpilot"
-        },
-        {
           "text": "Código QR al instante en tu cuenta"
         },
         {
@@ -1631,7 +1609,7 @@
         },
         {
           "label": "Salas VIP",
-          "text": "1.400 salas en todo el mundo"
+          "text": "Calma antes del vuelo"
         },
         {
           "label": "Fast Track",
@@ -1646,10 +1624,10 @@
       "paymentsLabel": "Paga con"
     },
     "destinations": {
-      "kicker": "eSIM",
+      "kicker": "",
       "title": "¿Cuál es tu próximo destino?",
       "searchPlaceholder": "Buscar país o región",
-      "hint": "Los destinos favoritos de nuestros clientes este mes"
+      "hint": ""
     },
     "packages": {
       "kicker": "Varios países, una eSIM",
@@ -1662,7 +1640,7 @@
       "globalNote": "Más de 120 países"
     },
     "howto": {
-      "kicker": "¿Nuevo en eSIM?",
+      "kicker": "",
       "title": "¿Qué es una eSIM?",
       "text": "Una eSIM es una tarjeta SIM integrada en tu smartphone. En lugar de insertar una tarjeta de plástico, descargas tu plan con un código QR. Tu número habitual sigue activo.",
       "imageCaption": "Conectado · 5G",
@@ -1673,7 +1651,7 @@
         },
         {
           "title": "Escanea el código QR",
-          "text": "El código llega al instante por e-mail. Lo mejor es instalarla en casa con Wi-Fi."
+          "text": "Tu código QR está en tu cuenta justo después del pago. Lo mejor es instalarla en casa con Wi-Fi."
         },
         {
           "title": "Aterriza y navega",
@@ -1684,25 +1662,25 @@
       "guideLink": "Guía de instalación"
     },
     "airport": {
-      "kicker": "En el aeropuerto",
-      "title": "Menos colas. Más calma antes del despegue.",
-      "note": "Sin estatus de viajero frecuente ni billete business. El bono llega directamente a tu móvil.",
+      "kicker": "",
+      "title": "Salas VIP y fast track en el aeropuerto",
+      "note": "Sin estatus de viajero frecuente ni billete business. El voucher llega a tu cuenta, normalmente en pocas horas.",
       "cards": [
         {
           "title": "Acceso a salas VIP",
-          "text": "Tranquilidad, Wi-Fi, bufé y bebidas – en más de 1.400 salas de 650 aeropuertos.",
+          "text": "Tranquilidad, Wi-Fi, snacks y bebidas antes del vuelo. La búsqueda por aeropuerto te muestra las salas disponibles.",
           "ticks": [
-            "Cancelación gratuita hasta 24 h antes",
-            "Estancia de hasta 3 horas"
+            "Reembolso hasta la entrega del voucher",
+            "Voucher como código QR en tu cuenta"
           ],
           "button": "Buscar sala VIP"
         },
         {
           "title": "Fast Track",
-          "text": "Tu propio carril en el control de seguridad. De media, entre 20 y 40 minutos más rápido.",
+          "text": "Tu propio carril en el control de seguridad, ideal al empezar las vacaciones y en escalas.",
           "ticks": [
-            "En más de 200 aeropuertos",
-            "Ideal al inicio de las vacaciones y en conexiones"
+            "La búsqueda muestra los aeropuertos disponibles",
+            "Voucher como código QR en tu cuenta"
           ],
           "button": "Reservar Fast Track"
         }
@@ -1740,8 +1718,8 @@
       "faqText": "Ordenadas según lo que más preguntan nuestros clientes."
     },
     "blog": {
-      "kicker": "Revista",
-      "title": "Viaja bien preparado.",
+      "kicker": "",
+      "title": "Guías de viaje",
       "linkText": "Todos los artículos"
     },
     "newsletter": {
@@ -1860,9 +1838,6 @@
       "searchButton": "Trova eSIM",
       "facts": [
         {
-          "text": "Valutazione 4,8 su Trustpilot"
-        },
-        {
           "text": "Codice QR subito nel tuo account"
         },
         {
@@ -1876,7 +1851,7 @@
         },
         {
           "label": "Lounge",
-          "text": "1.400 lounge nel mondo"
+          "text": "Calma prima del volo"
         },
         {
           "label": "Fast Track",
@@ -1891,10 +1866,10 @@
       "paymentsLabel": "Paga con"
     },
     "destinations": {
-      "kicker": "eSIM",
+      "kicker": "",
       "title": "Prossima destinazione?",
       "searchPlaceholder": "Cerca paese o regione",
-      "hint": "Le destinazioni più amate dai nostri clienti questo mese"
+      "hint": ""
     },
     "packages": {
       "kicker": "Più paesi, una sola eSIM",
@@ -1907,7 +1882,7 @@
       "globalNote": "Oltre 120 paesi"
     },
     "howto": {
-      "kicker": "Nuovo con l'eSIM?",
+      "kicker": "",
       "title": "Che cos'è una eSIM?",
       "text": "Una eSIM è una SIM integrata nel tuo smartphone. Invece di inserire una scheda di plastica, scarichi il tuo piano con un codice QR. Il tuo numero abituale resta attivo.",
       "imageCaption": "Connesso · 5G",
@@ -1918,7 +1893,7 @@
         },
         {
           "title": "Scansiona il codice QR",
-          "text": "Il codice arriva subito via email. L'ideale è installarlo a casa con il Wi-Fi."
+          "text": "Il codice QR è nel tuo account subito dopo il pagamento. L'ideale è installarlo a casa con il Wi-Fi."
         },
         {
           "title": "Atterra e vai online",
@@ -1929,25 +1904,25 @@
       "guideLink": "Guida all'installazione"
     },
     "airport": {
-      "kicker": "In aeroporto",
-      "title": "Meno code. Più calma prima del decollo.",
-      "note": "Non servono status frequent flyer né biglietto business. Voucher direttamente sul telefono.",
+      "kicker": "",
+      "title": "Lounge e fast track in aeroporto",
+      "note": "Non servono status frequent flyer né biglietto business. Il voucher arriva nel tuo account – di solito entro poche ore.",
       "cards": [
         {
           "title": "Accesso lounge",
-          "text": "Tranquillità, Wi-Fi, buffet e bevande – in oltre 1.400 lounge in 650 aeroporti.",
+          "text": "Tranquillità, Wi-Fi, snack e bevande prima del volo. La ricerca per aeroporto ti mostra le lounge disponibili.",
           "ticks": [
-            "Cancellazione gratuita fino a 24 ore prima",
-            "Permanenza fino a 3 ore"
+            "Rimborso fino alla consegna del voucher",
+            "Voucher come codice QR nel tuo account"
           ],
           "button": "Trova una lounge"
         },
         {
           "title": "Fast Track",
-          "text": "La tua corsia ai controlli di sicurezza. In media 20–40 minuti più veloce.",
+          "text": "La tua corsia ai controlli di sicurezza – ideale a inizio vacanze e negli scali.",
           "ticks": [
-            "In oltre 200 aeroporti",
-            "Ideale all'inizio delle vacanze e per le coincidenze"
+            "La ricerca mostra gli aeroporti disponibili",
+            "Voucher come codice QR nel tuo account"
           ],
           "button": "Prenota Fast Track"
         }
@@ -1983,8 +1958,8 @@
       "faqText": "Ordinate in base a ciò che i clienti chiedono più spesso."
     },
     "blog": {
-      "kicker": "Magazine",
-      "title": "Viaggia ben preparato.",
+      "kicker": "",
+      "title": "Guide di viaggio",
       "linkText": "Tutti gli articoli"
     },
     "newsletter": {
@@ -2103,9 +2078,6 @@
       "searchButton": "Encontrar eSIM",
       "facts": [
         {
-          "text": "Nota 4,8 no Trustpilot"
-        },
-        {
           "text": "QR code na hora na sua conta"
         },
         {
@@ -2119,7 +2091,7 @@
         },
         {
           "label": "Sala VIP",
-          "text": "1.400 salas VIP no mundo"
+          "text": "Calma antes do voo"
         },
         {
           "label": "Fast Track",
@@ -2134,10 +2106,10 @@
       "paymentsLabel": "Pague com"
     },
     "destinations": {
-      "kicker": "eSIM",
+      "kicker": "",
       "title": "Qual é o próximo destino?",
       "searchPlaceholder": "Pesquisar país ou região",
-      "hint": "Os destinos mais procurados pelos nossos clientes este mês"
+      "hint": ""
     },
     "packages": {
       "kicker": "Vários países, um só eSIM",
@@ -2150,7 +2122,7 @@
       "globalNote": "Mais de 120 países"
     },
     "howto": {
-      "kicker": "Primeira vez com eSIM?",
+      "kicker": "",
       "title": "O que é um eSIM?",
       "text": "Um eSIM é um chip integrado ao seu celular. Em vez de inserir um cartão de plástico, você baixa seu plano com um QR code. Seu número de sempre continua ativo.",
       "imageCaption": "Conectado · 5G",
@@ -2161,7 +2133,7 @@
         },
         {
           "title": "Escaneie o QR code",
-          "text": "O código chega na hora por e-mail. O ideal é instalar em casa, no Wi-Fi."
+          "text": "Seu QR code fica na sua conta logo após o pagamento. O ideal é instalar em casa, no Wi-Fi."
         },
         {
           "title": "Pouse e fique online",
@@ -2172,25 +2144,25 @@
       "guideLink": "Guia de instalação"
     },
     "airport": {
-      "kicker": "No aeroporto",
-      "title": "Menos fila. Mais calma antes da decolagem.",
-      "note": "Não precisa de status de viajante frequente nem passagem executiva. Voucher direto no celular.",
+      "kicker": "",
+      "title": "Salas VIP e fast track no aeroporto",
+      "note": "Sem status de viajante frequente nem passagem executiva. O voucher chega na sua conta – geralmente em poucas horas.",
       "cards": [
         {
           "title": "Acesso à sala VIP",
-          "text": "Tranquilidade, Wi-Fi, bufê e bebidas – em mais de 1.400 salas VIP em 650 aeroportos.",
+          "text": "Tranquilidade, Wi-Fi, lanches e bebidas antes do voo. A busca por aeroporto mostra as salas disponíveis.",
           "ticks": [
-            "Cancelamento grátis até 24 h antes",
-            "Permanência de até 3 horas"
+            "Reembolso até a entrega do voucher",
+            "Voucher como QR code na sua conta"
           ],
           "button": "Encontrar sala VIP"
         },
         {
           "title": "Fast Track",
-          "text": "Sua própria fila na segurança. Em média 20 a 40 minutos mais rápido.",
+          "text": "Sua própria fila no controle de segurança – ideal no início das férias e em conexões.",
           "ticks": [
-            "Em mais de 200 aeroportos",
-            "Ideal no início das férias e em conexões"
+            "A busca mostra os aeroportos disponíveis",
+            "Voucher como QR code na sua conta"
           ],
           "button": "Reservar Fast Track"
         }
@@ -2226,8 +2198,8 @@
       "faqText": "Ordenadas pelo que nossos clientes mais perguntam."
     },
     "blog": {
-      "kicker": "Revista",
-      "title": "Viaje bem preparado.",
+      "kicker": "",
+      "title": "Guias de viagem",
       "linkText": "Todos os artigos"
     },
     "newsletter": {
@@ -2346,9 +2318,6 @@
       "searchButton": "eSIM zoeken",
       "facts": [
         {
-          "text": "Beoordeeld met 4,8 op Trustpilot"
-        },
-        {
           "text": "QR-code direct in je account"
         },
         {
@@ -2362,7 +2331,7 @@
         },
         {
           "label": "Lounge",
-          "text": "1.400 lounges wereldwijd"
+          "text": "Rust voor vertrek"
         },
         {
           "label": "Fast Track",
@@ -2377,10 +2346,10 @@
       "paymentsLabel": "Betaal met"
     },
     "destinations": {
-      "kicker": "eSIM",
+      "kicker": "",
       "title": "Waar ga je hierna heen?",
       "searchPlaceholder": "Zoek land of regio",
-      "hint": "De populairste bestemmingen van onze klanten deze maand"
+      "hint": ""
     },
     "packages": {
       "kicker": "Meerdere landen, één eSIM",
@@ -2393,7 +2362,7 @@
       "globalNote": "120+ landen"
     },
     "howto": {
-      "kicker": "Nieuw met eSIM?",
+      "kicker": "",
       "title": "Wat is een eSIM?",
       "text": "Een eSIM is een simkaart die in je smartphone is ingebouwd. In plaats van een plastic kaartje te plaatsen, download je je bundel met een QR-code. Je eigen nummer blijft actief.",
       "imageCaption": "Verbonden · 5G",
@@ -2404,7 +2373,7 @@
         },
         {
           "title": "Scan de QR-code",
-          "text": "De code komt direct per e-mail. Installeer hem het liefst thuis via wifi."
+          "text": "Je QR-code staat direct na betaling in je account. Installeer hem het liefst thuis via wifi."
         },
         {
           "title": "Land en ga online",
@@ -2415,25 +2384,25 @@
       "guideLink": "Installatiehandleiding"
     },
     "airport": {
-      "kicker": "Op het vliegveld",
-      "title": "Minder wachten. Meer rust voor vertrek.",
-      "note": "Geen frequent-flyerstatus of businessticket nodig. Voucher direct op je telefoon.",
+      "kicker": "",
+      "title": "Lounges en fast track op de luchthaven",
+      "note": "Geen frequent-flyerstatus of businessticket nodig. De voucher komt in je account – meestal binnen een paar uur.",
       "cards": [
         {
           "title": "Toegang tot lounges",
-          "text": "Rust, wifi, buffet en drankjes – in meer dan 1.400 lounges op 650 luchthavens.",
+          "text": "Rust, wifi, snacks en drankjes voor vertrek. De luchthavenzoeker laat zien welke lounges beschikbaar zijn.",
           "ticks": [
-            "Gratis annuleren tot 24 uur vooraf",
-            "Tot 3 uur verblijf"
+            "Terugbetaling tot de voucher is geleverd",
+            "Voucher als QR-code in je account"
           ],
           "button": "Lounge zoeken"
         },
         {
           "title": "Fast Track",
-          "text": "Je eigen rij bij de beveiliging. Gemiddeld 20 tot 40 minuten sneller.",
+          "text": "Je eigen rij bij de beveiliging – ideaal bij de start van de vakantie en bij overstappen.",
           "ticks": [
-            "Op meer dan 200 luchthavens",
-            "Ideaal aan het begin van de vakantie en bij overstappen"
+            "De zoeker toont beschikbare luchthavens",
+            "Voucher als QR-code in je account"
           ],
           "button": "Fast Track boeken"
         }
@@ -2469,8 +2438,8 @@
       "faqText": "Gesorteerd op wat onze klanten het vaakst vragen."
     },
     "blog": {
-      "kicker": "Magazine",
-      "title": "Goed voorbereid op reis.",
+      "kicker": "",
+      "title": "Reisgidsen",
       "linkText": "Alle artikelen"
     },
     "newsletter": {
@@ -2589,9 +2558,6 @@
       "searchButton": "Znajdź eSIM",
       "facts": [
         {
-          "text": "Ocena 4,8 na Trustpilot"
-        },
-        {
           "text": "Kod QR od razu na Twoim koncie"
         },
         {
@@ -2605,7 +2571,7 @@
         },
         {
           "label": "Saloniki",
-          "text": "1400 saloników na świecie"
+          "text": "Spokój przed lotem"
         },
         {
           "label": "Fast Track",
@@ -2620,10 +2586,10 @@
       "paymentsLabel": "Zapłać przez"
     },
     "destinations": {
-      "kicker": "eSIM",
+      "kicker": "",
       "title": "Dokąd teraz?",
       "searchPlaceholder": "Szukaj kraju lub regionu",
-      "hint": "Najpopularniejsze kierunki naszych klientów w tym miesiącu"
+      "hint": ""
     },
     "packages": {
       "kicker": "Kilka krajów, jeden eSIM",
@@ -2636,7 +2602,7 @@
       "globalNote": "Ponad 120 krajów"
     },
     "howto": {
-      "kicker": "Pierwszy raz z eSIM?",
+      "kicker": "",
       "title": "Czym jest eSIM?",
       "text": "eSIM to karta SIM wbudowana w smartfon. Zamiast wkładać plastikową kartę, pobierasz pakiet za pomocą kodu QR. Twój dotychczasowy numer pozostaje aktywny.",
       "imageCaption": "Połączono · 5G",
@@ -2647,7 +2613,7 @@
         },
         {
           "title": "Zeskanuj kod QR",
-          "text": "Kod przychodzi od razu na e-mail. Najlepiej zainstaluj go w domu przez Wi-Fi."
+          "text": "Kod QR jest na Twoim koncie zaraz po płatności. Najlepiej zainstaluj go w domu przez Wi-Fi."
         },
         {
           "title": "Wyląduj i bądź online",
@@ -2658,25 +2624,25 @@
       "guideLink": "Instrukcja instalacji"
     },
     "airport": {
-      "kicker": "Na lotnisku",
-      "title": "Mniej kolejek. Więcej spokoju przed startem.",
-      "note": "Bez statusu stałego pasażera i biletu w klasie biznes. Voucher prosto na telefon.",
+      "kicker": "",
+      "title": "Saloniki i fast track na lotnisku",
+      "note": "Nie potrzebujesz statusu częstego podróżnika ani biletu biznes. Voucher trafia na Twoje konto – zwykle w ciągu kilku godzin.",
       "cards": [
         {
           "title": "Wstęp do saloników",
-          "text": "Spokój, Wi-Fi, bufet i napoje – w ponad 1400 salonikach na 650 lotniskach.",
+          "text": "Cisza, Wi-Fi, przekąski i napoje przed lotem. Wyszukiwarka lotnisk pokaże dostępne saloniki.",
           "ticks": [
-            "Bezpłatne anulowanie do 24 h przed",
-            "Pobyt do 3 godzin"
+            "Zwrot do momentu dostarczenia vouchera",
+            "Voucher jako kod QR na koncie"
           ],
           "button": "Znajdź salonik"
         },
         {
           "title": "Fast Track",
-          "text": "Własna ścieżka przy kontroli bezpieczeństwa. Średnio 20–40 minut szybciej.",
+          "text": "Twoja własna kolejka przy kontroli bezpieczeństwa – idealna na początek wakacji i przy przesiadkach.",
           "ticks": [
-            "Na ponad 200 lotniskach",
-            "Idealne na początek wakacji i przy przesiadkach"
+            "Wyszukiwarka pokaże dostępne lotniska",
+            "Voucher jako kod QR na koncie"
           ],
           "button": "Zarezerwuj Fast Track"
         }
@@ -2712,8 +2678,8 @@
       "faqText": "Uporządkowane według tego, o co klienci pytają najczęściej."
     },
     "blog": {
-      "kicker": "Magazyn",
-      "title": "Podróżuj dobrze przygotowany.",
+      "kicker": "",
+      "title": "Poradniki podróżne",
       "linkText": "Wszystkie artykuły"
     },
     "newsletter": {
@@ -2832,9 +2798,6 @@
       "searchButton": "eSIMを探す",
       "facts": [
         {
-          "text": "Trustpilotで4.8の評価"
-        },
-        {
           "text": "QRコードはすぐにアカウントに"
         },
         {
@@ -2848,7 +2811,7 @@
         },
         {
           "label": "ラウンジ",
-          "text": "世界1,400か所のラウンジ"
+          "text": "出発前のひととき"
         },
         {
           "label": "ファストトラック",
@@ -2863,10 +2826,10 @@
       "paymentsLabel": "お支払い方法"
     },
     "destinations": {
-      "kicker": "eSIM",
+      "kicker": "",
       "title": "次の目的地は？",
       "searchPlaceholder": "国・地域を検索",
-      "hint": "今月お客様に人気の旅行先"
+      "hint": ""
     },
     "packages": {
       "kicker": "複数の国でも、eSIMはひとつ",
@@ -2879,7 +2842,7 @@
       "globalNote": "120か国以上"
     },
     "howto": {
-      "kicker": "eSIMは初めてですか？",
+      "kicker": "",
       "title": "eSIMとは？",
       "text": "eSIMはスマートフォンに内蔵されたSIMです。プラスチックのカードを差し込む代わりに、QRコードでプランをダウンロードします。いつもの電話番号はそのまま使えます。",
       "imageCaption": "接続済み · 5G",
@@ -2890,7 +2853,7 @@
         },
         {
           "title": "QRコードを読み取る",
-          "text": "コードはすぐにメールで届きます。自宅のWi-Fiでインストールするのがおすすめです。"
+          "text": "QRコードはお支払い後すぐにアカウントに表示されます。自宅のWi-Fiでインストールするのがおすすめです。"
         },
         {
           "title": "着いたらすぐオンライン",
@@ -2901,25 +2864,25 @@
       "guideLink": "インストールガイド"
     },
     "airport": {
-      "kicker": "空港で",
-      "title": "待ち時間を減らして、出発前をもっと快適に。",
-      "note": "上級会員資格やビジネスクラスは不要。バウチャーはスマホに直接届きます。",
+      "kicker": "",
+      "title": "空港ラウンジとファストトラック",
+      "note": "上級会員資格やビジネスクラスは不要。バウチャーはアカウントに届きます（通常数時間以内）。",
       "cards": [
         {
           "title": "ラウンジ利用",
-          "text": "静かな空間、Wi-Fi、ビュッフェとドリンク – 650空港の1,400以上のラウンジで。",
+          "text": "出発前の静かな空間、Wi-Fi、軽食とドリンク。利用できるラウンジは空港検索で確認できます。",
           "ticks": [
-            "24時間前まで無料キャンセル",
-            "最大3時間滞在可能"
+            "バウチャーのお届け前まで返金可能",
+            "バウチャーはアカウントにQRコードで"
           ],
           "button": "ラウンジを探す"
         },
         {
           "title": "ファストトラック",
-          "text": "保安検査の専用レーン。平均20〜40分早く通過。",
+          "text": "保安検査の専用レーン。休暇の始まりや乗り継ぎに最適です。",
           "ticks": [
-            "200以上の空港で利用可能",
-            "休暇の始まりや乗り継ぎに最適"
+            "対応空港は検索で確認できます",
+            "バウチャーはアカウントにQRコードで"
           ],
           "button": "ファストトラックを予約"
         }
@@ -2955,8 +2918,8 @@
       "faqText": "お客様からの質問が多い順に並べています。"
     },
     "blog": {
-      "kicker": "マガジン",
-      "title": "しっかり準備して旅へ。",
+      "kicker": "",
+      "title": "旅のガイド",
       "linkText": "すべての記事"
     },
     "newsletter": {
@@ -3075,9 +3038,6 @@
       "searchButton": "eSIM 찾기",
       "facts": [
         {
-          "text": "Trustpilot 평점 4.8"
-        },
-        {
           "text": "QR 코드 즉시 내 계정에"
         },
         {
@@ -3091,7 +3051,7 @@
         },
         {
           "label": "라운지",
-          "text": "전 세계 1,400개 라운지"
+          "text": "출발 전 여유"
         },
         {
           "label": "패스트트랙",
@@ -3106,10 +3066,10 @@
       "paymentsLabel": "결제 수단"
     },
     "destinations": {
-      "kicker": "eSIM",
+      "kicker": "",
       "title": "다음 여행지는 어디인가요?",
       "searchPlaceholder": "국가 또는 지역 검색",
-      "hint": "이번 달 고객이 가장 많이 찾은 여행지"
+      "hint": ""
     },
     "packages": {
       "kicker": "여러 나라, 하나의 eSIM",
@@ -3122,7 +3082,7 @@
       "globalNote": "120개국 이상"
     },
     "howto": {
-      "kicker": "eSIM이 처음이세요?",
+      "kicker": "",
       "title": "eSIM이란?",
       "text": "eSIM은 스마트폰에 내장된 SIM입니다. 플라스틱 카드를 넣는 대신 QR 코드로 요금제를 다운로드해요. 기존 번호는 그대로 사용할 수 있어요.",
       "imageCaption": "연결됨 · 5G",
@@ -3133,7 +3093,7 @@
         },
         {
           "title": "QR 코드 스캔",
-          "text": "코드는 이메일로 즉시 도착해요. 집에서 Wi-Fi로 설치하는 것이 가장 좋아요."
+          "text": "결제 직후 QR 코드가 계정에 표시돼요. 집에서 Wi-Fi로 설치하는 것이 가장 좋아요."
         },
         {
           "title": "도착하면 바로 온라인",
@@ -3144,25 +3104,25 @@
       "guideLink": "설치 가이드"
     },
     "airport": {
-      "kicker": "공항에서",
-      "title": "기다림은 줄이고, 출발 전 여유는 더하세요.",
-      "note": "우수 회원 등급이나 비즈니스석이 필요 없어요. 바우처는 휴대폰으로 바로.",
+      "kicker": "",
+      "title": "공항 라운지와 패스트트랙",
+      "note": "우수 회원 등급이나 비즈니스 항공권이 필요 없습니다. 바우처는 계정으로 전달되며 보통 몇 시간 안에 도착합니다.",
       "cards": [
         {
           "title": "라운지 이용",
-          "text": "조용한 공간, Wi-Fi, 뷔페와 음료 – 650개 공항의 1,400개 이상 라운지에서.",
+          "text": "출발 전 조용한 공간, Wi-Fi, 간식과 음료. 이용 가능한 라운지는 공항 검색에서 확인할 수 있습니다.",
           "ticks": [
-            "24시간 전까지 무료 취소",
-            "최대 3시간 이용"
+            "바우처 전달 전까지 환불 가능",
+            "바우처는 계정에 QR 코드로"
           ],
           "button": "라운지 찾기"
         },
         {
           "title": "패스트트랙",
-          "text": "보안 검색 전용 줄. 평균 20~40분 더 빠르게.",
+          "text": "보안 검색대 전용 레인 – 휴가 시작이나 환승 때 특히 좋습니다.",
           "ticks": [
-            "200개 이상 공항에서",
-            "휴가 시작과 환승에 딱 좋아요"
+            "이용 가능한 공항은 검색에서 확인",
+            "바우처는 계정에 QR 코드로"
           ],
           "button": "패스트트랙 예약"
         }
@@ -3198,8 +3158,8 @@
       "faqText": "고객이 가장 많이 묻는 순서로 정리했어요."
     },
     "blog": {
-      "kicker": "매거진",
-      "title": "철저히 준비하고 떠나세요.",
+      "kicker": "",
+      "title": "여행 가이드",
       "linkText": "모든 글"
     },
     "newsletter": {
