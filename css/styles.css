@@ -1898,3 +1898,13 @@ html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
 .wdetail__covhead { margin: 0 0 4px; font-weight: 600; }
 .wdetail__covnote { margin: 6px 0 0; font-size: 13px; opacity: .7; }
 .plan-det__cov dd { line-height: 1.5; }
+
+/* Paketfenster auf dem Handy: nur EIN Scrollbereich (keine Liste im Fenster im Fenster),
+   „In den Warenkorb“ bleibt unten sichtbar, Netz/Drosselung stehen unter der Liste */
+@media (max-width: 640px) {
+  .plan-list { max-height: none; overflow: visible; padding: 10px 0 2px; }
+  .plan-info { margin: 14px 0 0; }
+  /* Schatten in Fensterfarbe deckt die Liste hinter dem Knopf ab */
+  .plan-buy { position: sticky; bottom: 10px; z-index: 3; box-shadow: 0 10px 0 10px #fff, 0 -14px 16px 4px #fff; }
+  [data-theme="dark"] .plan-buy { box-shadow: 0 10px 0 10px var(--surface), 0 -14px 16px 4px var(--surface); }
+}

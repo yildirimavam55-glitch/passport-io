@@ -1856,7 +1856,6 @@
             <button type="button" role="tab" class="plan-tab ${plans[pre].unlimited ? "" : "is-active"}" aria-selected="${!plans[pre].unlimited}" data-ptab="data">${esc(t("tabData"))}</button>
             <button type="button" role="tab" class="plan-tab ${plans[pre].unlimited ? "is-active" : ""}" aria-selected="${!!plans[pre].unlimited}" data-ptab="unl">${icon("wifi")} ${esc(t("tabUnlimited"))}</button>
           </div>` : ""}
-          <div class="plan-info" data-pinfo hidden></div>
           <div class="plan-list" role="radiogroup" aria-label="${esc(t("dataVolume"))}">
           ${plans.map((p, i) => `
             <div class="plan-row" data-kind="${p.unlimited ? "unl" : "data"}" ${hasData && hasUnl && !!p.unlimited !== !!plans[pre].unlimited ? "hidden" : ""}>
@@ -1870,6 +1869,7 @@
               <div class="plan-det" id="pd-${i}" hidden></div>
             </div>`).join("")}
         </div>
+        <div class="plan-info" data-pinfo hidden></div>
         <button class="btn btn--dark plan-buy" type="button" style="width:100%;margin-top:14px">${BAG} ${esc(t("addToCart"))} · <span>${eur(plans[pre].price)}</span></button>
         <p class="plan-note">${icon("shield")} ${esc(t("moneyBack"))}</p>`
         : `<div class="device-result__none">${esc(SITE.api?.modalUnavailableText || t("modalUnavailable"))}</div>`}

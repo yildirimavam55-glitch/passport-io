@@ -410,13 +410,13 @@
           <label class="pl-field">Gün<input name="days" type="number" step="1" min="0"></label>
           <label class="pl-field">Fiyat<input name="price" type="number" step="0.01" min="0.01" required></label>
           <label class="pl-field">Para birimi<input name="currency" value="EUR" maxlength="3" required></label>
-          <label class="pl-field">Rakip<input name="competitor" placeholder="ör. Nomad" required></label>
+          <label class="pl-field">Rakip<input name="competitor" placeholder="ör. Airalo" required></label>
           <label class="pl-field">Kaynak (link)<input name="url" type="url" placeholder="https://"></label>
           <button class="pl-btn" type="submit">Ekle</button>
         </form>
         <details style="margin:14px 0"><summary style="cursor:pointer;font-weight:600">CSV içe aktar</summary>
-          <p class="pl-help" style="margin-top:10px">Her satırda bir fiyat: <b>ürün;gb;gün;fiyat;para;rakip;link</b> – ör. <span class="mono">country:jp;5;30;9.50;USD;Nomad;https://…</span></p>
-          <form data-import style="display:grid;gap:10px"><label class="pl-field">Veri<textarea name="csv" placeholder="country:jp;5;30;9.50;USD;Nomad;https://..."></textarea></label><button class="pl-btn pl-btn--line" type="submit" style="justify-self:start">İçe aktar</button></form>
+          <p class="pl-help" style="margin-top:10px">Her satırda bir fiyat: <b>ürün;gb;gün;fiyat;para;rakip;link</b> – ör. <span class="mono">country:jp;5;30;9.50;EUR;Airalo;https://…</span></p>
+          <form data-import style="display:grid;gap:10px"><label class="pl-field">Veri<textarea name="csv" placeholder="country:jp;5;30;9.50;EUR;Airalo;https://..."></textarea></label><button class="pl-btn pl-btn--line" type="submit" style="justify-self:start">İçe aktar</button></form>
         </details>
         ${table(["Ürün", "#GB", "#Gün", "#Fiyat", "Rakip", "Kontrol", ""], d.competitors.map((c) => `<tr><td>${esc(itemName(c.item_key))} <span class="pl-note">${esc(c.item_key)}</span></td><td class="num">${esc(c.gb == null ? "tümü" : Number(c.gb) === 0 ? "Sınırsız" : c.gb)}</td><td class="num">${esc(c.days ?? "tümü")}</td><td class="num">${esc(money(c.price, c.currency))}</td><td>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.competitor)}</a>` : esc(c.competitor)}</td><td>${esc(date(c.checked_at))}</td><td><button class="pl-btn pl-btn--red pl-btn--sm" data-del="${esc(c.id)}">Sil</button></td></tr>`), "Henüz rakip fiyatı yok – alış × çarpan uygulanır.")}
       </div>
