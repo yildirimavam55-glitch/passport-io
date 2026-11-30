@@ -1947,3 +1947,26 @@ html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
 @media (max-width: 480px) { .plan__days { font-size: 13px; } }
 /* Suchfeld: Fokus-Rahmen folgt den runden Ecken (kein eckiger Rahmen um das Eingabefeld) */
 .search__input:focus, .search__input:focus-visible { outline: none; }
+
+/* Pasaport Para (Konto) */
+.wallet { display: grid; gap: 14px; }
+.wallet__label { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 700; color: var(--green-ink, var(--green)); }
+.wallet__label svg { width: 20px; height: 20px; }
+.wallet__bal { margin: 4px 0 2px; font-size: 40px; font-weight: 800; letter-spacing: -.02em; }
+.wallet__how { margin: 12px 0 6px; font-weight: 600; }
+.wallet__rules { margin: 0; padding-left: 18px; color: var(--ink-3); font-size: 14px; line-height: 1.5; }
+.wallet__code { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; }
+.wallet__code code { padding: 8px 12px; border-radius: 10px; border: 1px dashed var(--line); font-size: 18px; font-weight: 800; letter-spacing: .08em; }
+.wallet__code svg { width: 16px; height: 16px; }
+.wallet__hist { list-style: none; margin: 0; padding: 0; }
+.wallet__hist li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.wallet__hist li:first-child { border-top: 0; }
+.wallet__hist li span { display: grid; gap: 2px; font-weight: 600; }
+.wallet__hist li small { font-weight: 400; color: var(--ink-3); font-size: 13px; }
+.wallet__hist li b { white-space: nowrap; color: var(--green-ink, var(--green)); }
+.wallet__hist li b.is-neg { color: var(--ink); }
+.wallet__hist li.is-void { opacity: .5; text-decoration: line-through; }
+/* Warenkorb: Guthaben einlösen + Cashback-Hinweis */
+.cart__wallet { display: flex; align-items: center; gap: 8px; margin: 10px 0 2px; font-weight: 600; font-size: 14px; cursor: pointer; }
+.cart__wallet svg { width: 16px; height: 16px; vertical-align: -3px; }
+.cart__earn { margin: 2px 0 10px; font-size: 13px; color: var(--ink-3); }

@@ -112,7 +112,7 @@
   const NAV = [
     ["", "", "Genel"], ["overview", "◧", "Genel bakış"],
     ["", "", "Satış"], ["orders", "🧾", "Siparişler"], ["payments", "💳", "Ödemeler"], ["refunds", "↩", "İade talepleri"], ["esims", "📶", "eSIM'ler"], ["airport", "🛋", "Lounge & Fast Track"], ["discounts", "🏷", "İndirim kodları"],
-    ["", "", "Müşteriler"], ["customers", "👥", "Müşteriler"], ["newsletter", "📨", "Bülten"], ["popup", "🎁", "Pop-up & kampanya"], ["support", "✉", "Destek talepleri"], ["questions", "💬", "Lina soruları"],
+    ["", "", "Müşteriler"], ["customers", "👥", "Müşteriler"], ["newsletter", "📨", "Bülten"], ["popup", "🎁", "Pop-up & kampanya"], ["wallet", "🪙", "Pasaport Para & davet"], ["support", "✉", "Destek talepleri"], ["questions", "💬", "Lina soruları"],
     ["", "", "Online mağaza"], ["editor", "✎", "Mağaza editörü"], ["guides", "📖", "Rehberler"], ["translations", "🌐", "Diller & çeviri"], ["pricing", "₺", "Fiyatlar & rakipler"],
     ["", "", "Ayarlar"], ["settings", "⚙", "Entegrasyonlar"], ["audit", "📜", "İşlem kaydı"], ["security", "🔒", "Güvenlik"],
   ];
@@ -710,6 +710,76 @@
       </div>`, "Kampanya kodları");
   }
 
+  /* ---------- Pasaport Para (Guthaben) & Arkadaşını davet et ---------- */
+  async function wallet(q = "") {
+    loading("Pasaport Para & davet");
+    const d = await api("GET", "?view=wallet" + (q ? "&q=" + encodeURIComponent(q) : ""));
+    const s = d.settings, st = d.stats;
+    const dt = (v) => { if (!v) return ""; const x = new Date(v); return new Date(x.getTime() - x.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); };
+    const kind = { cashback: "Cashback", referral: "Davet ödülü", redeem: "Kullanıldı", adjust: "Manuel" };
+    const now = Date.now();
+    const stOf = (r) => r.status === "void" ? '<span class="pl-badge">iptal</span>' : Number(r.amount_eur) < 0 ? "" : r.expires_at && new Date(r.expires_at) < now ? '<span class="pl-badge bad">süresi doldu</span>' : new Date(r.available_at) > now ? `<span class="pl-badge warn">bekliyor → ${esc(date(r.available_at))}</span>` : '<span class="pl-badge ok">kullanılabilir</span>';
+    const rowL = (r, withMail) => `<tr><td>${esc(date(r.created_at))}</td>${withMail ? `<td>${esc(r.email || r.user_id.slice(0, 8))}</td>` : ""}<td>${esc(kind[r.kind] || r.kind)}${r.note ? `<br><span class="pl-note">${esc(r.note)}${r.created_by ? " · " + esc(r.created_by) : ""}</span>` : ""}</td><td class="num"><b>${Number(r.amount_eur) > 0 ? "+" : ""}${esc(money(r.amount_eur, "EUR"))}</b>${Number(r.amount_eur) > 0 ? `<br><span class="pl-note">kalan ${esc(money(r.remaining_eur, "EUR"))}</span>` : ""}</td><td>${stOf(r)}${r.expires_at && Number(r.amount_eur) > 0 ? `<br><span class="pl-note">son: ${esc(date(r.expires_at))}</span>` : ""}</td></tr>`;
+    const c = d.customer;
+    shell("Pasaport Para & davet", `
+      <div class="pl-grid">
+        <div class="pl-card pl-kpi pl-kpi--hero"><span>Kullanılabilir bakiye (toplam)</span><b>${esc(money(st.available, "EUR"))}</b></div>
+        <div class="pl-card pl-kpi"><span>Bekleyen (iade süresi)</span><b>${esc(money(st.pending, "EUR"))}</b></div>
+        <div class="pl-card pl-kpi"><span>Son 30 gün verilen</span><b>${esc(money(st.issued30, "EUR"))}</b></div>
+        <div class="pl-card pl-kpi"><span>Son 30 gün kullanılan</span><b>${esc(money(st.redeemed30, "EUR"))}</b></div>
+      </div>
+      <div class="pl-card" style="margin-bottom:16px"><h2>Ayarlar</h2>
+        <form class="pl-form" data-wallet style="grid-template-columns:repeat(4,minmax(0,1fr));">
+          <label class="pl-field" style="grid-column:1/-1"><span><input type="checkbox" name="enabled" ${s.enabled ? "checked" : ""}> <b>Pasaport Para açık</b> (cashback + bakiye kullanımı)</span></label>
+          <label class="pl-field">Cashback (%)<input name="cashback_pct" type="number" step="0.5" min="0" max="30" value="${s.cashback_pct}"></label>
+          <label class="pl-field">Kampanya cashback (%)<input name="promo_pct" type="number" step="0.5" min="0" max="50" value="${s.promo_pct}"></label>
+          <label class="pl-field">Kampanya başlangıç<input name="promo_from" type="datetime-local" value="${dt(s.promo_from)}"></label>
+          <label class="pl-field">Kampanya bitiş<input name="promo_to" type="datetime-local" value="${dt(s.promo_to)}"></label>
+          <label class="pl-field">Geçerlilik (gün)<input name="validity_days" type="number" min="30" max="1095" value="${s.validity_days}"></label>
+          <label class="pl-field" style="grid-column:1/-1"><span><input type="checkbox" name="referral_enabled" ${s.referral_enabled ? "checked" : ""}> <b>Arkadaşını davet et açık</b></span></label>
+          <label class="pl-field">Arkadaşa indirim (%)<input name="friend_pct" type="number" step="0.5" min="0" max="50" value="${s.friend_pct}"></label>
+          <label class="pl-field">Davet edene ödül (€ Pasaport Para)<input name="referrer_eur" type="number" step="0.5" min="0" max="50" value="${s.referrer_eur}"></label>
+          <label class="pl-field">Arkadaş indirimi için en az sepet (€)<input name="friend_min_eur" type="number" step="0.5" min="0" value="${s.friend_min_eur}"></label>
+          <label class="pl-field">Kişi başı en fazla ödüllü davet<input name="referral_max" type="number" min="0" max="1000" value="${s.referral_max}"></label>
+          <button class="pl-btn pl-btn--green" type="submit">Kaydet</button>
+        </form>
+        <p class="pl-help" style="margin:12px 0 0">Kurallar: Cashback <b>ödenen tutar</b> üzerinden (indirim kodu kullanılsa da, bakiye ile ödenen kısım hariç) hesaplanır ve <b>iade süresi bitene kadar bekler</b>, sonra kullanılabilir; yüklendiği andan itibaren seçilen gün kadar geçerlidir, <b>nakit ödenmez</b>. Bakiye siparişin %100'üne kadar kullanılabilir. İade/iptalde cashback ve davet ödülü silinir, kullanılan bakiye geri yüklenir. Davet: arkadaş ilk siparişinde indirim alır (indirim koduyla birleşmez, yüksek olan geçerli), davet eden arkadaş ödeme yapınca Pasaport Para kazanır. Test siparişleri bakiye kazanmaz.</p>
+      </div>
+      <div class="pl-card" style="margin-bottom:16px"><h2>Müşteri bakiyesi & manuel işlem</h2>
+        <form class="pl-tools" data-wfind><label class="pl-field" style="flex:1">E-posta<input name="q" type="email" value="${esc(q)}" placeholder="musteri@ornek.com" required></label><button class="pl-btn pl-btn--line" type="submit">Göster</button></form>
+        ${c?.notFound ? `<p class="pl-help">Bu e-posta ile kayıtlı müşteri bulunamadı.</p>` : c ? `
+          <p class="pl-help"><b>${esc(c.email)}</b> · kullanılabilir <b>${esc(money(c.balance?.available, "EUR"))}</b> · bekleyen ${esc(money(c.balance?.pending, "EUR"))}</p>
+          <form class="pl-form" data-wadj style="grid-template-columns:repeat(3,minmax(0,1fr));">
+            <input type="hidden" name="email" value="${esc(c.email)}">
+            <label class="pl-field">Tutar (€, eksi = düş)<input name="amount" type="number" step="0.01" required placeholder="5 veya -5"></label>
+            <label class="pl-field">Not (müşteri görür)<input name="note" maxlength="300" placeholder="ör. Destek jesti"></label>
+            <button class="pl-btn pl-btn--green" type="submit">Uygula</button>
+          </form>
+          ${table(["Tarih", "Tür", "#Tutar", "Durum"], c.history.map((r) => rowL(r, false)), "Hareket yok.")}` : ""}
+      </div>
+      <div class="pl-card" style="margin-bottom:16px"><h2>Davetler <small>${d.referrals.length}</small></h2>
+        ${table(["Tarih", "Davet eden", "Arkadaş", "Kod", "Durum"], d.referrals.map((r) => `<tr><td>${esc(date(r.created_at))}</td><td>${esc(r.referrer || r.referrer_id.slice(0, 8))}</td><td>${esc(r.friend || r.referred_id.slice(0, 8))}</td><td class="mono">${esc(r.code || "")}</td><td>${r.status === "rewarded" ? `<span class="pl-badge ok">ödüllendirildi</span><br><span class="pl-note">${esc(date(r.rewarded_at))}</span>` : r.status === "void" ? '<span class="pl-badge">iptal</span>' : '<span class="pl-badge warn">kayıt oldu – sipariş bekleniyor</span>'}</td></tr>`), "Henüz davet yok.")}
+      </div>
+      <div class="pl-card"><h2>Son hareketler <small>${d.recent.length}</small></h2>
+        ${table(["Tarih", "Müşteri", "Tür", "#Tutar", "Durum"], d.recent.map((r) => rowL(r, true)), "Henüz hareket yok.")}
+      </div>`, "Cashback, bakiye ve davet programı");
+    $("[data-wallet]").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const f = e.target, v = (n) => f.elements[n].value;
+      const iso = (n) => (v(n) ? new Date(v(n)).toISOString() : null);
+      await api("POST", "", { action: "wallet_settings", settings: { enabled: f.elements.enabled.checked, cashback_pct: +v("cashback_pct"), promo_pct: +v("promo_pct"), promo_from: iso("promo_from"), promo_to: iso("promo_to"), validity_days: +v("validity_days"), referral_enabled: f.elements.referral_enabled.checked, friend_pct: +v("friend_pct"), referrer_eur: +v("referrer_eur"), friend_min_eur: +v("friend_min_eur"), referral_max: +v("referral_max") } });
+      toast("Kaydedildi."); wallet(q);
+    });
+    $("[data-wfind]").addEventListener("submit", (e) => { e.preventDefault(); wallet(e.target.elements.q.value.trim()); });
+    $("[data-wadj]")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const f = e.target;
+      const r = await api("POST", "", { action: "wallet_adjust", email: f.elements.email.value, amount: +f.elements.amount.value, note: f.elements.note.value }).catch((err) => ({ error: err.message }));
+      if (r?.error) return toast(r.error === "no_balance" ? "Yeterli bakiye yok." : r.error === "user_not_found" ? "Müşteri bulunamadı." : "Hata: " + r.error);
+      toast("Uygulandı."); wallet(q);
+    });
+  }
+
   /* ---------- Pop-up & kampanya: Website-Fenster (Aktion mit Code – sonst Newsletter) ---------- */
   async function popup() {
     loading("Pop-up & kampanya");
@@ -947,7 +1017,7 @@
     shell("Lounge & Fast Track", `${head}${lastBox}${body}`, "Partner üzerinden teslimat");
   }
 
-  const VIEWS = { airport, overview, editor, newsletter, popup, guides, translations, discounts, orders, payments, refunds, support, questions, customers, esims, pricing, settings, audit, security };
+  const VIEWS = { wallet, airport, overview, editor, newsletter, popup, guides, translations, discounts, orders, payments, refunds, support, questions, customers, esims, pricing, settings, audit, security };
   let lastCsv = null;
   async function show() {
     view = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "overview";

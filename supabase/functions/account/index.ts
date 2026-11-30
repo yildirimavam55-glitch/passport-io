@@ -8,6 +8,9 @@
                                  Lounge/Fast Track: item "airport:<Angebots-ID>" + booking {date, time, flight, persons, names[], phone, note}
      POST {action:"coupon_check", code, item, planId, currency} → Rabattcode für den Warenkorb prüfen (ohne Anmeldung, zählt nicht)
      POST {action:"delete"}    → Konto und alle Daten löschen (DSGVO / KVKK)
+     POST {action:"program_info", code?} → Pasaport Para / Freunde werben: öffentliche Sätze, Code gültig? (ohne Anmeldung)
+     POST {action:"referral_claim", code} → als geworbener Freund eintragen (nur neue Konten ohne Bestellung)
+     Bestellung: useWallet=true löst Pasaport Para ein (bis 100 %); Freundesrabatt wird automatisch abgezogen
    Zahlung: Solange kein Zahlungsanbieter angebunden ist (PAYMENT_PROVIDER leer),
    bleiben Bestellungen „pending“. Nur mit ALLOW_TEST_ORDERS=true wird eine Test-eSIM erzeugt.
    ========================================================================== */
@@ -15,6 +18,7 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 import { cors, env, json } from "../_shared/http.ts";
 import { fulfillOrder, refresh } from "../_shared/esim-provider.ts";
 import { dispatchForOrder, logItem, offerList, signedFiles } from "../_shared/airport.ts";
+import { balance, eurRate, friendDiscountPct, loadWallet, onOrderPaid, publicWallet, referralCode } from "../_shared/wallet.ts";
 
 const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"));
 const LANGS = ["tr", "en", "de", "ar", "ru", "fr", "es", "it", "pt", "nl", "pl", "ja", "ko"];
@@ -80,6 +84,14 @@ Deno.serve(async (req) => {
   // Warenkorb: Rabattcode vor der Anmeldung prüfen (zählt nicht als Nutzung, Preis kommt aus der Preis-Schnittstelle)
   if (req.method === "POST") {
     const pre = await req.clone().json().catch(() => ({}));
+    if (pre?.action === "program_info") {
+      const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "?";
+      if (tooMany(ip)) return json({ error: "rate_limited" }, 429, headers);
+      const s = await loadWallet(db);
+      const c = String(pre.code ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 16);
+      const { data: rc } = c ? await db.from("referral_codes").select("code").eq("code", c).maybeSingle() : { data: null };
+      return json({ ...publicWallet(s), codeValid: !!rc && s.referral_enabled }, 200, headers);
+    }
     if (pre?.action === "coupon_check") {
       const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "?";
       if (tooMany(ip)) return json({ error: "rate_limited" }, 429, headers);
@@ -102,7 +114,7 @@ Deno.serve(async (req) => {
       const [{ data: profile }, { data: esims }, { data: orders }, { data: refunds }, { data: tickets }] = await Promise.all([
         db.from("profiles").select("full_name, language, currency, marketing, created_at").eq("id", user.id).single(),
         db.from("esims").select("*").eq("user_id", user.id).order("created_at", { ascending: false }),
-        db.from("orders").select("id, product, item_key, title, amount, currency, status, test, created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(50),
+        db.from("orders").select("id, product, item_key, title, amount, currency, status, test, created_at, discount, wallet_used, referral").eq("user_id", user.id).order("created_at", { ascending: false }).limit(50),
         db.from("refund_requests").select("order_id, status, created_at, decided_at").eq("user_id", user.id),
         db.from("support_requests").select("id, subject, status, created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(20),
       ]);
@@ -120,10 +132,23 @@ Deno.serve(async (req) => {
         await db.from("esims").update(patch).eq("id", e.id);
         return { ...e, ...patch };
       }));
+      // Pasaport Para + Freunde werben
+      const ws = await loadWallet(db);
+      const [bal, { data: ledger }, code, { data: invited }, friendPct] = await Promise.all([
+        balance(db, user.id),
+        db.from("wallet_ledger").select("kind, amount_eur, remaining_eur, status, available_at, expires_at, order_id, note, created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(40),
+        ws.referral_enabled ? referralCode(db, user.id) : Promise.resolve(null),
+        db.from("referrals").select("status, created_at").eq("referrer_id", user.id),
+        friendDiscountPct(db, user.id, ws),
+      ]);
+      const wallet = {
+        ...bal, program: publicWallet(ws), history: ledger ?? [], friendPct,
+        referral: code ? { code, invited: (invited ?? []).length, rewarded: (invited ?? []).filter((x) => x.status === "rewarded").length } : null,
+      };
       return json({
         user: { email: user.email, providers: user.app_metadata?.providers ?? [], created_at: user.created_at },
         profile, esims: fresh.map(view), orders, refunds: refunds ?? [], tickets: tickets ?? [], bookings,
-        refundDays: refundDays(),
+        refundDays: refundDays(), wallet,
       }, 200, headers);
     }
 
@@ -139,6 +164,22 @@ Deno.serve(async (req) => {
       const { error } = await db.from("profiles").update(patch).eq("id", user.id);
       if (error) throw error;
       return json({ ok: true }, 200, headers);
+    }
+
+    if (body.action === "referral_claim") {
+      // Nur neue Konten (≤ 30 Tage, noch keine bezahlte Bestellung), nicht der eigene Code, nur einmal
+      const ws = await loadWallet(db);
+      if (!ws.referral_enabled) return json({ error: "disabled" }, 409, headers);
+      const c = String(body.code ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 16);
+      const { data: rc } = c ? await db.from("referral_codes").select("user_id, code").eq("code", c).maybeSingle() : { data: null };
+      if (!rc) return json({ error: "invalid" }, 400, headers);
+      if (rc.user_id === user.id) return json({ error: "own_code" }, 409, headers);
+      if (Date.now() - new Date(user.created_at).getTime() > 30 * 864e5) return json({ error: "not_new" }, 409, headers);
+      const { count } = await db.from("orders").select("id", { count: "exact", head: true }).eq("user_id", user.id).in("status", ["paid", "fulfilled", "refunded"]);
+      if ((count ?? 0) > 0) return json({ error: "not_new" }, 409, headers);
+      const { error } = await db.from("referrals").insert({ referred_id: user.id, referrer_id: rc.user_id, code: rc.code });
+      if (error) return json({ error: error.code === "23505" ? "already" : "server" }, error.code === "23505" ? 409 : 500, headers);
+      return json({ ok: true, friendPct: ws.friend_pct }, 200, headers);
     }
 
     if (body.action === "order" && String(body.item ?? "").startsWith("airport:")) {
@@ -203,28 +244,59 @@ Deno.serve(async (req) => {
       const found = await findPlan(item, planId, currency);
       if (!found) return json({ error: "plan_not_found" }, 400, headers);
       const { plan } = found;
+      // Freundesrabatt (Freunde werben) – automatisch bei der ersten Bestellung; mit Rabattcode nicht kombinierbar, der höhere gilt
+      const ws = await loadWallet(db);
+      const fPct = await friendDiscountPct(db, user.id, ws);
+      const rate = await eurRate(db, found.currency);
+      const friendOk = fPct > 0 && rate > 0 && Number(plan.price) >= ws.friend_min_eur * rate;
+      const friendDisc = friendOk ? Math.round(Number(plan.price) * fPct) / 100 : 0;
       // Rabattcode prüfen (nur serverseitig): aktiv, im Zeitraum, Nutzungen frei, Mindestbestellwert erreicht
-      const disc = await applyCoupon(String(body.coupon ?? ""), Number(plan.price), found.currency);
-      const amount = Math.max(0, Math.round((Number(plan.price) - disc.discount) * 100) / 100);
+      const couponCheck = body.coupon && friendDisc > 0 ? await checkCoupon(String(body.coupon), Number(plan.price), found.currency) : null;
+      const useFriend = friendDisc > 0 && !(couponCheck?.code && couponCheck.discount > friendDisc);
+      const disc = useFriend ? { code: null, discount: friendDisc, state: body.coupon ? "replaced" : undefined } : await applyCoupon(String(body.coupon ?? ""), Number(plan.price), found.currency);
+      let amount = Math.max(0, Math.round((Number(plan.price) - disc.discount) * 100) / 100);
       const { data: order, error } = await db.from("orders").insert({
         user_id: user.id, customer_email: user.email, product: "esim", item_key: item, plan_id: plan.id,
         // Tagespass: „2 GB/day · 7“ (die Seite übersetzt „GB/day“ und „· 7“ in die Kundensprache)
         title: `${plan.daily ? plan.daily + " GB/day" : plan.unlimited ? "Unlimited" : plan.gb + " GB"} · ${plan.days}`, amount, currency: found.currency,
         plan_meta: { gb: plan.gb, days: plan.days, unlimited: !!plan.unlimited, ...(plan.daily ? { daily: plan.daily } : {}) },
-        coupon: disc.code, discount: disc.discount,
+        coupon: disc.code, discount: disc.discount, referral: useFriend,
       }).select().single();
       if (error) throw error;
+      // Pasaport Para einlösen (bis 100 %): gesperrt verbuchen, Betrag der Bestellung entsprechend senken
+      let walletUsed = 0;
+      if (body.useWallet && ws.enabled && amount > 0 && rate > 0) {
+        const { data: usedEur } = await db.rpc("wallet_redeem", { p_user: user.id, p_max: Math.round((amount / rate) * 100) / 100, p_order: order.id });
+        const ue = Number(usedEur) || 0;
+        if (ue > 0) {
+          walletUsed = Math.min(amount, Math.round(ue * rate * 100) / 100);
+          amount = Math.max(0, Math.round((amount - walletUsed) * 100) / 100);
+          await db.from("orders").update({ amount, wallet_used: walletUsed, wallet_used_eur: ue }).eq("id", order.id);
+          Object.assign(order, { amount, wallet_used: walletUsed, wallet_used_eur: ue });
+        }
+      }
+      // Ganz mit Guthaben bezahlt → ohne Zahlungsanbieter sofort ausstellen (echte eSIM, außer im Testmodus)
+      if (amount <= 0 && walletUsed > 0) {
+        await db.from("orders").update({ status: "paid", paid_at: new Date().toISOString(), payment_provider: "wallet" }).eq("id", order.id);
+        const done = await fulfillOrder(db, order.id, { test: env("ALLOW_TEST_ORDERS") === "true" });
+        await onOrderPaid(db, order.id);
+        return json({ order: done.order, coupon: disc.state, esim: done.esim ? view(done.esim) : null, wallet: walletUsed }, 200, headers);
+      }
 
       if (env("PAYMENT_PROVIDER")) {
         // TODO Zahlung: hier die Zahlungssitzung beim Anbieter erzeugen und die Weiterleitungsadresse zurückgeben.
         // Nach erfolgreicher Zahlung (Webhook) → status "paid" → provision() → eSIM speichern.
         return json({ order, coupon: disc.state, payment: { status: "not_implemented" } }, 501, headers);
       }
-      if (env("ALLOW_TEST_ORDERS") !== "true") return json({ order, coupon: disc.state, payment: { status: "provider_missing" } }, 409, headers);
+      if (env("ALLOW_TEST_ORDERS") !== "true") {
+        // ohne Zahlungsanbieter bleibt die Bestellung offen → eingelöstes Guthaben sofort zurückgeben
+        if (walletUsed > 0) { await db.rpc("wallet_restore", { p_order: order.id }); await db.from("orders").update({ amount: amount + walletUsed, wallet_used: 0, wallet_used_eur: 0 }).eq("id", order.id); }
+        return json({ order, coupon: disc.state, payment: { status: "provider_missing" } }, 409, headers);
+      }
 
       // Testmodus: ohne Zahlung sofort eine Test-eSIM ausstellen – NIE eine echte (kostenpflichtige) eSIM
       const done = await fulfillOrder(db, order.id, { test: true });
-      return json({ order: { ...done.order, test: true }, coupon: disc.state, esim: done.esim ? view(done.esim) : null }, 200, headers);
+      return json({ order: { ...done.order, test: true }, coupon: disc.state, esim: done.esim ? view(done.esim) : null, wallet: walletUsed }, 200, headers);
     }
 
     if (body.action === "refund_request") {

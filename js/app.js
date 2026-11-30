@@ -1488,6 +1488,31 @@
     } catch (_) { coupon = { code, state: "error" }; }
     store.set(COUPON_KEY, coupon?.state === "ok" ? coupon : null);
   }
+  // Pasaport Para + Freunde werben: öffentliche Sätze (Cashback %, Freundesrabatt) einmal je Sitzung laden
+  let PROGRAM = (() => { try { return JSON.parse(sessionStorage.getItem("pp_program") || "null"); } catch (_) { return null; } })();
+  const loadProgram = async (code) => {
+    const url = (SITE.api?.pricesUrl || "").replace(/\/prices$/, "/account");
+    if (!url) return null;
+    try {
+      const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "program_info", code: code || undefined }) });
+      const d = await r.json(); if (!r.ok) return null;
+      PROGRAM = d; try { sessionStorage.setItem("pp_program", JSON.stringify(d)); } catch (_) {}
+      return d;
+    } catch (_) { return null; }
+  };
+  // Einladungslink index.html?ref=CODE → Code merken (30 Tage), Begrüßung mit dem Freundesrabatt
+  (() => {
+    const code = (new URLSearchParams(location.search).get("ref") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 16);
+    if (!code) return;
+    loadProgram(code).then((d) => {
+      if (!d?.codeValid || !d.referral) return;
+      store.set("pp_ref", { code, at: Date.now() });
+      setTimeout(() => toast(t("refWelcome", { pct: d.referral.friendPct })), 1200);
+    });
+  })();
+  const refCode = () => { const r = store.get("pp_ref"); return r?.code && Date.now() - (r.at || 0) < 30 * 864e5 ? r.code : null; };
+  const useWallet = () => store.get("pp_use_wallet") !== "0";
+
   function cartHTML() {
     const rows = cart.map((e, i) => ({ e, i, p: cartPlan(e) }));
     const sum = rows.reduce((s, r) => s + (r.p?.price || 0), 0);
@@ -1516,6 +1541,9 @@
           ${disc ? `<div class="is-disc"><dt>${esc(t("cartDiscount"))}</dt><dd>−${eur(disc, 1)}</dd></div>` : ""}
           <div class="is-total"><dt>${esc(t("cartTotal"))}</dt><dd>${eur(Math.max(0, Math.round((sum - disc) * 100) / 100), 1)}</dd></div>
         </dl>
+        ${refCode() && PROGRAM?.referral ? `<p class="cart__msg cart__msg--ok">${icon("check")} ${esc(t("refCartHint", { pct: PROGRAM.referral.friendPct }))}</p>` : ""}
+        ${PROGRAM?.enabled ? `<label class="cart__wallet"><input type="checkbox" data-use-wallet ${useWallet() ? "checked" : ""}> <span>${icon("wallet")} ${esc(t("walletUse"))}</span></label>
+        <p class="cart__earn">${esc(t(PROGRAM.promo ? "walletEarnPromo" : "walletEarn", { pct: PROGRAM.pct, v: eur(Math.round(Math.max(0, sum - disc) * PROGRAM.pct) / 100, 1) }))}</p>` : ""}
         <button class="btn btn--dark cart__go" type="button" data-cart-checkout ${missing || !PRICES ? "disabled" : ""}>${esc(t("checkout"))}</button>
         <p class="plan-note">${icon("shield")} ${esc(t("moneyBack"))}</p>
       </div>` : `
@@ -1532,6 +1560,8 @@
         const rm = ev.target.closest("[data-cart-rm]");
         if (rm) { cart.splice(+rm.dataset.cartRm, 1); cartSave(); if (coupon?.state === "ok") await checkCoupon(coupon.code); return draw(); }
         if (ev.target.closest("[data-coupon-rm]")) { coupon = null; store.set(COUPON_KEY, null); return draw(); }
+        const uw = ev.target.closest("[data-use-wallet]");
+        if (uw) { store.set("pp_use_wallet", uw.checked ? "1" : "0"); return; }
         if (ev.target.closest("[data-cart-checkout]")) {
           // Zur Kasse → Kundenkonto (Anmeldung, dann Bestellung; Preise prüft der Server über die Preis-Schnittstelle)
           location.href = "account.html?cart=1";
@@ -1549,6 +1579,7 @@
     el.hidden = false; document.body.style.overflow = "hidden";
     requestAnimationFrame(() => el.classList.add("is-open"));
     if (coupon?.state === "ok" || coupon?.state === "pending") checkCoupon(coupon.code).then(draw);
+    if (!PROGRAM) loadProgram().then((d) => d && draw());
   }
   function closeCart() { const el = $("#cart"); if (!el) return; el.classList.remove("is-open"); document.body.style.overflow = ""; setTimeout(() => (el.hidden = true), 250); }
   document.addEventListener("click", (e) => { if (e.target.closest("[data-cart-open]")) openCart(); });

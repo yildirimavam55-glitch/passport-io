@@ -12,6 +12,7 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 import { cors, env, json } from "../_shared/http.ts";
 import { applyPricing, DEFAULTS, loadAllRows, loadCompetitors, loadSettings } from "../_shared/pricing.ts";
 import MOCK from "../_shared/mock.json" with { type: "json" };
+import { cleanWallet, loadWallet, onOrderPaid, onOrderRefunded } from "../_shared/wallet.ts";
 import { accessOn, cancel, esimAccessDaily, esimGoAllTiers, fulfillOrder, goOn, providerConfigured } from "../_shared/esim-provider.ts";
 import { cleanPopup, loadPopup, publicPopup } from "../_shared/popup.ts";
 import { AIRPORT_DEFAULTS, cleanAirportSettings, deliver, dispatch, dispatchForOrder, loadAirportSettings, logItem, offerList, partnerMessage, portalLink, removeFile, signedFiles, storeFile } from "../_shared/airport.ts";
@@ -126,6 +127,53 @@ async function unlimitedCompare(fresh: boolean) {
   }
   rows.sort((a, b) => a.key.localeCompare(b.key) || a.days - b.days);
   return { loaded: src.loaded, current: env("ESIMGO_UNLIMITED_TIER") || "essential", errors, eaCount: src.ea.length, goCount: src.go.length, rows };
+}
+
+/** Pasaport Para im Panel: Einstellungen, Kennzahlen, letzte Buchungen, Empfehlungen, Suche nach Kunde (E-Mail) */
+async function walletAdmin(q: string) {
+  const settings = await loadWallet(db);
+  const now = new Date().toISOString();
+  const { data: rows } = await db.from("wallet_ledger").select("user_id, kind, amount_eur, remaining_eur, status, available_at, expires_at, order_id, note, created_by, created_at").order("created_at", { ascending: false }).limit(2000);
+  const L = rows ?? [];
+  const act = L.filter((r) => r.status === "active" && Number(r.amount_eur) > 0 && (!r.expires_at || r.expires_at > now));
+  const sum = (a: any[], f: (r: any) => number) => Math.round(a.reduce((s, r) => s + f(r), 0) * 100) / 100;
+  const stats = {
+    available: sum(act.filter((r) => r.available_at <= now), (r) => Number(r.remaining_eur)),
+    pending: sum(act.filter((r) => r.available_at > now), (r) => Number(r.remaining_eur)),
+    issued30: sum(L.filter((r) => Number(r.amount_eur) > 0 && r.status === "active" && Date.now() - new Date(r.created_at).getTime() < 30 * 864e5), (r) => Number(r.amount_eur)),
+    redeemed30: sum(L.filter((r) => r.kind === "redeem" && r.status === "active" && Date.now() - new Date(r.created_at).getTime() < 30 * 864e5), (r) => -Number(r.amount_eur)),
+  };
+  // E-Mails zu den Nutzer-IDs (über die Bestellungen, sonst Auth)
+  const ids = [...new Set(L.slice(0, 300).map((r) => r.user_id))];
+  const { data: em } = ids.length ? await db.from("orders").select("user_id, customer_email").in("user_id", ids) : { data: [] };
+  const mail: Record<string, string> = {};
+  (em ?? []).forEach((x: any) => { if (x.customer_email) mail[x.user_id] = x.customer_email; });
+  const { data: refs } = await db.from("referrals").select("referred_id, referrer_id, code, status, created_at, rewarded_at").order("created_at", { ascending: false }).limit(300);
+  let customer = null;
+  if (q.includes("@")) {
+    const u = await findUserByEmail(q);
+    if (u) {
+      const [{ data: b }, { data: hist }] = await Promise.all([
+        db.rpc("wallet_balance", { p_user: u.id }),
+        db.from("wallet_ledger").select("kind, amount_eur, remaining_eur, status, available_at, expires_at, order_id, note, created_by, created_at").eq("user_id", u.id).order("created_at", { ascending: false }).limit(100),
+      ]);
+      customer = { id: u.id, email: u.email, balance: Array.isArray(b) ? b[0] : b, history: hist ?? [] };
+    } else customer = { notFound: true };
+  }
+  return { settings, stats, recent: L.slice(0, 200).map((r) => ({ ...r, email: mail[r.user_id] ?? null })), referrals: (refs ?? []).map((r) => ({ ...r, friend: mail[r.referred_id] ?? null, referrer: mail[r.referrer_id] ?? null })), customer };
+}
+
+/** Nutzer per E-Mail finden (Auth, seitenweise) */
+async function findUserByEmail(email: string) {
+  const e = email.trim().toLowerCase();
+  for (let page = 1; page <= 20; page++) {
+    const { data, error } = await db.auth.admin.listUsers({ page, perPage: 1000 });
+    if (error) throw error;
+    const u = (data?.users ?? []).find((x: any) => String(x.email ?? "").toLowerCase() === e);
+    if (u) return u;
+    if ((data?.users ?? []).length < 1000) return null;
+  }
+  return null;
 }
 
 Deno.serve(async (req) => {
@@ -271,6 +319,7 @@ Deno.serve(async (req) => {
         const [{ data }, users] = await Promise.all([db.from("esims").select("id, user_id, country, plan_name, iccid, status, data_total_mb, data_used_mb, validity_days, activated_at, expires_at, test, created_at").order("created_at", { ascending: false }).limit(500), emailMap()]);
         return json({ esims: (data ?? []).map((e: any) => ({ ...e, email: users[e.user_id]?.email ?? "" })) }, 200, headers);
       }
+      if (view === "wallet") return json(await walletAdmin(new URL(req.url).searchParams.get("q") || ""), 200, headers);
       if (view === "unlimited") return json(await unlimitedCompare(new URL(req.url).searchParams.get("fresh") === "1"), 200, headers);
       if (view === "pricing") {
         const [settings, { data: comps }, preview] = await Promise.all([
@@ -422,6 +471,31 @@ Deno.serve(async (req) => {
       return fail("unknown_action");
     }
 
+    if (b.action === "wallet_settings") {
+      const value = cleanWallet(b.settings);
+      const { error } = await db.from("site_settings").upsert({ key: "wallet", value, updated_at: now });
+      if (error) throw error;
+      await audit("wallet_settings", "wallet", value);
+      return json({ ok: true, settings: value }, 200, headers);
+    }
+    if (b.action === "wallet_adjust") {
+      // Manuelle Gutschrift (+) oder Abzug (−) in EUR, z. B. Kulanz oder Korrektur – sofort nutzbar, Gültigkeit wie eingestellt
+      const amt = Math.round(Number(b.amount) * 100) / 100;
+      if (!Number.isFinite(amt) || amt === 0 || Math.abs(amt) > 500) return json({ error: "amount" }, 400, headers);
+      const u = await findUserByEmail(txt(b.email, 200));
+      if (!u) return json({ error: "user_not_found" }, 404, headers);
+      const s = await loadWallet(db);
+      if (amt > 0) {
+        const { error } = await db.from("wallet_ledger").insert({ user_id: u.id, kind: "adjust", amount_eur: amt, remaining_eur: amt, available_at: now, expires_at: new Date(Date.now() + s.validity_days * 864e5).toISOString(), note: txt(b.note, 300) || null, created_by: user.email });
+        if (error) throw error;
+      } else {
+        const { data: used } = await db.rpc("wallet_redeem", { p_user: u.id, p_max: -amt, p_order: null });
+        if (!(Number(used) > 0)) return json({ error: "no_balance" }, 409, headers);
+        await db.from("wallet_ledger").update({ kind: "adjust", note: txt(b.note, 300) || null, created_by: user.email }).eq("user_id", u.id).eq("kind", "redeem").is("order_id", null).is("note", null).gte("created_at", new Date(Date.now() - 60000).toISOString());
+      }
+      await audit("wallet_adjust", u.id, { amount: amt, note: txt(b.note, 300) });
+      return json({ ok: true }, 200, headers);
+    }
     if (b.action === "order_status") {
       if (!ORDER_ST.includes(b.status)) return json({ error: "status" }, 400, headers);
       const { error } = await db.from("orders").update({ status: b.status, updated_at: now }).eq("id", txt(b.id, 60));
@@ -429,6 +503,9 @@ Deno.serve(async (req) => {
       await audit("order_status", txt(b.id, 60), { status: b.status });
       // Lounge/Fast Track: bezahlt → Buchung automatisch an den Partner (wenn eingeschaltet)
       if (b.status === "paid") await dispatchForOrder(db, txt(b.id, 60), `admin:${user.email}`);
+      // Pasaport Para: bezahlt/geliefert → Cashback (+ Empfehlungsprämie); erstattet/storniert → zurücknehmen
+      if (["paid", "fulfilled"].includes(b.status)) await onOrderPaid(db, txt(b.id, 60)).catch((e) => console.error(e));
+      if (["refunded", "cancelled"].includes(b.status)) await onOrderRefunded(db, txt(b.id, 60)).catch((e) => console.error(e));
       return json({ ok: true }, 200, headers);
     }
     if (b.action === "esim_status") {
@@ -484,6 +561,7 @@ Deno.serve(async (req) => {
           providerCancel.push(ok ? "ok" : "manual");
         }
         await db.from("esims").update({ status: "cancelled" }).eq("order_id", rr.order_id);
+        await onOrderRefunded(db, rr.order_id).catch((e) => console.error(e));
       }
       await audit("refund_" + decision, rr.order_id, { note: txt(b.note, 300), providerCancel });
       return json({ ok: true, providerCancel }, 200, headers);
@@ -496,6 +574,7 @@ Deno.serve(async (req) => {
       try {
         const r = await fulfillOrder(db, o.id, { test: o.test });
         await audit("order_fulfill", o.id, { already: r.already, provider: r.esim?.provider ?? null, status: r.esim?.status ?? null });
+        await onOrderPaid(db, o.id).catch((e) => console.error(e));
         return json({ ok: true, already: r.already, esimStatus: r.esim?.status ?? null }, 200, headers);
       } catch (err) {
         console.error(err);

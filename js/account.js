@@ -47,7 +47,8 @@ window.PP_ACCOUNT = function (ctx) {
   if (params.has("cart")) {
     const items = (readLS("pp_cart") || []).filter((x) => x && x.item && x.plan).slice(0, 10);
     const c = readLS("pp_cart_coupon");
-    if (items.length) { try { sessionStorage.setItem("pp_buy", JSON.stringify({ cart: items.map((x) => ({ item: x.item, plan: x.plan })), coupon: c?.code, couponFor: c?.for })); } catch (_) {} }
+    const useWallet = readLS("pp_use_wallet") !== "0";
+    if (items.length) { try { sessionStorage.setItem("pp_buy", JSON.stringify({ cart: items.map((x) => ({ item: x.item, plan: x.plan })), coupon: c?.code, couponFor: c?.for, useWallet })); } catch (_) {} }
     history.replaceState(null, "", location.pathname + location.hash);
   }
   const pendingBuy = () => { try { return JSON.parse(sessionStorage.getItem("pp_buy") || "null"); } catch (_) { return null; } };
@@ -182,13 +183,54 @@ window.PP_ACCOUNT = function (ctx) {
         ${e.usage_checked_at && live ? `<p class="esim__upd">${esc(A("updated", { time: fmtTime(e.usage_checked_at) }))}</p>` : ""}
       </article>`;
   }
+  /* ---------- Pasaport Para + Freunde werben ---------- */
+  function walletView(a, W) {
+    const P = W.program || {}, eur = (v) => money(v, "EUR");
+    const link = W.referral ? `${location.origin}${location.pathname.replace(/account\.html$/, "")}?ref=${W.referral.code}` : "";
+    const kindTxt = (h) => A("wk_" + h.kind) + (h.status === "void" ? ` · ${A("wVoid")}` : "");
+    const rowSt = (h) => h.amount_eur > 0 && h.status === "active" && new Date(h.available_at) > new Date() ? ` · ${A("wPendingUntil", { date: fmtDate(h.available_at) })}` : h.amount_eur > 0 && h.expires_at && h.status === "active" ? ` · ${A("wValidUntil", { date: fmtDate(h.expires_at) })}` : "";
+    const canClaim = !W.friendPct && P.referral && (a.orders || []).every((o) => !["paid", "fulfilled", "refunded"].includes(o.status)) && Date.now() - new Date(a.user.created_at).getTime() < 30 * 864e5;
+    return `
+      <div class="wallet">
+        <section class="acct-panel wallet__card">
+          <p class="wallet__label">${icon("wallet")} ${esc(A("walletName"))}</p>
+          <p class="wallet__bal">${esc(eur(W.available))}</p>
+          <p class="acct-hint">${esc(A("wAvailable"))}${W.pending > 0 ? ` · <b>${esc(eur(W.pending))}</b> ${esc(A("wPending"))}` : ""}${W.nextExpiry && W.nextExpiryAmount > 0 ? ` · ${esc(A("wExpires", { v: eur(W.nextExpiryAmount), date: fmtDate(W.nextExpiry) }))}` : ""}</p>
+          ${P.enabled ? `<p class="wallet__how">${esc(P.promo ? A("wHowPromo", { pct: P.pct, base: P.basePct, date: fmtDate(P.promoTo) }) : A("wHow", { pct: P.pct }))}</p>
+          <ul class="wallet__rules"><li>${esc(A("wRule1", { days: P.refundDays }))}</li><li>${esc(A("wRule2", { months: Math.round((P.validityDays || 365) / 30.4) }))}</li><li>${esc(A("wRule3"))}</li></ul>` : ""}
+          ${W.friendPct ? `<p class="cart__msg cart__msg--ok">${icon("check")} ${esc(A("refYouGet", { pct: W.friendPct }))}</p>` : ""}
+        </section>
+        ${W.referral ? `
+        <section class="acct-panel wallet__ref">
+          <h3>${esc(A("refTitle"))}</h3>
+          <p class="acct-hint">${esc(A("refText", { pct: P.referral?.friendPct ?? 10, eur: eur(P.referral?.referrerEur ?? 3) }))}</p>
+          <div class="wallet__code"><code>${esc(W.referral.code)}</code><button type="button" class="btn btn--green btn--sm" data-ref-share="${esc(link)}">${icon("share")} ${esc(A("refShare"))}</button><button type="button" class="btn btn--line btn--sm" data-ref-copy="${esc(link)}">${esc(A("refCopy"))}</button></div>
+          <p class="acct-hint">${esc(A("refStats", { n: W.referral.invited, r: W.referral.rewarded }))}</p>
+        </section>` : ""}
+        ${canClaim ? `
+        <form class="acct-panel" data-form="refclaim">
+          <h3>${esc(A("refHave"))}</h3>
+          <label class="acct-field"><span>${esc(A("refCode"))}</span><input name="code" maxlength="16" autocomplete="off"></label>
+          <button class="btn btn--line acct-submit" type="submit">${esc(A("refRedeem"))}</button>
+          <p class="acct-msg" role="status"></p>
+        </form>` : ""}
+        <section class="acct-panel">
+          <h3>${esc(A("wHistory"))}</h3>
+          ${(W.history || []).length ? `<ul class="wallet__hist">${W.history.map((h) => `<li class="${h.status === "void" ? "is-void" : ""}"><span>${esc(kindTxt(h))}<small>${esc(fmtDate(h.created_at))}${esc(rowSt(h))}${h.note ? " · " + esc(h.note) : ""}</small></span><b class="${h.amount_eur < 0 ? "is-neg" : ""}">${h.amount_eur > 0 ? "+" : "−"}${esc(eur(Math.abs(h.amount_eur)))}</b></li>`).join("")}</ul>` : `<p class="acct-hint">${esc(A("wEmpty"))}</p>`}
+        </section>
+      </div>`;
+  }
+
   function profileView() {
     const a = state.account, p = a.profile || {}, name = (p.full_name || "").split(" ")[0];
-    const tabs = [["esims", A("tabEsims")], ["orders", A("tabOrders")], ["profile", A("tabProfile")]];
+    const W = a.wallet || null;
+    const tabs = [["esims", A("tabEsims")], ["orders", A("tabOrders")], ...(W?.program?.enabled || W?.referral ? [["wallet", A("tabWallet")]] : []), ["profile", A("tabProfile")]];
     let body = "";
     if (state.tab === "esims") {
       body = a.esims.length ? `<div class="esim-grid">${a.esims.map(esimCard).join("")}</div>`
         : `<div class="acct-empty">${icon("sim")}<h3>${esc(A("emptyTitle"))}</h3><p>${esc(A("emptyText"))}</p><a class="btn btn--green" href="index.html#esim">${esc(A("emptyCta"))}</a></div>`;
+    } else if (state.tab === "wallet" && W) {
+      body = walletView(a, W);
     } else if (state.tab === "orders") {
       // Retoure: nur bezahlte Bestellungen innerhalb der Frist, deren eSIM noch nicht installiert ist
       const refundable = (o) => {
@@ -203,7 +245,7 @@ window.PP_ACCOUNT = function (ctx) {
         const isAir = String(o.item_key || "").startsWith("airport:");
         return `
         <div class="order order--wrap"><div><b>${esc(isAir ? `${A("bkTitle")} · ${(o.item_key || "").split(":")[1]}` : countryName((o.item_key || "").split(":")[1]))}</b><span>${esc(fmtDate(o.created_at))} · ${esc(planTitle(o.title || ""))}</span></div>
-        <div class="order__right"><b>${esc(money(o.amount, o.currency))}</b><span class="order__st order__st--${esc(o.status)}">${esc(A("order_" + o.status))}${o.test ? " · Test" : ""}</span></div>
+        <div class="order__right"><b>${esc(money(o.amount, o.currency))}</b>${Number(o.wallet_used) > 0 ? `<span class="acct-hint">${esc(A("walletUsedLine", { v: money(o.wallet_used, o.currency) }))}</span>` : ""}${o.referral ? `<span class="acct-hint">${esc(A("refDiscountLine"))}</span>` : ""}<span class="order__st order__st--${esc(o.status)}">${esc(A("order_" + o.status))}${o.test ? " · Test" : ""}</span></div>
         ${bk ? `<div class="order__voucher"><span class="order__st order__st--${bk.status === "delivered" ? "fulfilled" : bk.status === "failed" ? "failed" : "pending"}">${esc(A("bk_" + bk.status))}</span> <span class="acct-hint">${esc(bk.travel_date)}${bk.travel_time ? " · " + esc(bk.travel_time) : ""}${bk.flight ? " · " + esc(bk.flight) : ""} · ${bk.persons}×</span>
           ${(bk.files || []).length ? `<div class="order__files">${bk.files.map((f, i) => `<a class="btn btn--green btn--sm" href="${esc(f.url)}" target="_blank" rel="noopener">${icon("qr")} ${esc(A("voucherOpen"))}${bk.files.length > 1 ? " " + (i + 1) : ""}</a>`).join("")}</div><p class="acct-hint">${esc(A("voucherHint"))}</p>` : ""}</div>` : ""}
         ${rr ? `<p class="order__refund order__refund--${esc(rr.status)}">${esc(A("refund_" + rr.status))}</p>`
@@ -320,6 +362,12 @@ window.PP_ACCOUNT = function (ctx) {
     try { state.account = await api("GET"); }
     catch (e) { loading = false; if (e.message === "unauthorized" || e.status === 401) { await sb.auth.signOut(); return go("login"); } root.innerHTML = `<div class="acct-card"><p class="acct-sub">${esc(errText(e))}</p></div>`; return; }
     loading = false;
+    // Freunde werben: Code aus dem Einladungslink (index.html?ref=…) nach der Anmeldung eintragen
+    const ref = readLS("pp_ref");
+    if (ref?.code) {
+      try { localStorage.removeItem("pp_ref"); } catch (_) {}
+      try { const r = await api("POST", { action: "referral_claim", code: ref.code }); if (r.ok) { toast(A("refClaimed", { pct: r.friendPct })); state.account = await api("GET"); } } catch (_) {}
+    }
     const b = pendingBuy();
     if (b) {
       try { sessionStorage.removeItem("pp_buy"); } catch (_) {}
@@ -340,8 +388,8 @@ window.PP_ACCOUNT = function (ctx) {
       try {
         for (const [k, it] of list.entries()) {
           const useCoupon = couponLeft && (!b.cart || !b.couponFor || it.plan === b.couponFor);
-          const r = await api("POST", { action: "order", item: it.item, planId: it.plan, currency: CUR, coupon: useCoupon ? couponLeft : undefined });
-          if (useCoupon) { couponLeft = undefined; if (r.coupon === "invalid") toast(A("couponInvalid")); }
+          const r = await api("POST", { action: "order", item: it.item, planId: it.plan, currency: CUR, coupon: useCoupon ? couponLeft : undefined, useWallet: b.useWallet !== false });
+          if (useCoupon) { couponLeft = undefined; if (r.coupon === "invalid") toast(A("couponInvalid")); if (r.coupon === "replaced") toast(A("couponReplaced")); }
           if (r.status === 409) { toast(A("payMissing")); break; }
           if (r.esim) { done++; okIdx.push(k); }
         }
@@ -393,6 +441,15 @@ window.PP_ACCOUNT = function (ctx) {
     }
     const tab = e.target.closest("[data-tab]");
     if (tab) { state.tab = tab.dataset.tab; render(); return; }
+    const rs2 = e.target.closest("[data-ref-share]");
+    if (rs2) {
+      const url = rs2.dataset.refShare;
+      if (navigator.share) { try { await navigator.share({ title: "passport.io", text: A("refShareText", { pct: state.account?.wallet?.program?.referral?.friendPct ?? 10 }), url }); return; } catch (_) { return; } }
+      try { await navigator.clipboard.writeText(url); toast(A("refCopied")); } catch (_) {}
+      return;
+    }
+    const rc = e.target.closest("[data-ref-copy]");
+    if (rc) { try { await navigator.clipboard.writeText(rc.dataset.refCopy); toast(A("refCopied")); } catch (_) {} return; }
     const qr = e.target.closest("[data-qr]");
     if (qr) { const es = state.account.esims.find((x) => x.id === qr.dataset.qr); if (es) openQr(es); return; }
     if (e.target.closest("[data-logout]")) { await sb.auth.signOut(); state.account = null; go("login"); }
@@ -452,6 +509,11 @@ window.PP_ACCOUNT = function (ctx) {
         if (res.error) throw new Error(res.error); // 409-Antworten (Frist, bereits beantragt …) werfen in api() nicht
         toast(A("refundSent"));
         state.account = await api("GET"); render();
+      } else if (kind === "refclaim") {
+        const res = await api("POST", { action: "referral_claim", code: d.code }).catch((e) => ({ error: e.message }));
+        if (res.error) throw userErr(A({ invalid: "refErrInvalid", own_code: "refErrOwn", not_new: "refErrNotNew", already: "refErrAlready" }[res.error] || "errGeneric"));
+        toast(A("refClaimed", { pct: res.friendPct }));
+        state.account = await api("GET"); render();
       } else if (kind === "support") {
         await api("POST", { action: "support", subject: d.subject, message: d.message });
         f.reset(); msg(A("supportSent"), true);
@@ -464,7 +526,7 @@ window.PP_ACCOUNT = function (ctx) {
     } catch (err) {
       const known = !!err.user;
       const apiMsg = { too_late: "errTooLate", esim_used: "errEsimUsed", already_requested: "errAlready", rate_limited: "errRate", invalid: "errGeneric" }[err.message];
-      (["profile", "password", "delete", "refund", "support"].includes(kind) ? msg : say)(known ? err.message : apiMsg ? A(apiMsg) : errText(err));
+      (["profile", "password", "delete", "refund", "support", "refclaim"].includes(kind) ? msg : say)(known ? err.message : apiMsg ? A(apiMsg) : errText(err));
     } finally { busy(f, false); }
   });
 
