@@ -402,6 +402,17 @@
           <button class="pl-btn pl-btn--green" type="submit">Kaydet</button>
         </form>
       </div>
+      <div class="pl-card" style="margin-bottom:14px" data-unl><h2>Sınırsız paket karşılaştırması <small>sadece görüntüleme – sitede bir şey değişmez</small></h2>
+        <p class="pl-help">Her ülke/bölge ve süre için: <b>eSIM Go</b> (lite / essential / plus) ve <b>eSIM Access Day Pass</b> (günlük sabit hızlı veri, sonra yavaşlar; fiyat = günlük fiyat × gün) alış fiyatları, <b>Airalo/Saily</b> satış fiyatları ve kuralımıza göre çıkacak satış fiyatımız. ✓ = rakipten ucuz olabiliriz. Sağlayıcı verileri 6 saat saklanır.</p>
+        <div class="pl-tools">
+          <button class="pl-btn pl-btn--green" type="button" data-unl-load>Karşılaştırmayı yükle</button>
+          <button class="pl-btn pl-btn--line" type="button" data-unl-load="fresh">Sağlayıcılardan yeniden çek</button>
+          <label class="pl-field">Filtre<input data-unl-filter placeholder="ör. country:kr"></label>
+          <label class="pl-field">En az GB/gün<select data-unl-gb><option value="0">hepsi</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></label>
+          <label class="pl-field">Göster<select data-unl-only><option value="bad">şu an rakipten pahalı olanlar</option><option value="all">hepsi</option></select></label>
+        </div>
+        <div data-unl-out></div>
+      </div>
       <div class="pl-card" style="margin-bottom:14px"><h2>Rakip fiyatları <small>${d.competitors.length} kayıt</small></h2>
         <p class="pl-help">Ürün anahtarı: <b>country:jp</b>, <b>region:europe</b>, <b>global</b>, <b>lounge</b>, <b>fasttrack</b>. GB/gün boş = tüm varyantlar için geçerli; <b>GB = 0 sınırsız paket</b> demektir. Fiyatlar değişir – <b>düzenli olarak kontrol et</b> (“Kontrol” sütunu).</p>
         <form class="pl-form pl-form--comp" data-comp>
@@ -419,17 +430,6 @@
           <form data-import style="display:grid;gap:10px"><label class="pl-field">Veri<textarea name="csv" placeholder="country:jp;5;30;9.50;EUR;Airalo;https://..."></textarea></label><button class="pl-btn pl-btn--line" type="submit" style="justify-self:start">İçe aktar</button></form>
         </details>
         ${table(["Ürün", "#GB", "#Gün", "#Fiyat", "Rakip", "Kontrol", ""], d.competitors.map((c) => `<tr><td>${esc(itemName(c.item_key))} <span class="pl-note">${esc(c.item_key)}</span></td><td class="num">${esc(c.gb == null ? "tümü" : Number(c.gb) === 0 ? "Sınırsız" : c.gb)}</td><td class="num">${esc(c.days ?? "tümü")}</td><td class="num">${esc(money(c.price, c.currency))}</td><td>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.competitor)}</a>` : esc(c.competitor)}</td><td>${esc(date(c.checked_at))}</td><td><button class="pl-btn pl-btn--red pl-btn--sm" data-del="${esc(c.id)}">Sil</button></td></tr>`), "Henüz rakip fiyatı yok – alış × çarpan uygulanır.")}
-      </div>
-      <div class="pl-card" style="margin-bottom:14px" data-unl><h2>Sınırsız paket karşılaştırması <small>sadece görüntüleme – sitede bir şey değişmez</small></h2>
-        <p class="pl-help">Her ülke/bölge ve süre için: <b>eSIM Go</b> (lite / essential / plus) ve <b>eSIM Access Day Pass</b> (günlük sabit hızlı veri, sonra yavaşlar; fiyat = günlük fiyat × gün) alış fiyatları, <b>Airalo/Saily</b> satış fiyatları ve kuralımıza göre çıkacak satış fiyatımız. ✓ = rakipten ucuz olabiliriz. Sağlayıcı verileri 6 saat saklanır.</p>
-        <div class="pl-tools">
-          <button class="pl-btn pl-btn--green" type="button" data-unl-load>Karşılaştırmayı yükle</button>
-          <button class="pl-btn pl-btn--line" type="button" data-unl-load="fresh">Sağlayıcılardan yeniden çek</button>
-          <label class="pl-field">Filtre<input data-unl-filter placeholder="ör. country:kr"></label>
-          <label class="pl-field">En az GB/gün<select data-unl-gb><option value="0">hepsi</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></label>
-          <label class="pl-field">Göster<select data-unl-only><option value="bad">şu an rakipten pahalı olanlar</option><option value="all">hepsi</option></select></label>
-        </div>
-        <div data-unl-out></div>
       </div>
       <div class="pl-card"><h2>Satış fiyatı önizlemesi <small>${p.source === "mock" ? "test verilerine göre" : "sağlayıcı alış fiyatlarına göre"} · ${esc(p.currency)}</small></h2>
         <div class="pl-tools"><label class="pl-field">Filtre<input data-pfilter placeholder="ör. country:jp"></label></div>
