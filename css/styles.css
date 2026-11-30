@@ -1941,3 +1941,9 @@ html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
 .plan-dnote { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: rgba(255, 196, 0, .08); border: 1px solid rgba(255, 196, 0, .25); font-size: 13px; line-height: 1.45; color: var(--ink-2); }
 .plan-dnote[hidden] { display: none; }
 .plan-dnote svg { width: 16px; height: 16px; flex: none; margin-top: 2px; color: #ffc400; }
+/* Paketzeile: Text darf schrumpfen, Preis + Pfeil bleiben immer in der ersten Zeile */
+.plan__days { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.plan__price, .plan__info { flex: none; }
+@media (max-width: 480px) { .plan__days { font-size: 13px; } }
+/* Suchfeld: Fokus-Rahmen folgt den runden Ecken (kein eckiger Rahmen um das Eingabefeld) */
+.search__input:focus, .search__input:focus-visible { outline: none; }

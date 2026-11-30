@@ -1622,7 +1622,16 @@
       const cp = e.target.closest("[data-pop-copy]");
       if (cp) { try { await navigator.clipboard.writeText(cp.dataset.popCopy); } catch (_) {} useCode(cp.dataset.popCopy); cp.textContent = t("popCopied"); return; }
       const use = e.target.closest("[data-pop-use]");
-      if (use) { useCode(use.dataset.popUse); close(); toast(t("popApplied")); $("#hero-search, .hero input[type=text]")?.focus(); }
+      if (use) {
+        useCode(use.dataset.popUse); close(); toast(t("popApplied"));
+        // zur Suche im Startbild springen und sie öffnen (Länderliste) – verzögert, sonst schließt derselbe Klick die Liste gleich wieder
+        const input = $(".hero .search__input") || $(".search__input");
+        if (input) {
+          const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          input.closest("form").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+          setTimeout(() => { input.focus({ preventScroll: true }); input.dispatchEvent(new Event("focus")); }, calm ? 50 : 650);
+        }
+      }
     });
     el.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
     el.addEventListener("submit", async (e) => {
