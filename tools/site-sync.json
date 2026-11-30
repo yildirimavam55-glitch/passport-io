@@ -5391,6 +5391,34 @@
    "pl": "b23c8a1875ac",
    "ja": "b23c8a1875ac",
    "ko": "b23c8a1875ac"
+  },
+  "dailyTip": {
+   "en": "3461219f838f",
+   "de": "3461219f838f",
+   "ar": "3461219f838f",
+   "ru": "3461219f838f",
+   "fr": "3461219f838f",
+   "es": "3461219f838f",
+   "it": "3461219f838f",
+   "pt": "3461219f838f",
+   "nl": "3461219f838f",
+   "pl": "3461219f838f",
+   "ja": "3461219f838f",
+   "ko": "3461219f838f"
+  },
+  "dailyTipGo": {
+   "en": "015b71bcffe3",
+   "de": "015b71bcffe3",
+   "ar": "015b71bcffe3",
+   "ru": "015b71bcffe3",
+   "fr": "015b71bcffe3",
+   "es": "015b71bcffe3",
+   "it": "015b71bcffe3",
+   "pt": "015b71bcffe3",
+   "nl": "015b71bcffe3",
+   "pl": "015b71bcffe3",
+   "ja": "015b71bcffe3",
+   "ko": "015b71bcffe3"
   }
  },
  "content/account.json": {
