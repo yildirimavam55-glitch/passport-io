@@ -251,7 +251,12 @@
     "perDay": "{gb} GB/gün",
     "perDayDays": "{gb} GB/gün · {days} gün",
     "perDayPick": "Günlük hızlı veri",
-    "pricePerDay": "günlük {p}"
+    "pricePerDay": "günlük {p}",
+    "speedK": "{n} kbps",
+    "speedM": "{n} Mbps",
+    "afterSpeed": "sonra {speed}",
+    "dailyNote": "Şeffaf bilgi: Günlük {gb} GB bittikten sonra internet yalnızca {speed} hızla devam eder – WhatsApp, harita ve e-posta için yeterli, video için değil. Ertesi gün yine {gb} GB tam hız.",
+    "dailyNotePlain": "Şeffaf bilgi: Günlük {gb} GB bittikten sonra internet düşük hızla devam eder – WhatsApp ve harita için yeterli, video için değil. Ertesi gün yine {gb} GB tam hız."
   },
   "en": {
     "metaTitle": "passport.io – eSIM, lounge and Fast Track for your trip",
@@ -505,7 +510,12 @@
     "perDay": "{gb} GB/day",
     "perDayDays": "{gb} GB/day · {days} days",
     "perDayPick": "High-speed data per day",
-    "pricePerDay": "{p} per day"
+    "pricePerDay": "{p} per day",
+    "speedK": "{n} kbps",
+    "speedM": "{n} Mbps",
+    "afterSpeed": "then {speed}",
+    "dailyNote": "Good to know: after {gb} GB a day you can only keep browsing at {speed} – enough for WhatsApp, maps and email, but not for video. The next day you get {gb} GB at full speed again.",
+    "dailyNotePlain": "Good to know: after {gb} GB a day you keep browsing at reduced speed – enough for WhatsApp and maps, but not for video. The next day you get {gb} GB at full speed again."
   },
   "de": {
     "metaTitle": "passport.io – eSIM, Lounge & Fast Track für deine Reise",
@@ -759,7 +769,12 @@
     "perDay": "{gb} GB/Tag",
     "perDayDays": "{gb} GB/Tag · {days} Tage",
     "perDayPick": "Schnelles Volumen pro Tag",
-    "pricePerDay": "{p} pro Tag"
+    "pricePerDay": "{p} pro Tag",
+    "speedK": "{n} kbit/s",
+    "speedM": "{n} Mbit/s",
+    "afterSpeed": "danach {speed}",
+    "dailyNote": "Transparent: Nach {gb} GB am Tag surfst du nur noch mit {speed} weiter – genug für WhatsApp, Karten und E-Mail, aber nicht für Videos. Am nächsten Tag gibt es wieder {gb} GB in voller Geschwindigkeit.",
+    "dailyNotePlain": "Transparent: Nach {gb} GB am Tag surfst du nur noch gedrosselt weiter – genug für WhatsApp und Karten, aber nicht für Videos. Am nächsten Tag gibt es wieder {gb} GB in voller Geschwindigkeit."
   },
   "ar": {
     "metaTitle": "passport.io – شريحة eSIM وصالات المطار والمسار السريع لرحلتك",
@@ -1013,7 +1028,12 @@
     "perDay": "{gb} غيغابايت/يوم",
     "perDayDays": "{gb} غيغابايت/يوم · {days} أيام",
     "perDayPick": "بيانات عالية السرعة يوميًا",
-    "pricePerDay": "{p} يوميًا"
+    "pricePerDay": "{p} يوميًا",
+    "speedK": "{n} كيلوبت/ث",
+    "speedM": "{n} ميغابت/ث",
+    "afterSpeed": "بعدها {speed}",
+    "dailyNote": "للشفافية: بعد استهلاك {gb} غيغابايت يوميًا يستمر الإنترنت بسرعة {speed} فقط – تكفي لواتساب والخرائط والبريد، لكن ليس للفيديو. في اليوم التالي تحصل مجددًا على {gb} غيغابايت بالسرعة الكاملة.",
+    "dailyNotePlain": "للشفافية: بعد استهلاك {gb} غيغابايت يوميًا يستمر الإنترنت بسرعة منخفضة – تكفي لواتساب والخرائط، لكن ليس للفيديو. في اليوم التالي تحصل مجددًا على {gb} غيغابايت بالسرعة الكاملة."
   },
   "ru": {
     "metaTitle": "passport.io – eSIM, бизнес-залы и Fast Track для вашей поездки",
@@ -1267,7 +1287,12 @@
     "perDay": "{gb} ГБ/день",
     "perDayDays": "{gb} ГБ/день · {days} дн.",
     "perDayPick": "Скоростной трафик в день",
-    "pricePerDay": "{p} в день"
+    "pricePerDay": "{p} в день",
+    "speedK": "{n} кбит/с",
+    "speedM": "{n} Мбит/с",
+    "afterSpeed": "затем {speed}",
+    "dailyNote": "Честно: после {gb} ГБ в день интернет работает только на скорости {speed} – хватит для WhatsApp, карт и почты, но не для видео. На следующий день снова {gb} ГБ на полной скорости.",
+    "dailyNotePlain": "Честно: после {gb} ГБ в день интернет работает на пониженной скорости – хватит для WhatsApp и карт, но не для видео. На следующий день снова {gb} ГБ на полной скорости."
   },
   "fr": {
     "metaTitle": "passport.io – eSIM, salons et Fast Track pour votre voyage",
@@ -1521,7 +1546,12 @@
     "perDay": "{gb} Go/jour",
     "perDayDays": "{gb} Go/jour · {days} jours",
     "perDayPick": "Données haut débit par jour",
-    "pricePerDay": "{p} par jour"
+    "pricePerDay": "{p} par jour",
+    "speedK": "{n} kbit/s",
+    "speedM": "{n} Mbit/s",
+    "afterSpeed": "puis {speed}",
+    "dailyNote": "En toute transparence : après {gb} Go par jour, la connexion continue seulement à {speed} – assez pour WhatsApp, les cartes et les e-mails, mais pas pour la vidéo. Le lendemain, vous retrouvez {gb} Go à pleine vitesse.",
+    "dailyNotePlain": "En toute transparence : après {gb} Go par jour, la connexion continue à vitesse réduite – assez pour WhatsApp et les cartes, mais pas pour la vidéo. Le lendemain, vous retrouvez {gb} Go à pleine vitesse."
   },
   "es": {
     "metaTitle": "passport.io – eSIM, salas VIP y Fast Track para tu viaje",
@@ -1775,7 +1805,12 @@
     "perDay": "{gb} GB/día",
     "perDayDays": "{gb} GB/día · {days} días",
     "perDayPick": "Datos de alta velocidad al día",
-    "pricePerDay": "{p} al día"
+    "pricePerDay": "{p} al día",
+    "speedK": "{n} kbps",
+    "speedM": "{n} Mbps",
+    "afterSpeed": "después {speed}",
+    "dailyNote": "Con transparencia: tras {gb} GB al día sigues navegando solo a {speed} – suficiente para WhatsApp, mapas y correo, pero no para vídeo. Al día siguiente vuelves a tener {gb} GB a máxima velocidad.",
+    "dailyNotePlain": "Con transparencia: tras {gb} GB al día sigues navegando a velocidad reducida – suficiente para WhatsApp y mapas, pero no para vídeo. Al día siguiente vuelves a tener {gb} GB a máxima velocidad."
   },
   "it": {
     "metaTitle": "passport.io – eSIM, lounge e Fast Track per il tuo viaggio",
@@ -2029,7 +2064,12 @@
     "perDay": "{gb} GB/giorno",
     "perDayDays": "{gb} GB/giorno · {days} giorni",
     "perDayPick": "Dati ad alta velocità al giorno",
-    "pricePerDay": "{p} al giorno"
+    "pricePerDay": "{p} al giorno",
+    "speedK": "{n} kbps",
+    "speedM": "{n} Mbps",
+    "afterSpeed": "poi {speed}",
+    "dailyNote": "In trasparenza: dopo {gb} GB al giorno navighi solo a {speed} – basta per WhatsApp, mappe ed e-mail, ma non per i video. Il giorno dopo hai di nuovo {gb} GB alla massima velocità.",
+    "dailyNotePlain": "In trasparenza: dopo {gb} GB al giorno navighi a velocità ridotta – basta per WhatsApp e mappe, ma non per i video. Il giorno dopo hai di nuovo {gb} GB alla massima velocità."
   },
   "pt": {
     "metaTitle": "passport.io – eSIM, sala VIP e Fast Track para sua viagem",
@@ -2283,7 +2323,12 @@
     "perDay": "{gb} GB/dia",
     "perDayDays": "{gb} GB/dia · {days} dias",
     "perDayPick": "Dados em alta velocidade por dia",
-    "pricePerDay": "{p} por dia"
+    "pricePerDay": "{p} por dia",
+    "speedK": "{n} kbps",
+    "speedM": "{n} Mbps",
+    "afterSpeed": "depois {speed}",
+    "dailyNote": "Transparência: depois de {gb} GB por dia você continua navegando só a {speed} – dá para WhatsApp, mapas e e-mail, mas não para vídeo. No dia seguinte você tem de novo {gb} GB em velocidade máxima.",
+    "dailyNotePlain": "Transparência: depois de {gb} GB por dia você continua navegando em velocidade reduzida – dá para WhatsApp e mapas, mas não para vídeo. No dia seguinte você tem de novo {gb} GB em velocidade máxima."
   },
   "nl": {
     "metaTitle": "passport.io – eSIM, lounge en Fast Track voor je reis",
@@ -2537,7 +2582,12 @@
     "perDay": "{gb} GB/dag",
     "perDayDays": "{gb} GB/dag · {days} dagen",
     "perDayPick": "Snelle data per dag",
-    "pricePerDay": "{p} per dag"
+    "pricePerDay": "{p} per dag",
+    "speedK": "{n} kbit/s",
+    "speedM": "{n} Mbit/s",
+    "afterSpeed": "daarna {speed}",
+    "dailyNote": "Eerlijk gezegd: na {gb} GB per dag surf je alleen nog met {speed} – genoeg voor WhatsApp, kaarten en e-mail, maar niet voor video. De volgende dag krijg je weer {gb} GB op volle snelheid.",
+    "dailyNotePlain": "Eerlijk gezegd: na {gb} GB per dag surf je met lagere snelheid verder – genoeg voor WhatsApp en kaarten, maar niet voor video. De volgende dag krijg je weer {gb} GB op volle snelheid."
   },
   "pl": {
     "metaTitle": "passport.io – eSIM, saloniki i Fast Track na Twoją podróż",
@@ -2791,7 +2841,12 @@
     "perDay": "{gb} GB/dzień",
     "perDayDays": "{gb} GB/dzień · {days} dni",
     "perDayPick": "Szybkie dane na dzień",
-    "pricePerDay": "{p} dziennie"
+    "pricePerDay": "{p} dziennie",
+    "speedK": "{n} kb/s",
+    "speedM": "{n} Mb/s",
+    "afterSpeed": "potem {speed}",
+    "dailyNote": "Uczciwie: po {gb} GB dziennie internet działa już tylko z prędkością {speed} – wystarczy na WhatsApp, mapy i e-mail, ale nie na wideo. Następnego dnia znów masz {gb} GB z pełną prędkością.",
+    "dailyNotePlain": "Uczciwie: po {gb} GB dziennie internet działa z obniżoną prędkością – wystarczy na WhatsApp i mapy, ale nie na wideo. Następnego dnia znów masz {gb} GB z pełną prędkością."
   },
   "ja": {
     "metaTitle": "passport.io – 旅行のためのeSIM、ラウンジ、ファストトラック",
@@ -3045,7 +3100,12 @@
     "perDay": "1日{gb}GB",
     "perDayDays": "1日{gb}GB・{days}日間",
     "perDayPick": "1日あたりの高速データ",
-    "pricePerDay": "1日あたり{p}"
+    "pricePerDay": "1日あたり{p}",
+    "speedK": "{n}kbps",
+    "speedM": "{n}Mbps",
+    "afterSpeed": "超過後{speed}",
+    "dailyNote": "ご注意：1日{gb}GBを使い切ると、その後は{speed}の低速になります。WhatsApp・地図・メールは使えますが、動画には向きません。翌日はまた{gb}GBを高速で使えます。",
+    "dailyNotePlain": "ご注意：1日{gb}GBを使い切ると、その後は低速になります。WhatsAppや地図は使えますが、動画には向きません。翌日はまた{gb}GBを高速で使えます。"
   },
   "ko": {
     "metaTitle": "passport.io – 여행을 위한 eSIM, 라운지, 패스트트랙",
@@ -3299,6 +3359,11 @@
     "perDay": "하루 {gb}GB",
     "perDayDays": "하루 {gb}GB · {days}일",
     "perDayPick": "하루 고속 데이터",
-    "pricePerDay": "하루 {p}"
+    "pricePerDay": "하루 {p}",
+    "speedK": "{n}kbps",
+    "speedM": "{n}Mbps",
+    "afterSpeed": "이후 {speed}",
+    "dailyNote": "안내: 하루 {gb}GB를 다 쓰면 이후에는 {speed} 속도로만 이용됩니다. WhatsApp, 지도, 이메일은 충분하지만 동영상은 어렵습니다. 다음 날 다시 {gb}GB를 고속으로 쓸 수 있어요.",
+    "dailyNotePlain": "안내: 하루 {gb}GB를 다 쓰면 이후에는 저속으로 이용됩니다. WhatsApp과 지도는 충분하지만 동영상은 어렵습니다. 다음 날 다시 {gb}GB를 고속으로 쓸 수 있어요."
   }
 }

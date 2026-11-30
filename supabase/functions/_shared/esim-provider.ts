@@ -75,12 +75,23 @@ const REGION_WORDS: [RegExp, string][] = [
 const ISO2 = /^[a-z]{2}$/i;
 const regionOf = (text: string) => REGION_WORDS.find(([re]) => re.test(text))?.[1] ?? null;
 
+/** Tempo nach dem Tagesvolumen in kbit/s („512 Kbps“, „1 Mbps“, „1Mbps“) – 0 = unbekannt */
+export const fupKbps = (f?: string | null) => { const m = String(f ?? "").match(/([0-9]+(?:[.][0-9]+)?)[ ]*(k|m)/i); return m ? Number(m[1]) * (m[2].toLowerCase() === "m" ? 1000 : 1) : 0; };
+
 function add(cat: Catalog, kind: "country" | "region" | "global", key: string, plan: CatalogPlan) {
   const list = kind === "global" ? cat.global.plans : kind === "region" ? (cat.regions[key] ??= { plans: [] }).plans : (cat.countries[key] ??= { plans: [] }).plans;
   // Pro Volumen/Laufzeit nur EIN Tarif: Länder → günstigster, Regionen/Global → meiste Länder (dann günstigster)
   const same = list.findIndex((p) => p.gb === plan.gb && p.days === plan.days && !!p.unlimited === !!plan.unlimited && (p.daily ?? 0) === (plan.daily ?? 0));
   if (same < 0) return list.push(plan);
   const old = list[same];
+  // Tagespässe: bei bis zu 10 % Preisunterschied die Variante mit dem schnelleren Tempo nach dem Tagesvolumen
+  if (plan.daily && old.daily && (kind === "country" || (plan.countries ?? 0) === (old.countries ?? 0))) {
+    const sp = (x: CatalogPlan) => fupKbps(x.meta?.fup);
+    const lo = Math.min(plan.price, old.price), faster = sp(plan) !== sp(old) ? (sp(plan) > sp(old) ? plan : old) : (plan.price < old.price ? plan : old);
+    const pick = faster.price <= lo * 1.1 ? faster : (plan.price < old.price ? plan : old);
+    if (pick === plan) list[same] = plan;
+    return;
+  }
   const better = kind === "country" ? plan.price < old.price : (plan.countries ?? 0) > (old.countries ?? 0) || ((plan.countries ?? 0) === (old.countries ?? 0) && plan.price < old.price);
   if (better) list[same] = plan;
 }

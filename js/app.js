@@ -278,6 +278,12 @@
   const offered = (key) => !PRICES || plansOf(key).length > 0;
   const popularPlan = (plans) => plans.find((p) => p.popular) || plans[Math.min(2, plans.length - 1)];
   // Volumen-Beschriftung: „5 GB“ oder „Unbegrenzt“ (Unlimited-Tarife von eSIM Go)
+  // Tempo nach dem Tagesvolumen lesbar: „512 Kbps“ → „512 kbit/s“, „1 Mbps“ → „1 Mbit/s“ (Einheit je Sprache)
+  const speedTxt = (f) => {
+    const m = String(f || "").match(/([0-9]+(?:[.][0-9]+)?)[ ]*(k|m)/i); if (!m) return "";
+    const k = Number(m[1]) * (m[2].toLowerCase() === "m" ? 1000 : 1);
+    return k >= 1000 ? t("speedM", { n: String(Math.round(k / 100) / 10).replace(".", ",") }) : t("speedK", { n: k });
+  };
   // Tagespass (daily = GB pro Tag): „2 GB/Tag“; altes Unlimited ohne Tagesvolumen: „Unbegrenzt“
   const vol = (p) => (p.daily ? t("perDay", { gb: String(p.daily).replace(".", ",") }) : p.unlimited ? t("unlimited") : `${p.gb} GB`);
   const volDays = (p) => (p.daily ? t("perDayDays", { gb: String(p.daily).replace(".", ","), days: p.days }) : p.unlimited ? t("unlimitedDays", { days: p.days }) : t("gbDays", { gb: p.gb, days: p.days }));
@@ -1845,6 +1851,8 @@
     // Tagespässe: Auswahl „1 / 2 / 3 GB pro Tag“ im Reiter Unbegrenzt (Standard: 3 GB = wie Airalo, sonst das größte)
     const dailies = [...new Set(all.filter((p) => p.daily).map((p) => Number(p.daily)))].sort((a, b) => a - b);
     let dSel = dailies.includes(3) ? 3 : dailies[dailies.length - 1];
+    // Transparenz: was nach dem Tagesvolumen passiert (Tempo aus der Anbieter-API)
+    const dailyNote = (g) => { const sp = speedTxt(all.find((p) => Number(p.daily) === g && p.fup)?.fup); const gb = String(g).replace(".", ","); return sp ? t("dailyNote", { gb, speed: sp }) : t("dailyNotePlain", { gb }); };
     const hasData = plans.some((p) => !p.unlimited), hasUnl = plans.some((p) => p.unlimited);
     const pre = Math.max(0, plans.findIndex((p) => p.popular));
     const bestVal = valuePlan(plans, plans[pre]);
@@ -1864,6 +1872,7 @@
             <button type="button" role="tab" class="plan-tab ${plans[pre].unlimited ? "is-active" : ""}" aria-selected="${!!plans[pre].unlimited}" data-ptab="unl">${icon("wifi")} ${esc(t("tabUnlimited"))}</button>
           </div>` : ""}
           ${dailies.length > 1 ? `<div class="plan-daily" data-dailybar role="group" aria-label="${esc(t("perDayPick"))}" ${plans[pre].unlimited || !hasData ? "" : "hidden"}><span>${esc(t("perDayPick"))}</span>${dailies.map((g) => `<button type="button" class="${g === dSel ? "is-active" : ""}" data-daily="${g}">${esc(t("perDay", { gb: String(g).replace(".", ",") }))}</button>`).join("")}</div>` : ""}
+          ${dailies.length ? `<p class="plan-dnote" data-dnote ${plans[pre].unlimited || !hasData ? "" : "hidden"}>${icon("info")} <span>${esc(dailyNote(dSel))}</span></p>` : ""}
           <div class="plan-list" role="radiogroup" aria-label="${esc(t("dataVolume"))}">
           ${plans.map((p, i) => `
             <div class="plan-row" data-kind="${p.unlimited ? "unl" : "data"}" ${p.daily ? `data-dg="${p.daily}"` : ""} ${(hasData && hasUnl && !!p.unlimited !== !!plans[pre].unlimited) || (p.daily && dailies.length > 1 && Number(p.daily) !== dSel) ? "hidden" : ""}>
@@ -1897,6 +1906,7 @@
       if (dg) {
         dSel = Number(dg.dataset.daily);
         $$("[data-daily]", modal).forEach((b) => b.classList.toggle("is-active", b === dg));
+        const dn = $("[data-dnote] span", modal); if (dn) dn.textContent = dailyNote(dSel);
         const rows = $$(".plan-row[data-dg]", modal);
         rows.forEach((l) => (l.hidden = Number(l.dataset.dg) !== dSel));
         // gleiche Laufzeit wie vorher auswählen, sonst die erste
@@ -1914,6 +1924,8 @@
       rows.forEach((l) => (l.hidden = l.dataset.kind !== kind || (!!l.dataset.dg && dailies.length > 1 && Number(l.dataset.dg) !== dSel)));
       const bar = $("[data-dailybar]", modal);
       if (bar) bar.hidden = kind !== "unl";
+      const dnote = $("[data-dnote]", modal);
+      if (dnote) dnote.hidden = kind !== "unl";
       const hint = $(".plan-hint", modal);
       if (hint) hint.hidden = kind !== "unl";
       renderInfo(kind);

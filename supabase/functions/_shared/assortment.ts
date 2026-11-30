@@ -112,3 +112,37 @@ export function enforceStaircase(body: any, floorOf: (p: any) => number) {
   if (body.esim?.global) body.esim.global.plans = fix(body.esim.global.plans, "region:global");
   return body;
 }
+
+/**
+ * Tagespässe: Preis für 1 und 2 GB/Tag aus dem 3-GB/Tag-Preis derselben Laufzeit (≈ 50 % / 75 %, auf ,99),
+ * damit die Abstufung logisch wirkt und die Tagespässe nicht billiger als unsere Datenpakete erscheinen:
+ * nie unter dem Datenpaket mit höchstens gleich viel Gesamtvolumen und nie unter der Untergrenze (Einkauf + Marge).
+ * Gibt es kein 3-GB-Paket (z. B. ausgeblendet), bleibt der Preis aus der Preisregel (Einkauf × Faktor).
+ */
+export function dailyLadder(body: any, floorOf: (p: any) => number) {
+  const r2 = (n: number) => Math.round(n * 100) / 100;
+  const up99 = (n: number) => { const lo = Math.floor(n) - 0.01, hi = Math.floor(n) + 0.99; return r2(n - lo <= hi - n ? lo : hi); };
+  const ceil99 = (n: number) => { const c = Math.ceil(n) - 0.01; return r2(c >= n ? c : c + 1); };
+  const SHARE: Record<number, number> = { 1: 0.5, 2: 0.75 };
+  const fix = (plans: any[] | undefined) => {
+    if (!plans?.length) return;
+    const data = plans.filter((p) => !p.unlimited);
+    for (const p of plans) {
+      if (!p.daily || !SHARE[Number(p.daily)]) continue;
+      const top = plans.find((q) => Number(q.daily) === 3 && Number(q.days) === Number(p.days));
+      if (!top) continue;
+      let v = up99(Number(top.price) * SHARE[Number(p.daily)]);
+      // Datenpaket mit höchstens gleich viel Gesamtvolumen darf nicht teurer sein als der Tagespass
+      const total = Number(p.daily) * Number(p.days);
+      const ref = data.filter((d) => Number(d.gb) <= total).sort((a, b) => Number(b.gb) - Number(a.gb))[0];
+      if (ref && v < Number(ref.price)) v = up99(Number(ref.price) + 1);
+      const fl = floorOf(p);
+      if (v < fl) v = ceil99(fl);
+      p.price = v;
+    }
+  };
+  Object.values<any>(body.esim?.countries ?? {}).forEach((c) => fix(c.plans));
+  Object.values<any>(body.esim?.regions ?? {}).forEach((c) => fix(c.plans));
+  fix(body.esim?.global?.plans);
+  return body;
+}

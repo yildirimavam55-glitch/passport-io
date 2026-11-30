@@ -22,7 +22,7 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 // Testdaten (gleiches Format wie die Live-Antwort) – nur solange KEIN eSIM-Anbieter eingetragen ist.
 import MOCK from "../_shared/mock.json" with { type: "json" };
 import { applyPricing, loadCompetitors, loadSettings } from "../_shared/pricing.ts";
-import { applyAssortment, enforceStaircase } from "../_shared/assortment.ts";
+import { applyAssortment, dailyLadder, enforceStaircase } from "../_shared/assortment.ts";
 import { offerList } from "../_shared/airport.ts";
 import { knownNetworks } from "../_shared/networks.ts";
 import { accessOn, type Catalog, esimAccessCatalog, mergeCatalogs, providerConfigured } from "../_shared/esim-provider.ts";
@@ -221,7 +221,10 @@ Deno.serve(async (req) => {
     body = applyPricing(body, settings, comps, toBase, true);
     // … kleineres Paket nie teurer als ein größeres
     const minBase = toBase(settings.min_price_eur, "EUR") ?? settings.min_price_eur;
-    if (live) body = enforceStaircase(body, (p) => Math.max(minBase, Number(p.cost ?? 0) * (1 + settings.min_margin_pct / 100)));
+    const floorOf = (p: { cost?: number }) => Math.max(minBase, Number(p.cost ?? 0) * (1 + settings.min_margin_pct / 100));
+    // … Tagespässe 1/2 GB aus dem 3-GB-Preis ableiten (≈ 50 % / 75 %), dann die Staffel
+    if (live) body = dailyLadder(body, floorOf);
+    if (live) body = enforceStaircase(body, floorOf);
     // … und die internen Angaben wieder entfernen: Einkaufspreise verlassen die Funktion nie
     // deno-lint-ignore no-explicit-any
     const clean = (p: any) => { delete p.cost; delete p.rule; delete p.competitor; };
@@ -252,7 +255,8 @@ Deno.serve(async (req) => {
   } catch (err) { console.error(err); }
   // Details nicht im Hauptabruf (klein halten) – die Seite lädt sie pro Land über ?item=
   // deno-lint-ignore no-explicit-any
-  const strip = (g: any) => g?.plans?.forEach((p: any) => delete p.meta);
+  // Tagespässe: Tempo nach dem Tagesvolumen bleibt sichtbar (Transparenz direkt in der Paketliste)
+  const strip = (g: any) => g?.plans?.forEach((p: any) => { if (p.daily && p.meta?.fup) p.fup = p.meta.fup; delete p.meta; });
   Object.values(body.esim?.countries ?? {}).forEach(strip); Object.values(body.esim?.regions ?? {}).forEach(strip); strip(body.esim?.global);
 
   // Anbieter-Namen und -Fehlermeldungen bleiben intern (nur für den Zwischenspeicher/Panel)
