@@ -111,7 +111,10 @@
           "androide",
           "qr yazdırmak",
           "kurulum rehberi",
-          "kurulum adimlari"
+          "kurulum adimlari",
+          "esimi nasıl yüklerim",
+          "esim yükleme nasıl",
+          "esimi yüklemek"
         ],
         "views": 1105,
         "next": [
@@ -164,7 +167,10 @@
           "kaç gb gider",
           "hafta için",
           "kaç haftalık",
-          "kac giga"
+          "kac giga",
+          "kaç gb alayım",
+          "kaç gb almalıyım",
+          "kaç gb lazım olur"
         ],
         "views": 760
       },
@@ -893,7 +899,9 @@
           "wifi kursam",
           "esimi kurmak",
           "esimi ucakta kurmak",
-          "esimi havalimaninda kurmak"
+          "esimi havalimaninda kurmak",
+          "yüklemek için internet",
+          "kurmak için internet lazım"
         ],
         "views": 210
       },
@@ -2200,7 +2208,9 @@
           "balkan turu",
           "tek paket iki ülke",
           "iki ülke için",
-          "tek paket var mı"
+          "tek paket var mı",
+          "birkaç ülke gezeceğim",
+          "ülke gezeceğim"
         ],
         "views": 30,
         "next": [
@@ -2427,7 +2437,9 @@
           "bakiye kullanılmıyor",
           "pasaport para nasıl harcanır",
           "sepette bakiye",
-          "bakiye kullanamıyorum"
+          "bakiye kullanamıyorum",
+          "bakiyemle esim almak",
+          "bakiye ile esim"
         ],
         "views": 80,
         "next": [
@@ -2993,7 +3005,9 @@
           "when will i receive",
           "delivery",
           "when will i get",
-          "how fast delivery"
+          "how fast delivery",
+          "how long does delivery take",
+          "how long until i get it"
         ]
       },
       {
@@ -6027,7 +6041,8 @@
           "als gast",
           "muss ich mich registrieren",
           "konto erstellen pflicht",
-          "ohne anmeldung bestellen"
+          "ohne anmeldung bestellen",
+          "konto anlegen"
         ]
       },
       {
@@ -6106,7 +6121,9 @@
           "qr code auch für",
           "für meine frau",
           "auf anderem handy auch",
-          "zwei personen nutzen"
+          "zwei personen nutzen",
+          "qr code nochmal verwenden",
+          "qr code erneut nutzen"
         ]
       },
       {

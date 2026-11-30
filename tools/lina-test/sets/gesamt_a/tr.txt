@@ -1,0 +1,54 @@
+esim nedir tam olarak | what-is-esim
+iphone 11 esim destekliyor mu | device-compatible
+esimi nasıl yüklerim | install-esim,install-iphone,install-android
+yüklemek için internet lazım mı | install-internet
+paket ne zaman başlıyor | when-activate,activation-deadline
+almanyaya 10 günlüğüne gidiyorum kaç gb alayım | which-package
+italya fransa ispanya gezeceğim hangi paket | multi-country,coverage-countries
+esimle arama yapabilir miyim | calls
+whatsapp numaram değişir mi | whatsapp
+yerel numara veriyor musunuz | phone-number
+laptopa internet verebilir miyim | hotspot,laptop,hotspot-setup
+veri bitti ne yapacağım | topup,expired
+kalan gb mi nerede görürüm | check-usage
+dönünce esimi silmeli miyim | remove-after
+yeni telefon aldım esimi nasıl taşırım | new-phone
+evde deneyebilir miyim | test-before
+hangi operatöre bağlanıyor | networks-which
+vpn kullanabilir miyim | vpn
+çinde whatsapp çalışır mı | china
+şarjı çabuk bitiriyor mu | battery
+esimi babama hediye etsem | gift
+şirket için toplu alım | business
+üye olmadan alabilir miyim | need-account
+taksit yapıyor musunuz | installments
+kartımdan para çekildi ama esim gelmedi | no-email,payment-failed,order-status
+siparişim ne zaman gelir | delivery
+aldığım esimler nerede | my-esims
+fiyatlar hangi para biriminde | currency
+gizli ücret var mı abonelik mi | hidden-costs
+iadeyi nasıl talep ederim | refund-how
+indirim kodu çalışmıyor | discount-code
+şifremi unuttum | change-password,account-login
+hesabımı silmek istiyorum | account-delete
+verilerim güvende mi kvkk | privacy
+müşteri hizmetlerine nasıl ulaşırım | contact
+pasaport para ne işe yarıyor | wallet
+bakiyemle esim alabilir miyim | wallet-use
+davet kodum var nereye gireceğim | referral-friend
+lounge da kaç saat kalabilirim | lounge-hours
+lounge da neler var yemek var mı | lounge-what
+lounge beni içeri almadı | lounge-denied
+fast track girişi nerede | fasttrack-where
+lounge rezervasyonunu iptal edebilir miyim | lounge-cancel,refund
+sınırsız paket gerçekten sınırsız mı | unlimited
+internet çok yavaş | slow-internet
+esim çalışmıyor | esim-not-working,no-internet,no-service
+servis yok yazıyor | no-service
+roaming nerede açılıyor | data-roaming
+esimi mobil veri hattı yapmak | data-line
+esim eklenemiyor diyor | cannot-add
+etkinleştiriliyor yazıp kalıyor | activating-stuck
+apn ne yazmalıyım | apn
+iccid nedir | iccid
+imessage çalışır mı | imessage

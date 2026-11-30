@@ -1,0 +1,41 @@
+was genau ist eine esim | what-is-esim
+geht esim auf dem pixel 7 | device-compatible
+brauche ich wlan zum installieren | install-internet
+ab wann läuft das paket | when-activate,activation-deadline
+ich reise durch mehrere länder in europa | multi-country,coverage-countries
+behalte ich meine deutsche nummer | keep-number
+kriege ich eine eigene telefonnummer | phone-number
+funktioniert das auch auf dem ipad | tablet-watch
+kann ich gb nachkaufen | topup
+soll ich die esim nach dem urlaub löschen | remove-after
+qr code nochmal verwenden | qr-reuse
+welches netz habe ich dann in spanien | networks-which
+funktioniert vpn | vpn
+muss ich mich mit ausweis registrieren | id-registration
+esims für die ganze familie | family-multiple
+muss ich ein konto anlegen | need-account
+zahlung hat nicht geklappt | payment-failed
+wie lange dauert die lieferung | delivery
+wo finde ich meine gekauften esims | my-esims
+kann ich in euro zahlen | currency
+geld zurück möglich | refund
+falsches paket gekauft | change-package
+kann mich nicht einloggen | account-login
+konto löschen | account-delete
+wie erreiche ich euch | contact
+wie löse ich mein guthaben ein | wallet-use
+wo gebe ich den empfehlungscode ein | referral-friend
+darf mein kind mit in die lounge | lounge-kids
+wo ist der fast track | fasttrack-where
+lounge stornieren | lounge-cancel,refund
+ist unbegrenzt wirklich unbegrenzt | unlimited
+volumen ist so schnell weg | data-fast
+kein internet obwohl verbunden | no-internet,esim-not-working,lte-no-internet
+was ist datenroaming | data-roaming
+kostet es auf meiner deutschen sim etwas | avoid-roaming-costs
+netz manuell wählen | network-select
+qr code lässt sich nicht scannen | manual-install
+esim gelöscht aus versehen | deleted-esim
+anrufe gehen über die esim raus | default-voice
+hat mein handy simlock | sim-lock
+verbraucht die esim mehr akku | battery

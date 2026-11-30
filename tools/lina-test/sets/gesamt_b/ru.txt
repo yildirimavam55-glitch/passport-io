@@ -1,0 +1,4 @@
+как установить esim | install-esim,install-iphone,install-android
+нет интернета | no-internet,esim-not-working,lte-no-internet
+можно ли вернуть деньги | refund
+сколько гб нужно на неделю | which-package

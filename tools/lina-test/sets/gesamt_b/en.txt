@@ -1,0 +1,33 @@
+does my iphone 13 support esim | device-compatible
+do i need wifi to install | install-internet
+when does my plan start | when-activate,activation-deadline
+i'm visiting several countries in europe | multi-country,coverage-countries
+will i keep my phone number | keep-number
+does it work on ipad | tablet-watch
+how do i top up | topup
+should i delete the esim after my trip | remove-after
+can i use the qr code twice | qr-reuse
+which network will i use | networks-which
+does vpn work | vpn
+do i need id to register | id-registration
+how do i buy | how-to-buy
+what payment methods do you accept | payment
+didn't receive the qr code email | no-email
+what does preparing mean | order-status
+can i get an invoice | invoice
+can i get a refund | refund
+bought the wrong plan | change-package
+can't log in | account-login
+contact support | contact
+how do i use my credit | wallet-use
+lounge access how does it work | lounge-access
+where is fast track | fasttrack-where
+internet is slow | slow-internet
+connected but no internet | no-internet,esim-not-working,lte-no-internet
+what is data roaming | data-roaming
+avoid roaming charges on my home sim | avoid-roaming-costs
+choose network manually | network-select
+can't scan qr code | manual-install
+deleted my esim by mistake | deleted-esim
+what is iccid | iccid
+does imessage work | imessage

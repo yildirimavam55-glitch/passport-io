@@ -1,0 +1,53 @@
+fiziksel sim ile esim arasındaki fark ne | what-is-esim
+samsung a54 te esim var mı | device-compatible
+qr kodu nereden okutacağım | install-esim,install-iphone,install-android,manual-install
+esimi türkiyede mi kurayım yoksa orada mı | buy-when,when-activate
+satın aldıktan sonra ne kadar sürede kullanmalıyım | activation-deadline
+günde ne kadar internet harcarım | which-package
+avrupa paketi hangi ülkelerde geçerli | coverage-countries,multi-country
+türk numaram çalışmaya devam eder mi | keep-number
+bankadan sms gelir mi yurt dışında | bank-sms
+hotspot paylaşabilir miyim | hotspot
+ipad de kullanılır mı | tablet-watch
+ek paket nasıl alınır | topup
+paketin süresi dolunca ne oluyor | expired
+telefonu sıfırlarsam esim gider mi | factory-reset
+qr kodu iki telefonda kullanabilir miyim | qr-reuse
+türkiyede kullanabilir miyim bu paketi | use-home,turkey
+5g var mı | 5g
+google başka ülke gösteriyor | ip-location
+gemide çalışır mı | cruise-flight
+kimlik ile kayıt gerekiyor mu | id-registration
+ailem için 4 tane esim alabilir miyim | family-multiple
+nasıl satın alırım | how-to-buy
+hangi ödeme yöntemleri var | payment
+ödeme yapamıyorum hata veriyor | payment-failed
+qr kod mailime gelmedi | no-email
+sipariş durumu hazırlanıyor ne demek | order-status
+fatura alabilir miyim | invoice
+fiyat dün daha ucuzdu | prices
+iade alabilir miyim | refund
+yanlış ülkeyi aldım değiştirebilir miyim | change-package
+hesabıma giremiyorum | account-login
+e posta adresimi değiştirmek istiyorum | change-email
+bülten maillerini istemiyorum | newsletter
+siteyi ingilizce yapmak istiyorum | change-language
+gerçek biriyle konuşmak istiyorum | contact
+cashback ne zaman hesabıma geçer | wallet
+arkadaşımı davet edersem ne olur | referral
+lounge erişimini nasıl alırım | lounge-access
+çocuğumu lounge a götürebilir miyim | lounge-kids
+uçuşum rötar yaptı lounge ne olacak | lounge-delay
+fast track nedir | fasttrack-how
+voucher ne zaman gelir | voucher-where
+otoyol vinyeti satıyor musunuz | vignette
+sınırsızda hız düşüyor mu | unlimited,slow-internet
+verim çok çabuk bitti | data-fast
+internet yok ama şebeke var | lte-no-internet,no-internet,esim-not-working
+veri dolaşımı nedir | data-roaming
+türk hattımda roaming ücreti çıkar mı | avoid-roaming-costs
+operatörü elle seçmek istiyorum | network-select
+kod artık geçerli değil hatası | code-invalid
+esimi sildim yanlışlıkla | deleted-esim
+aramalar esimden gidiyor | default-voice
+telefonumda sim kilidi var mı | sim-lock

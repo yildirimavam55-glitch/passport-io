@@ -1,0 +1,33 @@
+what is an esim exactly | what-is-esim
+how do i install the esim | install-esim,install-iphone,install-android
+when should i install it | buy-when,when-activate
+how much data do i need for a week | which-package
+can i make calls | calls
+can i share my data with my laptop | hotspot,laptop,hotspot-setup
+ran out of data | topup,expired
+where can i see my remaining data | check-usage
+moving esim to a new phone | new-phone
+can i test it at home | test-before
+does it support 5g | 5g
+can i use it on a cruise | cruise-flight
+buy an esim as a gift | gift
+do i need an account | need-account
+payment failed | payment-failed
+how long does delivery take | delivery
+where are my esims | my-esims
+are there hidden fees | hidden-costs
+how do i request a refund | refund-how
+discount code not working | discount-code
+delete my account | account-delete
+what is pasaport para | wallet
+refer a friend | referral
+can kids come to the lounge | lounge-kids
+is unlimited really unlimited | unlimited
+my esim is not working | esim-not-working,no-internet,no-service
+no service | no-service
+how to turn on roaming | data-roaming
+set esim for mobile data | data-line
+unable to add esim | cannot-add
+esim stuck activating | activating-stuck
+what apn should i use | apn
+is my phone carrier locked | sim-lock

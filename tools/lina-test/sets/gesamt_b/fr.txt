@@ -1,0 +1,3 @@
+comment installer l'esim | install-esim,install-iphone,install-android
+comment activer l'itinérance | data-roaming
+je n'ai pas reçu le qr code | no-email

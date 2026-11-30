@@ -1,0 +1,3 @@
+cómo instalo la esim | install-esim,install-iphone,install-android
+cómo activo el roaming | data-roaming
+no me llegó el código qr | no-email
