@@ -390,18 +390,17 @@
     const d = await api("GET", "?view=pricing");
     const s = d.settings, p = d.preview;
     const ruleLabel = (r) => ({ competitor: "Rakip − 1 tık", markup: "Alış × çarpan" }[String(r).split("+")[0]] || r) + (String(r).includes("+floor") ? " → alt sınır" : "");
+    const ptab = PTAB;
+    const preview = (title, rowsOf) => `
+      <div class="pl-card"><h2>${title} <small>${p.source === "mock" ? "test verilerine göre" : "sağlayıcı alış fiyatlarına göre"} · ${esc(p.currency)}</small></h2>
+        <div class="pl-tools"><label class="pl-field">Filtre<input data-pfilter placeholder="ör. country:jp"></label></div>
+        ${table(["Ürün", "Tarife", "#Alış", "Rakip", "#Satış fiyatı", "#Marj", "Kural"], rowsOf.map((r) => { const m = r.cost ? Math.round(((r.price - r.cost) / r.price) * 100) : null; return `<tr data-prow="${esc(r.key)}"><td>${esc(itemName(r.key))}</td><td>${r.unlimited ? `Sınırsız · ${esc(r.days)} gün` : r.gb ? `${esc(r.gb)} GB · ${esc(r.days)} gün` : esc(r.name || r.id)}</td><td class="num">${esc(money(r.cost, p.currency))}</td><td>${esc(r.competitor || "–")}</td><td class="num"><b>${esc(money(r.price, p.currency))}</b></td><td class="num">${m != null ? "%" + m : "–"}</td><td><span class="pl-badge ${String(r.rule).startsWith("competitor") ? "ok" : ""}">${esc(ruleLabel(r.rule))}</span></td></tr>`; }), "Önizleme yok.")}
+      </div>`;
+    const tabs = [["data", "Sınırlı paketler (GB)"], ["unl", "Sınırsız paketler"], ["rules", "Kural & rakipler"]];
     shell("Fiyatlar & rakipler", `
-      <div class="pl-card" style="margin-bottom:14px"><h2>Fiyat kuralı</h2>
-        <p class="pl-help">Aynı ürün için (aynı ülke, veri miktarı, süre) <b>rakip fiyatı</b> varsa (ör. Airalo), en ucuz rakibin <b>bir tık altındaki ,99 fiyatı</b> kullanılır (10,06 € → 9,99 € · 9,99 € → 8,99 €). Yoksa <b>alış fiyatı × çarpan</b>, en yakın ,99'a yuvarlanır. Fiyat hiçbir zaman <b>en düşük fiyatın</b> (2,99 €) ve <b>alış + asgari kâr marjının</b> altına inmez (zararına satış koruması; 0 % = alış fiyatının altına inmez).</p>
-        <form class="pl-form" data-settings>
-          <label class="pl-field">Çarpan (rakip yoksa)<input name="markup_factor" type="number" step="0.01" min="1" value="${esc(s.markup_factor)}"></label>
-          <label class="pl-field">Rakibin altında (€, sonra ,99'a yuvarlanır)<input name="undercut_eur" type="number" step="0.01" min="0" value="${esc(s.undercut_eur)}"></label>
-          <label class="pl-field">En düşük fiyat (€)<input name="min_price_eur" type="number" step="0.01" min="0" value="${esc(s.min_price_eur)}"></label>
-          <label class="pl-field">Asgari kâr marjı (%)<input name="min_margin_pct" type="number" step="1" min="0" value="${esc(s.min_margin_pct)}"></label>
-          <label class="pl-field">,99'a yuvarla<select name="round_99"><option value="1" ${s.round_99 ? "selected" : ""}>Evet</option><option value="0" ${s.round_99 ? "" : "selected"}>Hayır</option></select></label>
-          <button class="pl-btn pl-btn--green" type="submit">Kaydet</button>
-        </form>
-      </div>
+      <div class="pl-tools" style="margin-bottom:14px"><span class="pl-seg" data-ptabs>${tabs.map(([k, l]) => `<button type="button" data-ptab="${k}" class="${k === ptab ? "is-active" : ""}">${esc(l)}</button>`).join("")}</span></div>
+      <section data-psec="data" ${ptab === "data" ? "" : "hidden"}>${preview("Sınırlı paketler – satış fiyatı önizlemesi", p.rows.filter((r) => !r.unlimited))}</section>
+      <section data-psec="unl" ${ptab === "unl" ? "" : "hidden"}>
       <div class="pl-card" style="margin-bottom:14px" data-unl><h2>Sınırsız paket karşılaştırması <small>sadece görüntüleme – sitede bir şey değişmez</small></h2>
         <p class="pl-help">Her ülke/bölge ve süre için: <b>eSIM Go</b> (lite / essential / plus) ve <b>eSIM Access Day Pass</b> (günlük sabit hızlı veri, sonra yavaşlar; fiyat = günlük fiyat × gün) alış fiyatları, <b>Airalo/Saily</b> satış fiyatları ve kuralımıza göre çıkacak satış fiyatımız. ✓ = rakipten ucuz olabiliriz. Sağlayıcı verileri 6 saat saklanır.</p>
         <div class="pl-tools">
@@ -412,6 +411,19 @@
           <label class="pl-field">Göster<select data-unl-only><option value="bad">şu an rakipten pahalı olanlar</option><option value="all">hepsi</option></select></label>
         </div>
         <div data-unl-out></div>
+      </div>
+      ${preview("Sınırsız paketler – şu an sitedeki fiyatlar", p.rows.filter((r) => r.unlimited))}</section>
+      <section data-psec="rules" ${ptab === "rules" ? "" : "hidden"}>
+      <div class="pl-card" style="margin-bottom:14px"><h2>Fiyat kuralı</h2>
+        <p class="pl-help">Aynı ürün için (aynı ülke, veri miktarı, süre) <b>rakip fiyatı</b> varsa (ör. Airalo), en ucuz rakibin <b>bir tık altındaki ,99 fiyatı</b> kullanılır (10,06 € → 9,99 € · 9,99 € → 8,99 €). Yoksa <b>alış fiyatı × çarpan</b>, en yakın ,99'a yuvarlanır. Fiyat hiçbir zaman <b>en düşük fiyatın</b> (2,99 €) ve <b>alış + asgari kâr marjının</b> altına inmez (zararına satış koruması; 0 % = alış fiyatının altına inmez).</p>
+        <form class="pl-form" data-settings>
+          <label class="pl-field">Çarpan (rakip yoksa)<input name="markup_factor" type="number" step="0.01" min="1" value="${esc(s.markup_factor)}"></label>
+          <label class="pl-field">Rakibin altında (€, sonra ,99'a yuvarlanır)<input name="undercut_eur" type="number" step="0.01" min="0" value="${esc(s.undercut_eur)}"></label>
+          <label class="pl-field">En düşük fiyat (€)<input name="min_price_eur" type="number" step="0.01" min="0" value="${esc(s.min_price_eur)}"></label>
+          <label class="pl-field">Asgari kâr marjı (%)<input name="min_margin_pct" type="number" step="1" min="0" value="${esc(s.min_margin_pct)}"></label>
+          <label class="pl-field">,99'a yuvarla<select name="round_99"><option value="1" ${s.round_99 ? "selected" : ""}>Evet</option><option value="0" ${s.round_99 ? "" : "selected"}>Hayır</option></select></label>
+          <button class="pl-btn pl-btn--green" type="submit">Kaydet</button>
+        </form>
       </div>
       <div class="pl-card" style="margin-bottom:14px"><h2>Rakip fiyatları <small>${d.competitors.length} kayıt</small></h2>
         <p class="pl-help">Ürün anahtarı: <b>country:jp</b>, <b>region:europe</b>, <b>global</b>, <b>lounge</b>, <b>fasttrack</b>. GB/gün boş = tüm varyantlar için geçerli; <b>GB = 0 sınırsız paket</b> demektir. Fiyatlar değişir – <b>düzenli olarak kontrol et</b> (“Kontrol” sütunu).</p>
@@ -431,14 +443,20 @@
         </details>
         ${table(["Ürün", "#GB", "#Gün", "#Fiyat", "Rakip", "Kontrol", ""], d.competitors.map((c) => `<tr><td>${esc(itemName(c.item_key))} <span class="pl-note">${esc(c.item_key)}</span></td><td class="num">${esc(c.gb == null ? "tümü" : Number(c.gb) === 0 ? "Sınırsız" : c.gb)}</td><td class="num">${esc(c.days ?? "tümü")}</td><td class="num">${esc(money(c.price, c.currency))}</td><td>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.competitor)}</a>` : esc(c.competitor)}</td><td>${esc(date(c.checked_at))}</td><td><button class="pl-btn pl-btn--red pl-btn--sm" data-del="${esc(c.id)}">Sil</button></td></tr>`), "Henüz rakip fiyatı yok – alış × çarpan uygulanır.")}
       </div>
-      <div class="pl-card"><h2>Satış fiyatı önizlemesi <small>${p.source === "mock" ? "test verilerine göre" : "sağlayıcı alış fiyatlarına göre"} · ${esc(p.currency)}</small></h2>
-        <div class="pl-tools"><label class="pl-field">Filtre<input data-pfilter placeholder="ör. country:jp"></label></div>
-        ${table(["Ürün", "Tarife", "#Alış", "Rakip", "#Satış fiyatı", "#Marj", "Kural"], p.rows.map((r) => { const m = r.cost ? Math.round(((r.price - r.cost) / r.price) * 100) : null; return `<tr data-prow="${esc(r.key)}"><td>${esc(itemName(r.key))}</td><td>${r.unlimited ? `Sınırsız · ${esc(r.days)} gün` : r.gb ? `${esc(r.gb)} GB · ${esc(r.days)} gün` : esc(r.name || r.id)}</td><td class="num">${esc(money(r.cost, p.currency))}</td><td>${esc(r.competitor || "–")}</td><td class="num"><b>${esc(money(r.price, p.currency))}</b></td><td class="num">${m != null ? "%" + m : "–"}</td><td><span class="pl-badge ${String(r.rule).startsWith("competitor") ? "ok" : ""}">${esc(ruleLabel(r.rule))}</span></td></tr>`; }), "Önizleme yok.")}
-      </div>`);
+      </section>`);
+    if (ptab === "unl" && !UNL) document.querySelector("[data-unl-load]")?.click();
   }
 
   // Sınırsız karşılaştırması (Fiyatlar sayfası)
-  let UNL = null;
+  let UNL = null, PTAB = "data";
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-ptab]"); if (!t) return;
+    PTAB = t.dataset.ptab;
+    document.querySelectorAll("[data-ptab]").forEach((b) => b.classList.toggle("is-active", b === t));
+    document.querySelectorAll("[data-psec]").forEach((x) => { x.hidden = x.dataset.psec !== PTAB; });
+    if (PTAB === "unl" && !UNL) document.querySelector("[data-unl-load]")?.click();
+    else if (PTAB === "unl") unlRender();
+  });
   const unlRender = () => {
     const box = document.querySelector("[data-unl-out]"); if (!box || !UNL) return;
     const f = (document.querySelector("[data-unl-filter]")?.value || "").trim().toLowerCase();
