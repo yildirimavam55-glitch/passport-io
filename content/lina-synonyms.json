@@ -52,7 +52,8 @@
     "esimi kabul etmiyor|esim kabul etmiyor": "esim eklenemiyor",
     "numarası da geliyor|numara geliyor mu|numara dahil": "numara veriyor musunuz",
     "eşimi de|eşimi alabilir|yanımda biri": "eşim de",
-    "şebeke gitti|sinyal gitti|şebeke yok oldu": "servis yok"
+    "şebeke gitti|sinyal gitti|şebeke yok oldu": "servis yok",
+    "ana hattım|ana hattımdan|ana hattan|ana hattımın|normal hattım|normal hattımdan|normal hattımın|türk hattım|türk hattımdan|türk hattımın|kendi hattım|kendi hattımdan|fiziksel sim": "ana hat"
   },
   "de": {
     "nix|nichts": "nichts",
@@ -91,7 +92,9 @@
     "rechnung auf meine firma|rechnung für meine firma|firmenrechnung": "rechnung",
     "gb alle|daten alle|volumen alle": "nachbuchen",
     "handy wechsle|handy wechseln|neues handy": "handy wechseln",
-    "netz weg|netz ist weg|kein netz mehr|netz verloren|kein netz da": "kein netz"
+    "netz weg|netz ist weg|kein netz mehr|netz verloren|kein netz da": "kein netz",
+    "hauptsim|haupt-sim|haupt sim|normalen sim|normale sim|deutschen sim|deutsche sim|physische sim|physischen sim": "hauptsim",
+    "anmachen|anschalten": "einschalten"
   },
   "en": {
     "can't|cant|cannot|can not": "cant",
@@ -122,7 +125,8 @@
     "different language|wrong language": "different country",
     "paid but got an error|paid but error|payment error": "payment failed",
     "every month|monthly charge|charged monthly": "subscription",
-    "signal gone|lost signal|network gone": "no service"
+    "signal gone|lost signal|network gone": "no service",
+    "main sim|home sim|physical sim|primary sim|regular sim|normal sim": "mainsim"
   },
   "fr": {
     "marche pas|marche plus|fonctionne pas": "ne fonctionne pas",

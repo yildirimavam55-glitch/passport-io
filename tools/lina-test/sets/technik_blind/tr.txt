@@ -1,0 +1,10 @@
+yurt dışına geldim esim internet vermiyor | no-internet,data-roaming,no-service,lte-no-internet,esim-not-working
+esimde servis yok yazısı çıkıyor | no-service
+telefon sürekli vodafone a bağlanıyor esime geçmiyor | network-select,data-line
+dolaşım ayarı kapalı olunca ne olur | data-roaming
+ayarlar mobil veri esim seçeneği nerede | data-line
+sinyal var internet gelmiyor | lte-no-internet,no-internet,esim-not-working
+esim aktif oldu ama sayfalar açılmıyor | no-internet,lte-no-internet,esim-not-working
+whatsapp çalışıyor ama internet açılmıyor | no-internet,lte-no-internet,apn
+xiaomi de esim nasıl açılır | line-on,install-android
+pixel de veri dolaşımı | data-roaming

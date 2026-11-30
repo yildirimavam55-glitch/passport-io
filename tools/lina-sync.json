@@ -966,18 +966,18 @@
   "ko": "67ba70c9f96d"
  },
  "data-roaming": {
-  "en": "ed3d03623fb8",
-  "de": "ed3d03623fb8",
-  "ar": "ed3d03623fb8",
-  "ru": "ed3d03623fb8",
-  "fr": "ed3d03623fb8",
-  "es": "ed3d03623fb8",
-  "it": "ed3d03623fb8",
-  "pt": "ed3d03623fb8",
-  "nl": "ed3d03623fb8",
-  "pl": "ed3d03623fb8",
-  "ja": "ed3d03623fb8",
-  "ko": "ed3d03623fb8"
+  "en": "5964e5b9f70b",
+  "de": "5964e5b9f70b",
+  "ar": "5964e5b9f70b",
+  "ru": "5964e5b9f70b",
+  "fr": "5964e5b9f70b",
+  "es": "5964e5b9f70b",
+  "it": "5964e5b9f70b",
+  "pt": "5964e5b9f70b",
+  "nl": "5964e5b9f70b",
+  "pl": "5964e5b9f70b",
+  "ja": "5964e5b9f70b",
+  "ko": "5964e5b9f70b"
  },
  "data-line": {
   "en": "fe32a5d97c66",
@@ -994,18 +994,18 @@
   "ko": "fe32a5d97c66"
  },
  "network-select": {
-  "en": "b6312c92e517",
-  "de": "b6312c92e517",
-  "ar": "b6312c92e517",
-  "ru": "b6312c92e517",
-  "fr": "b6312c92e517",
-  "es": "b6312c92e517",
-  "it": "b6312c92e517",
-  "pt": "b6312c92e517",
-  "nl": "b6312c92e517",
-  "pl": "b6312c92e517",
-  "ja": "b6312c92e517",
-  "ko": "b6312c92e517"
+  "en": "b015533ae1f4",
+  "de": "b015533ae1f4",
+  "ar": "b015533ae1f4",
+  "ru": "b015533ae1f4",
+  "fr": "b015533ae1f4",
+  "es": "b015533ae1f4",
+  "it": "b015533ae1f4",
+  "pt": "b015533ae1f4",
+  "nl": "b015533ae1f4",
+  "pl": "b015533ae1f4",
+  "ja": "b015533ae1f4",
+  "ko": "b015533ae1f4"
  },
  "line-on": {
   "en": "3d68e40ffe7d",
@@ -1524,5 +1524,19 @@
   "pl": "01c9ef5c283c",
   "ja": "01c9ef5c283c",
   "ko": "01c9ef5c283c"
+ },
+ "esim-not-working": {
+  "en": "cf7a9fc4ee85",
+  "de": "cf7a9fc4ee85",
+  "ar": "cf7a9fc4ee85",
+  "ru": "cf7a9fc4ee85",
+  "fr": "cf7a9fc4ee85",
+  "es": "cf7a9fc4ee85",
+  "it": "cf7a9fc4ee85",
+  "pt": "cf7a9fc4ee85",
+  "nl": "cf7a9fc4ee85",
+  "pl": "cf7a9fc4ee85",
+  "ja": "cf7a9fc4ee85",
+  "ko": "cf7a9fc4ee85"
  }
 }

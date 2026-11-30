@@ -392,6 +392,33 @@
         "views": 300
       },
       {
+        "id": "esim-not-working",
+        "category": "probleme",
+        "question": "eSIM'im çalışmıyor – neden ve ne yapmalıyım?",
+        "answer": "Önce ne gördüğüne bak:\n\n- **Kurulmuyor / hata veriyor** (\"eSIM eklenemiyor\", \"kod geçersiz\", QR okunmuyor) → kurulum sorunu.\n- **\"Servis yok\" / şebeke bulmuyor** → hedef ülkede misin, eSIM hattı açık mı? Operatörü **elle seç**.\n- **Şebeke (4G/5G) var ama internet yok** → ayar sorunu.\n\nEn sık 3 neden – 2 dakikada çözülür:\n1. eSIM hattında **veri dolaşımı (roaming) kapalı**.\n2. **Mobil veri** hâlâ ana hattından gidiyor – eSIM'i veri hattı yap.\n3. **Otomatik şebeke seçimi** yanlış veya zayıf bir operatöre bağlanıyor – pakette yazan bir operatörü elle seç.\n\nSonra uçak modunu aç-kapat veya telefonu yeniden başlat. Aşağıdaki adımlar her telefon için yolu gösterir.",
+        "keywords": [
+          "esim çalışmıyor",
+          "esimim çalışmıyor",
+          "esim neden çalışmıyor",
+          "esim olmuyor",
+          "esim bozuk",
+          "esim sorunu",
+          "esim çalışmadı",
+          "esim aktif olmuyor",
+          "esim ne yapmalıyım",
+          "esim calismiyor",
+          "kurulumdan sonra çalışmadı"
+        ],
+        "views": 400,
+        "next": [
+          "data-roaming",
+          "data-line",
+          "network-select",
+          "no-service",
+          "cannot-add"
+        ]
+      },
+      {
         "id": "no-internet",
         "category": "probleme",
         "question": "eSIM bağlı ama internet yok, ne yapmalıyım?",
@@ -438,7 +465,9 @@
           "operatör yok",
           "şebeke bulamıyor",
           "acil arama",
-          "sadece acil"
+          "sadece acil",
+          "şebeke arıyor",
+          "sürekli şebeke arıyor"
         ],
         "views": 520,
         "next": [
@@ -529,7 +558,8 @@
           "elle",
           "elle girmek",
           "esimi qr kodsuz",
-          "qr kodsuz kurmak"
+          "qr kodsuz kurmak",
+          "qr kod okunmuyor"
         ],
         "views": 330
       },
@@ -1556,8 +1586,8 @@
       {
         "id": "data-roaming",
         "category": "probleme",
-        "question": "eSIM için veri dolaşımını (roaming) nasıl açarım?",
-        "answer": "Seyahat eSIM'leri yurt dışında **dolaşım** ile çalışır – bu yüzden eSIM hattında veri dolaşımı açık olmalı. Bu ek ücret yaratmaz.\n\n- **iPhone:** Ayarlar → Hücresel → passport.io eSIM'e dokun → **Veri Dolaşımı** aç.\n- **Samsung:** Ayarlar → Bağlantılar → Mobil ağlar → **Veri dolaşımı** aç.\n- **Google Pixel:** Ayarlar → Ağ ve internet → SIM'ler → eSIM'e dokun → **Dolaşım** aç.\n- **Xiaomi / Redmi:** Ayarlar → SIM kartlar ve mobil ağlar → eSIM'e dokun → **Veri dolaşımı** aç.\n\nAna hattında (Türk/Alman hattın) veri dolaşımı **kapalı** kalsın.",
+        "question": "Veri dolaşımı (roaming) nedir, eSIM için nasıl açarım?",
+        "answer": "**Veri dolaşımı (roaming)**, telefonunun kendi ülkesinin dışında yabancı bir şebekeyi kullanması demektir. Seyahat eSIM'leri yurt dışında **dolaşım** ile çalışır – bu yüzden eSIM hattında veri dolaşımı açık olmalı. Bu ek ücret yaratmaz.\n\n- **iPhone:** Ayarlar → Hücresel → passport.io eSIM'e dokun → **Veri Dolaşımı** aç.\n- **Samsung:** Ayarlar → Bağlantılar → Mobil ağlar → **Veri dolaşımı** aç.\n- **Google Pixel:** Ayarlar → Ağ ve internet → SIM'ler → eSIM'e dokun → **Dolaşım** aç.\n- **Xiaomi / Redmi:** Ayarlar → SIM kartlar ve mobil ağlar → eSIM'e dokun → **Veri dolaşımı** aç.\n\nAna hattında (Türk/Alman hattın) veri dolaşımı **kapalı** kalsın.",
         "keywords": [
           "veri dolaşımı",
           "roaming açmak",
@@ -1568,7 +1598,16 @@
           "roaming ayarı",
           "data roaming",
           "dolaşımı açmalı mıyım",
-          "dolasim ac"
+          "dolasim ac",
+          "veri dolaşımı nedir",
+          "roaming ne demek",
+          "roaming nedir",
+          "dolaşım ne demek",
+          "roaming açık mı olmalı",
+          "roaming kapalı olursa",
+          "dolaşımı açmam lazım",
+          "roaming açmam gerekiyor mu",
+          "roaming gerekli mi"
         ],
         "views": 330,
         "next": [
@@ -1592,7 +1631,14 @@
           "mobil veri esim",
           "sim yöneticisi",
           "hattimi",
-          "kullaniyor"
+          "kullaniyor",
+          "internet ana hattan gidiyor",
+          "internet türk hattından gidiyor",
+          "mobil veriyi esime geçirmek",
+          "internet ana hat",
+          "ana hat internet",
+          "veri ana hat",
+          "veri için hangi sim"
         ],
         "views": 300,
         "next": [
@@ -1604,7 +1650,7 @@
         "id": "network-select",
         "category": "probleme",
         "question": "Şebekeyi (operatörü) manuel nasıl seçerim?",
-        "answer": "Bağlantı yoksa veya çok zayıfsa başka bir operatörü elle seç:\n\n- **iPhone:** Ayarlar → Hücresel → eSIM → **Şebeke Seçimi** → **Otomatik** kapat → listeden bir operatör seç.\n- **Samsung:** Ayarlar → Bağlantılar → Mobil ağlar → **Ağ operatörleri** → **Otomatik seç** kapat → operatör seç.\n- **Google Pixel:** Ayarlar → Ağ ve internet → SIM'ler → eSIM → **Ağı otomatik olarak seç** kapat → operatör seç.\n- **Xiaomi / Redmi:** Ayarlar → SIM kartlar ve mobil ağlar → eSIM → **Ağ operatörleri** → manuel seç.\n\nHangi operatörlerin desteklendiği paket detaylarında yazar. Biri çalışmazsa sıradakini dene. Eve dönünce tekrar **Otomatik** yap.",
+        "answer": "Bağlantı yoksa veya çok zayıfsa başka bir operatörü elle seç:\n\n- **iPhone:** Ayarlar → Hücresel → eSIM → **Şebeke Seçimi** → **Otomatik** kapat → listeden bir operatör seç.\n- **Samsung:** Ayarlar → Bağlantılar → Mobil ağlar → **Ağ operatörleri** → **Otomatik seç** kapat → operatör seç.\n- **Google Pixel:** Ayarlar → Ağ ve internet → SIM'ler → eSIM → **Ağı otomatik olarak seç** kapat → operatör seç.\n- **Xiaomi / Redmi:** Ayarlar → SIM kartlar ve mobil ağlar → eSIM → **Ağ operatörleri** → manuel seç.\n\nHangi operatörlerin desteklendiği paket detaylarında yazar. Biri çalışmazsa sıradakini dene. Eve dönünce tekrar **Otomatik** yap.\n\n**Telefon yanlış operatöre mi bağlanıyor?** Otomatik seçim bazen zayıf veya desteklenmeyen bir ağı seçer – otomatiği kapatıp pakette yazan bir operatör seç. İnternet hâlâ ana hattından gidiyorsa bu şebeke sorunu değil: **mobil veri hattını eSIM yap.**",
         "keywords": [
           "şebeke seçimi",
           "operatör seçmek",
@@ -1615,10 +1661,19 @@
           "şebeke değiştirmek",
           "başka operatör",
           "operatör seçimi",
-          "sebeke"
+          "sebeke",
+          "yanlış operatöre bağlanıyor",
+          "otomatik şebeke seçimi yanlış",
+          "başka operatöre bağlanıyor",
+          "otomatik şebeke seçimi",
+          "diğer simin şebekesi",
+          "yanlış şebeke",
+          "yanlış ağa bağlanıyor",
+          "başka operatör seçmek"
         ],
         "views": 290,
         "next": [
+          "data-line",
           "data-roaming",
           "reset-network"
         ]
@@ -1659,7 +1714,8 @@
           "iphone yükleme",
           "iphone esim ekle",
           "ios kurulum",
-          "doğrudan iphone a yükle"
+          "doğrudan iphone a yükle",
+          "iphone esim ayarları"
         ],
         "views": 270,
         "next": [
@@ -2043,7 +2099,10 @@
           "4g yazıyor ama sayfalar açılmıyor",
           "lte var ama açılmıyor",
           "şebeke var internet yok",
-          "çekiyor ama sayfa açılmıyor"
+          "çekiyor ama sayfa açılmıyor",
+          "4g yazıyor ama internet açılmıyor",
+          "şebeke görünüyor internet çalışmıyor",
+          "sinyal tam internet çalışmıyor"
         ],
         "views": 30,
         "next": [
@@ -2957,6 +3016,21 @@
         ]
       },
       {
+        "id": "esim-not-working",
+        "question": "My eSIM has stopped working or won't connect – what should I do?",
+        "answer": "First check what you see:\n\n- **It won't install / shows an error** (\"unable to add eSIM\", \"code invalid\", QR won't scan) → installation problem.\n- **\"No service\" / no network found** → are you in the destination country, is the eSIM line on? **Select the network manually.**\n- **Network (4G/5G) shown but no internet** → a settings problem.\n\nThe 3 most common causes – fixed in 2 minutes:\n1. **Data roaming is off** on the eSIM line.\n2. **Mobile data** still runs over your main SIM – make the eSIM your data line.\n3. **Automatic network selection** connects to a wrong or weak operator – pick one listed in your plan manually.\n\nThen toggle airplane mode or restart the phone. The steps below show the way for each phone.",
+        "keywords": [
+          "esim not working",
+          "esim stopped working",
+          "esim problem",
+          "esim broken",
+          "esim issue",
+          "esim wont connect",
+          "esim failed",
+          "not working after installation"
+        ]
+      },
+      {
         "id": "no-internet",
         "question": "My eSIM is connected but there's no internet – what should I do?",
         "answer": "Work through these steps – most issues are fixed in 1–2 minutes:\n\n- **Is data roaming on?** **Data Roaming** must be switched on for the eSIM line.\n- **Is the eSIM selected for mobile data?** Settings → Cellular/Mobile data → choose the passport.io eSIM as your **Mobile Data** line.\n- Turn **airplane mode** on for 15 seconds, then off.\n- **Restart your phone.**\n- Still nothing? Switch from **5G to 4G/LTE** and **select the network manually**.\n- If the APN field is empty, set the **APN to automatic**.\n\nStill stuck? Send us a screenshot and we'll help.",
@@ -2986,7 +3060,9 @@
           "no bars",
           "network not found",
           "sos only",
-          "no operator"
+          "no operator",
+          "keeps searching for network",
+          "searching for network"
         ]
       },
       {
@@ -3025,7 +3101,9 @@
           "cellular plan",
           "unable to complete",
           "adding",
-          "says esim unable"
+          "says esim unable",
+          "unable to add esim",
+          "cannot add esim"
         ]
       },
       {
@@ -3855,8 +3933,8 @@
       },
       {
         "id": "data-roaming",
-        "question": "How do I turn on data roaming for the eSIM?",
-        "answer": "Travel eSIMs work abroad via **roaming** – so data roaming must be on for the eSIM line. It doesn't cost extra.\n\n- **iPhone:** Settings → Cellular/Mobile Data → tap the passport.io eSIM → turn on **Data Roaming**.\n- **Samsung:** Settings → Connections → Mobile networks → turn on **Data roaming**.\n- **Google Pixel:** Settings → Network & internet → SIMs → tap the eSIM → turn on **Roaming**.\n- **Xiaomi / Redmi:** Settings → SIM cards & mobile networks → tap the eSIM → turn on **Data roaming**.\n\nKeep data roaming **off** on your main SIM.",
+        "question": "What is data roaming and how do I turn it on for the eSIM?",
+        "answer": "**Data roaming** means your phone uses a foreign network outside its home country. Travel eSIMs work abroad via **roaming** – so data roaming must be on for the eSIM line. It doesn't cost extra.\n\n- **iPhone:** Settings → Cellular/Mobile Data → tap the passport.io eSIM → turn on **Data Roaming**.\n- **Samsung:** Settings → Connections → Mobile networks → turn on **Data roaming**.\n- **Google Pixel:** Settings → Network & internet → SIMs → tap the eSIM → turn on **Roaming**.\n- **Xiaomi / Redmi:** Settings → SIM cards & mobile networks → tap the eSIM → turn on **Data roaming**.\n\nKeep data roaming **off** on your main SIM.",
         "keywords": [
           "data roaming",
           "turn on roaming",
@@ -3865,7 +3943,14 @@
           "roaming setting",
           "roaming switch",
           "how to turn on data roaming",
-          "should i turn on roaming"
+          "should i turn on roaming",
+          "what is data roaming",
+          "what is roaming",
+          "roaming meaning",
+          "where to turn on data roaming",
+          "without roaming",
+          "need to turn on roaming",
+          "need roaming"
         ]
       },
       {
@@ -3883,13 +3968,19 @@
           "choose esim",
           "mobile data",
           "uses my normal",
-          "uses my home"
+          "uses my home",
+          "mobile data uses home sim",
+          "switch mobile data to esim",
+          "data on main sim",
+          "internet mainsim",
+          "data mainsim",
+          "goes through mainsim"
         ]
       },
       {
         "id": "network-select",
         "question": "How do I select the network (operator) manually?",
-        "answer": "If there's no connection or it's very weak, pick another operator by hand:\n\n- **iPhone:** Settings → Cellular/Mobile Data → eSIM → **Network Selection** → turn off **Automatic** → pick an operator.\n- **Samsung:** Settings → Connections → Mobile networks → **Network operators** → turn off **Select automatically** → pick one.\n- **Google Pixel:** Settings → Network & internet → SIMs → eSIM → turn off **Automatically select network** → pick one.\n- **Xiaomi / Redmi:** Settings → SIM cards & mobile networks → eSIM → **Network operators** → select manually.\n\nThe supported operators are listed in the plan details. If one doesn't work, try the next. Back home, switch to **Automatic** again.",
+        "answer": "If there's no connection or it's very weak, pick another operator by hand:\n\n- **iPhone:** Settings → Cellular/Mobile Data → eSIM → **Network Selection** → turn off **Automatic** → pick an operator.\n- **Samsung:** Settings → Connections → Mobile networks → **Network operators** → turn off **Select automatically** → pick one.\n- **Google Pixel:** Settings → Network & internet → SIMs → eSIM → turn off **Automatically select network** → pick one.\n- **Xiaomi / Redmi:** Settings → SIM cards & mobile networks → eSIM → **Network operators** → select manually.\n\nThe supported operators are listed in the plan details. If one doesn't work, try the next. Back home, switch to **Automatic** again.\n\n**Phone connecting to the wrong operator?** Automatic selection sometimes picks a weak or unsupported network – turn it off and choose an operator listed in your plan. If your internet still runs over your main SIM, it isn't a network issue: **make the eSIM your mobile data line.**",
         "keywords": [
           "network selection",
           "select network manually",
@@ -3899,7 +3990,15 @@
           "change network",
           "automatic network off",
           "another operator",
-          "choose carrier"
+          "choose carrier",
+          "wrong network",
+          "connects to wrong carrier",
+          "automatic network selection",
+          "picks wrong carrier",
+          "other sim network",
+          "wrong operator",
+          "joins the wrong network",
+          "choose another carrier"
         ]
       },
       {
@@ -3930,7 +4029,8 @@
           "ios install",
           "add esim iphone",
           "install directly on iphone",
-          "code on iphone"
+          "code on iphone",
+          "esim settings on iphone"
         ]
       },
       {
@@ -4233,7 +4333,8 @@
           "shows 4g but pages won't load",
           "lte but pages not loading",
           "signal bars but no data",
-          "connected but no internet"
+          "connected but no internet",
+          "network shows cant get online"
         ]
       },
       {
@@ -4790,6 +4891,22 @@
         ]
       },
       {
+        "id": "esim-not-working",
+        "question": "Meine eSIM funktioniert nicht – warum und was tun?",
+        "answer": "Schau zuerst, was du siehst:\n\n- **Lässt sich nicht installieren / Fehlermeldung** („eSIM kann nicht hinzugefügt werden“, „Code ungültig“, QR lässt sich nicht scannen) → Installationsproblem.\n- **„Kein Netz“ / findet kein Netz** → bist du schon im Reiseland, ist die eSIM-Leitung an? **Netz manuell wählen.**\n- **Netz (4G/5G) da, aber kein Internet** → Einstellungssache.\n\nDie 3 häufigsten Ursachen – in 2 Minuten behoben:\n1. **Datenroaming ist aus** bei der eSIM-Leitung.\n2. **Mobile Daten** laufen noch über deine Haupt-SIM – stell die eSIM als Datenleitung ein.\n3. Die **automatische Netzwahl** wählt einen falschen oder schwachen Anbieter – wähl einen der im Paket genannten Anbieter von Hand.\n\nDanach Flugmodus aus/an oder Handy neu starten. Die Schritte unten zeigen den Weg für jedes Handy.",
+        "keywords": [
+          "esim funktioniert nicht",
+          "esim geht nicht",
+          "warum funktioniert meine esim nicht",
+          "esim klappt nicht",
+          "esim problem",
+          "esim kaputt",
+          "esim funktioniert nicht mehr",
+          "esim will nicht",
+          "nach installation nicht"
+        ]
+      },
+      {
         "id": "no-internet",
         "question": "Meine eSIM ist verbunden, aber ich habe kein Internet – was tun?",
         "answer": "Geh diese Schritte der Reihe nach durch – meist ist das Problem in 1–2 Minuten gelöst:\n\n- **Ist Daten-Roaming an?** Für die eSIM-Leitung muss **Daten-Roaming** eingeschaltet sein.\n- **Ist die eSIM für mobile Daten ausgewählt?** Einstellungen → Mobilfunk → bei **Mobile Daten** die passport.io eSIM wählen.\n- **Flugmodus** 15 Sekunden ein- und wieder ausschalten.\n- **Handy neu starten.**\n- Hilft nichts? Von **5G auf 4G/LTE** umstellen und das **Netz manuell wählen**.\n- Ist das APN-Feld leer, den **APN auf automatisch** stellen.\n\nKlappt es immer noch nicht, schick uns einen Screenshot.",
@@ -4820,7 +4937,9 @@
           "abdeckung",
           "netz nicht gefunden",
           "nur notrufe",
-          "kein netzbetreiber"
+          "kein netzbetreiber",
+          "sucht netz",
+          "sucht dauernd netz"
         ]
       },
       {
@@ -5718,8 +5837,8 @@
       },
       {
         "id": "data-roaming",
-        "question": "Wie schalte ich Daten-Roaming für die eSIM ein?",
-        "answer": "Reise-eSIMs funktionieren im Ausland über **Roaming** – Daten-Roaming muss für die eSIM-Leitung also an sein. Das kostet nichts extra.\n\n- **iPhone:** Einstellungen → Mobilfunk → passport.io eSIM antippen → **Datenroaming** einschalten (bei manchen iOS-Versionen unter **Datenoptionen**).\n- **Samsung:** Einstellungen → Verbindungen → Mobile Netzwerke → **Daten-Roaming** einschalten.\n- **Google Pixel:** Einstellungen → Netzwerk & Internet → SIMs → eSIM antippen → **Roaming** einschalten.\n- **Xiaomi / Redmi:** Einstellungen → SIM-Karten & Mobilfunknetze → eSIM antippen → **Daten-Roaming** einschalten.\n\nBei deiner Haupt-SIM bleibt Daten-Roaming **aus**.",
+        "question": "Was ist Datenroaming und wie schalte ich es für die eSIM ein?",
+        "answer": "**Datenroaming** heißt: Dein Handy nutzt außerhalb seines Heimatlandes ein fremdes Netz. Reise-eSIMs funktionieren im Ausland über **Roaming** – Daten-Roaming muss für die eSIM-Leitung also an sein. Das kostet nichts extra.\n\n- **iPhone:** Einstellungen → Mobilfunk → passport.io eSIM antippen → **Datenroaming** einschalten (bei manchen iOS-Versionen unter **Datenoptionen**).\n- **Samsung:** Einstellungen → Verbindungen → Mobile Netzwerke → **Daten-Roaming** einschalten.\n- **Google Pixel:** Einstellungen → Netzwerk & Internet → SIMs → eSIM antippen → **Roaming** einschalten.\n- **Xiaomi / Redmi:** Einstellungen → SIM-Karten & Mobilfunknetze → eSIM antippen → **Daten-Roaming** einschalten.\n\nBei deiner Haupt-SIM bleibt Daten-Roaming **aus**.",
         "keywords": [
           "daten roaming",
           "datenroaming",
@@ -5728,7 +5847,13 @@
           "wo ist roaming",
           "roaming einstellung",
           "datenoptionen",
-          "muss ich roaming einschalten"
+          "muss ich roaming einschalten",
+          "was ist datenroaming",
+          "was ist roaming",
+          "was bedeutet datenroaming",
+          "wo schalte ich datenroaming ein",
+          "ohne roaming",
+          "roaming nötig"
         ]
       },
       {
@@ -5744,13 +5869,18 @@
           "standard sim daten",
           "sim manager",
           "esim auswählen",
-          "mobile daten"
+          "mobile daten",
+          "mobile daten über normale sim",
+          "internet über haupt sim",
+          "internet hauptsim",
+          "daten hauptsim",
+          "läuft über hauptsim"
         ]
       },
       {
         "id": "network-select",
         "question": "Wie wähle ich das Netz (den Netzbetreiber) manuell?",
-        "answer": "Kein oder sehr schwaches Netz? Dann wähl einen anderen Netzbetreiber von Hand:\n\n- **iPhone:** Einstellungen → Mobilfunk → eSIM → **Netzauswahl** → **Automatisch** aus → Netz aus der Liste wählen.\n- **Samsung:** Einstellungen → Verbindungen → Mobile Netzwerke → **Netzbetreiber** → **Automatisch auswählen** aus → Netz wählen.\n- **Google Pixel:** Einstellungen → Netzwerk & Internet → SIMs → eSIM → **Netz automatisch auswählen** aus → Netz wählen.\n- **Xiaomi / Redmi:** Einstellungen → SIM-Karten & Mobilfunknetze → eSIM → **Netzbetreiber** → manuell wählen.\n\nWelche Netze unterstützt werden, steht in den Paketdetails. Klappt eins nicht, probier das nächste. Zu Hause wieder auf **Automatisch** stellen.",
+        "answer": "Kein oder sehr schwaches Netz? Dann wähl einen anderen Netzbetreiber von Hand:\n\n- **iPhone:** Einstellungen → Mobilfunk → eSIM → **Netzauswahl** → **Automatisch** aus → Netz aus der Liste wählen.\n- **Samsung:** Einstellungen → Verbindungen → Mobile Netzwerke → **Netzbetreiber** → **Automatisch auswählen** aus → Netz wählen.\n- **Google Pixel:** Einstellungen → Netzwerk & Internet → SIMs → eSIM → **Netz automatisch auswählen** aus → Netz wählen.\n- **Xiaomi / Redmi:** Einstellungen → SIM-Karten & Mobilfunknetze → eSIM → **Netzbetreiber** → manuell wählen.\n\nWelche Netze unterstützt werden, steht in den Paketdetails. Klappt eins nicht, probier das nächste. Zu Hause wieder auf **Automatisch** stellen.\n\n**Handy wählt das falsche Netz?** Die automatische Netzwahl nimmt manchmal ein schwaches oder nicht unterstütztes Netz – Automatik aus und einen im Paket genannten Anbieter wählen. Läuft das Internet weiter über deine Haupt-SIM, ist das kein Netzproblem: **stell die eSIM als Leitung für mobile Daten ein.**",
         "keywords": [
           "netzauswahl",
           "netz manuell wählen",
@@ -5759,7 +5889,15 @@
           "netz wechseln",
           "automatisch aus",
           "manuelle netzwahl",
-          "netzanwahl"
+          "netzanwahl",
+          "falsches netz",
+          "wählt falsches netz",
+          "automatische netzwahl",
+          "netz der anderen sim",
+          "falscher anbieter",
+          "automatische netzanwahl",
+          "verbindet sich mit falschem netz",
+          "anderen netzbetreiber wählen"
         ]
       },
       {
@@ -5792,7 +5930,8 @@
           "esim hinzufügen iphone",
           "direkt auf dem iphone installieren",
           "iphone mobilfunktarif hinzufugen",
-          "code am iphone"
+          "code am iphone",
+          "esim einstellungen iphone"
         ]
       },
       {
@@ -6091,7 +6230,9 @@
           "4g wird angezeigt aber nichts lädt",
           "lte da aber seiten laden nicht",
           "netz da aber kein internet",
-          "balken aber kein internet"
+          "balken aber kein internet",
+          "voller empfang kein internet",
+          "netz angezeigt kein internet"
         ]
       },
       {
@@ -6616,6 +6757,18 @@
           "أريد التواصل",
           "التواصل الدعم",
           "اتواصل معكم"
+        ]
+      },
+      {
+        "id": "esim-not-working",
+        "question": "شريحة eSIM لا تعمل – لماذا وماذا أفعل؟",
+        "answer": "انظر أولًا إلى ما يظهر لك:\n\n- **لا تُثبَّت / تظهر رسالة خطأ** («تعذّر إضافة eSIM»، «الرمز غير صالح»، رمز QR لا يُقرأ) → مشكلة تثبيت.\n- **«لا توجد خدمة» / لا تجد شبكة** → هل أنت في بلد الوجهة؟ هل خط eSIM مفعّل؟ **اختر الشبكة يدويًا.**\n- **تظهر الشبكة (4G/5G) ولكن لا يوجد إنترنت** → مشكلة إعدادات.\n\nأكثر 3 أسباب شيوعًا – تُحل في دقيقتين:\n1. **تجوال البيانات مغلق** على خط eSIM.\n2. **بيانات الجوال** ما زالت تمر عبر شريحتك الأساسية – اجعل eSIM خط البيانات.\n3. **الاختيار التلقائي للشبكة** يتصل بمشغل خاطئ أو ضعيف – اختر يدويًا مشغلًا مذكورًا في باقتك.\n\nبعدها شغّل وضع الطيران وأطفئه أو أعد تشغيل الهاتف. الخطوات أدناه توضح الطريق لكل هاتف.",
+        "keywords": [
+          "eSIM لا تعمل",
+          "الشريحة لا تعمل",
+          "لماذا لا تعمل eSIM",
+          "مشكلة eSIM",
+          "eSIM توقفت"
         ]
       },
       {
@@ -7391,14 +7544,17 @@
       },
       {
         "id": "data-roaming",
-        "question": "كيف أفعّل تجوال البيانات لشريحة eSIM؟",
-        "answer": "تعمل شرائح eSIM السياحية في الخارج عبر **التجوال**، لذا يجب تفعيله لخط eSIM. لا توجد رسوم إضافية.\n\n- **iPhone:** الإعدادات ← الخلوي ← اختر eSIM من passport.io ← فعّل **تجوال البيانات**.\n- **Samsung:** الإعدادات ← الاتصالات ← شبكات الجوال ← فعّل **تجوال البيانات**.\n- **Google Pixel:** الإعدادات ← الشبكة والإنترنت ← شرائح SIM ← eSIM ← فعّل **التجوال**.\n- **Xiaomi / Redmi:** الإعدادات ← بطاقات SIM وشبكات الجوال ← eSIM ← فعّل **تجوال البيانات**.\n\nأبقِ التجوال **مغلقًا** في شريحتك الأساسية.",
+        "question": "ما هو تجوال البيانات وكيف أفعّله لشريحة eSIM؟",
+        "answer": "**تجوال البيانات** يعني أن هاتفك يستخدم شبكة أجنبية خارج بلده الأصلي. تعمل شرائح eSIM السياحية في الخارج عبر **التجوال**، لذا يجب تفعيله لخط eSIM. لا توجد رسوم إضافية.\n\n- **iPhone:** الإعدادات ← الخلوي ← اختر eSIM من passport.io ← فعّل **تجوال البيانات**.\n- **Samsung:** الإعدادات ← الاتصالات ← شبكات الجوال ← فعّل **تجوال البيانات**.\n- **Google Pixel:** الإعدادات ← الشبكة والإنترنت ← شرائح SIM ← eSIM ← فعّل **التجوال**.\n- **Xiaomi / Redmi:** الإعدادات ← بطاقات SIM وشبكات الجوال ← eSIM ← فعّل **تجوال البيانات**.\n\nأبقِ التجوال **مغلقًا** في شريحتك الأساسية.",
         "keywords": [
           "تجوال البيانات",
           "تفعيل التجوال",
           "أين التجوال",
           "إعداد التجوال",
-          "يجب تشغيل التجوال"
+          "يجب تشغيل التجوال",
+          "ما هو تجوال البيانات",
+          "ما معنى التجوال",
+          "ما هو التجوال"
         ]
       },
       {
@@ -7418,14 +7574,17 @@
       {
         "id": "network-select",
         "question": "كيف أختار الشبكة (المشغل) يدويًا؟",
-        "answer": "لا توجد شبكة أو الإشارة ضعيفة؟ اختر مشغلًا آخر يدويًا:\n\n- **iPhone:** الإعدادات ← الخلوي ← eSIM ← **اختيار الشبكة** ← أوقف **تلقائي** ← اختر مشغلًا.\n- **Samsung:** الإعدادات ← الاتصالات ← شبكات الجوال ← **مشغلو الشبكة** ← أوقف **الاختيار التلقائي**.\n- **Google Pixel:** الإعدادات ← الشبكة والإنترنت ← شرائح SIM ← eSIM ← أوقف **اختيار الشبكة تلقائيًا**.\n- **Xiaomi / Redmi:** الإعدادات ← بطاقات SIM وشبكات الجوال ← eSIM ← **مشغلو الشبكة** ← يدويًا.\n\nالمشغلون المدعومون مذكورون في تفاصيل الباقة. عند العودة أعد الضبط إلى **تلقائي**.",
+        "answer": "لا توجد شبكة أو الإشارة ضعيفة؟ اختر مشغلًا آخر يدويًا:\n\n- **iPhone:** الإعدادات ← الخلوي ← eSIM ← **اختيار الشبكة** ← أوقف **تلقائي** ← اختر مشغلًا.\n- **Samsung:** الإعدادات ← الاتصالات ← شبكات الجوال ← **مشغلو الشبكة** ← أوقف **الاختيار التلقائي**.\n- **Google Pixel:** الإعدادات ← الشبكة والإنترنت ← شرائح SIM ← eSIM ← أوقف **اختيار الشبكة تلقائيًا**.\n- **Xiaomi / Redmi:** الإعدادات ← بطاقات SIM وشبكات الجوال ← eSIM ← **مشغلو الشبكة** ← يدويًا.\n\nالمشغلون المدعومون مذكورون في تفاصيل الباقة. عند العودة أعد الضبط إلى **تلقائي**.\n\n**هل يتصل الهاتف بمشغل خاطئ؟** أحيانًا يختار الاختيار التلقائي شبكة ضعيفة أو غير مدعومة – أوقف التلقائي واختر مشغلًا مذكورًا في باقتك. إذا كان الإنترنت ما زال يمر عبر شريحتك الأساسية فليست المشكلة في الشبكة: **اجعل eSIM خط بيانات الجوال.**",
         "keywords": [
           "اختيار الشبكة",
           "اختيار المشغل",
           "شبكة يدويا",
           "تغيير الشبكة",
           "مشغلو الشبكة",
-          "تركيا تغيير الشبكه"
+          "تركيا تغيير الشبكه",
+          "شبكة خاطئة",
+          "مشغل خاطئ",
+          "الاختيار التلقائي للشبكة"
         ]
       },
       {
@@ -8157,6 +8316,18 @@
           "оператор",
           "человек",
           "помощь"
+        ]
+      },
+      {
+        "id": "esim-not-working",
+        "question": "Моя eSIM не работает — почему и что делать?",
+        "answer": "Сначала посмотри, что видишь:\n\n- **Не устанавливается / ошибка** («не удаётся добавить eSIM», «код недействителен», QR не сканируется) → проблема установки.\n- **«Нет сети» / сеть не находится** → ты уже в стране поездки? Линия eSIM включена? **Выбери сеть вручную.**\n- **Сеть (4G/5G) есть, а интернета нет** → дело в настройках.\n\n3 самые частые причины — решаются за 2 минуты:\n1. На линии eSIM **выключен роуминг данных**.\n2. **Мобильные данные** всё ещё идут через основную SIM — сделай eSIM линией для данных.\n3. **Автовыбор сети** подключается к неподходящему или слабому оператору — выбери вручную оператора из описания пакета.\n\nПотом включи и выключи авиарежим или перезагрузи телефон. Шаги ниже показывают путь для каждого телефона.",
+        "keywords": [
+          "esim не работает",
+          "не работает esim",
+          "почему не работает esim",
+          "проблема с esim",
+          "esim перестала работать"
         ]
       },
       {
@@ -8928,14 +9099,17 @@
       },
       {
         "id": "data-roaming",
-        "question": "Как включить роуминг данных для eSIM?",
-        "answer": "Туристические eSIM работают за границей через **роуминг**, поэтому он должен быть включён для линии eSIM. Доплат нет.\n\n- **iPhone:** Настройки → Сотовая связь → eSIM passport.io → включи **Роуминг данных**.\n- **Samsung:** Настройки → Подключения → Мобильные сети → включи **Роуминг данных**.\n- **Google Pixel:** Настройки → Сеть и интернет → SIM-карты → eSIM → включи **Роуминг**.\n- **Xiaomi / Redmi:** Настройки → SIM-карты и мобильные сети → eSIM → включи **Роуминг данных**.\n\nНа основной SIM роуминг оставь **выключенным**.",
+        "question": "Что такое роуминг данных и как включить его для eSIM?",
+        "answer": "**Роуминг данных** — это когда телефон за пределами своей страны пользуется чужой сетью. Туристические eSIM работают за границей через **роуминг**, поэтому он должен быть включён для линии eSIM. Доплат нет.\n\n- **iPhone:** Настройки → Сотовая связь → eSIM passport.io → включи **Роуминг данных**.\n- **Samsung:** Настройки → Подключения → Мобильные сети → включи **Роуминг данных**.\n- **Google Pixel:** Настройки → Сеть и интернет → SIM-карты → eSIM → включи **Роуминг**.\n- **Xiaomi / Redmi:** Настройки → SIM-карты и мобильные сети → eSIM → включи **Роуминг данных**.\n\nНа основной SIM роуминг оставь **выключенным**.",
         "keywords": [
           "роуминг данных",
           "включить роуминг",
           "где роуминг",
           "настройка роуминга",
-          "включать роуминг"
+          "включать роуминг",
+          "что такое роуминг данных",
+          "что такое роуминг",
+          "роуминг что это"
         ]
       },
       {
@@ -8955,14 +9129,18 @@
       {
         "id": "network-select",
         "question": "Как выбрать сеть (оператора) вручную?",
-        "answer": "Нет сети или слабый сигнал? Выбери другого оператора вручную:\n\n- **iPhone:** Настройки → Сотовая связь → eSIM → **Выбор сети** → выключи **Автоматически** → выбери оператора.\n- **Samsung:** Настройки → Подключения → Мобильные сети → **Операторы сети** → выключи **Выбирать автоматически**.\n- **Google Pixel:** Настройки → Сеть и интернет → SIM-карты → eSIM → выключи **Автоматически выбирать сеть**.\n- **Xiaomi / Redmi:** Настройки → SIM-карты и мобильные сети → eSIM → **Операторы** → вручную.\n\nПоддерживаемые операторы указаны в деталях пакета. Дома верни **Автоматически**.",
+        "answer": "Нет сети или слабый сигнал? Выбери другого оператора вручную:\n\n- **iPhone:** Настройки → Сотовая связь → eSIM → **Выбор сети** → выключи **Автоматически** → выбери оператора.\n- **Samsung:** Настройки → Подключения → Мобильные сети → **Операторы сети** → выключи **Выбирать автоматически**.\n- **Google Pixel:** Настройки → Сеть и интернет → SIM-карты → eSIM → выключи **Автоматически выбирать сеть**.\n- **Xiaomi / Redmi:** Настройки → SIM-карты и мобильные сети → eSIM → **Операторы** → вручную.\n\nПоддерживаемые операторы указаны в деталях пакета. Дома верни **Автоматически**.\n\n**Телефон подключается не к тому оператору?** Автовыбор иногда выбирает слабую или неподдерживаемую сеть — выключи его и выбери оператора из описания пакета. Если интернет всё ещё идёт через основную SIM, дело не в сети: **сделай eSIM линией для мобильных данных.**",
         "keywords": [
           "выбор сети",
           "выбрать сеть вручную",
           "выбрать оператора",
           "сменить сеть",
           "операторы сети",
-          "сменить оператора"
+          "сменить оператора",
+          "не та сеть",
+          "автовыбор сети",
+          "подключается к другому оператору",
+          "сеть другой сим"
         ]
       },
       {
@@ -9688,6 +9866,18 @@
           "conseiller",
           "humain",
           "contacter le support"
+        ]
+      },
+      {
+        "id": "esim-not-working",
+        "question": "Mon eSIM ne fonctionne pas – pourquoi et que faire ?",
+        "answer": "Regarde d'abord ce qui s'affiche :\n\n- **Elle ne s'installe pas / message d'erreur** (« impossible d'ajouter l'eSIM », « code non valide », QR illisible) → problème d'installation.\n- **« Pas de service » / aucun réseau trouvé** → es-tu déjà dans le pays ? La ligne eSIM est-elle activée ? **Choisis le réseau manuellement.**\n- **Réseau (4G/5G) affiché mais pas d'internet** → question de réglages.\n\nLes 3 causes les plus fréquentes – réglées en 2 minutes :\n1. **L'itinérance des données est désactivée** sur la ligne eSIM.\n2. Les **données mobiles** passent encore par ta SIM principale – choisis l'eSIM comme ligne de données.\n3. La **sélection automatique du réseau** choisit un opérateur inadapté ou faible – choisis à la main un opérateur indiqué dans ton forfait.\n\nEnsuite, active/désactive le mode avion ou redémarre le téléphone. Les étapes ci-dessous montrent le chemin pour chaque téléphone.",
+        "keywords": [
+          "esim ne fonctionne pas",
+          "esim ne marche pas",
+          "pourquoi mon esim ne marche pas",
+          "problème esim",
+          "esim marche plus"
         ]
       },
       {
@@ -10448,15 +10638,18 @@
       },
       {
         "id": "data-roaming",
-        "question": "Comment activer l'itinérance des données pour l'eSIM ?",
-        "answer": "Les eSIM de voyage fonctionnent à l'étranger en **itinérance** : elle doit être activée pour la ligne eSIM. Sans frais supplémentaires.\n\n- **iPhone :** Réglages → Données cellulaires → touche l'eSIM passport.io → active **Itinérance des données**.\n- **Samsung :** Paramètres → Connexions → Réseaux mobiles → active **Itinérance des données**.\n- **Google Pixel :** Paramètres → Réseau et Internet → SIM → touche l'eSIM → active **Itinérance**.\n- **Xiaomi / Redmi :** Paramètres → Cartes SIM et réseaux mobiles → eSIM → active **Itinérance des données**.\n\nGarde l'itinérance **désactivée** sur ta SIM principale.",
+        "question": "Qu'est-ce que l'itinérance des données et comment l'activer pour l'eSIM ?",
+        "answer": "L'**itinérance des données (roaming)**, c'est quand ton téléphone utilise un réseau étranger hors de son pays d'origine. Les eSIM de voyage fonctionnent à l'étranger en **itinérance** : elle doit être activée pour la ligne eSIM. Sans frais supplémentaires.\n\n- **iPhone :** Réglages → Données cellulaires → touche l'eSIM passport.io → active **Itinérance des données**.\n- **Samsung :** Paramètres → Connexions → Réseaux mobiles → active **Itinérance des données**.\n- **Google Pixel :** Paramètres → Réseau et Internet → SIM → touche l'eSIM → active **Itinérance**.\n- **Xiaomi / Redmi :** Paramètres → Cartes SIM et réseaux mobiles → eSIM → active **Itinérance des données**.\n\nGarde l'itinérance **désactivée** sur ta SIM principale.",
         "keywords": [
           "itinérance des données",
           "activer l itinérance",
           "roaming",
           "où est l itinérance",
           "réglage itinérance",
-          "activer itinerance"
+          "activer itinerance",
+          "qu'est-ce que l'itinérance",
+          "c'est quoi le roaming",
+          "itinérance des données c'est quoi"
         ]
       },
       {
@@ -10475,13 +10668,17 @@
       {
         "id": "network-select",
         "question": "Comment choisir le réseau (l'opérateur) manuellement ?",
-        "answer": "Pas de réseau ou signal faible ? Choisis un autre opérateur à la main :\n\n- **iPhone :** Réglages → Données cellulaires → eSIM → **Sélection du réseau** → désactive **Automatique** → choisis un opérateur.\n- **Samsung :** Paramètres → Connexions → Réseaux mobiles → **Opérateurs réseau** → désactive **Sélection automatique**.\n- **Google Pixel :** Paramètres → Réseau et Internet → SIM → eSIM → désactive **Sélectionner automatiquement le réseau**.\n- **Xiaomi / Redmi :** Paramètres → Cartes SIM et réseaux mobiles → eSIM → **Opérateurs réseau** → manuel.\n\nLes opérateurs compatibles figurent dans les détails du forfait. Chez toi, remets **Automatique**.",
+        "answer": "Pas de réseau ou signal faible ? Choisis un autre opérateur à la main :\n\n- **iPhone :** Réglages → Données cellulaires → eSIM → **Sélection du réseau** → désactive **Automatique** → choisis un opérateur.\n- **Samsung :** Paramètres → Connexions → Réseaux mobiles → **Opérateurs réseau** → désactive **Sélection automatique**.\n- **Google Pixel :** Paramètres → Réseau et Internet → SIM → eSIM → désactive **Sélectionner automatiquement le réseau**.\n- **Xiaomi / Redmi :** Paramètres → Cartes SIM et réseaux mobiles → eSIM → **Opérateurs réseau** → manuel.\n\nLes opérateurs compatibles figurent dans les détails du forfait. Chez toi, remets **Automatique**.\n\n**Le téléphone se connecte au mauvais opérateur ?** La sélection automatique choisit parfois un réseau faible ou non compatible – désactive-la et choisis un opérateur indiqué dans ton forfait. Si internet passe encore par ta SIM principale, ce n'est pas un problème de réseau : **choisis l'eSIM comme ligne de données mobiles.**",
         "keywords": [
           "sélection du réseau",
           "choisir le réseau",
           "opérateur manuel",
           "changer de réseau",
-          "opérateurs réseau"
+          "opérateurs réseau",
+          "mauvais réseau",
+          "mauvais opérateur",
+          "sélection automatique du réseau",
+          "réseau de l'autre sim"
         ]
       },
       {
@@ -11193,6 +11390,18 @@
           "soporte",
           "agente",
           "hablar con una persona"
+        ]
+      },
+      {
+        "id": "esim-not-working",
+        "question": "Mi eSIM no funciona: ¿por qué y qué hago?",
+        "answer": "Primero mira qué ves:\n\n- **No se instala / sale un error** («no se puede añadir la eSIM», «código no válido», el QR no se escanea) → problema de instalación.\n- **«Sin servicio» / no encuentra red** → ¿ya estás en el país de destino? ¿La línea eSIM está activada? **Elige la red manualmente.**\n- **Hay red (4G/5G) pero no internet** → es un tema de ajustes.\n\nLas 3 causas más comunes – se arreglan en 2 minutos:\n1. **El roaming de datos está desactivado** en la línea eSIM.\n2. Los **datos móviles** siguen yendo por tu SIM principal – pon la eSIM como línea de datos.\n3. La **selección automática de red** se conecta a un operador incorrecto o débil – elige a mano uno de los operadores del plan.\n\nDespués activa y desactiva el modo avión o reinicia el teléfono. Los pasos de abajo muestran el camino para cada teléfono.",
+        "keywords": [
+          "esim no funciona",
+          "mi esim no funciona",
+          "por qué no funciona mi esim",
+          "problema con la esim",
+          "esim dejó de funcionar"
         ]
       },
       {
@@ -11957,14 +12166,17 @@
       },
       {
         "id": "data-roaming",
-        "question": "¿Cómo activo el roaming de datos para la eSIM?",
-        "answer": "Las eSIM de viaje funcionan en el extranjero en **roaming**: debe estar activado para la línea eSIM. No cuesta nada extra.\n\n- **iPhone:** Ajustes → Datos móviles → toca la eSIM de passport.io → activa **Itinerancia de datos**.\n- **Samsung:** Ajustes → Conexiones → Redes móviles → activa **Itinerancia de datos**.\n- **Google Pixel:** Ajustes → Redes e Internet → SIMs → toca la eSIM → activa **Roaming**.\n- **Xiaomi / Redmi:** Ajustes → Tarjetas SIM y redes móviles → eSIM → activa **Itinerancia de datos**.\n\nMantén el roaming **desactivado** en tu SIM principal.",
+        "question": "¿Qué es el roaming de datos y cómo lo activo para la eSIM?",
+        "answer": "El **roaming de datos (itinerancia)** significa que tu teléfono usa una red extranjera fuera de su país de origen. Las eSIM de viaje funcionan en el extranjero en **roaming**: debe estar activado para la línea eSIM. No cuesta nada extra.\n\n- **iPhone:** Ajustes → Datos móviles → toca la eSIM de passport.io → activa **Itinerancia de datos**.\n- **Samsung:** Ajustes → Conexiones → Redes móviles → activa **Itinerancia de datos**.\n- **Google Pixel:** Ajustes → Redes e Internet → SIMs → toca la eSIM → activa **Roaming**.\n- **Xiaomi / Redmi:** Ajustes → Tarjetas SIM y redes móviles → eSIM → activa **Itinerancia de datos**.\n\nMantén el roaming **desactivado** en tu SIM principal.",
         "keywords": [
           "roaming de datos",
           "itinerancia de datos",
           "activar roaming",
           "dónde está el roaming",
-          "ajuste roaming"
+          "ajuste roaming",
+          "qué es el roaming",
+          "qué es el roaming de datos",
+          "qué significa roaming"
         ]
       },
       {
@@ -11984,7 +12196,7 @@
       {
         "id": "network-select",
         "question": "¿Cómo elijo la red (operador) manualmente?",
-        "answer": "¿Sin red o con señal débil? Elige otro operador a mano:\n\n- **iPhone:** Ajustes → Datos móviles → eSIM → **Selección de red** → desactiva **Automática** → elige un operador.\n- **Samsung:** Ajustes → Conexiones → Redes móviles → **Operadores de red** → desactiva **Seleccionar automáticamente**.\n- **Google Pixel:** Ajustes → Redes e Internet → SIMs → eSIM → desactiva **Seleccionar red automáticamente**.\n- **Xiaomi / Redmi:** Ajustes → Tarjetas SIM y redes móviles → eSIM → **Operadores de red** → manual.\n\nLos operadores compatibles están en los detalles del plan. En casa, vuelve a **Automática**.",
+        "answer": "¿Sin red o con señal débil? Elige otro operador a mano:\n\n- **iPhone:** Ajustes → Datos móviles → eSIM → **Selección de red** → desactiva **Automática** → elige un operador.\n- **Samsung:** Ajustes → Conexiones → Redes móviles → **Operadores de red** → desactiva **Seleccionar automáticamente**.\n- **Google Pixel:** Ajustes → Redes e Internet → SIMs → eSIM → desactiva **Seleccionar red automáticamente**.\n- **Xiaomi / Redmi:** Ajustes → Tarjetas SIM y redes móviles → eSIM → **Operadores de red** → manual.\n\nLos operadores compatibles están en los detalles del plan. En casa, vuelve a **Automática**.\n\n**¿El teléfono se conecta al operador equivocado?** La selección automática a veces elige una red débil o no compatible – desactívala y elige un operador del plan. Si internet sigue yendo por tu SIM principal, no es un problema de red: **pon la eSIM como línea de datos móviles.**",
         "keywords": [
           "selección de red",
           "elegir red manualmente",
@@ -11992,7 +12204,11 @@
           "cambiar de red",
           "operadores de red",
           "cambiar operador",
-          "seleccionar red manualmente"
+          "seleccionar red manualmente",
+          "red equivocada",
+          "operador equivocado",
+          "selección automática de red",
+          "red de la otra sim"
         ]
       },
       {
@@ -12719,6 +12935,18 @@
         ]
       },
       {
+        "id": "esim-not-working",
+        "question": "La mia eSIM non funziona: perché e cosa faccio?",
+        "answer": "Prima guarda cosa vedi:\n\n- **Non si installa / dà errore** («impossibile aggiungere la eSIM», «codice non valido», il QR non si legge) → problema di installazione.\n- **«Nessun servizio» / non trova rete** → sei già nel Paese di destinazione? La linea eSIM è attiva? **Scegli la rete manualmente.**\n- **C'è rete (4G/5G) ma niente internet** → è una questione di impostazioni.\n\nLe 3 cause più frequenti – risolte in 2 minuti:\n1. **Il roaming dati è disattivato** sulla linea eSIM.\n2. I **dati mobili** passano ancora dalla SIM principale – imposta la eSIM come linea dati.\n3. La **selezione automatica della rete** si collega a un operatore sbagliato o debole – scegli a mano uno degli operatori del piano.\n\nPoi attiva/disattiva la modalità aereo o riavvia il telefono. I passaggi qui sotto mostrano la strada per ogni telefono.",
+        "keywords": [
+          "esim non funziona",
+          "la mia esim non funziona",
+          "perché la esim non funziona",
+          "problema esim",
+          "esim ha smesso di funzionare"
+        ]
+      },
+      {
         "id": "no-internet",
         "question": "La eSIM è connessa ma non c'è internet – cosa faccio?",
         "answer": "Segui questi passaggi – la maggior parte dei problemi si risolve in 1–2 minuti:\n\n- **Il roaming dati è attivo?** Il **Roaming dati** deve essere attivo per la linea eSIM.\n- **La eSIM è scelta per i dati mobili?** Impostazioni → Cellulare/Dati mobili → scegli la eSIM passport.io come linea per i **Dati cellulare**.\n- Attiva la **modalità aereo** per 15 secondi, poi disattivala.\n- **Riavvia il telefono.**\n- Ancora niente? Passa da **5G a 4G/LTE** e **seleziona la rete manualmente**.\n- Se il campo APN è vuoto, imposta l'**APN su automatico**.\n\nAncora bloccato? Mandaci uno screenshot e ti aiutiamo.",
@@ -13385,14 +13613,17 @@
       },
       {
         "id": "data-roaming",
-        "question": "Come attivo il roaming dati per la eSIM?",
-        "answer": "Le eSIM da viaggio funzionano all'estero tramite **roaming** – quindi il roaming dati deve essere attivo per la linea eSIM. Non costa nulla in più.\n\n- **iPhone:** Impostazioni → Cellulare → tocca la eSIM passport.io → attiva **Roaming dati**.\n- **Samsung:** Impostazioni → Connessioni → Reti mobili → attiva **Roaming dati**.\n- **Google Pixel:** Impostazioni → Rete e Internet → SIM → tocca la eSIM → attiva **Roaming**.\n- **Xiaomi / Redmi:** Impostazioni → Schede SIM e reti mobili → tocca la eSIM → attiva **Roaming dati**.\n\nTieni il roaming dati **disattivato** sulla SIM principale.",
+        "question": "Cos'è il roaming dati e come lo attivo per la eSIM?",
+        "answer": "Il **roaming dati** significa che il telefono usa una rete straniera fuori dal suo Paese d'origine. Le eSIM da viaggio funzionano all'estero tramite **roaming** – quindi il roaming dati deve essere attivo per la linea eSIM. Non costa nulla in più.\n\n- **iPhone:** Impostazioni → Cellulare → tocca la eSIM passport.io → attiva **Roaming dati**.\n- **Samsung:** Impostazioni → Connessioni → Reti mobili → attiva **Roaming dati**.\n- **Google Pixel:** Impostazioni → Rete e Internet → SIM → tocca la eSIM → attiva **Roaming**.\n- **Xiaomi / Redmi:** Impostazioni → Schede SIM e reti mobili → tocca la eSIM → attiva **Roaming dati**.\n\nTieni il roaming dati **disattivato** sulla SIM principale.",
         "keywords": [
           "roaming dati",
           "attivare roaming",
           "dove si attiva il roaming",
           "roaming iphone",
-          "roaming samsung"
+          "roaming samsung",
+          "cos'è il roaming",
+          "cos'è il roaming dati",
+          "cosa significa roaming"
         ]
       },
       {
@@ -13411,14 +13642,17 @@
       {
         "id": "network-select",
         "question": "Come scelgo manualmente la rete (operatore)?",
-        "answer": "Se non c'è connessione o è molto debole, scegli un altro operatore a mano:\n\n- **iPhone:** Impostazioni → Cellulare → eSIM → **Selezione rete** → disattiva **Automatica** → scegli un operatore.\n- **Samsung:** Impostazioni → Connessioni → Reti mobili → **Operatori di rete** → disattiva **Seleziona automaticamente** → scegline uno.\n- **Google Pixel:** Impostazioni → Rete e Internet → SIM → eSIM → disattiva **Seleziona rete automaticamente** → scegline una.\n- **Xiaomi / Redmi:** Impostazioni → Schede SIM e reti mobili → eSIM → **Operatori di rete** → seleziona manualmente.\n\nGli operatori supportati sono nei dettagli del piano. Se uno non funziona, prova il successivo. Tornato a casa, rimetti **Automatica**.",
+        "answer": "Se non c'è connessione o è molto debole, scegli un altro operatore a mano:\n\n- **iPhone:** Impostazioni → Cellulare → eSIM → **Selezione rete** → disattiva **Automatica** → scegli un operatore.\n- **Samsung:** Impostazioni → Connessioni → Reti mobili → **Operatori di rete** → disattiva **Seleziona automaticamente** → scegline uno.\n- **Google Pixel:** Impostazioni → Rete e Internet → SIM → eSIM → disattiva **Seleziona rete automaticamente** → scegline una.\n- **Xiaomi / Redmi:** Impostazioni → Schede SIM e reti mobili → eSIM → **Operatori di rete** → seleziona manualmente.\n\nGli operatori supportati sono nei dettagli del piano. Se uno non funziona, prova il successivo. Tornato a casa, rimetti **Automatica**.\n\n**Il telefono si collega all'operatore sbagliato?** La selezione automatica a volte sceglie una rete debole o non supportata – disattivala e scegli un operatore del piano. Se internet passa ancora dalla SIM principale, non è un problema di rete: **imposta la eSIM come linea dati.**",
         "keywords": [
           "selezione rete",
           "scegliere operatore",
           "rete manuale",
           "cambiare rete",
           "operatore sbagliato",
-          "cambiare operatore"
+          "cambiare operatore",
+          "rete sbagliata",
+          "selezione automatica della rete",
+          "rete dell'altra sim"
         ]
       },
       {
@@ -14123,6 +14357,18 @@
         ]
       },
       {
+        "id": "esim-not-working",
+        "question": "Meu eSIM não funciona – por quê e o que fazer?",
+        "answer": "Primeiro veja o que aparece:\n\n- **Não instala / dá erro** (\"não é possível adicionar o eSIM\", \"código inválido\", QR não lê) → problema de instalação.\n- **\"Sem serviço\" / não acha rede** → você já está no país de destino? A linha do eSIM está ativada? **Escolha a rede manualmente.**\n- **Tem rede (4G/5G) mas não tem internet** → é questão de configuração.\n\nAs 3 causas mais comuns – resolvidas em 2 minutos:\n1. **O roaming de dados está desligado** na linha do eSIM.\n2. Os **dados móveis** ainda passam pelo seu chip principal – deixe o eSIM como linha de dados.\n3. A **seleção automática de rede** conecta numa operadora errada ou fraca – escolha manualmente uma das operadoras do plano.\n\nDepois ligue/desligue o modo avião ou reinicie o celular. Os passos abaixo mostram o caminho para cada celular.",
+        "keywords": [
+          "esim não funciona",
+          "meu esim não funciona",
+          "por que meu esim não funciona",
+          "problema no esim",
+          "esim parou de funcionar"
+        ]
+      },
+      {
         "id": "no-internet",
         "question": "Meu eSIM está conectado, mas sem internet – o que faço?",
         "answer": "Siga estes passos – a maioria dos problemas se resolve em 1–2 minutos:\n\n- **O roaming de dados está ligado?** O **Roaming de Dados** precisa estar ativo na linha do eSIM.\n- **O eSIM está escolhido para dados móveis?** Ajustes → Celular/Dados móveis → escolha o eSIM da passport.io como linha de **Dados Celulares**.\n- Ative o **modo avião** por 15 segundos e desative.\n- **Reinicie o celular.**\n- Ainda nada? Mude de **5G para 4G/LTE** e **selecione a rede manualmente**.\n- Se o campo APN estiver vazio, deixe o **APN no automático**.\n\nAinda com problema? Mande um print e a gente ajuda.",
@@ -14779,8 +15025,8 @@
       },
       {
         "id": "data-roaming",
-        "question": "Como ativo o roaming de dados para o eSIM?",
-        "answer": "eSIMs de viagem funcionam no exterior por **roaming** – então o roaming de dados precisa estar ligado na linha do eSIM. Não tem custo extra.\n\n- **iPhone:** Ajustes → Celular → toque no eSIM da passport.io → ative **Roaming de Dados**.\n- **Samsung:** Configurações → Conexões → Redes móveis → ative **Roaming de dados**.\n- **Google Pixel:** Configurações → Rede e Internet → SIMs → toque no eSIM → ative **Roaming**.\n- **Xiaomi / Redmi:** Configurações → Cartões SIM e redes móveis → toque no eSIM → ative **Roaming de dados**.\n\nDeixe o roaming de dados **desligado** no seu chip principal.",
+        "question": "O que é roaming de dados e como ativo para o eSIM?",
+        "answer": "**Roaming de dados** significa que seu celular usa uma rede estrangeira fora do país de origem. eSIMs de viagem funcionam no exterior por **roaming** – então o roaming de dados precisa estar ligado na linha do eSIM. Não tem custo extra.\n\n- **iPhone:** Ajustes → Celular → toque no eSIM da passport.io → ative **Roaming de Dados**.\n- **Samsung:** Configurações → Conexões → Redes móveis → ative **Roaming de dados**.\n- **Google Pixel:** Configurações → Rede e Internet → SIMs → toque no eSIM → ative **Roaming**.\n- **Xiaomi / Redmi:** Configurações → Cartões SIM e redes móveis → toque no eSIM → ative **Roaming de dados**.\n\nDeixe o roaming de dados **desligado** no seu chip principal.",
         "keywords": [
           "roaming de dados",
           "ativar roaming",
@@ -14788,7 +15034,10 @@
           "roaming iphone",
           "roaming samsung",
           "preciso ligar o",
-          "ligar o roaming"
+          "ligar o roaming",
+          "o que é roaming",
+          "o que é roaming de dados",
+          "o que significa roaming"
         ]
       },
       {
@@ -14807,14 +15056,17 @@
       {
         "id": "network-select",
         "question": "Como escolho a rede (operadora) manualmente?",
-        "answer": "Se não houver conexão ou ela estiver muito fraca, escolha outra operadora na mão:\n\n- **iPhone:** Ajustes → Celular → eSIM → **Seleção de Rede** → desative **Automático** → escolha uma operadora.\n- **Samsung:** Configurações → Conexões → Redes móveis → **Operadoras de rede** → desative **Selecionar automaticamente** → escolha uma.\n- **Google Pixel:** Configurações → Rede e Internet → SIMs → eSIM → desative **Selecionar rede automaticamente** → escolha uma.\n- **Xiaomi / Redmi:** Configurações → Cartões SIM e redes móveis → eSIM → **Operadoras de rede** → selecionar manualmente.\n\nAs operadoras compatíveis aparecem nos detalhes do plano. Se uma não funcionar, tente a próxima. De volta para casa, volte para **Automático**.",
+        "answer": "Se não houver conexão ou ela estiver muito fraca, escolha outra operadora na mão:\n\n- **iPhone:** Ajustes → Celular → eSIM → **Seleção de Rede** → desative **Automático** → escolha uma operadora.\n- **Samsung:** Configurações → Conexões → Redes móveis → **Operadoras de rede** → desative **Selecionar automaticamente** → escolha uma.\n- **Google Pixel:** Configurações → Rede e Internet → SIMs → eSIM → desative **Selecionar rede automaticamente** → escolha uma.\n- **Xiaomi / Redmi:** Configurações → Cartões SIM e redes móveis → eSIM → **Operadoras de rede** → selecionar manualmente.\n\nAs operadoras compatíveis aparecem nos detalhes do plano. Se uma não funcionar, tente a próxima. De volta para casa, volte para **Automático**.\n\n**O celular conecta na operadora errada?** A seleção automática às vezes escolhe uma rede fraca ou não compatível – desligue e escolha uma operadora do plano. Se a internet ainda passa pelo chip principal, não é problema de rede: **deixe o eSIM como linha de dados móveis.**",
         "keywords": [
           "seleção de rede",
           "escolher operadora",
           "rede manual",
           "trocar de rede",
           "operadora errada",
-          "trocar operadora"
+          "trocar operadora",
+          "rede errada",
+          "seleção automática de rede",
+          "rede do outro chip"
         ]
       },
       {
@@ -15511,6 +15763,18 @@
         ]
       },
       {
+        "id": "esim-not-working",
+        "question": "Mijn eSIM werkt niet – waarom en wat moet ik doen?",
+        "answer": "Kijk eerst wat je ziet:\n\n- **Installeert niet / foutmelding** (\"eSIM kan niet worden toegevoegd\", \"code ongeldig\", QR scant niet) → installatieprobleem.\n- **\"Geen service\" / vindt geen netwerk** → ben je al in het reisland? Staat de eSIM-lijn aan? **Kies het netwerk handmatig.**\n- **Netwerk (4G/5G) zichtbaar maar geen internet** → een instelling.\n\nDe 3 meest voorkomende oorzaken – in 2 minuten opgelost:\n1. **Dataroaming staat uit** op de eSIM-lijn.\n2. **Mobiele data** loopt nog via je hoofd-SIM – stel de eSIM in als datalijn.\n3. **Automatische netwerkkeuze** kiest een verkeerde of zwakke provider – kies handmatig een provider uit je bundel.\n\nZet daarna vliegtuigmodus aan/uit of herstart je telefoon. De stappen hieronder tonen de weg per telefoon.",
+        "keywords": [
+          "esim werkt niet",
+          "mijn esim werkt niet",
+          "waarom werkt mijn esim niet",
+          "probleem met esim",
+          "esim doet het niet"
+        ]
+      },
+      {
         "id": "no-internet",
         "question": "Mijn eSIM is verbonden maar er is geen internet – wat nu?",
         "answer": "Loop deze stappen door – de meeste problemen zijn in 1–2 minuten opgelost:\n\n- **Staat dataroaming aan?** **Dataroaming** moet aanstaan voor de eSIM-lijn.\n- **Is de eSIM gekozen voor mobiele data?** Instellingen → Mobiel netwerk/Mobiele data → kies de passport.io-eSIM als lijn voor **Mobiele data**.\n- Zet de **vliegtuigmodus** 15 seconden aan en daarna uit.\n- **Herstart je telefoon.**\n- Nog steeds niets? Schakel van **5G naar 4G/LTE** en **kies het netwerk handmatig**.\n- Is het APN-veld leeg, zet de **APN dan op automatisch**.\n\nKom je er niet uit? Stuur ons een screenshot, dan helpen we.",
@@ -16171,15 +16435,18 @@
       },
       {
         "id": "data-roaming",
-        "question": "Hoe zet ik dataroaming aan voor de eSIM?",
-        "answer": "Reis-eSIMs werken in het buitenland via **roaming** – daarom moet dataroaming aanstaan voor de eSIM-lijn. Dat kost niets extra.\n\n- **iPhone:** Instellingen → Mobiel netwerk → tik op de passport.io-eSIM → zet **Dataroaming** aan.\n- **Samsung:** Instellingen → Verbindingen → Mobiele netwerken → zet **Dataroaming** aan.\n- **Google Pixel:** Instellingen → Netwerk en internet → Simkaarten → tik op de eSIM → zet **Roaming** aan.\n- **Xiaomi / Redmi:** Instellingen → Simkaarten en mobiele netwerken → tik op de eSIM → zet **Dataroaming** aan.\n\nLaat dataroaming **uit** op je hoofdsimkaart.",
+        "question": "Wat is dataroaming en hoe zet ik het aan voor de eSIM?",
+        "answer": "**Dataroaming** betekent dat je telefoon buiten het eigen land een buitenlands netwerk gebruikt. Reis-eSIMs werken in het buitenland via **roaming** – daarom moet dataroaming aanstaan voor de eSIM-lijn. Dat kost niets extra.\n\n- **iPhone:** Instellingen → Mobiel netwerk → tik op de passport.io-eSIM → zet **Dataroaming** aan.\n- **Samsung:** Instellingen → Verbindingen → Mobiele netwerken → zet **Dataroaming** aan.\n- **Google Pixel:** Instellingen → Netwerk en internet → Simkaarten → tik op de eSIM → zet **Roaming** aan.\n- **Xiaomi / Redmi:** Instellingen → Simkaarten en mobiele netwerken → tik op de eSIM → zet **Dataroaming** aan.\n\nLaat dataroaming **uit** op je hoofdsimkaart.",
         "keywords": [
           "dataroaming",
           "roaming aanzetten",
           "waar zet ik roaming aan",
           "roaming iphone",
           "roaming samsung",
-          "moet ik roaming"
+          "moet ik roaming",
+          "wat is dataroaming",
+          "wat is roaming",
+          "wat betekent roaming"
         ]
       },
       {
@@ -16198,14 +16465,17 @@
       {
         "id": "network-select",
         "question": "Hoe kies ik het netwerk (provider) handmatig?",
-        "answer": "Is er geen verbinding of is die erg zwak, kies dan handmatig een andere provider:\n\n- **iPhone:** Instellingen → Mobiel netwerk → eSIM → **Netwerkselectie** → zet **Automatisch** uit → kies een provider.\n- **Samsung:** Instellingen → Verbindingen → Mobiele netwerken → **Netwerkoperators** → zet **Automatisch selecteren** uit → kies er een.\n- **Google Pixel:** Instellingen → Netwerk en internet → Simkaarten → eSIM → zet **Netwerk automatisch selecteren** uit → kies er een.\n- **Xiaomi / Redmi:** Instellingen → Simkaarten en mobiele netwerken → eSIM → **Netwerkoperators** → handmatig kiezen.\n\nDe ondersteunde providers staan bij de bundeldetails. Werkt er een niet, probeer dan de volgende. Weer thuis? Zet het weer op **Automatisch**.",
+        "answer": "Is er geen verbinding of is die erg zwak, kies dan handmatig een andere provider:\n\n- **iPhone:** Instellingen → Mobiel netwerk → eSIM → **Netwerkselectie** → zet **Automatisch** uit → kies een provider.\n- **Samsung:** Instellingen → Verbindingen → Mobiele netwerken → **Netwerkoperators** → zet **Automatisch selecteren** uit → kies er een.\n- **Google Pixel:** Instellingen → Netwerk en internet → Simkaarten → eSIM → zet **Netwerk automatisch selecteren** uit → kies er een.\n- **Xiaomi / Redmi:** Instellingen → Simkaarten en mobiele netwerken → eSIM → **Netwerkoperators** → handmatig kiezen.\n\nDe ondersteunde providers staan bij de bundeldetails. Werkt er een niet, probeer dan de volgende. Weer thuis? Zet het weer op **Automatisch**.\n\n**Kiest je telefoon de verkeerde provider?** Automatische keuze pakt soms een zwak of niet-ondersteund netwerk – zet hem uit en kies een provider uit je bundel. Loopt internet nog via je hoofd-SIM, dan is het geen netwerkprobleem: **stel de eSIM in als lijn voor mobiele data.**",
         "keywords": [
           "netwerkselectie",
           "provider kiezen",
           "netwerk handmatig",
           "ander netwerk",
           "verkeerd netwerk",
-          "provider wisselen"
+          "provider wisselen",
+          "verkeerde provider",
+          "automatische netwerkkeuze",
+          "netwerk van andere sim"
         ]
       },
       {
@@ -16900,6 +17170,18 @@
         ]
       },
       {
+        "id": "esim-not-working",
+        "question": "Moja eSIM nie działa – dlaczego i co zrobić?",
+        "answer": "Najpierw sprawdź, co widzisz:\n\n- **Nie instaluje się / błąd** („nie można dodać eSIM”, „kod nieważny”, QR się nie skanuje) → problem z instalacją.\n- **„Brak usługi” / nie znajduje sieci** → czy jesteś już w kraju podróży? Czy linia eSIM jest włączona? **Wybierz sieć ręcznie.**\n- **Sieć (4G/5G) jest, ale nie ma internetu** → kwestia ustawień.\n\n3 najczęstsze przyczyny – naprawisz w 2 minuty:\n1. Na linii eSIM **wyłączony jest roaming danych**.\n2. **Dane komórkowe** wciąż idą przez główną kartę SIM – ustaw eSIM jako linię danych.\n3. **Automatyczny wybór sieci** łączy ze złym lub słabym operatorem – wybierz ręcznie operatora z opisu pakietu.\n\nPotem włącz i wyłącz tryb samolotowy lub uruchom telefon ponownie. Kroki poniżej pokazują drogę dla każdego telefonu.",
+        "keywords": [
+          "esim nie działa",
+          "moja esim nie działa",
+          "dlaczego esim nie działa",
+          "problem z esim",
+          "esim przestała działać"
+        ]
+      },
+      {
         "id": "no-internet",
         "question": "eSIM jest połączony, ale nie ma internetu – co robić?",
         "answer": "Przejdź przez te kroki – większość problemów znika w 1–2 minuty:\n\n- **Czy roaming danych jest włączony?** **Roaming danych** musi być włączony dla linii eSIM.\n- **Czy eSIM jest wybrany do danych mobilnych?** Ustawienia → Sieć komórkowa/Dane mobilne → wybierz eSIM passport.io jako linię **danych komórkowych**.\n- Włącz **tryb samolotowy** na 15 sekund, potem wyłącz.\n- **Uruchom telefon ponownie.**\n- Nadal nic? Przełącz z **5G na 4G/LTE** i **wybierz sieć ręcznie**.\n- Jeśli pole APN jest puste, ustaw **APN na automatyczny**.\n\nNadal problem? Wyślij nam zrzut ekranu, a pomożemy.",
@@ -17569,14 +17851,17 @@
       },
       {
         "id": "data-roaming",
-        "question": "Jak włączyć roaming danych dla eSIM?",
-        "answer": "eSIM-y podróżne działają za granicą w **roamingu** – dlatego roaming danych musi być włączony dla linii eSIM. Nic dodatkowo nie kosztuje.\n\n- **iPhone:** Ustawienia → Sieć komórkowa → stuknij eSIM passport.io → włącz **Roaming danych**.\n- **Samsung:** Ustawienia → Połączenia → Sieci telefonii komórkowej → włącz **Roaming danych**.\n- **Google Pixel:** Ustawienia → Sieć i internet → Karty SIM → stuknij eSIM → włącz **Roaming**.\n- **Xiaomi / Redmi:** Ustawienia → Karty SIM i sieci komórkowe → stuknij eSIM → włącz **Roaming danych**.\n\nNa głównej karcie SIM zostaw roaming danych **wyłączony**.",
+        "question": "Czym jest roaming danych i jak go włączyć dla eSIM?",
+        "answer": "**Roaming danych** oznacza, że telefon poza swoim krajem korzysta z obcej sieci. eSIM-y podróżne działają za granicą w **roamingu** – dlatego roaming danych musi być włączony dla linii eSIM. Nic dodatkowo nie kosztuje.\n\n- **iPhone:** Ustawienia → Sieć komórkowa → stuknij eSIM passport.io → włącz **Roaming danych**.\n- **Samsung:** Ustawienia → Połączenia → Sieci telefonii komórkowej → włącz **Roaming danych**.\n- **Google Pixel:** Ustawienia → Sieć i internet → Karty SIM → stuknij eSIM → włącz **Roaming**.\n- **Xiaomi / Redmi:** Ustawienia → Karty SIM i sieci komórkowe → stuknij eSIM → włącz **Roaming danych**.\n\nNa głównej karcie SIM zostaw roaming danych **wyłączony**.",
         "keywords": [
           "roaming danych",
           "włączyć roaming",
           "gdzie włączyć roaming",
           "roaming iphone",
-          "roaming samsung"
+          "roaming samsung",
+          "co to jest roaming",
+          "czym jest roaming danych",
+          "co oznacza roaming"
         ]
       },
       {
@@ -17594,14 +17879,17 @@
       {
         "id": "network-select",
         "question": "Jak wybrać sieć (operatora) ręcznie?",
-        "answer": "Jeśli nie ma połączenia albo jest bardzo słabe, wybierz innego operatora ręcznie:\n\n- **iPhone:** Ustawienia → Sieć komórkowa → eSIM → **Wybór sieci** → wyłącz **Automatycznie** → wybierz operatora.\n- **Samsung:** Ustawienia → Połączenia → Sieci telefonii komórkowej → **Operatorzy sieci** → wyłącz **Wybierz automatycznie** → wybierz jednego.\n- **Google Pixel:** Ustawienia → Sieć i internet → Karty SIM → eSIM → wyłącz **Automatycznie wybieraj sieć** → wybierz jedną.\n- **Xiaomi / Redmi:** Ustawienia → Karty SIM i sieci komórkowe → eSIM → **Operatorzy sieci** → wybierz ręcznie.\n\nObsługiwani operatorzy są podani w szczegółach pakietu. Jeśli jeden nie działa, spróbuj następnego. Po powrocie ustaw z powrotem **Automatycznie**.",
+        "answer": "Jeśli nie ma połączenia albo jest bardzo słabe, wybierz innego operatora ręcznie:\n\n- **iPhone:** Ustawienia → Sieć komórkowa → eSIM → **Wybór sieci** → wyłącz **Automatycznie** → wybierz operatora.\n- **Samsung:** Ustawienia → Połączenia → Sieci telefonii komórkowej → **Operatorzy sieci** → wyłącz **Wybierz automatycznie** → wybierz jednego.\n- **Google Pixel:** Ustawienia → Sieć i internet → Karty SIM → eSIM → wyłącz **Automatycznie wybieraj sieć** → wybierz jedną.\n- **Xiaomi / Redmi:** Ustawienia → Karty SIM i sieci komórkowe → eSIM → **Operatorzy sieci** → wybierz ręcznie.\n\nObsługiwani operatorzy są podani w szczegółach pakietu. Jeśli jeden nie działa, spróbuj następnego. Po powrocie ustaw z powrotem **Automatycznie**.\n\n**Telefon łączy się z niewłaściwym operatorem?** Automatyczny wybór czasem wybiera słabą lub nieobsługiwaną sieć – wyłącz go i wybierz operatora z opisu pakietu. Jeśli internet nadal idzie przez główną kartę SIM, to nie problem z siecią: **ustaw eSIM jako linię danych komórkowych.**",
         "keywords": [
           "wybór sieci",
           "wybrać operatora",
           "sieć ręcznie",
           "zmienić sieć",
           "zły operator",
-          "zmienic operatora"
+          "zmienic operatora",
+          "zła sieć",
+          "automatyczny wybór sieci",
+          "sieć drugiej karty"
         ]
       },
       {
@@ -18307,6 +18595,18 @@
         ]
       },
       {
+        "id": "esim-not-working",
+        "question": "eSIMが使えません。原因と対処法は？",
+        "answer": "まず、何が表示されているか確認してください：\n\n- **インストールできない／エラーが出る**（「eSIMを追加できません」「コードが無効」「QRが読み取れない」）→ インストールの問題です。\n- **「圏外」／ネットワークが見つからない** → 渡航先の国にいますか？eSIMの回線はオンですか？**ネットワークを手動で選択**してください。\n- **4G/5Gは表示されるがネットにつながらない** → 設定の問題です。\n\nよくある3つの原因（2分で解決）：\n1. eSIM回線の **データローミングがオフ**。\n2. **モバイルデータ** がまだメインのSIMを使っている → eSIMをデータ回線にする。\n3. **ネットワークの自動選択** が合わない・弱い事業者につないでいる → プランに記載の事業者を手動で選ぶ。\n\nその後、機内モードのオン・オフか再起動をしてください。下の手順で機種ごとの操作を確認できます。",
+        "keywords": [
+          "esimが使えな",
+          "esimがつながらな",
+          "esim使えない原因",
+          "esimの不具合",
+          "esimが動かな"
+        ]
+      },
+      {
         "id": "no-internet",
         "question": "eSIMはつながっているのにインターネットが使えません – どうすればいいですか？",
         "answer": "次の手順を試してください – ほとんどの問題は1〜2分で解決します：\n\n- **データローミングはオン？** eSIMの回線で **データローミング** をオンにする必要があります。\n- **モバイルデータにeSIMを選んでいる？** 設定 → モバイル通信 → passport.ioのeSIMを **モバイルデータ通信** の回線に選びます。\n- **機内モード** を15秒オンにしてからオフにします。\n- **スマホを再起動します。**\n- それでもだめなら、**5Gから4G/LTEに切り替え**、**ネットワークを手動で選択** します。\n- APNの欄が空なら、**APNを自動** に設定します。\n\n解決しない場合は、スクリーンショットを送ってください。サポートします。",
@@ -18978,14 +19278,17 @@
       },
       {
         "id": "data-roaming",
-        "question": "eSIMのデータローミングをオンにするには？",
-        "answer": "旅行用eSIMは海外で **ローミング** によって動くため、eSIMの回線ではデータローミングをオンにする必要があります。追加料金はかかりません。\n\n- **iPhone：** 設定 → モバイル通信 → passport.ioのeSIMをタップ → **データローミング** をオン。\n- **Samsung：** 設定 → 接続 → モバイルネットワーク → **データローミング** をオン。\n- **Google Pixel：** 設定 → ネットワークとインターネット → SIM → eSIMをタップ → **ローミング** をオン。\n- **Xiaomi / Redmi：** 設定 → SIMカードとモバイルネットワーク → eSIMをタップ → **データローミング** をオン。\n\nメインのSIMではデータローミングを **オフ** のままにしてください。",
+        "question": "データローミングとは？eSIMでオンにするには？",
+        "answer": "**データローミング** とは、スマホが自国の外で海外の通信網を使うことです。旅行用eSIMは海外で **ローミング** によって動くため、eSIMの回線ではデータローミングをオンにする必要があります。追加料金はかかりません。\n\n- **iPhone：** 設定 → モバイル通信 → passport.ioのeSIMをタップ → **データローミング** をオン。\n- **Samsung：** 設定 → 接続 → モバイルネットワーク → **データローミング** をオン。\n- **Google Pixel：** 設定 → ネットワークとインターネット → SIM → eSIMをタップ → **ローミング** をオン。\n- **Xiaomi / Redmi：** 設定 → SIMカードとモバイルネットワーク → eSIMをタップ → **データローミング** をオン。\n\nメインのSIMではデータローミングを **オフ** のままにしてください。",
         "keywords": [
           "データローミング",
           "ローミングをオン",
           "ローミングの設定",
           "iPhoneでローミング",
-          "Samsungでローミング"
+          "Samsungでローミング",
+          "データローミングとは",
+          "ローミングとは",
+          "ローミングって何"
         ]
       },
       {
@@ -19003,7 +19306,7 @@
       {
         "id": "network-select",
         "question": "ネットワーク（事業者）を手動で選ぶには？",
-        "answer": "接続できない、またはとても弱いときは、手動で別の事業者を選びます：\n\n- **iPhone：** 設定 → モバイル通信 → eSIM → **ネットワーク選択** → **自動** をオフ → 事業者を選ぶ。\n- **Samsung：** 設定 → 接続 → モバイルネットワーク → **ネットワーク事業者** → **自動選択** をオフ → 選ぶ。\n- **Google Pixel：** 設定 → ネットワークとインターネット → SIM → eSIM → **ネットワークを自動的に選択** をオフ → 選ぶ。\n- **Xiaomi / Redmi：** 設定 → SIMカードとモバイルネットワーク → eSIM → **ネットワーク事業者** → 手動で選択。\n\n対応する事業者はプランの詳細に記載しています。うまくいかなければ次の事業者を試してください。帰国後は **自動** に戻しましょう。",
+        "answer": "接続できない、またはとても弱いときは、手動で別の事業者を選びます：\n\n- **iPhone：** 設定 → モバイル通信 → eSIM → **ネットワーク選択** → **自動** をオフ → 事業者を選ぶ。\n- **Samsung：** 設定 → 接続 → モバイルネットワーク → **ネットワーク事業者** → **自動選択** をオフ → 選ぶ。\n- **Google Pixel：** 設定 → ネットワークとインターネット → SIM → eSIM → **ネットワークを自動的に選択** をオフ → 選ぶ。\n- **Xiaomi / Redmi：** 設定 → SIMカードとモバイルネットワーク → eSIM → **ネットワーク事業者** → 手動で選択。\n\n対応する事業者はプランの詳細に記載しています。うまくいかなければ次の事業者を試してください。帰国後は **自動** に戻しましょう。\n\n**違う事業者につながってしまう？** 自動選択は弱い・非対応のネットワークを選ぶことがあります。自動をオフにして、プランに記載の事業者を選んでください。ネットが今もメインのSIM経由なら、ネットワークの問題ではありません：**eSIMをモバイルデータ回線に設定**してください。",
         "keywords": [
           "ネットワーク選択",
           "事業者を選ぶ",
@@ -19012,7 +19315,10 @@
           "違うネットワーク",
           "事業者を変え",
           "ネットワークを手動",
-          "手動で選"
+          "手動で選",
+          "違う事業者につなが",
+          "ネットワーク自動選択",
+          "別のsimのネットワーク"
         ]
       },
       {
@@ -19721,6 +20027,19 @@
         ]
       },
       {
+        "id": "esim-not-working",
+        "question": "eSIM이 안 돼요. 이유와 해결 방법은?",
+        "answer": "먼저 무엇이 보이는지 확인하세요:\n\n- **설치가 안 됨 / 오류 표시**(\"eSIM을 추가할 수 없음\", \"코드가 유효하지 않음\", QR 인식 안 됨) → 설치 문제예요.\n- **\"서비스 없음\" / 네트워크를 못 찾음** → 여행 국가에 도착했나요? eSIM 회선이 켜져 있나요? **네트워크를 수동으로 선택**하세요.\n- **4G/5G는 뜨는데 인터넷이 안 됨** → 설정 문제예요.\n\n가장 흔한 원인 3가지(2분이면 해결):\n1. eSIM 회선의 **데이터 로밍이 꺼져 있음**.\n2. **모바일 데이터**가 아직 기본 SIM으로 연결됨 → eSIM을 데이터 회선으로 설정.\n3. **자동 네트워크 선택**이 맞지 않거나 약한 통신사에 연결됨 → 요금제에 있는 통신사를 수동으로 선택.\n\n그다음 비행기 모드를 켰다 끄거나 휴대폰을 재시작하세요. 아래 단계에서 기종별 방법을 볼 수 있어요.",
+        "keywords": [
+          "esim 안 돼",
+          "esim이 안 되",
+          "esim 안됨",
+          "esim 연결이 안",
+          "esim 문제",
+          "esim 고장"
+        ]
+      },
+      {
         "id": "no-internet",
         "question": "eSIM은 연결됐는데 인터넷이 안 돼요 – 어떻게 하나요?",
         "answer": "아래 순서대로 해 보세요 – 대부분 1~2분이면 해결돼요:\n\n- **데이터 로밍이 켜져 있나요?** eSIM 회선에서 **데이터 로밍**을 켜야 해요.\n- **모바일 데이터에 eSIM이 선택되어 있나요?** 설정 → 셀룰러/모바일 데이터 → passport.io eSIM을 **셀룰러 데이터** 회선으로 선택하세요.\n- **비행기 모드**를 15초간 켰다가 끄세요.\n- **휴대폰을 재시작하세요.**\n- 그래도 안 되면 **5G에서 4G/LTE로 바꾸고** **네트워크를 수동으로 선택**하세요.\n- APN 칸이 비어 있다면 **APN을 자동**으로 설정하세요.\n\n그래도 안 되면 스크린샷을 보내 주세요. 도와드릴게요.",
@@ -20422,15 +20741,18 @@
       },
       {
         "id": "data-roaming",
-        "question": "eSIM의 데이터 로밍은 어떻게 켜나요?",
-        "answer": "여행용 eSIM은 해외에서 **로밍**으로 작동해요 – 그래서 eSIM 회선에서 데이터 로밍을 켜야 해요. 추가 비용은 없어요.\n\n- **iPhone:** 설정 → 셀룰러 → passport.io eSIM 탭 → **데이터 로밍** 켜기.\n- **Samsung:** 설정 → 연결 → 모바일 네트워크 → **데이터 로밍** 켜기.\n- **Google Pixel:** 설정 → 네트워크 및 인터넷 → SIM → eSIM 탭 → **로밍** 켜기.\n- **Xiaomi / Redmi:** 설정 → SIM 카드 및 모바일 네트워크 → eSIM 탭 → **데이터 로밍** 켜기.\n\n기본 SIM에서는 데이터 로밍을 **꺼 두세요**.",
+        "question": "데이터 로밍이 뭐예요? eSIM에서 어떻게 켜나요?",
+        "answer": "**데이터 로밍**은 휴대폰이 자국 밖에서 해외 통신망을 이용하는 것을 말해요. 여행용 eSIM은 해외에서 **로밍**으로 작동해요 – 그래서 eSIM 회선에서 데이터 로밍을 켜야 해요. 추가 비용은 없어요.\n\n- **iPhone:** 설정 → 셀룰러 → passport.io eSIM 탭 → **데이터 로밍** 켜기.\n- **Samsung:** 설정 → 연결 → 모바일 네트워크 → **데이터 로밍** 켜기.\n- **Google Pixel:** 설정 → 네트워크 및 인터넷 → SIM → eSIM 탭 → **로밍** 켜기.\n- **Xiaomi / Redmi:** 설정 → SIM 카드 및 모바일 네트워크 → eSIM 탭 → **데이터 로밍** 켜기.\n\n기본 SIM에서는 데이터 로밍을 **꺼 두세요**.",
         "keywords": [
           "데이터 로밍",
           "로밍 켜기",
           "로밍 설정",
           "아이폰 로밍",
           "갤럭시 로밍",
-          "로밍을 켜"
+          "로밍을 켜",
+          "데이터 로밍이 뭐",
+          "로밍이 뭐",
+          "로밍 뜻"
         ]
       },
       {
@@ -20450,7 +20772,7 @@
       {
         "id": "network-select",
         "question": "네트워크(통신사)를 수동으로 선택하려면?",
-        "answer": "연결이 안 되거나 매우 약하면 다른 통신사를 직접 고르세요:\n\n- **iPhone:** 설정 → 셀룰러 → eSIM → **네트워크 선택** → **자동** 끄기 → 통신사 선택.\n- **Samsung:** 설정 → 연결 → 모바일 네트워크 → **네트워크 사업자** → **자동 선택** 끄기 → 하나 선택.\n- **Google Pixel:** 설정 → 네트워크 및 인터넷 → SIM → eSIM → **자동으로 네트워크 선택** 끄기 → 하나 선택.\n- **Xiaomi / Redmi:** 설정 → SIM 카드 및 모바일 네트워크 → eSIM → **네트워크 사업자** → 수동 선택.\n\n지원 통신사는 요금제 세부 정보에 있어요. 하나가 안 되면 다음 것을 시도하세요. 귀국 후에는 다시 **자동**으로 바꾸세요.",
+        "answer": "연결이 안 되거나 매우 약하면 다른 통신사를 직접 고르세요:\n\n- **iPhone:** 설정 → 셀룰러 → eSIM → **네트워크 선택** → **자동** 끄기 → 통신사 선택.\n- **Samsung:** 설정 → 연결 → 모바일 네트워크 → **네트워크 사업자** → **자동 선택** 끄기 → 하나 선택.\n- **Google Pixel:** 설정 → 네트워크 및 인터넷 → SIM → eSIM → **자동으로 네트워크 선택** 끄기 → 하나 선택.\n- **Xiaomi / Redmi:** 설정 → SIM 카드 및 모바일 네트워크 → eSIM → **네트워크 사업자** → 수동 선택.\n\n지원 통신사는 요금제 세부 정보에 있어요. 하나가 안 되면 다음 것을 시도하세요. 귀국 후에는 다시 **자동**으로 바꾸세요.\n\n**다른 통신사에 연결되나요?** 자동 선택이 약하거나 지원되지 않는 네트워크를 고를 때가 있어요. 자동을 끄고 요금제에 있는 통신사를 선택하세요. 인터넷이 아직 기본 SIM으로 연결된다면 네트워크 문제가 아니에요: **eSIM을 모바일 데이터 회선으로 설정**하세요.",
         "keywords": [
           "네트워크 선택",
           "통신사 선택",
@@ -20458,7 +20780,11 @@
           "네트워크 변경",
           "다른 통신사",
           "통신사 바꾸",
-          "네트워크 수동"
+          "네트워크 수동",
+          "다른 통신사에 연결",
+          "자동 네트워크 선택",
+          "다른 sim 네트워크",
+          "잘못된 네트워크"
         ]
       },
       {

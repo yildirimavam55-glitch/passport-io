@@ -1,0 +1,31 @@
+warum funktioniert meine esim nicht | no-internet,no-service,lte-no-internet,esim-not-working
+esim geht nicht | no-internet,no-service,lte-no-internet,esim-not-working
+was ist datenroaming | data-roaming
+wo schalte ich datenroaming ein | data-roaming
+datenroaming beim iphone einschalten | data-roaming
+wo ist roaming bei samsung | data-roaming
+kostet roaming mit meiner deutschen sim geld | avoid-roaming-costs,data-roaming
+esim findet kein netz | no-service,network-select
+handy zeigt kein netz | no-service
+esim wählt das netz der anderen sim | network-select,data-line
+automatische netzwahl nimmt falschen anbieter | network-select
+netz manuell auswählen | network-select
+mobile daten laufen über meine normale sim | data-line
+welche sim für mobile daten | data-line
+lte wird angezeigt aber kein internet | lte-no-internet,no-internet,esim-not-working
+balken voll aber kein internet | lte-no-internet,no-internet,esim-not-working
+was ist apn | apn
+apn einstellen esim | apn
+esim leitung ist aus | line-on
+netzwerkeinstellungen zurücksetzen | reset-network
+esim hängt bei wird aktiviert | activating-stuck
+qr code lässt sich nicht scannen | manual-install
+esim kann nicht hinzugefügt werden | cannot-add
+code nicht mehr gültig | code-invalid
+ist mein handy esim fähig | device-compatible
+hat mein handy einen simlock | sim-lock
+anrufe gehen über die falsche nummer | default-voice
+hotspot einrichten | hotspot-setup
+internet sehr langsam | slow-internet
+esim aus versehen gelöscht | deleted-esim
+wann startet das datenpaket | when-activate

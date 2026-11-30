@@ -1,0 +1,11 @@
+internet still goes through my main sim | data-line
+phone uses data from my physical sim | data-line
+do i need to turn on roaming | data-roaming
+will the esim work without roaming | data-roaming
+phone automatically joins the wrong network | network-select
+choose another carrier from the list | network-select
+full bars but nothing loads | lte-no-internet,no-internet,esim-not-working
+network shows but i cant get online | lte-no-internet,no-internet,esim-not-working
+esim keeps searching for network | no-service,network-select
+esim not working after installation | esim-not-working,no-internet
+what settings does the esim need on iphone | data-roaming,data-line,install-iphone

@@ -1,0 +1,8 @@
+bin im urlaub angekommen und esim hat kein internet | no-internet,data-roaming,no-service,lte-no-internet,esim-not-working
+was bedeutet roaming eigentlich | data-roaming
+handy bleibt im netz meiner hauptsim | network-select,data-line
+wie stelle ich ein dass die esim fürs internet genutzt wird | data-line
+habe empfang aber seiten laden nicht | lte-no-internet,no-internet,esim-not-working
+muss ich beim iphone was einstellen damit die esim geht | data-roaming,data-line,install-iphone
+esim zeigt suche an | no-service,network-select
+roaming an aber trotzdem kein internet | no-internet,network-select,apn,lte-no-internet,esim-not-working

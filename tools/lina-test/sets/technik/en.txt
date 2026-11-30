@@ -1,0 +1,25 @@
+why is my esim not working | no-internet,no-service,lte-no-internet,esim-not-working
+esim not working | no-internet,no-service,lte-no-internet,esim-not-working
+what is data roaming | data-roaming
+where do i turn on data roaming | data-roaming
+turn on roaming iphone | data-roaming
+will my home sim charge roaming | avoid-roaming-costs,data-roaming
+esim not finding network | no-service,network-select
+no service on my phone | no-service
+phone connects to the other sim's network | network-select,data-line
+automatic network selection picks wrong carrier | network-select
+select network manually | network-select
+mobile data uses my home sim | data-line
+switch mobile data to esim | data-line
+shows lte but no internet | lte-no-internet,no-internet,esim-not-working
+what is apn | apn
+esim line is turned off | line-on
+reset network settings | reset-network
+esim stuck on activating | activating-stuck
+cant scan qr code | manual-install
+unable to add esim | cannot-add
+code no longer valid | code-invalid
+is my phone esim compatible | device-compatible
+calls going out on wrong line | default-voice
+how to set up hotspot | hotspot-setup
+internet very slow | slow-internet

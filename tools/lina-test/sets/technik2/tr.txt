@@ -1,0 +1,14 @@
+internet hala ana hattımdan gidiyor | data-line
+telefon normal hattımın internetini kullanıyor | data-line
+veri için hangi sim seçili olmalı | data-line
+roaming kapalı olursa esim çalışır mı | data-roaming
+dolaşımı açmam lazım mı | data-roaming
+yurt dışında roaming açık mı olmalı | data-roaming
+telefon esimde otomatik olarak yanlış ağa bağlanıyor | network-select
+listeden başka operatör seçmek | network-select
+sinyal tam ama hiçbir şey yüklenmiyor | lte-no-internet,no-internet,esim-not-working
+şebeke görünüyor ama internete giremiyorum | lte-no-internet,no-internet,esim-not-working
+esim arama yapılıyor diyor | no-service,network-select
+telefon şebeke arıyor duruyor | no-service,network-select
+esim kurulumdan sonra çalışmadı | esim-not-working,no-internet
+iphone esim ayarları nelerdir | data-roaming,data-line,install-iphone

@@ -1,0 +1,38 @@
+esim çalışmıyor neden | no-internet,no-service,lte-no-internet,esim-not-working
+esimim çalışmıyor ne yapayım | no-internet,no-service,lte-no-internet,esim-not-working
+veri dolaşımı nedir | data-roaming
+roaming ne demek | data-roaming
+veri dolaşımını nereden açarım | data-roaming
+iphone da roaming nasıl açılır | data-roaming
+samsungda veri dolaşımı nerede | data-roaming
+roaming açarsam normal hattımdan para keser mi | avoid-roaming-costs,data-roaming
+esim şebeke bulmuyor | no-service,network-select
+şebeke yok yazıyor | no-service
+telefon başka operatöre bağlanıyor | network-select
+otomatik şebeke seçimi yanlış operatörü seçiyor | network-select
+operatörü elle nasıl seçerim | network-select
+telefon diğer simin şebekesini seçiyor | network-select,data-line
+internet türk hattımdan gidiyor | data-line
+mobil veri hangi hattan gidiyor | data-line
+mobil veriyi esime nasıl geçiririm | data-line
+4g yazıyor ama internet açılmıyor | lte-no-internet,no-internet,esim-not-working
+çekiyor ama internet yok | lte-no-internet,no-internet,esim-not-working
+apn nedir | apn
+apn ayarını nereye yazacağım | apn
+esim hattı kapalı görünüyor | line-on
+esim hattını nasıl açarım | line-on
+ağ ayarlarını sıfırlamak gerekir mi | reset-network
+hiçbir şey işe yaramadı | reset-network
+esim etkinleştiriliyor diye bekliyor | activating-stuck
+qr kod okunmuyor | manual-install
+kodu elle girmek istiyorum | manual-install
+esim eklenemiyor hatası | cannot-add
+bu kod artık geçerli değil diyor | code-invalid
+telefonum esimi destekliyor mu | device-compatible
+telefonumda sim kilidi var mı | sim-lock
+aramalar yanlış hattan gidiyor | default-voice
+hotspot nasıl açılır | hotspot-setup
+internet çok yavaş | slow-internet
+esimi yanlışlıkla sildim | deleted-esim
+esim yurt dışında ne zaman başlar | when-activate
+esimi ne zaman kurmalıyım | when-activate,buy-when

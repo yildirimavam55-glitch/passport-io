@@ -1,0 +1,7 @@
+landed abroad and the esim has no internet | no-internet,data-roaming,no-service,lte-no-internet,esim-not-working
+what does roaming mean | data-roaming
+phone keeps using my main sim network | network-select,data-line
+how do i make the esim my data line | data-line
+i have signal but pages wont load | lte-no-internet,no-internet,esim-not-working
+roaming is on but still no internet | no-internet,network-select,apn,lte-no-internet,esim-not-working
+esim shows searching | no-service,network-select
