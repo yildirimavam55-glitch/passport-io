@@ -1896,6 +1896,8 @@
     const hasData = plans.some((p) => !p.unlimited), hasUnl = plans.some((p) => p.unlimited);
     const pre = Math.max(0, plans.findIndex((p) => p.popular));
     const bestVal = valuePlan(plans, plans[pre]);
+    // Hinweis im Reiter Unbegrenzt: Datenpakete sind günstiger (beliebtes Datenpaket, sonst Preis-Leistung) – live aus unseren Preisen
+    const tipPlan = hasData ? plans.find((p) => !p.unlimited && p.popular) || (bestVal && !bestVal.unlimited ? bestVal : null) : null;
     const modal = document.createElement("div");
     modal.className = "modal";
     modal.innerHTML = `
@@ -1913,6 +1915,7 @@
           </div>` : ""}
           ${dailies.length > 1 ? `<div class="plan-daily" data-dailybar role="group" aria-label="${esc(t("perDayPick"))}" ${plans[pre].unlimited || !hasData ? "" : "hidden"}><span>${esc(t("perDayPick"))}</span>${dailies.map((g) => `<button type="button" class="${g === dSel ? "is-active" : ""}" data-daily="${g}">${esc(t("perDay", { gb: String(g).replace(".", ",") }))}</button>`).join("")}</div>` : ""}
           ${dailies.length ? `<p class="plan-dnote" data-dnote ${plans[pre].unlimited || !hasData ? "" : "hidden"}>${icon("info")} <span>${esc(dailyNote(dSel))}</span></p>` : ""}
+          ${tipPlan && hasUnl ? `<p class="plan-hint plan-dtip" ${plans[pre].unlimited ? "" : "hidden"}><span>${esc(t("dailyTip", { vol: vol(tipPlan), days: tipPlan.days, price: eur(tipPlan.price) }))}</span> <button type="button" class="plan-dtip__go" data-ptab="data">${esc(t("dailyTipGo"))}</button></p>` : ""}
           <div class="plan-list" role="radiogroup" aria-label="${esc(t("dataVolume"))}">
           ${plans.map((p, i) => `
             <div class="plan-row" data-kind="${p.unlimited ? "unl" : "data"}" ${p.daily ? `data-dg="${p.daily}"` : ""} ${(hasData && hasUnl && !!p.unlimited !== !!plans[pre].unlimited) || (p.daily && dailies.length > 1 && Number(p.daily) !== dSel) ? "hidden" : ""}>
@@ -1959,7 +1962,7 @@
       if (!tab) return;
       // Reiter wechseln: passende Tarife zeigen und den ersten (bzw. beliebten) auswählen
       const kind = tab.dataset.ptab;
-      $$(".plan-tab", modal).forEach((b) => { b.classList.toggle("is-active", b === tab); b.setAttribute("aria-selected", b === tab); });
+      $$(".plan-tab", modal).forEach((b) => { const on = b.dataset.ptab === kind; b.classList.toggle("is-active", on); b.setAttribute("aria-selected", on); });
       const rows = $$(".plan-row", modal);
       rows.forEach((l) => (l.hidden = l.dataset.kind !== kind || (!!l.dataset.dg && dailies.length > 1 && Number(l.dataset.dg) !== dSel)));
       const bar = $("[data-dailybar]", modal);

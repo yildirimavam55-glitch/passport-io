@@ -22,7 +22,7 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 // Testdaten (gleiches Format wie die Live-Antwort) – nur solange KEIN eSIM-Anbieter eingetragen ist.
 import MOCK from "../_shared/mock.json" with { type: "json" };
 import { applyPricing, loadCompetitors, loadSettings } from "../_shared/pricing.ts";
-import { applyAssortment, dailyLadder, enforceStaircase } from "../_shared/assortment.ts";
+import { applyAssortment, dailyLadder, dailyVsData, enforceStaircase } from "../_shared/assortment.ts";
 import { offerList } from "../_shared/airport.ts";
 import { knownNetworks } from "../_shared/networks.ts";
 import { accessOn, type Catalog, esimAccessCatalog, mergeCatalogs, providerConfigured } from "../_shared/esim-provider.ts";
@@ -225,6 +225,8 @@ Deno.serve(async (req) => {
     // … Tagespässe 1/2 GB aus dem 3-GB-Preis ableiten (≈ 50 % / 75 %), dann die Staffel
     if (live) body = dailyLadder(body, floorOf);
     if (live) body = enforceStaircase(body, floorOf);
+    // … zum Schluss: Datenpakete bleiben günstiger als Tagespässe mit gleich viel Volumen
+    if (live) body = dailyVsData(body);
     // … und die internen Angaben wieder entfernen: Einkaufspreise verlassen die Funktion nie
     // deno-lint-ignore no-explicit-any
     const clean = (p: any) => { delete p.cost; delete p.rule; delete p.competitor; delete p._cap3; };

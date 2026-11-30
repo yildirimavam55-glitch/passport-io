@@ -550,6 +550,8 @@ a.strip__item:hover::after { opacity: 1; transform: none; }
 .plan-hint { display: flex; align-items: center; gap: 6px; margin: 10px 0 0; font-size: 13px; color: var(--ink-3); }
 .plan-hint[hidden] { display: none; }
 .plan-hint svg { width: 15px; height: 15px; color: var(--green-ink); }
+.plan-dtip { display: block; line-height: 1.45; }
+.plan-dtip__go { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--green-ink); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .plan { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; border: 1.5px solid var(--line); cursor: pointer; transition: border-color .15s, background .15s; }
 .plan input { position: absolute; opacity: 0; pointer-events: none; }
 .plan:hover { border-color: #b9bfbb; }

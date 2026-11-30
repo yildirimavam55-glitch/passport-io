@@ -114,6 +114,41 @@ export function enforceStaircase(body: any, floorOf: (p: any) => number) {
 }
 
 /**
+ * Letzter Schritt (nach der Staffel): Datenpakete bleiben das günstige Standardangebot.
+ * - 1 und 2 GB/Tag: mindestens 1 € (auf ,99) teurer als jedes Datenpaket mit höchstens gleich viel Gesamtvolumen
+ *   (z. B. 1 GB × 30 Tage teurer als 20 GB/30 Tage).
+ * - 3 GB/Tag bleibt am Konkurrenzpreis (Airalo-Unlimited), muss aber über 1 und 2 GB/Tag derselben Laufzeit liegen –
+ *   sonst wird der kleinere Tagespass ausgeblendet (3 GB wird nie angehoben).
+ * - Gleich teure Tagespässe derselben Stufe: der mit weniger Tagen wird ausgeblendet.
+ */
+export function dailyVsData(body: any) {
+  const r2 = (n: number) => Math.round(n * 100) / 100;
+  const ceil99 = (n: number) => { const c = Math.ceil(n) - 0.01; return r2(c >= n ? c : c + 1); };
+  const fix = (plans: any[] | undefined) => {
+    if (!plans?.length) return plans;
+    const data = plans.filter((p) => !p.unlimited && Number(p.gb) > 0);
+    const dly = plans.filter((p) => p.daily);
+    for (const p of dly) {
+      if (Number(p.daily) >= 3) continue;
+      const total = Number(p.daily) * Number(p.days);
+      const m = Math.max(0, ...data.filter((d) => Number(d.gb) <= total).map((d) => Number(d.price)));
+      if (m && Number(p.price) < m + 1) p.price = ceil99(m + 1);
+    }
+    const drop = new Set<any>();
+    for (const p of dly) for (const q of dly) {
+      if (p === q) continue;
+      if (Number(p.days) === Number(q.days) && Number(p.daily) < Number(q.daily) && Number(p.price) >= Number(q.price)) drop.add(p);
+      if (Number(p.daily) === Number(q.daily) && Number(p.days) < Number(q.days) && Number(p.price) >= Number(q.price)) drop.add(p);
+    }
+    return plans.filter((p) => !drop.has(p));
+  };
+  for (const c of Object.values<any>(body.esim?.countries ?? {})) c.plans = fix(c.plans);
+  for (const c of Object.values<any>(body.esim?.regions ?? {})) c.plans = fix(c.plans);
+  if (body.esim?.global) body.esim.global.plans = fix(body.esim.global.plans);
+  return body;
+}
+
+/**
  * Tagespässe: Preis für 1 und 2 GB/Tag aus dem 3-GB/Tag-Preis derselben Laufzeit (≈ 50 % / 75 %, auf ,99),
  * damit die Abstufung logisch wirkt und die Tagespässe nicht billiger als unsere Datenpakete erscheinen:
  * nie unter dem Datenpaket mit höchstens gleich viel Gesamtvolumen und nie unter der Untergrenze (Einkauf + Marge).

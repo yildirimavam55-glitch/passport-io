@@ -398,6 +398,7 @@
       </div>`;
     const tabs = [["data", "Sınırlı paketler (GB)"], ["unl", "Sınırsız paketler"], ["rules", "Kural & rakipler"]];
     shell("Fiyatlar & rakipler", `
+      <div class="pl-card" style="margin-bottom:14px" data-dcheck><p class="pl-help">Günlük paket kontrolü yükleniyor…</p></div>
       <div class="pl-tools" style="margin-bottom:14px"><span class="pl-seg" data-ptabs>${tabs.map(([k, l]) => `<button type="button" data-ptab="${k}" class="${k === ptab ? "is-active" : ""}">${esc(l)}</button>`).join("")}</span></div>
       <section data-psec="data" ${ptab === "data" ? "" : "hidden"}>${preview("Sınırlı paketler – satış fiyatı önizlemesi", p.rows.filter((r) => !r.unlimited))}</section>
       <section data-psec="unl" ${ptab === "unl" ? "" : "hidden"}>
@@ -445,6 +446,33 @@
       </div>
       </section>`);
     if (ptab === "unl" && !UNL) document.querySelector("[data-unl-load]")?.click();
+    dailyCheck();
+  }
+
+  // Kontrol: sitedeki günlük paketler (1–2 GB/gün) aynı veya daha az toplam veriye sahip bir veri paketinden ucuz mu? Hedef: 0
+  async function dailyCheck() {
+    const box = document.querySelector("[data-dcheck]"); if (!box) return;
+    try {
+      const p = await fetch(`${cfg.url}/functions/v1/prices`, { headers: { apikey: cfg.anonKey } }).then((r) => r.json());
+      const groups = [...Object.entries(p.esim?.countries || {}).map(([k, v]) => ["country:" + k, v]), ...Object.entries(p.esim?.regions || {}).map(([k, v]) => ["region:" + k, v])];
+      if (p.esim?.global) groups.push(["global", p.esim.global]);
+      const bad = [], info = []; let n = 0;
+      for (const [key, g] of groups) {
+        const plans = g.plans || [], data = plans.filter((x) => !x.unlimited && Number(x.gb) > 0);
+        for (const x of plans.filter((x) => x.daily)) {
+          n++;
+          const total = Number(x.daily) * Number(x.days);
+          const d = data.filter((y) => Number(y.gb) <= total).sort((a, b) => b.price - a.price)[0];
+          if (d && Number(x.price) <= Number(d.price)) (Number(x.daily) >= 3 ? info : bad).push({ key, x, d });
+        }
+      }
+      const line = (r) => `<tr><td>${esc(itemName(r.key))} <span class="pl-note">${esc(r.key)}</span></td><td>${esc(r.x.daily)} GB/gün × ${esc(r.x.days)} gün</td><td class="num">${esc(money(r.x.price, p.currency))}</td><td>${esc(r.d.gb)} GB · ${esc(r.d.days)} gün</td><td class="num">${esc(money(r.d.price, p.currency))}</td></tr>`;
+      box.innerHTML = `<h2>Günlük paketler – veri paketlerinden pahalı mı? <small>sitedeki canlı fiyatlar · ${n} günlük paket</small></h2>
+        <p class="pl-help">Kural: 1 ve 2 GB/gün paketler, aynı veya daha az toplam veriye sahip her veri paketinden en az 1 € pahalıdır (ör. 1 GB × 30 gün &gt; 20 GB / 30 gün). 3 GB/gün bilinçli olarak rakip (Airalo sınırsız) fiyatında kalır.</p>
+        <div class="pl-tools"><span class="pl-badge ${bad.length ? "warn" : "ok"}">1–2 GB/gün, veri paketinden ucuz: ${bad.length}</span><span class="pl-badge">3 GB/gün, toplam veriye göre ucuz (bilinçli): ${info.length}</span></div>
+        ${bad.length ? table(["Ürün", "Günlük paket", "#Fiyat", "Veri paketi", "#Fiyat"], bad.slice(0, 100).map(line), "") : ""}
+        ${info.length ? `<details style="margin-top:10px"><summary style="cursor:pointer">3 GB/gün listesi</summary>${table(["Ürün", "Günlük paket", "#Fiyat", "Veri paketi", "#Fiyat"], info.slice(0, 300).map(line), "")}</details>` : ""}`;
+    } catch (err) { box.innerHTML = `<p class="pl-help">Günlük paket kontrolü yüklenemedi: ${esc(err.message || err)}</p>`; }
   }
 
   // Sınırsız karşılaştırması (Fiyatlar sayfası)
