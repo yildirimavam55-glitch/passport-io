@@ -227,7 +227,7 @@ Deno.serve(async (req) => {
     if (live) body = enforceStaircase(body, floorOf);
     // … und die internen Angaben wieder entfernen: Einkaufspreise verlassen die Funktion nie
     // deno-lint-ignore no-explicit-any
-    const clean = (p: any) => { delete p.cost; delete p.rule; delete p.competitor; };
+    const clean = (p: any) => { delete p.cost; delete p.rule; delete p.competitor; delete p._cap3; };
     // deno-lint-ignore no-explicit-any
     const each = (g: any) => g?.plans?.forEach(clean);
     Object.values(body.esim?.countries ?? {}).forEach(each); Object.values(body.esim?.regions ?? {}).forEach(each); each(body.esim?.global);

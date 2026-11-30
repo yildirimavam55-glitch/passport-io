@@ -88,6 +88,12 @@ export function applyPricing(body: any, s: Settings, comps: Competitor[], toBase
     if (debug) { p.cost = cost; p.rule = res.rule; if (res.competitor) p.competitor = res.competitor; }
     // Unlimited, das wegen des Verlustschutzes teurer als die Konkurrenz wäre → ausblenden (Regel 11/2026)
     if (p.unlimited && res.competitor && res.rule.includes("+floor")) p._drop = true;
+    // 1/2 GB/Tag: Obergrenze = Preis, den 3 GB/Tag gegen die Konkurrenz hätte (auch wenn unser 3-GB-Paket fehlt);
+    // liegt schon unser Einkauf darüber, ausblenden (sonst z. B. 2 GB/Tag teurer als Airalo mit 3 GB/Tag)
+    if (p.daily != null && Number(p.daily) < 3) {
+      const ref = price(key, cost, p.gb ?? null, p.days ?? null);
+      if (ref.competitor) { if (ref.rule.includes("+floor")) p._drop = true; else p._cap3 = ref.value; }
+    }
   });
   for (const [code, c] of Object.entries<any>(out.esim?.countries ?? {})) plans(`country:${code}`, c.plans);
   for (const [id, c] of Object.entries<any>(out.esim?.regions ?? {})) plans(`region:${id}`, c.plans);

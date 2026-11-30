@@ -130,19 +130,25 @@ export function dailyLadder(body: any, floorOf: (p: any) => number) {
     for (const p of plans) {
       if (!p.daily || !SHARE[Number(p.daily)]) continue;
       const top = plans.find((q) => Number(q.daily) === 3 && Number(q.days) === Number(p.days));
-      if (!top) continue;
-      let v = up99(Number(top.price) * SHARE[Number(p.daily)]);
+      // Bezug: unser 3-GB-Preis, sonst der 3-GB-Preis, den die Konkurrenz zulässt (_cap3 aus der Preisregel)
+      const ref3 = top ? Number(top.price) : p._cap3 != null ? Number(p._cap3) : null;
+      delete p._cap3;
+      if (ref3 == null) continue;
+      let v = up99(ref3 * SHARE[Number(p.daily)]);
       // Datenpaket mit höchstens gleich viel Gesamtvolumen darf nicht teurer sein als der Tagespass
       const total = Number(p.daily) * Number(p.days);
       const ref = data.filter((d) => Number(d.gb) <= total).sort((a, b) => Number(b.gb) - Number(a.gb))[0];
       if (ref && v < Number(ref.price)) v = up99(Number(ref.price) + 1);
       const fl = floorOf(p);
       if (v < fl) v = ceil99(fl);
+      // nie gleich teuer oder teurer als der 3-GB-Bezug → sonst ausblenden
+      if (v >= ref3) { p._drop = true; continue; }
       p.price = v;
     }
+    return plans.filter((p) => !p._drop);
   };
-  Object.values<any>(body.esim?.countries ?? {}).forEach((c) => fix(c.plans));
-  Object.values<any>(body.esim?.regions ?? {}).forEach((c) => fix(c.plans));
-  fix(body.esim?.global?.plans);
+  Object.values<any>(body.esim?.countries ?? {}).forEach((c) => { c.plans = fix(c.plans) ?? c.plans; });
+  Object.values<any>(body.esim?.regions ?? {}).forEach((c) => { c.plans = fix(c.plans) ?? c.plans; });
+  if (body.esim?.global) body.esim.global.plans = fix(body.esim.global.plans) ?? body.esim.global.plans;
   return body;
 }
