@@ -420,11 +420,51 @@
         </details>
         ${table(["Ürün", "#GB", "#Gün", "#Fiyat", "Rakip", "Kontrol", ""], d.competitors.map((c) => `<tr><td>${esc(itemName(c.item_key))} <span class="pl-note">${esc(c.item_key)}</span></td><td class="num">${esc(c.gb == null ? "tümü" : Number(c.gb) === 0 ? "Sınırsız" : c.gb)}</td><td class="num">${esc(c.days ?? "tümü")}</td><td class="num">${esc(money(c.price, c.currency))}</td><td>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.competitor)}</a>` : esc(c.competitor)}</td><td>${esc(date(c.checked_at))}</td><td><button class="pl-btn pl-btn--red pl-btn--sm" data-del="${esc(c.id)}">Sil</button></td></tr>`), "Henüz rakip fiyatı yok – alış × çarpan uygulanır.")}
       </div>
+      <div class="pl-card" style="margin-bottom:14px" data-unl><h2>Sınırsız paket karşılaştırması <small>sadece görüntüleme – sitede bir şey değişmez</small></h2>
+        <p class="pl-help">Her ülke/bölge ve süre için: <b>eSIM Go</b> (lite / essential / plus) ve <b>eSIM Access Day Pass</b> (günlük sabit hızlı veri, sonra yavaşlar; fiyat = günlük fiyat × gün) alış fiyatları, <b>Airalo/Saily</b> satış fiyatları ve kuralımıza göre çıkacak satış fiyatımız. ✓ = rakipten ucuz olabiliriz. Sağlayıcı verileri 6 saat saklanır.</p>
+        <div class="pl-tools">
+          <button class="pl-btn pl-btn--green" type="button" data-unl-load>Karşılaştırmayı yükle</button>
+          <button class="pl-btn pl-btn--line" type="button" data-unl-load="fresh">Sağlayıcılardan yeniden çek</button>
+          <label class="pl-field">Filtre<input data-unl-filter placeholder="ör. country:kr"></label>
+          <label class="pl-field">En az GB/gün<select data-unl-gb><option value="0">hepsi</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></label>
+          <label class="pl-field">Göster<select data-unl-only><option value="bad">şu an rakipten pahalı olanlar</option><option value="all">hepsi</option></select></label>
+        </div>
+        <div data-unl-out></div>
+      </div>
       <div class="pl-card"><h2>Satış fiyatı önizlemesi <small>${p.source === "mock" ? "test verilerine göre" : "sağlayıcı alış fiyatlarına göre"} · ${esc(p.currency)}</small></h2>
         <div class="pl-tools"><label class="pl-field">Filtre<input data-pfilter placeholder="ör. country:jp"></label></div>
         ${table(["Ürün", "Tarife", "#Alış", "Rakip", "#Satış fiyatı", "#Marj", "Kural"], p.rows.map((r) => { const m = r.cost ? Math.round(((r.price - r.cost) / r.price) * 100) : null; return `<tr data-prow="${esc(r.key)}"><td>${esc(itemName(r.key))}</td><td>${r.unlimited ? `Sınırsız · ${esc(r.days)} gün` : r.gb ? `${esc(r.gb)} GB · ${esc(r.days)} gün` : esc(r.name || r.id)}</td><td class="num">${esc(money(r.cost, p.currency))}</td><td>${esc(r.competitor || "–")}</td><td class="num"><b>${esc(money(r.price, p.currency))}</b></td><td class="num">${m != null ? "%" + m : "–"}</td><td><span class="pl-badge ${String(r.rule).startsWith("competitor") ? "ok" : ""}">${esc(ruleLabel(r.rule))}</span></td></tr>`; }), "Önizleme yok.")}
       </div>`);
   }
+
+  // Sınırsız karşılaştırması (Fiyatlar sayfası)
+  let UNL = null;
+  const unlRender = () => {
+    const box = document.querySelector("[data-unl-out]"); if (!box || !UNL) return;
+    const f = (document.querySelector("[data-unl-filter]")?.value || "").trim().toLowerCase();
+    const minGb = Number(document.querySelector("[data-unl-gb]")?.value || 0);
+    const only = document.querySelector("[data-unl-only]")?.value || "bad";
+    const cur = "eSIM Go " + UNL.current;
+    const rows = UNL.rows.filter((r) => (!f || r.key.includes(f) || itemName(r.key).toLowerCase().includes(f)) && (only === "all" || r.cands.some((c) => c.src === cur && c.ok === false)));
+    const fmt = (n) => n == null ? "–" : money(n, "EUR");
+    const sum = { rows: rows.length, fix: rows.filter((r) => r.cands.some((c) => c.src !== cur && c.ok && (c.hs ?? 0) >= minGb)).length };
+    box.innerHTML = `<p class="pl-help">Veriler: ${esc(date(UNL.loaded))} · eSIM Go ${esc(UNL.goCount)} paket · eSIM Access Day Pass ${esc(UNL.eaCount)} paket · şu anki eSIM Go seviyesi: <b>${esc(UNL.current)}</b>${UNL.errors.length ? ` · <span class="pl-badge warn">${esc(UNL.errors.join(" | "))}</span>` : ""}<br><b>${sum.rows}</b> satır gösteriliyor – bunların <b>${sum.fix}</b> tanesinde başka bir kaynakla (en az ${minGb} GB/gün) rakipten ucuz olabiliriz.</p>` +
+      table(["Ürün", "#Gün", "Airalo", "Saily", "Kaynak · hızlı veri/gün · sonra", "#Alış", "#Bizim fiyat", ""], rows.slice(0, 600).flatMap((r) => r.cands.filter((c) => c.src === cur || (c.hs ?? 0) >= minGb).map((c, i) => `<tr${c.src === cur ? ' style="font-weight:600"' : ""}>
+        <td>${i ? "" : `${esc(itemName(r.key))} <span class="pl-note">${esc(r.key)}</span>`}</td><td class="num">${i ? "" : esc(r.days)}</td>
+        <td class="num">${i ? "" : fmt(r.comp.Airalo)}</td><td class="num">${i ? "" : fmt(r.comp.Saily)}</td>
+        <td>${esc(c.src)}${c.src === cur ? " (şu an)" : ""} · ${c.hs != null ? esc(c.hs) + " GB" : "?"} · ${esc(c.fup || "?")}${c.code ? ` <span class="pl-note">${esc(c.code)}</span>` : ""}</td>
+        <td class="num">${fmt(c.cost)}</td><td class="num"><b>${fmt(c.price)}</b></td>
+        <td>${c.ok == null ? '<span class="pl-badge">rakip yok</span>' : c.ok ? '<span class="pl-badge ok">✓</span>' : '<span class="pl-badge warn">✗</span>'}</td></tr>`)), "Gösterilecek satır yok.");
+  };
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-unl-load]"); if (!b) return;
+    b.disabled = true; const out = document.querySelector("[data-unl-out]"); if (out) out.innerHTML = '<p class="pl-help">Yükleniyor… (sağlayıcılardan çekmek 1–2 dakika sürebilir)</p>';
+    try { UNL = await api("GET", "?view=unlimited" + (b.dataset.unlLoad === "fresh" ? "&fresh=1" : "")); unlRender(); }
+    catch (err) { if (out) out.innerHTML = `<p class="pl-help">Hata: ${esc(err.message || err)}</p>`; }
+    finally { b.disabled = false; }
+  });
+  document.addEventListener("input", (e) => { if (e.target.closest("[data-unl-filter],[data-unl-gb],[data-unl-only]")) unlRender(); });
+  document.addEventListener("change", (e) => { if (e.target.closest("[data-unl-gb],[data-unl-only]")) unlRender(); });
 
   async function settings() {
     loading("Entegrasyonlar");

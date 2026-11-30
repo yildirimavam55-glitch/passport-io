@@ -3,7 +3,7 @@
    --------------------------------------------------------------------------
    Zugriff nur für angemeldete Personen mit bestätigter E-Mail, die im Secret
    ADMIN_EMAILS stehen (kommagetrennt, z. B. "ali@firma.com,ayse@firma.com").
-     GET  ?view=overview | orders | customers | esims | pricing | airport
+     GET  ?view=overview | orders | customers | esims | pricing | unlimited | airport
      POST {action: "order_status" | "esim_status" | "pricing_settings" |
                    "competitor_save" | "competitor_delete" | "competitor_import"}
    ========================================================================== */
@@ -12,7 +12,7 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 import { cors, env, json } from "../_shared/http.ts";
 import { applyPricing, DEFAULTS, loadAllRows, loadCompetitors, loadSettings } from "../_shared/pricing.ts";
 import MOCK from "../_shared/mock.json" with { type: "json" };
-import { accessOn, cancel, fulfillOrder, goOn, providerConfigured } from "../_shared/esim-provider.ts";
+import { accessOn, cancel, esimAccessDaily, esimGoAllTiers, fulfillOrder, goOn, providerConfigured } from "../_shared/esim-provider.ts";
 import { cleanPopup, loadPopup, publicPopup } from "../_shared/popup.ts";
 import { AIRPORT_DEFAULTS, cleanAirportSettings, deliver, dispatch, dispatchForOrder, loadAirportSettings, logItem, offerList, partnerMessage, portalLink, removeFile, signedFiles, storeFile } from "../_shared/airport.ts";
 import { mailOn } from "../_shared/mail.ts";
@@ -66,6 +66,66 @@ async function pricingPreview() {
   priced.esim?.global?.plans?.forEach((p: any) => rows.push({ key: "global", ...p }));
   for (const k of ["lounge", "fasttrack"]) if (priced[k]?.from != null) rows.push({ key: k, id: k, price: priced[k].from, cost: priced[k].cost, rule: priced[k].rule });
   return { source: raw.source ?? "live", currency: base, rows };
+}
+
+/** Unlimited-Vergleich (nur Panel, ändert nichts im Shop): je Ziel und Laufzeit
+ *  eSIM Go (alle Stufen) vs. eSIM Access Day Pass vs. Airalo/Saily – mit dem Preis, den unsere Regel ergäbe.
+ *  Anbieterdaten werden 6 h zwischengespeichert (price_cache „diag:unl1“), ?fresh=1 lädt neu. */
+const UNL_DAYS = [3, 5, 7, 10, 15, 30];
+async function unlimitedCompare(fresh: boolean) {
+  const { data: fxRow } = await db.from("price_cache").select("body").eq("id", "fx:EUR").maybeSingle();
+  const toEur = (n: number, cur: string) => { cur = (cur || "EUR").toUpperCase(); if (cur === "EUR") return n; const r = fxRow?.body?.rates?.[cur]; return r ? n / r : null; };
+  let src: any = null;
+  const { data: cached } = await db.from("price_cache").select("body, updated_at").eq("id", "diag:unl1").maybeSingle();
+  if (!fresh && cached && Date.now() - new Date(cached.updated_at).getTime() < 6 * 3600e3) src = cached.body;
+  const errors: string[] = [];
+  if (!src) {
+    const [go, ea] = await Promise.all([
+      esimGoAllTiers(toEur).catch((e) => { errors.push("eSIM Go: " + String(e.message).slice(0, 160)); return null; }),
+      esimAccessDaily(toEur).catch((e) => { errors.push("eSIM Access: " + String(e.message).slice(0, 160)); return null; }),
+    ]);
+    // eSIM Go flach: [{key, tier, days, cost, hs, fup}]
+    const goRows: any[] = [];
+    for (const [tier, cat] of Object.entries<any>(go ?? {})) {
+      const push = (key: string, list: any[]) => list.forEach((p) => goRows.push({ key, tier, days: p.days, cost: p.price, hs: p.meta?.hs ?? null, fup: p.meta?.fup ?? null }));
+      for (const [c, v] of Object.entries<any>(cat.countries ?? {})) push(`country:${c}`, v.plans);
+      for (const [r, v] of Object.entries<any>(cat.regions ?? {})) push(`region:${r}`, v.plans);
+      push("global", cat.global?.plans ?? []);
+    }
+    src = { go: goRows, ea: ea ?? [], loaded: new Date().toISOString() };
+    if (goRows.length || (ea ?? []).length) await db.from("price_cache").upsert({ id: "diag:unl1", body: src, updated_at: new Date().toISOString() });
+  }
+  const [settings, comps] = await Promise.all([loadSettings(db), loadCompetitors(db)]);
+  const byKey = new Map<string, any[]>();
+  comps.filter((c) => Number(c.gb) === 0).forEach((c) => { const l = byKey.get(c.item_key) ?? []; l.push(c); byKey.set(c.item_key, l); });
+  // Preis nach unserer Regel für einen Einkauf (gleiche Funktion wie im Shop)
+  const ruled = (key: string, cost: number, days: number) => {
+    const body = { currency: "EUR", esim: { countries: {}, regions: {}, global: { plans: [] as any[] } } };
+    body.esim.global.plans.push({ gb: 0, days, price: cost, unlimited: true });
+    const out = applyPricing(body, settings, (byKey.get(key) ?? []).map((c) => ({ ...c, item_key: "global" })), toEur, true);
+    const p = out.esim.global.plans[0];
+    return { price: p.price, rule: p.rule };
+  };
+  const keys = new Set<string>([...src.go.map((g: any) => g.key), ...src.ea.map((e: any) => e.key)]);
+  const rows: any[] = [];
+  for (const key of keys) for (const days of UNL_DAYS) {
+    const cands: any[] = [];
+    src.go.filter((g: any) => g.key === key && g.days === days).forEach((g: any) => cands.push({ src: `eSIM Go ${g.tier}`, cost: g.cost, hs: g.hs, fup: g.fup }));
+    // Day Pass: je Tagesvolumen den günstigsten
+    const best = new Map<number, any>();
+    src.ea.filter((e: any) => e.key === key).forEach((e: any) => { const o = best.get(e.gbDay); if (!o || e.costDay < o.costDay) best.set(e.gbDay, e); });
+    best.forEach((e) => cands.push({ src: "eSIM Access Day Pass", code: e.code, cost: Math.round(e.costDay * days * 100) / 100, hs: e.gbDay, fup: e.fup }));
+    if (!cands.length) continue;
+    const cl = (byKey.get(key) ?? []).filter((c) => Number(c.days) === days);
+    const comp: Record<string, number> = {};
+    cl.forEach((c) => { const v = toEur(c.price, c.currency); if (v != null && (comp[c.competitor] == null || v < comp[c.competitor])) comp[c.competitor] = Math.round(v * 100) / 100; });
+    const cheapest = Object.values(comp).length ? Math.min(...Object.values(comp)) : null;
+    cands.forEach((c) => { Object.assign(c, ruled(key, c.cost, days)); c.ok = cheapest == null ? null : c.price < cheapest; });
+    cands.sort((a, b) => a.cost - b.cost);
+    rows.push({ key, days, comp, cheapest, cands });
+  }
+  rows.sort((a, b) => a.key.localeCompare(b.key) || a.days - b.days);
+  return { loaded: src.loaded, current: env("ESIMGO_UNLIMITED_TIER") || "essential", errors, eaCount: src.ea.length, goCount: src.go.length, rows };
 }
 
 Deno.serve(async (req) => {
@@ -211,6 +271,7 @@ Deno.serve(async (req) => {
         const [{ data }, users] = await Promise.all([db.from("esims").select("id, user_id, country, plan_name, iccid, status, data_total_mb, data_used_mb, validity_days, activated_at, expires_at, test, created_at").order("created_at", { ascending: false }).limit(500), emailMap()]);
         return json({ esims: (data ?? []).map((e: any) => ({ ...e, email: users[e.user_id]?.email ?? "" })) }, 200, headers);
       }
+      if (view === "unlimited") return json(await unlimitedCompare(new URL(req.url).searchParams.get("fresh") === "1"), 200, headers);
       if (view === "pricing") {
         const [settings, { data: comps }, preview] = await Promise.all([
           loadSettings(db), loadAllRows(db, "competitor_prices").then((data) => ({ data: data.sort((a: any, b: any) => String(a.item_key).localeCompare(String(b.item_key))) })), pricingPreview(),

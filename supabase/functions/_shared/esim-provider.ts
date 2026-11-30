@@ -125,11 +125,13 @@ export async function esimAccessCatalog(toEur: (n: number, cur: string) => numbe
 const TIER_PREFIX: Record<string, string> = { lite: "esim_UL_", essential: "esim_ULE_", plus: "esim_ULP_" };
 export const goTier = () => { const t = (env("ESIMGO_UNLIMITED_TIER") || "essential").toLowerCase().trim(); return TIER_PREFIX[t] ? t : "essential"; };
 const tierOf = (name: string) => /^esim_ULP_/i.test(name) ? "plus" : /^esim_ULE_/i.test(name) ? "essential" : /^esim_UL_/i.test(name) ? "lite" : null;
-export async function esimGoCatalog(toEur: (n: number, cur: string) => number | null): Promise<Catalog | null> {
+export async function esimGoCatalog(toEur: (n: number, cur: string) => number | null, tierSel?: string): Promise<Catalog | null> {
   if (!goOn()) return null;
   const cat: Catalog = { countries: {}, regions: {}, global: { plans: [] } };
   const cur = goCurrency();
-  const wantTier = goTier();
+  // tierSel "*" = alle Stufen getrennt einlesen (nur für den Unlimited-Vergleich im Panel)
+  const wantTier = tierSel ?? goTier();
+  const multi: Record<string, Catalog> = {};
   // Netzbetreiber stehen bei eSIM Go in countryNetworks: [{ country: { iso }, networks: [...] }]
   // Ländernamen aus Netznamen entfernen („O2 Germany“ → „O2“) und Dubletten zusammenfassen (beste Technik behalten)
   const netsOf = (b: any) => {
@@ -152,7 +154,8 @@ export async function esimGoCatalog(toEur: (n: number, cur: string) => number | 
     for (const b of list) {
       if (!b.unlimited) continue;                                             // eSIM Go liefert bei uns nur Unlimited
       const tier = tierOf(String(b.name ?? ""));
-      if (tier && tier !== wantTier) continue;                                // nur die gewählte Unlimited-Stufe
+      if (tier && wantTier !== "*" && tier !== wantTier) continue;           // nur die gewählte Unlimited-Stufe
+      const into = wantTier === "*" ? (multi[tier ?? "other"] ??= { countries: {}, regions: {}, global: { plans: [] } }) : cat;
       const days = Number(b.duration), cost = toEur(Number(b.price), cur);
       if (!(days > 0) || !cost) continue;
       const isos = (b.countries ?? []).map((c: any) => String(c.iso ?? c.country?.iso ?? "").toLowerCase()).filter(Boolean);
@@ -195,17 +198,46 @@ export async function esimGoCatalog(toEur: (n: number, cur: string) => number | 
       };
       const plan: CatalogPlan = { id: `eg:${b.name}`, gb: 0, days, price: Math.round(cost * 100) / 100, unlimited: true, meta };
       // Ein Land nur bei echtem 2-Buchstaben-Code – eSIM Go führt Regionen teils als „Land“ (z. B. "Europe+", "Middle East")
-      if (isos.length === 1 && ISO2.test(isos[0]) && !cover.length) add(cat, "country", isos[0], plan);
+      if (isos.length === 1 && ISO2.test(isos[0]) && !cover.length) add(into, "country", isos[0], plan);
       else {
         const reg = regionOf(`${b.description ?? ""} ${b.name ?? ""} ${isos.join(" ")} ${(b.countries ?? [])[0]?.region ?? ""}`);
         const n = cover.length || (b.roamingEnabled ?? []).length || undefined;
-        if (reg) add(cat, reg === "global" ? "global" : "region", reg, { ...plan, name: b.description, countries: n });
+        if (reg) add(into, reg === "global" ? "global" : "region", reg, { ...plan, name: b.description, countries: n });
       }
     }
     const pages = Number(raw?.pageCount ?? 0);
     if (!list.length || (pages && page >= pages) || (!pages && list.length < 200)) break;
   }
-  return cat;
+  return wantTier === "*" ? (multi as any) : cat;
+}
+
+/** Alle Unlimited-Stufen von eSIM Go getrennt (lite / essential / plus) – nur für den Vergleich im Panel */
+export const esimGoAllTiers = (toEur: (n: number, cur: string) => number | null) => esimGoCatalog(toEur, "*") as unknown as Promise<Record<string, Catalog> | null>;
+
+/** eSIM Access „Day Pass“ (dataType 2): festes Volumen pro Tag, danach gedrosselt; Preis = Tagespreis × Tage.
+ *  Nur für den Unlimited-Vergleich im Panel – im Shop werden sie (noch) nicht verkauft. */
+export type DailyPass = { code: string; name: string; key: string; gbDay: number; costDay: number; fup: string | null; speed?: string; countries: number };
+export async function esimAccessDaily(toEur: (n: number, cur: string) => number | null): Promise<DailyPass[] | null> {
+  if (!accessOn()) return null;
+  const base = { locationCode: "", type: "BASE", packageCode: "", iccid: "" };
+  // Laut eSIM Access werden Tagespässe mit dataType=2 abgefragt; zur Sicherheit auch die normale Liste prüfen
+  const lists = await Promise.all([ea("/package/list", { ...base, dataType: 2 }).catch(() => null), ea("/package/list", base).catch(() => null)]);
+  const seen = new Set<string>(), out: DailyPass[] = [];
+  for (const p of lists.flatMap((o: any) => (o?.packageList ?? []) as any[])) {
+    if (Number(p.dataType) !== 2 || seen.has(p.packageCode)) continue;
+    seen.add(p.packageCode);
+    const dur = Math.max(1, Number(p.duration) || 1);
+    const cost = toEur(Number(p.price) / 10000, p.currencyCode || "USD");   // price = USD × 10 000
+    const gbDay = Math.round((Number(p.volume) / GB) * 100) / 100;
+    if (!cost || !(gbDay > 0)) continue;
+    const locs = String(p.location ?? "").split(",").map((x) => x.trim()).filter(Boolean);
+    let key: string | null = null;
+    if (locs.length === 1 && ISO2.test(locs[0])) key = `country:${locs[0].toLowerCase()}`;
+    else { const reg = regionOf(`${p.name} ${p.description ?? ""}`); if (reg) key = reg === "global" ? "global" : `region:${reg}`; }
+    if (!key) continue;
+    out.push({ code: String(p.packageCode), name: String(p.name ?? ""), key, gbDay, costDay: Math.round((cost / dur) * 10000) / 10000, fup: p.fupPolicy ? String(p.fupPolicy) : null, speed: p.speed ? String(p.speed) : undefined, countries: locs.length });
+  }
+  return out;
 }
 
 /** Zwei Kataloge zusammenführen und je Land einen „beliebten“ Tarif markieren (5 GB / 30 Tage, sonst Mitte) */
