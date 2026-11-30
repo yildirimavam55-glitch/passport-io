@@ -149,7 +149,7 @@
         "id": "which-package",
         "category": "esim",
         "question": "Bana hangi veri paketi uygun?",
-        "answer": "Günlük kullanım için kabaca:\n\n- **Mesajlaşma ve harita:** yaklaşık 0,3 GB\n- **Sosyal medya ve gezinme:** yaklaşık 0,7–1 GB\n- **Video ve hotspot:** 2 GB+\n\n7 günlük bir tatil için çoğu kişiye **3–5 GB** yeter. Birden fazla ülkeye gidiyorsan bölgesel veya global paket daha avantajlıdır.",
+        "answer": "Günlük kullanım için kabaca:\n\n- **Mesajlaşma ve harita:** yaklaşık 0,3 GB\n- **Sosyal medya ve gezinme:** yaklaşık 0,7–1 GB\n- **Video ve hotspot:** 2 GB+\n\n7 günlük bir tatil için çoğu kişiye **3–5 GB** yeter. Birden fazla ülkeye gidiyorsan bölgesel veya global paket daha avantajlıdır.\n\nNe kadar veri lazım olduğunu biliyorsan **veri paketi** daha ucuzdur; her gün çok video veya hotspot kullanacaksan **Sınırsız** (günlük 1–3 GB) paketlere bak.",
         "keywords": [
           "veri miktarı",
           "öneri",
@@ -318,7 +318,7 @@
         "id": "refund",
         "category": "zahlung",
         "question": "Rezervasyonum için iade alabilir miyim?",
-        "answer": "**eSIM:** eSIM kurulmadığı sürece 30 gün içinde ücretin tamamını iade ediyoruz.\n**Lounge & Fast Track:** Voucher teslim edilene kadar iade talep edebilirsin; teslimden sonra iade yapılamaz.",
+        "answer": "**eSIM:** eSIM kurulmadığı sürece 30 gün içinde ücretin tamamını iade ediyoruz.\n**Lounge & Fast Track:** Voucher teslim edilene kadar iade talep edebilirsin; teslimden sonra iade yapılamaz.\n\nSiparişte **Pasaport Para** kullandıysan iadede bakiyene geri yüklenir; iade edilen siparişin Pasaport Para kazancı iptal olur.",
         "keywords": [
           "iade",
           "geri ödeme",
@@ -909,22 +909,34 @@
       {
         "id": "unlimited",
         "category": "esim",
-        "question": "Sınırsız paket gerçekten sınırsız mı?",
-        "answer": "Veri miktarı sınırsızdır, ancak her gün belirli bir miktar **yüksek hızda** kullanılır. Bu günlük kota dolunca hız o günün geri kalanında düşürülür (adil kullanım politikası) – mesajlaşma ve harita için genelde yeterlidir. **Ertesi gün tam hız geri gelir.** Günlük kota ve düşürülmüş hız paket detaylarında yazar.",
+        "question": "Sınırsız (günlük) paket nasıl çalışır, gerçekten sınırsız mı?",
+        "answer": "Sınırsız paketlerimiz **günlük paketlerdir**: Her gün seçtiğin miktar (**1, 2 veya 3 GB/gün**) tam hızda – 3 ile 30 gün arası.\n\n- Günlük kota dolunca internet **düşük hızla devam eder** (ör. 1 Mbit/s veya 512 kbit/s – paketteki sarı kutuda yazar). WhatsApp ve harita için yeterli, video için değil.\n- **Ertesi gün** kota yenilenir, tam hız geri gelir. Kullanılmayan GB ertesi güne aktarılmaz.\n\n**Sınırsız mı, veri paketi mi?** Ne kadar veri lazım olduğunu biliyorsan **veri paketi** (ör. 10 GB / 30 gün) her zaman daha uygundur. Sınırsız; her gün çok video, hotspot kullanan veya veri hesabı yapmak istemeyenler içindir.",
         "keywords": [
           "sınırsız",
           "limitsiz",
           "unlimited",
           "gerçekten sınırsız",
+          "sınırsız paket",
+          "günlük paket",
+          "günlük gb",
           "adil kullanım",
           "hız düşer mi",
           "günlük kota",
           "fup",
           "kısıtlama",
           "sınırsızda",
-          "hız düşüyor mu"
+          "hız düşüyor mu",
+          "sınırsız mı veri paketi mi",
+          "kota dolunca",
+          "günde 1 gb",
+          "günde 3 gb",
+          "kbit"
         ],
-        "views": 290
+        "views": 290,
+        "next": [
+          "which-package",
+          "slow-internet"
+        ]
       },
       {
         "id": "5g",
@@ -1222,7 +1234,7 @@
         "id": "discount-code",
         "category": "zahlung",
         "question": "İndirim kodumu nasıl kullanırım? Kod neden çalışmıyor?",
-        "answer": "İndirim kodunu ödeme adımında **\"İndirim kodu\"** alanına gir. Kod çalışmıyorsa:\n\n- **Süresi** dolmuş veya henüz başlamamış olabilir.\n- **Minimum sepet tutarı** sağlanmamış olabilir.\n- Kullanım **limiti** dolmuş olabilir.\n- Büyük/küçük harf ve boşlukları kontrol et.",
+        "answer": "İndirim kodunu **sepette** \"İndirim kodu\" alanına gir – kod sepetteki **en pahalı ürüne** uygulanır, bir sepette bir kod geçerlidir. Arkadaş (davet) indirimiyle birleştirilmez; hangisi daha yüksekse o geçerli olur. Kod çalışmıyorsa:\n\n- **Süresi** dolmuş veya henüz başlamamış olabilir.\n- **Minimum sepet tutarı** sağlanmamış olabilir.\n- Kullanım **limiti** dolmuş olabilir.\n- Büyük/küçük harf ve boşlukları kontrol et.\n\nİndirimli siparişlerde de ödediğin tutar üzerinden **Pasaport Para** kazanırsın.",
         "keywords": [
           "indirim kodu",
           "kupon",
@@ -1232,7 +1244,10 @@
           "kampanya kodu",
           "geçersiz kupon",
           "rabatt",
-          "kupon kodu nereye"
+          "kupon kodu nereye",
+          "sepette indirim kodu",
+          "iki kod birden",
+          "davet ve kupon"
         ],
         "views": 170
       },
@@ -1738,7 +1753,7 @@
         "id": "how-to-buy",
         "category": "allgemein",
         "question": "eSIM nasıl satın alırım?",
-        "answer": "1. Ana sayfada **ülkeni ara** (ör. Türkiye, Almanya).\n2. **Paketi seç** (GB ve gün) ve **Sepete ekle**'ye dokun.\n3. Sepette istersen **indirim kodunu** gir, sonra **Kasaya git**.\n4. **Giriş yap** veya ücretsiz hesap oluştur ve **öde**.\n5. QR kod saniyeler içinde e-postana gelir ve **Hesabım → eSIM'lerim**'de durur.\n\nİpucu: eSIM'i yolculuktan önce Wi-Fi'de kur; paket genelde varış ülkesinde ilk bağlantıyla başlar.",
+        "answer": "1. Ana sayfada **ülkeni ara** (ör. Türkiye, Almanya).\n2. **Paketi seç** (GB ve gün) ve **Sepete ekle**'ye dokun.\n3. Sepette istersen **indirim kodunu** gir, sonra **Kasaya git**.\n4. **Giriş yap** veya ücretsiz hesap oluştur ve **öde**.\n5. QR kod saniyeler içinde e-postana gelir ve **Hesabım → eSIM'lerim**'de durur.\n\nİpucu: eSIM'i yolculuktan önce Wi-Fi'de kur; paket genelde varış ülkesinde ilk bağlantıyla başlar.\n\n**Pasaport Para** bakiyen varsa sepette \"Pasaport Para bakiyemi kullan\" kutusunu işaretle.",
         "keywords": [
           "nasıl satın alırım",
           "nasıl alırım",
@@ -2305,6 +2320,112 @@
           "multiple-esims",
           "remove-after"
         ]
+      },
+      {
+        "id": "wallet",
+        "category": "zahlung",
+        "question": "Pasaport Para nedir, nasıl kazanırım?",
+        "answer": "**Pasaport Para**, hesabındaki sanal bakiyedir (değeri euro cinsinden).\n\n- Her siparişte **ödediğin tutarın %5'i** geri gelir – kampanyalarda **%10**. İndirim koduyla alırken de geçerlidir.\n- Bakiye **iade süresi (30 gün)** dolunca kullanılabilir olur – o zamana kadar \"bekleyen\" görünür.\n- Her kazanç **1 yıl** geçerlidir; nakit olarak ödenmez.\n- Arkadaşını davet edersen ayrıca **3 €** kazanırsın.\n\nBakiyen, geçmişin ve güncel oranlar **Hesabım → Pasaport Para**'da.\n\n[Hesabıma git](account.html)",
+        "keywords": [
+          "pasaport para",
+          "pasaport coin",
+          "pasaport puan",
+          "cashback",
+          "para iade puanı",
+          "sanal bakiye",
+          "bakiye kazanmak",
+          "puan kazanmak",
+          "yüzde 5 geri",
+          "bekleyen bakiye",
+          "bakiyem ne zaman",
+          "pasaport para nakit",
+          "pasaport para süresi",
+          "bakiye ne kadar geçerli",
+          "geri kazanç",
+          "bakiyem beklemede",
+          "bakiye beklemede görünüyor"
+        ],
+        "views": 120,
+        "next": [
+          "wallet-use",
+          "referral"
+        ]
+      },
+      {
+        "id": "wallet-use",
+        "category": "zahlung",
+        "question": "Pasaport Para bakiyemi nasıl kullanırım?",
+        "answer": "Sepette **\"Pasaport Para bakiyemi kullan\"** kutusunu işaretle – kullanılabilir bakiyen fiyattan düşülür, **%100'e kadar**. Bakiye tutarı tamamen karşılıyorsa ödeme gerekmez ve eSIM'in hemen hazırlanır.\n\n- Önce süresi en erken dolacak bakiye kullanılır.\n- \"Bekleyen\" bakiye (iade süresi dolmamış) henüz kullanılamaz.\n- Sipariş iade edilirse kullandığın Pasaport Para bakiyene geri döner.\n- Bakiye nakit ödenmez ve başka hesaba aktarılamaz.",
+        "keywords": [
+          "pasaport para kullanmak",
+          "bakiyemi kullanmak",
+          "bakiye ile ödeme",
+          "pasaport para ile öde",
+          "bakiyeyle almak",
+          "puanımı kullanmak",
+          "bakiye düşmedi",
+          "bakiye sepette görünmüyor",
+          "bakiye kullanılmıyor",
+          "pasaport para nasıl harcanır",
+          "sepette bakiye",
+          "bakiye kullanamıyorum"
+        ],
+        "views": 80,
+        "next": [
+          "wallet",
+          "refund"
+        ]
+      },
+      {
+        "id": "referral",
+        "category": "allgemein",
+        "question": "Arkadaşını davet et nasıl çalışır?",
+        "answer": "**Hesabım → Pasaport Para**'da kişisel davet linkin var. Linki paylaş:\n\n- Arkadaşın **ilk siparişinde %10 indirim** alır.\n- Arkadaşının siparişi ödenince sen **3 € Pasaport Para** kazanırsın (iade süresi dolunca kullanılabilir).\n- Sadece **yeni hesaplar** için geçerli: hesap en fazla 30 günlük ve henüz siparişi yok. Kendi kodunu kullanamazsın.\n- Kaç arkadaşının katıldığını aynı sayfada görürsün.\n\n[Davet linkime git](account.html)",
+        "keywords": [
+          "arkadaşını davet et",
+          "arkadaşımı davet",
+          "davet linki",
+          "davet linkim",
+          "referans linki",
+          "arkadaş getir",
+          "davet ödülü",
+          "davetten kazanmak",
+          "tavsiye et kazan",
+          "davet programı",
+          "arkadaş tavsiye",
+          "3 euro kazan",
+          "referans programı"
+        ],
+        "views": 90,
+        "next": [
+          "referral-friend",
+          "wallet"
+        ]
+      },
+      {
+        "id": "referral-friend",
+        "category": "allgemein",
+        "question": "Arkadaşımın davet linkiyle geldim – indirimi nasıl alırım?",
+        "answer": "Davet linkine tıkladıktan sonra **30 gün içinde** hesap oluştur veya giriş yap – davet otomatik eklenir. Kodu **Hesabım → Pasaport Para → Davet kodu** alanına elle de girebilirsin.\n\n- %10 indirim **ilk siparişinde** ödeme adımında otomatik düşülür.\n- İndirim koduyla birleştirilmez – hangisi daha yüksekse o geçerli olur.\n- Koşul: hesap en fazla 30 günlük ve henüz siparişi yok.\n\nİndirim görünmüyorsa hesabın daha eski olabilir veya daha önce sipariş vermiş olabilirsin – o zaman davet geçerli olmaz.",
+        "keywords": [
+          "davet linkiyle geldim",
+          "davet kodunu nereye",
+          "davet kodu girmek",
+          "davet indirimi görünmüyor",
+          "arkadaş indirimi",
+          "davet kodu çalışmıyor",
+          "yüzde 10 indirim",
+          "ilk sipariş indirimi",
+          "arkadaşımın kodu",
+          "referans kodu girmek",
+          "davet indirimi",
+          "davet indirimi çıkmadı"
+        ],
+        "views": 50,
+        "next": [
+          "discount-code",
+          "need-account"
+        ]
       }
     ],
     "devices": [
@@ -2661,7 +2782,7 @@
       {
         "id": "which-package",
         "question": "Which data plan is right for me?",
-        "answer": "As a rule of thumb per day:\n\n- **Messaging & maps:** approx. 0.3 GB\n- **Social media & browsing:** approx. 0.7–1 GB\n- **Streaming & hotspot:** 2 GB+\n\nFor a 7-day holiday, **3–5 GB** is enough for most people. Travelling through several countries? A regional or global plan is worth it.",
+        "answer": "As a rule of thumb per day:\n\n- **Messaging & maps:** approx. 0.3 GB\n- **Social media & browsing:** approx. 0.7–1 GB\n- **Streaming & hotspot:** 2 GB+\n\nFor a 7-day holiday, **3–5 GB** is enough for most people. Travelling through several countries? A regional or global plan is worth it.\n\nIf you know how much you need, a **data plan** is cheaper; for lots of daily video or hotspot use, look at the **Unlimited** plans (1–3 GB per day).",
         "keywords": [
           "data volume",
           "recommend",
@@ -2780,7 +2901,7 @@
       {
         "id": "refund",
         "question": "Can I get a refund for my booking?",
-        "answer": "**eSIM:** as long as the eSIM hasn't been installed, we refund it in full within 30 days.\n**Lounge & Fast Track:** You can request a refund until the voucher has been delivered; after delivery no refund is possible.",
+        "answer": "**eSIM:** as long as the eSIM hasn't been installed, we refund it in full within 30 days.\n**Lounge & Fast Track:** You can request a refund until the voucher has been delivered; after delivery no refund is possible.\n\nIf you used **Pasaport Para**, it's returned to your balance; the Pasaport Para earned on a refunded order is cancelled.",
         "keywords": [
           "refund",
           "cancel",
@@ -3214,8 +3335,8 @@
       },
       {
         "id": "unlimited",
-        "question": "Is the unlimited plan really unlimited?",
-        "answer": "The data amount is unlimited, but a certain amount per day is at **high speed**. Once that daily allowance is used, speed is reduced for the rest of the day (fair use policy) – usually still fine for messaging and maps. **Full speed returns the next day.** The daily allowance and reduced speed are shown in the plan details.",
+        "question": "How does the unlimited (daily) plan work – is it really unlimited?",
+        "answer": "Our unlimited plans are **daily plans**: every day you get your chosen amount (**1, 2 or 3 GB/day**) at full speed – for 3 to 30 days.\n\n- Once the daily allowance is used, you **keep browsing at reduced speed** (e.g. 1 Mbit/s or 512 kbit/s – shown in the yellow box of the plan). Fine for WhatsApp and maps, not for video.\n- **The next day** the allowance resets and full speed returns. Unused GB don't carry over.\n\n**Unlimited or data plan?** If you know how much data you need, a **data plan** (e.g. 10 GB / 30 days) is always the better deal. Unlimited is for heavy daily video or hotspot use, or if you don't want to count your data.",
         "keywords": [
           "unlimited",
           "really unlimited",
@@ -3224,7 +3345,15 @@
           "daily limit",
           "speed reduced",
           "fup",
-          "unlimited data"
+          "unlimited data",
+          "daily plan",
+          "gb per day",
+          "unlimited or data plan",
+          "after daily limit",
+          "1 gb per day",
+          "3 gb per day",
+          "after my daily gb",
+          "daily 3 gb used up"
         ]
       },
       {
@@ -3465,7 +3594,7 @@
       {
         "id": "discount-code",
         "question": "How do I use my discount code? Why isn't it working?",
-        "answer": "Enter the code in the **\"Discount code\"** field at checkout. If it doesn't work:\n\n- It may have **expired** or not started yet.\n- The **minimum order amount** may not be reached.\n- The **usage limit** may be reached.\n- Check spelling and spaces.",
+        "answer": "Enter the code in the **cart** in the \"Discount code\" field – it applies to the **most expensive item**, one code per cart. It can't be combined with a friend (referral) discount; whichever is higher applies. If it doesn't work:\n\n- It may have **expired** or not started yet.\n- The **minimum order amount** may not be reached.\n- The **usage limit** may be reached.\n- Check spelling and spaces.\n\nYou still earn **Pasaport Para** on the amount you actually pay.",
         "keywords": [
           "discount code",
           "coupon",
@@ -3473,7 +3602,9 @@
           "code not working",
           "discount",
           "voucher code",
-          "invalid coupon"
+          "invalid coupon",
+          "code in cart",
+          "two codes"
         ]
       },
       {
@@ -3868,7 +3999,7 @@
       {
         "id": "how-to-buy",
         "question": "How do I buy an eSIM?",
-        "answer": "1. On the home page **search for your country** (e.g. Turkey, Germany).\n2. **Choose a package** (GB and days) and tap **Add to cart**.\n3. In the cart you can enter a **discount code**, then tap **Checkout**.\n4. **Sign in** or create a free account and **pay**.\n5. The QR code arrives by email within seconds and is under **My account → My eSIMs**.\n\nTip: install the eSIM on Wi-Fi before you travel; the package usually starts with the first connection in the destination country.",
+        "answer": "1. On the home page **search for your country** (e.g. Turkey, Germany).\n2. **Choose a package** (GB and days) and tap **Add to cart**.\n3. In the cart you can enter a **discount code**, then tap **Checkout**.\n4. **Sign in** or create a free account and **pay**.\n5. The QR code arrives by email within seconds and is under **My account → My eSIMs**.\n\nTip: install the eSIM on Wi-Fi before you travel; the package usually starts with the first connection in the destination country.\n\nHave **Pasaport Para**? Tick \"Use my Pasaport Para balance\" in the cart.",
         "keywords": [
           "how do i buy",
           "how to buy",
@@ -4298,6 +4429,76 @@
           "battery",
           "drain my battery"
         ]
+      },
+      {
+        "id": "wallet",
+        "question": "What is Pasaport Para and how do I earn it?",
+        "answer": "**Pasaport Para** is the virtual credit in your account (valued in euros).\n\n- You get back **5% of what you paid** on every order – **10%** during promotions. It also applies when you use a discount code.\n- Credit becomes usable once the **refund period (30 days)** is over – until then it shows as \"pending\".\n- Each credit is valid for **1 year**; it can't be paid out as cash.\n- Invite a friend and you also earn **€3**.\n\nYour balance, history and current rates are under **My account → Pasaport Para**.\n\n[Go to my account](account.html)",
+        "keywords": [
+          "pasaport para",
+          "pasaport coin",
+          "cashback",
+          "store credit",
+          "account balance",
+          "earn credit",
+          "reward points",
+          "5 percent back",
+          "pending credit",
+          "when can i use credit",
+          "credit expiry",
+          "cash out credit",
+          "loyalty program",
+          "credit pending"
+        ]
+      },
+      {
+        "id": "wallet-use",
+        "question": "How do I use my Pasaport Para balance?",
+        "answer": "In the cart, tick **\"Use my Pasaport Para balance\"** – your available credit is deducted from the price, **up to 100%**. If it covers the full amount, no payment is needed and your eSIM is prepared right away.\n\n- Credit that expires soonest is used first.\n- \"Pending\" credit (refund period not over yet) can't be used yet.\n- If the order is refunded, the Pasaport Para you used goes back to your balance.\n- Credit isn't paid out as cash and can't be transferred to another account.",
+        "keywords": [
+          "use pasaport para",
+          "use my balance",
+          "pay with credit",
+          "pay with balance",
+          "redeem credit",
+          "credit not applied",
+          "balance not showing in cart",
+          "spend my credit",
+          "use store credit"
+        ]
+      },
+      {
+        "id": "referral",
+        "question": "How does refer-a-friend work?",
+        "answer": "You'll find your personal invite link under **My account → Pasaport Para**. Share it:\n\n- Your friend gets **10% off their first order**.\n- Once your friend's order is paid, you earn **€3 Pasaport Para** (usable after the refund period).\n- Only for **new accounts**: at most 30 days old and no orders yet. You can't use your own code.\n- You can see how many friends joined on the same page.\n\n[Go to my invite link](account.html)",
+        "keywords": [
+          "refer a friend",
+          "invite a friend",
+          "invite link",
+          "referral link",
+          "my referral code",
+          "referral reward",
+          "earn by inviting",
+          "referral program",
+          "recommend to friends",
+          "earn 3 euro"
+        ]
+      },
+      {
+        "id": "referral-friend",
+        "question": "I came via a friend's invite link – how do I get the discount?",
+        "answer": "After clicking the invite link, create an account or log in **within 30 days** – the invite is added automatically. You can also enter the code manually under **My account → Pasaport Para → Referral code**.\n\n- The 10% discount is deducted automatically at checkout on your **first order**.\n- It can't be combined with a discount code – whichever is higher applies.\n- Requirement: account at most 30 days old and no orders yet.\n\nIf the discount doesn't show, your account may be older or you may have ordered before – then the invite doesn't apply.",
+        "keywords": [
+          "friend invite link",
+          "where to enter referral code",
+          "enter referral code",
+          "referral discount not showing",
+          "friend discount",
+          "referral code not working",
+          "10 percent off first order",
+          "first order discount",
+          "my friend's code"
+        ]
       }
     ]
   },
@@ -4410,7 +4611,7 @@
       {
         "id": "which-package",
         "question": "Welches Datenpaket passt zu mir?",
-        "answer": "Als Faustregel pro Tag:\n\n- **Messenger & Karten:** ca. 0,3 GB\n- **Social Media & Surfen:** ca. 0,7–1 GB\n- **Streaming & Hotspot:** 2 GB+\n\nFür 7 Tage Urlaub reichen den meisten **3–5 GB**. Reist du durch mehrere Länder, lohnt sich ein Regional- oder Global-Paket.",
+        "answer": "Als Faustregel pro Tag:\n\n- **Messenger & Karten:** ca. 0,3 GB\n- **Social Media & Surfen:** ca. 0,7–1 GB\n- **Streaming & Hotspot:** 2 GB+\n\nFür 7 Tage Urlaub reichen den meisten **3–5 GB**. Reist du durch mehrere Länder, lohnt sich ein Regional- oder Global-Paket.\n\nWenn du weißt, wie viel du brauchst, ist ein **Datenpaket** günstiger; für täglich viel Video oder Hotspot schau dir **Unbegrenzt** an (1–3 GB pro Tag).",
         "keywords": [
           "datenvolumen",
           "empfehlung",
@@ -4527,7 +4728,7 @@
       {
         "id": "refund",
         "question": "Kann ich meine Buchung erstatten lassen?",
-        "answer": "**eSIM:** Solange die eSIM nicht installiert wurde, erstatten wir sie innerhalb von 30 Tagen vollständig.\n**Lounge & Fast Track:** Erstattung möglich, bis der Voucher zugestellt ist; danach ist keine Erstattung mehr möglich.",
+        "answer": "**eSIM:** Solange die eSIM nicht installiert wurde, erstatten wir sie innerhalb von 30 Tagen vollständig.\n**Lounge & Fast Track:** Erstattung möglich, bis der Voucher zugestellt ist; danach ist keine Erstattung mehr möglich.\n\nHast du **Pasaport Para** eingesetzt, kommt es bei der Erstattung zurück aufs Konto; das Pasaport Para aus der erstatteten Bestellung verfällt.",
         "keywords": [
           "erstattung",
           "erstatten",
@@ -4991,18 +5192,23 @@
       },
       {
         "id": "unlimited",
-        "question": "Ist das Unlimited-Paket wirklich unbegrenzt?",
-        "answer": "Das Datenvolumen ist unbegrenzt, aber pro Tag gibt es eine bestimmte Menge in **voller Geschwindigkeit**. Ist diese verbraucht, wird für den Rest des Tages gedrosselt (Fair Use) – für Messenger und Karten reicht das meist. **Am nächsten Tag gibt es wieder volle Geschwindigkeit.** Tagesvolumen und Drosselgeschwindigkeit stehen in den Paketdetails.",
+        "question": "Wie funktioniert das Unbegrenzt-Paket (Tagespass) – ist es wirklich unbegrenzt?",
+        "answer": "Unsere Unbegrenzt-Pakete sind **Tagespässe**: Jeden Tag bekommst du die gewählte Menge (**1, 2 oder 3 GB/Tag**) in voller Geschwindigkeit – für 3 bis 30 Tage.\n\n- Ist das Tagesvolumen verbraucht, **surfst du gedrosselt weiter** (z. B. 1 Mbit/s oder 512 kbit/s – steht im gelben Hinweis beim Paket). Reicht für WhatsApp und Karten, nicht für Videos.\n- **Am nächsten Tag** gibt es wieder volles Tempo. Nicht genutzte GB verfallen am Tagesende.\n\n**Unbegrenzt oder Datenpaket?** Wenn du weißt, wie viel du brauchst, ist ein **Datenpaket** (z. B. 10 GB / 30 Tage) immer günstiger. Unbegrenzt lohnt sich, wenn du täglich viel streamst, einen Hotspot nutzt oder nicht rechnen willst.",
         "keywords": [
-          "unlimited",
           "unbegrenzt",
+          "unlimited",
           "wirklich unbegrenzt",
           "fair use",
           "drosselung",
-          "tageslimit",
           "gedrosselt",
-          "fup",
-          "flatrate"
+          "tageslimit",
+          "tagespass",
+          "gb pro tag",
+          "unbegrenzt oder datenpaket",
+          "nach dem tagesvolumen",
+          "1 gb pro tag",
+          "3 gb pro tag",
+          "fup"
         ]
       },
       {
@@ -5253,7 +5459,7 @@
       {
         "id": "discount-code",
         "question": "Wie nutze ich meinen Rabattcode? Warum funktioniert er nicht?",
-        "answer": "Gib den Code beim Bezahlen im Feld **\"Rabattcode\"** ein. Klappt es nicht:\n\n- Der Code ist evtl. **abgelaufen** oder noch nicht gültig.\n- Der **Mindestbestellwert** ist nicht erreicht.\n- Das **Nutzungslimit** ist erreicht.\n- Schreibweise und Leerzeichen prüfen.",
+        "answer": "Gib den Code im **Warenkorb** im Feld „Rabattcode“ ein – er gilt für den **teuersten Artikel**, ein Code pro Warenkorb. Nicht mit dem Freundesrabatt (Empfehlung) kombinierbar; es gilt der höhere. Klappt es nicht:\n\n- Der Code ist evtl. **abgelaufen** oder noch nicht gültig.\n- Der **Mindestbestellwert** ist nicht erreicht.\n- Das **Nutzungslimit** ist erreicht.\n- Schreibweise und Leerzeichen prüfen.\n\nAuch mit Rabatt bekommst du **Pasaport Para** auf den bezahlten Betrag.",
         "keywords": [
           "rabattcode",
           "gutschein",
@@ -5265,7 +5471,9 @@
           "gutscheincode eingeben",
           "rabattcode ungültig",
           "gebe ich den gutscheincode",
-          "rabatt"
+          "rabatt",
+          "code im warenkorb",
+          "zwei codes"
         ]
       },
       {
@@ -5655,7 +5863,7 @@
       {
         "id": "how-to-buy",
         "question": "Wie kaufe ich eine eSIM?",
-        "answer": "1. Auf der Startseite **dein Land suchen** (z. B. Türkei, Deutschland).\n2. **Paket wählen** (GB und Tage) und auf **In den Warenkorb** tippen.\n3. Im Warenkorb optional den **Rabattcode** eingeben, dann **Zur Kasse**.\n4. **Anmelden** oder kostenlos registrieren und **bezahlen**.\n5. Der QR-Code kommt in Sekunden per E-Mail und liegt unter **Mein Konto → Meine eSIMs**.\n\nTipp: Installiere die eSIM vor der Reise im WLAN; das Paket startet meist erst mit der ersten Verbindung im Reiseland.",
+        "answer": "1. Auf der Startseite **dein Land suchen** (z. B. Türkei, Deutschland).\n2. **Paket wählen** (GB und Tage) und auf **In den Warenkorb** tippen.\n3. Im Warenkorb optional den **Rabattcode** eingeben, dann **Zur Kasse**.\n4. **Anmelden** oder kostenlos registrieren und **bezahlen**.\n5. Der QR-Code kommt in Sekunden per E-Mail und liegt unter **Mein Konto → Meine eSIMs**.\n\nTipp: Installiere die eSIM vor der Reise im WLAN; das Paket startet meist erst mit der ersten Verbindung im Reiseland.\n\nDu hast **Pasaport Para**? Setze im Warenkorb den Haken bei „Mein Pasaport-Para-Guthaben verwenden“.",
         "keywords": [
           "wie kaufe ich",
           "wie bestelle ich",
@@ -6074,6 +6282,75 @@
           "akku",
           "akku schneller leer"
         ]
+      },
+      {
+        "id": "wallet",
+        "question": "Was ist Pasaport Para und wie bekomme ich es?",
+        "answer": "**Pasaport Para** ist dein virtuelles Guthaben im Konto (Wert in Euro).\n\n- Bei jeder Bestellung bekommst du **5 % vom bezahlten Betrag** zurück – bei Aktionen **10 %**. Das gilt auch mit Rabattcode.\n- Das Guthaben ist nutzbar, sobald die **Erstattungsfrist (30 Tage)** vorbei ist – bis dahin steht es als „vorgemerkt“ da.\n- Jede Gutschrift ist **1 Jahr** gültig und wird nicht ausgezahlt.\n- Wenn du Freunde wirbst, bekommst du zusätzlich **3 €**.\n\nGuthaben, Verlauf und aktuelle Sätze findest du unter **Mein Konto → Pasaport Para**.\n\n[Zu meinem Konto](account.html)",
+        "keywords": [
+          "pasaport para",
+          "pasaport coin",
+          "cashback",
+          "guthaben sammeln",
+          "virtuelles guthaben",
+          "punkte sammeln",
+          "5 prozent zurück",
+          "vorgemerktes guthaben",
+          "wann guthaben nutzen",
+          "guthaben gültig",
+          "guthaben auszahlen",
+          "bonusprogramm",
+          "treueprogramm",
+          "guthaben vorgemerkt"
+        ]
+      },
+      {
+        "id": "wallet-use",
+        "question": "Wie nutze ich mein Pasaport-Para-Guthaben?",
+        "answer": "Setze im Warenkorb den Haken bei **„Mein Pasaport-Para-Guthaben verwenden“** – dein nutzbares Guthaben wird vom Preis abgezogen, **bis zu 100 %**. Deckt es den ganzen Betrag, musst du nichts bezahlen und deine eSIM wird sofort vorbereitet.\n\n- Zuerst wird das Guthaben verbraucht, das am frühesten abläuft.\n- „Vorgemerktes“ Guthaben (Erstattungsfrist läuft noch) ist noch nicht nutzbar.\n- Wird die Bestellung erstattet, kommt das eingesetzte Pasaport Para zurück auf dein Konto.\n- Guthaben wird nicht ausgezahlt und ist nicht auf andere Konten übertragbar.",
+        "keywords": [
+          "pasaport para nutzen",
+          "guthaben verwenden",
+          "guthaben einlösen",
+          "mit guthaben bezahlen",
+          "guthaben wird nicht abgezogen",
+          "guthaben nicht im warenkorb",
+          "guthaben ausgeben",
+          "pasaport para einlösen"
+        ]
+      },
+      {
+        "id": "referral",
+        "question": "Wie funktioniert „Freunde werben“?",
+        "answer": "Deinen persönlichen Einladungslink findest du unter **Mein Konto → Pasaport Para**. Teile ihn:\n\n- Dein Freund bekommt **10 % Rabatt auf seine erste Bestellung**.\n- Sobald seine Bestellung bezahlt ist, bekommst du **3 € Pasaport Para** (nutzbar nach der Erstattungsfrist).\n- Gilt nur für **neue Konten**: höchstens 30 Tage alt und noch ohne Bestellung. Den eigenen Code kannst du nicht nutzen.\n- Wie viele Freunde dabei sind, siehst du auf derselben Seite.\n\n[Zu meinem Einladungslink](account.html)",
+        "keywords": [
+          "freunde werben",
+          "freund einladen",
+          "einladungslink",
+          "empfehlungslink",
+          "mein empfehlungscode",
+          "werbeprämie",
+          "prämie für einladung",
+          "empfehlungsprogramm",
+          "weiterempfehlen",
+          "3 euro bekommen"
+        ]
+      },
+      {
+        "id": "referral-friend",
+        "question": "Ich komme über den Einladungslink eines Freundes – wie bekomme ich den Rabatt?",
+        "answer": "Erstelle nach dem Klick auf den Link **innerhalb von 30 Tagen** ein Konto oder melde dich an – die Einladung wird automatisch übernommen. Du kannst den Code auch unter **Mein Konto → Pasaport Para → Empfehlungscode** von Hand eingeben.\n\n- Die 10 % werden bei deiner **ersten Bestellung** beim Bezahlen automatisch abgezogen.\n- Nicht mit einem Rabattcode kombinierbar – es gilt der höhere Rabatt.\n- Voraussetzung: Konto höchstens 30 Tage alt und noch keine Bestellung.\n\nErscheint kein Rabatt, ist dein Konto evtl. älter oder du hast schon bestellt – dann gilt die Einladung nicht.",
+        "keywords": [
+          "einladungslink von freund",
+          "empfehlungscode eingeben",
+          "wo empfehlungscode",
+          "freundesrabatt",
+          "empfehlungsrabatt fehlt",
+          "empfehlungscode funktioniert nicht",
+          "10 prozent erste bestellung",
+          "rabatt erste bestellung",
+          "code von meinem freund"
+        ]
       }
     ]
   },
@@ -6177,7 +6454,7 @@
       {
         "id": "which-package",
         "question": "ما باقة البيانات المناسبة لي؟",
-        "answer": "كقاعدة تقريبية يوميًا:\n\n- **المراسلة والخرائط:** نحو 0.3 غيغابايت\n- **التواصل الاجتماعي والتصفح:** نحو 0.7–1 غيغابايت\n- **البث ونقطة الاتصال:** 2 غيغابايت أو أكثر\n\nلعطلة مدتها 7 أيام تكفي معظم الناس **3–5 غيغابايت**. وإذا كنت تزور عدة دول فالباقة الإقليمية أو العالمية أوفر.",
+        "answer": "كقاعدة تقريبية يوميًا:\n\n- **المراسلة والخرائط:** نحو 0.3 غيغابايت\n- **التواصل الاجتماعي والتصفح:** نحو 0.7–1 غيغابايت\n- **البث ونقطة الاتصال:** 2 غيغابايت أو أكثر\n\nلعطلة مدتها 7 أيام تكفي معظم الناس **3–5 غيغابايت**. وإذا كنت تزور عدة دول فالباقة الإقليمية أو العالمية أوفر.\n\nإذا كنت تعرف ما تحتاجه، فـ**باقة البيانات** أرخص؛ ولكثرة الفيديو أو نقطة الاتصال يوميًا، اطّلع على الباقات **غير المحدودة** (1–3 غيغابايت يوميًا).",
         "keywords": [
           "حجم البيانات",
           "غيغابايت",
@@ -6289,7 +6566,7 @@
       {
         "id": "refund",
         "question": "هل يمكن استرداد مبلغ حجزي؟",
-        "answer": "**eSIM:** ما دامت الشريحة غير مثبّتة، نعيد المبلغ كاملاً خلال 30 يومًا.\n**الصالات والمسار السريع:** يمكنك طلب الاسترداد حتى تسليم القسيمة؛ بعد التسليم لا يمكن الاسترداد.",
+        "answer": "**eSIM:** ما دامت الشريحة غير مثبّتة، نعيد المبلغ كاملاً خلال 30 يومًا.\n**الصالات والمسار السريع:** يمكنك طلب الاسترداد حتى تسليم القسيمة؛ بعد التسليم لا يمكن الاسترداد.\n\nإذا استخدمت **Pasaport Para** فيعود إلى رصيدك عند الاسترداد، ويُلغى رصيد Pasaport Para المكتسب من الطلب المسترد.",
         "keywords": [
           "استرداد",
           "استرجاع",
@@ -6662,17 +6939,17 @@
       },
       {
         "id": "unlimited",
-        "question": "هل الباقة غير المحدودة غير محدودة فعلًا؟",
-        "answer": "حجم البيانات غير محدود، لكن هناك كمية يومية **بسرعة عالية**. بعد استهلاكها تنخفض السرعة لبقية اليوم (الاستخدام العادل)، وتكفي عادةً للمراسلة والخرائط. **تعود السرعة الكاملة في اليوم التالي.** التفاصيل في وصف الباقة.",
+        "question": "كيف تعمل الباقة غير المحدودة (اليومية)؟ وهل هي غير محدودة فعلًا؟",
+        "answer": "باقاتنا غير المحدودة هي **باقات يومية**: كل يوم تحصل على الكمية التي اخترتها (**1 أو 2 أو 3 غيغابايت يوميًا**) بالسرعة الكاملة – من 3 إلى 30 يومًا.\n\n- عند استهلاك الكمية اليومية **تستمر بسرعة مخفّضة** (مثل 1 ميغابت/ث أو 512 كيلوبت/ث – مكتوبة في المربع الأصفر للباقة). تكفي لواتساب والخرائط، لا للفيديو.\n- **في اليوم التالي** تتجدد الكمية وتعود السرعة الكاملة. لا تُرحَّل الغيغابايتات غير المستخدمة.\n\n**غير محدود أم باقة بيانات؟** إذا كنت تعرف كمية البيانات التي تحتاجها، فـ**باقة البيانات** (مثل 10 غيغابايت / 30 يومًا) أوفر دائمًا. الباقة غير المحدودة لمن يشاهد الفيديو كثيرًا يوميًا أو يستخدم نقطة الاتصال أو لا يريد حساب استهلاكه.",
         "keywords": [
           "غير محدود",
           "غير محدودة فعلا",
           "الاستخدام العادل",
           "تخفيض السرعة",
           "حد يومي",
-          "fup",
-          "تعمل الباقه غير",
-          "غير المحدوده"
+          "باقة يومية",
+          "غيغابايت يوميا",
+          "غير محدود أم باقة بيانات"
         ]
       },
       {
@@ -6887,7 +7164,7 @@
       {
         "id": "discount-code",
         "question": "كيف أستخدم رمز الخصم؟ لماذا لا يعمل؟",
-        "answer": "أدخل الرمز في حقل **«رمز الخصم»** عند الدفع. إن لم يعمل:\n\n- ربما **انتهت صلاحيته** أو لم يبدأ بعد.\n- لم يُبلغ **الحد الأدنى للطلب**.\n- بلغ **حد الاستخدام**.\n- تحقق من الكتابة والمسافات.",
+        "answer": "أدخل الرمز في **سلة التسوق** في حقل «رمز الخصم» – يُطبَّق على **أغلى منتج**، رمز واحد لكل سلة. لا يُجمع مع خصم الصديق (الدعوة)؛ يُطبَّق الأعلى. إن لم يعمل:\n\n- ربما **انتهت صلاحيته** أو لم يبدأ بعد.\n- لم يُبلغ **الحد الأدنى للطلب**.\n- بلغ **حد الاستخدام**.\n- تحقق من الكتابة والمسافات.\n\nتحصل أيضًا على **Pasaport Para** على المبلغ الذي دفعته فعليًا.",
         "keywords": [
           "رمز الخصم",
           "كوبون",
@@ -7242,7 +7519,7 @@
       {
         "id": "how-to-buy",
         "question": "كيف أشتري شريحة eSIM؟",
-        "answer": "1. في الصفحة الرئيسية **ابحث عن بلدك** (مثل تركيا، ألمانيا).\n2. **اختر الباقة** (الجيجابايت والأيام) واضغط **أضف إلى السلة**.\n3. في السلة يمكنك إدخال **رمز الخصم**، ثم **إتمام الشراء**.\n4. **سجّل الدخول** أو أنشئ حسابًا مجانيًا و**ادفع**.\n5. يصلك رمز QR بالبريد خلال ثوانٍ ويكون في **حسابي ← شرائحي**.\n\nنصيحة: ثبّت الشريحة عبر Wi-Fi قبل السفر؛ تبدأ الباقة عادةً مع أول اتصال في بلد الوجهة.",
+        "answer": "1. في الصفحة الرئيسية **ابحث عن بلدك** (مثل تركيا، ألمانيا).\n2. **اختر الباقة** (الجيجابايت والأيام) واضغط **أضف إلى السلة**.\n3. في السلة يمكنك إدخال **رمز الخصم**، ثم **إتمام الشراء**.\n4. **سجّل الدخول** أو أنشئ حسابًا مجانيًا و**ادفع**.\n5. يصلك رمز QR بالبريد خلال ثوانٍ ويكون في **حسابي ← شرائحي**.\n\nنصيحة: ثبّت الشريحة عبر Wi-Fi قبل السفر؛ تبدأ الباقة عادةً مع أول اتصال في بلد الوجهة.\n\nلديك **Pasaport Para**؟ فعّل «استخدام رصيد Pasaport Para» في السلة.",
         "keywords": [
           "كيف أشتري",
           "كيف أطلب",
@@ -7572,6 +7849,64 @@
           "تستهلك الشريحة البطارية",
           "البطارية"
         ]
+      },
+      {
+        "id": "wallet",
+        "question": "ما هو Pasaport Para وكيف أحصل عليه؟",
+        "answer": "**Pasaport Para** هو الرصيد الافتراضي في حسابك (قيمته باليورو).\n\n- تسترد **5% مما دفعته** مع كل طلب – و**10%** خلال العروض. ويسري ذلك أيضًا عند استخدام رمز خصم.\n- يصبح الرصيد قابلًا للاستخدام بعد انتهاء **فترة الاسترداد (30 يومًا)** – وحتى ذلك الحين يظهر كـ«قيد الانتظار».\n- كل رصيد صالح لمدة **سنة واحدة**، ولا يُصرف نقدًا.\n- عند دعوة صديق تحصل أيضًا على **3 €**.\n\nتجد رصيدك وسجلّك والنسب الحالية في **حسابي ← Pasaport Para**.\n\n[إلى حسابي](account.html)",
+        "keywords": [
+          "pasaport para",
+          "استرداد نقدي",
+          "كاش باك",
+          "رصيد الحساب",
+          "رصيد افتراضي",
+          "نقاط مكافأة",
+          "رصيد قيد الانتظار",
+          "متى أستخدم الرصيد",
+          "صلاحية الرصيد",
+          "سحب الرصيد"
+        ]
+      },
+      {
+        "id": "wallet-use",
+        "question": "كيف أستخدم رصيد Pasaport Para؟",
+        "answer": "في سلة التسوق فعّل خيار **«استخدام رصيد Pasaport Para»** – يُخصم رصيدك المتاح من السعر **حتى 100%**. إذا غطّى المبلغ كاملًا فلا حاجة للدفع وتُجهَّز شريحتك فورًا.\n\n- يُستخدم أولًا الرصيد الذي تنتهي صلاحيته أولًا.\n- الرصيد «قيد الانتظار» (لم تنتهِ فترة الاسترداد) لا يمكن استخدامه بعد.\n- إذا استُرد الطلب، يعود Pasaport Para الذي استخدمته إلى رصيدك.\n- لا يُصرف الرصيد نقدًا ولا يمكن تحويله إلى حساب آخر.",
+        "keywords": [
+          "استخدام pasaport para",
+          "استخدام الرصيد",
+          "الدفع بالرصيد",
+          "الرصيد لم يُخصم",
+          "الرصيد لا يظهر في السلة",
+          "صرف الرصيد"
+        ]
+      },
+      {
+        "id": "referral",
+        "question": "كيف يعمل برنامج «ادعُ صديقًا»؟",
+        "answer": "تجد رابط الدعوة الشخصي في **حسابي ← Pasaport Para**. شاركه:\n\n- يحصل صديقك على **خصم 10% على طلبه الأول**.\n- عند دفع طلب صديقك تحصل على **3 € Pasaport Para** (يمكن استخدامها بعد فترة الاسترداد).\n- للحسابات **الجديدة** فقط: عمرها 30 يومًا على الأكثر وبدون طلبات. لا يمكنك استخدام رمزك الخاص.\n- ترى عدد الأصدقاء المنضمين في الصفحة نفسها.\n\n[إلى رابط الدعوة](account.html)",
+        "keywords": [
+          "ادعُ صديقًا",
+          "دعوة صديق",
+          "رابط الدعوة",
+          "رابط الإحالة",
+          "رمز الدعوة الخاص بي",
+          "مكافأة الدعوة",
+          "برنامج الإحالة"
+        ]
+      },
+      {
+        "id": "referral-friend",
+        "question": "وصلت عبر رابط دعوة صديق – كيف أحصل على الخصم؟",
+        "answer": "بعد النقر على رابط الدعوة، أنشئ حسابًا أو سجّل الدخول **خلال 30 يومًا** – تُضاف الدعوة تلقائيًا. يمكنك أيضًا إدخال الرمز يدويًا في **حسابي ← Pasaport Para ← رمز الدعوة**.\n\n- يُخصم 10% تلقائيًا عند الدفع في **طلبك الأول**.\n- لا يُجمع مع رمز خصم – يُطبَّق الأعلى منهما.\n- الشرط: عمر الحساب 30 يومًا على الأكثر وبدون طلبات سابقة.\n\nإذا لم يظهر الخصم، فقد يكون حسابك أقدم أو سبق لك الطلب – وعندها لا تسري الدعوة.",
+        "keywords": [
+          "رابط دعوة صديق",
+          "أين أدخل رمز الدعوة",
+          "إدخال رمز الدعوة",
+          "خصم الصديق",
+          "رمز الدعوة لا يعمل",
+          "خصم الطلب الأول",
+          "خصم 10%"
+        ]
       }
     ]
   },
@@ -7671,7 +8006,7 @@
       {
         "id": "which-package",
         "question": "Какой пакет данных мне подходит?",
-        "answer": "Примерно в день:\n\n- **Мессенджеры и карты:** около 0,3 ГБ\n- **Соцсети и сёрфинг:** около 0,7–1 ГБ\n- **Видео и точка доступа:** от 2 ГБ\n\nДля отпуска на 7 дней большинству хватает **3–5 ГБ**. Если вы посещаете несколько стран, выгоднее региональный или глобальный тариф.",
+        "answer": "Примерно в день:\n\n- **Мессенджеры и карты:** около 0,3 ГБ\n- **Соцсети и сёрфинг:** около 0,7–1 ГБ\n- **Видео и точка доступа:** от 2 ГБ\n\nДля отпуска на 7 дней большинству хватает **3–5 ГБ**. Если вы посещаете несколько стран, выгоднее региональный или глобальный тариф.\n\nЕсли знаешь, сколько нужно, **пакет данных** дешевле; для большого количества видео или раздачи каждый день посмотри **Безлимит** (1–3 ГБ в день).",
         "keywords": [
           "тариф",
           "объём",
@@ -7777,7 +8112,7 @@
       {
         "id": "refund",
         "question": "Можно ли вернуть деньги за заказ?",
-        "answer": "**eSIM:** пока eSIM не установлена, мы вернём полную стоимость в течение 30 дней.\n**Бизнес-залы и Fast Track:** возврат возможен, пока ваучер не выдан; после выдачи возврат невозможен.",
+        "answer": "**eSIM:** пока eSIM не установлена, мы вернём полную стоимость в течение 30 дней.\n**Бизнес-залы и Fast Track:** возврат возможен, пока ваучер не выдан; после выдачи возврат невозможен.\n\nЕсли ты использовал **Pasaport Para**, при возврате он вернётся на баланс; начисленный за возвращённый заказ Pasaport Para аннулируется.",
         "keywords": [
           "возврат",
           "вернуть деньги",
@@ -8147,16 +8482,18 @@
       },
       {
         "id": "unlimited",
-        "question": "Безлимитный тариф действительно безлимитный?",
-        "answer": "Объём не ограничен, но в день есть определённый объём на **высокой скорости**. После него скорость снижается до конца дня (fair use) — для мессенджеров и карт обычно хватает. **На следующий день скорость восстанавливается.** Подробности — в описании пакета.",
+        "question": "Как работает безлимит (суточный пакет) — он правда безлимитный?",
+        "answer": "Наши безлимитные пакеты — это **суточные пакеты**: каждый день ты получаешь выбранный объём (**1, 2 или 3 ГБ в день**) на полной скорости — от 3 до 30 дней.\n\n- Когда дневной объём израсходован, **интернет продолжает работать на сниженной скорости** (например, 1 Мбит/с или 512 кбит/с — указано в жёлтом блоке пакета). Хватит для WhatsApp и карт, но не для видео.\n- **На следующий день** объём обновляется и скорость возвращается. Неиспользованные ГБ не переносятся.\n\n**Безлимит или пакет данных?** Если ты знаешь, сколько нужно, **пакет данных** (например, 10 ГБ / 30 дней) всегда выгоднее. Безлимит — для тех, кто каждый день много смотрит видео, раздаёт интернет или не хочет считать трафик.",
         "keywords": [
           "безлимит",
-          "безлимитный",
-          "действительно безлимитный",
-          "fair use",
+          "правда безлимитный",
+          "честное использование",
           "ограничение скорости",
-          "дневной лимит",
-          "fup"
+          "суточный лимит",
+          "суточный пакет",
+          "гб в день",
+          "безлимит или пакет",
+          "после лимита скорость"
         ]
       },
       {
@@ -8368,7 +8705,7 @@
       {
         "id": "discount-code",
         "question": "Как использовать промокод? Почему он не работает?",
-        "answer": "Введи код в поле **«Промокод»** при оплате. Если не работает:\n\n- Он мог **истечь** или ещё не начать действовать.\n- Не достигнута **минимальная сумма**.\n- Исчерпан **лимит использований**.\n- Проверь написание и пробелы.",
+        "answer": "Введи код в **корзине** в поле «Промокод» — он применяется к **самому дорогому товару**, один код на корзину. Не суммируется со скидкой по приглашению друга — действует бо́льшая. Если не работает:\n\n- Он мог **истечь** или ещё не начать действовать.\n- Не достигнута **минимальная сумма**.\n- Исчерпан **лимит использований**.\n- Проверь написание и пробелы.\n\n**Pasaport Para** начисляется и со скидкой — на фактически оплаченную сумму.",
         "keywords": [
           "промокод",
           "купон",
@@ -8717,7 +9054,7 @@
       {
         "id": "how-to-buy",
         "question": "Как купить eSIM?",
-        "answer": "1. На главной странице **найди свою страну** (например, Турция, Германия).\n2. **Выбери пакет** (ГБ и дни) и нажми **В корзину**.\n3. В корзине можно ввести **промокод**, затем **Оформить заказ**.\n4. **Войди** или создай бесплатный аккаунт и **оплати**.\n5. QR-код придёт на почту за секунды и будет в **Мой аккаунт → Мои eSIM**.\n\nСовет: установи eSIM по Wi-Fi до поездки; пакет обычно стартует при первом подключении в стране поездки.",
+        "answer": "1. На главной странице **найди свою страну** (например, Турция, Германия).\n2. **Выбери пакет** (ГБ и дни) и нажми **В корзину**.\n3. В корзине можно ввести **промокод**, затем **Оформить заказ**.\n4. **Войди** или создай бесплатный аккаунт и **оплати**.\n5. QR-код придёт на почту за секунды и будет в **Мой аккаунт → Мои eSIM**.\n\nСовет: установи eSIM по Wi-Fi до поездки; пакет обычно стартует при первом подключении в стране поездки.\n\nЕсть **Pasaport Para**? Отметь в корзине «Использовать баланс Pasaport Para».",
         "keywords": [
           "как купить",
           "как заказать",
@@ -9050,6 +9387,66 @@
           "батарея",
           "аккумулятор"
         ]
+      },
+      {
+        "id": "wallet",
+        "question": "Что такое Pasaport Para и как его получить?",
+        "answer": "**Pasaport Para** — это виртуальный баланс в твоём аккаунте (в евро).\n\n- С каждого заказа возвращается **5% от оплаченной суммы**, во время акций — **10%**. Это работает и с промокодом.\n- Баланс можно использовать после окончания **срока возврата (30 дней)** — до этого он отображается как «ожидает».\n- Каждое начисление действует **1 год** и не выплачивается деньгами.\n- За приглашённого друга ты получаешь ещё **3 €**.\n\nБаланс, история и актуальные ставки — в разделе **Мой аккаунт → Pasaport Para**.\n\n[В мой аккаунт](account.html)",
+        "keywords": [
+          "pasaport para",
+          "кэшбэк",
+          "бонусный баланс",
+          "виртуальный баланс",
+          "бонусы за покупку",
+          "5 процентов назад",
+          "баланс ожидает",
+          "когда можно использовать баланс",
+          "срок действия баланса",
+          "вывести баланс",
+          "бонусная программа"
+        ]
+      },
+      {
+        "id": "wallet-use",
+        "question": "Как использовать баланс Pasaport Para?",
+        "answer": "В корзине отметь **«Использовать баланс Pasaport Para»** — доступный баланс вычтется из цены, **до 100%**. Если его хватает на всю сумму, платить не нужно, и eSIM готовится сразу.\n\n- Сначала списывается баланс с самым ранним сроком действия.\n- Баланс «ожидает» (срок возврата ещё не прошёл) пока использовать нельзя.\n- При возврате заказа использованный Pasaport Para возвращается на баланс.\n- Баланс не выплачивается деньгами и не переводится на другой аккаунт.",
+        "keywords": [
+          "использовать pasaport para",
+          "оплатить балансом",
+          "списать баланс",
+          "баланс не списался",
+          "баланс не виден в корзине",
+          "потратить бонусы"
+        ]
+      },
+      {
+        "id": "referral",
+        "question": "Как работает «Пригласи друга»?",
+        "answer": "Персональная ссылка-приглашение находится в разделе **Мой аккаунт → Pasaport Para**. Поделись ею:\n\n- Друг получает **скидку 10% на первый заказ**.\n- Когда заказ друга оплачен, ты получаешь **3 € Pasaport Para** (можно использовать после срока возврата).\n- Только для **новых аккаунтов**: не старше 30 дней и без заказов. Свой код использовать нельзя.\n- Сколько друзей присоединилось, видно на той же странице.\n\n[К моей ссылке](account.html)",
+        "keywords": [
+          "пригласи друга",
+          "пригласить друга",
+          "реферальная ссылка",
+          "ссылка приглашение",
+          "мой код приглашения",
+          "награда за приглашение",
+          "реферальная программа",
+          "получить 3 евро"
+        ]
+      },
+      {
+        "id": "referral-friend",
+        "question": "Я пришёл по ссылке друга — как получить скидку?",
+        "answer": "После перехода по ссылке создай аккаунт или войди **в течение 30 дней** — приглашение добавится автоматически. Код можно ввести и вручную: **Мой аккаунт → Pasaport Para → Код приглашения**.\n\n- Скидка 10% автоматически вычитается при оплате **первого заказа**.\n- Не суммируется с промокодом — действует бо́льшая скидка.\n- Условие: аккаунту не больше 30 дней и заказов ещё не было.\n\nЕсли скидки нет, возможно, аккаунт старше или ты уже делал заказ — тогда приглашение не действует.",
+        "keywords": [
+          "ссылка друга",
+          "куда ввести код приглашения",
+          "ввести код приглашения",
+          "скидка друга",
+          "код приглашения не работает",
+          "скидка на первый заказ",
+          "скидка 10 процентов"
+        ]
       }
     ]
   },
@@ -9142,7 +9539,7 @@
       {
         "id": "which-package",
         "question": "Quel forfait data me convient ?",
-        "answer": "En règle générale par jour :\n\n- **Messageries et cartes :** env. 0,3 Go\n- **Réseaux sociaux et navigation :** env. 0,7–1 Go\n- **Streaming et partage de connexion :** 2 Go+\n\nPour 7 jours de vacances, **3–5 Go** suffisent à la plupart des voyageurs. Vous visitez plusieurs pays ? Un forfait régional ou monde est plus avantageux.",
+        "answer": "En règle générale par jour :\n\n- **Messageries et cartes :** env. 0,3 Go\n- **Réseaux sociaux et navigation :** env. 0,7–1 Go\n- **Streaming et partage de connexion :** 2 Go+\n\nPour 7 jours de vacances, **3–5 Go** suffisent à la plupart des voyageurs. Vous visitez plusieurs pays ? Un forfait régional ou monde est plus avantageux.\n\nSi tu sais de combien tu as besoin, un **forfait data** est moins cher ; pour beaucoup de vidéo ou de partage de connexion chaque jour, regarde l'**Illimité** (1–3 Go par jour).",
         "keywords": [
           "conseil",
           "quel forfait",
@@ -9244,7 +9641,7 @@
       {
         "id": "refund",
         "question": "Puis-je me faire rembourser ma réservation ?",
-        "answer": "**eSIM :** tant que l'eSIM n'a pas été installée, nous la remboursons intégralement sous 30 jours.\n**Salons & Fast Track :** remboursement possible jusqu'à la livraison du voucher ; ensuite, aucun remboursement.",
+        "answer": "**eSIM :** tant que l'eSIM n'a pas été installée, nous la remboursons intégralement sous 30 jours.\n**Salons & Fast Track :** remboursement possible jusqu'à la livraison du voucher ; ensuite, aucun remboursement.\n\nSi tu as utilisé du **Pasaport Para**, il revient sur ton solde ; le Pasaport Para gagné sur une commande remboursée est annulé.",
         "keywords": [
           "rembourser",
           "remboursement",
@@ -9614,16 +10011,17 @@
       },
       {
         "id": "unlimited",
-        "question": "Le forfait illimité est-il vraiment illimité ?",
-        "answer": "Le volume est illimité, mais une certaine quantité par jour est en **haut débit**. Une fois utilisée, le débit est réduit pour le reste de la journée (usage raisonnable) – suffisant pour la messagerie et les cartes. **Le plein débit revient le lendemain.** Les détails figurent dans la description du forfait.",
+        "question": "Comment fonctionne le forfait illimité (journalier) – est-il vraiment illimité ?",
+        "answer": "Nos forfaits illimités sont des **forfaits journaliers** : chaque jour, tu as la quantité choisie (**1, 2 ou 3 Go/jour**) à pleine vitesse – de 3 à 30 jours.\n\n- Une fois le volume du jour épuisé, tu **continues à vitesse réduite** (p. ex. 1 Mbit/s ou 512 kbit/s – indiqué dans l'encadré jaune du forfait). Suffisant pour WhatsApp et les cartes, pas pour la vidéo.\n- **Le lendemain**, le volume se recharge et la pleine vitesse revient. Les Go non utilisés ne sont pas reportés.\n\n**Illimité ou forfait data ?** Si tu sais de combien tu as besoin, un **forfait data** (p. ex. 10 Go / 30 jours) est toujours plus avantageux. L'illimité est fait pour beaucoup de vidéo ou de partage de connexion au quotidien, ou pour ne pas compter.",
         "keywords": [
           "illimité",
           "vraiment illimité",
           "usage raisonnable",
-          "bridage",
-          "limite quotidienne",
           "débit réduit",
-          "fup"
+          "limite journalière",
+          "forfait journalier",
+          "go par jour",
+          "illimité ou forfait data"
         ]
       },
       {
@@ -9832,7 +10230,7 @@
       {
         "id": "discount-code",
         "question": "Comment utiliser mon code promo ? Pourquoi ne marche-t-il pas ?",
-        "answer": "Saisis le code dans le champ **« Code promo »** lors du paiement. S'il ne marche pas :\n\n- Il a peut-être **expiré** ou n'est pas encore valable.\n- Le **montant minimum** n'est pas atteint.\n- La **limite d'utilisation** est atteinte.\n- Vérifie l'orthographe et les espaces.",
+        "answer": "Saisis le code dans le **panier**, champ « Code promo » – il s'applique à l'**article le plus cher**, un code par panier. Non cumulable avec la réduction de parrainage ; la plus élevée s'applique. S'il ne marche pas :\n\n- Il a peut-être **expiré** ou n'est pas encore valable.\n- Le **montant minimum** n'est pas atteint.\n- La **limite d'utilisation** est atteinte.\n- Vérifie l'orthographe et les espaces.\n\nTu gagnes quand même du **Pasaport Para** sur le montant réellement payé.",
         "keywords": [
           "code promo",
           "coupon",
@@ -10172,7 +10570,7 @@
       {
         "id": "how-to-buy",
         "question": "Comment acheter une eSIM ?",
-        "answer": "1. Sur la page d'accueil, **cherche ton pays** (ex. Turquie, Allemagne).\n2. **Choisis un forfait** (Go et jours) et touche **Ajouter au panier**.\n3. Dans le panier, tu peux saisir un **code promo**, puis **Commander**.\n4. **Connecte-toi** ou crée un compte gratuit et **paie**.\n5. Le QR code arrive par e-mail en quelques secondes et se trouve dans **Mon compte → Mes eSIM**.\n\nAstuce : installe l'eSIM en Wi-Fi avant le voyage ; le forfait démarre généralement à la première connexion dans le pays de destination.",
+        "answer": "1. Sur la page d'accueil, **cherche ton pays** (ex. Turquie, Allemagne).\n2. **Choisis un forfait** (Go et jours) et touche **Ajouter au panier**.\n3. Dans le panier, tu peux saisir un **code promo**, puis **Commander**.\n4. **Connecte-toi** ou crée un compte gratuit et **paie**.\n5. Le QR code arrive par e-mail en quelques secondes et se trouve dans **Mon compte → Mes eSIM**.\n\nAstuce : installe l'eSIM en Wi-Fi avant le voyage ; le forfait démarre généralement à la première connexion dans le pays de destination.\n\nTu as du **Pasaport Para** ? Coche « Utiliser mon solde Pasaport Para » dans le panier.",
         "keywords": [
           "comment acheter",
           "comment commander",
@@ -10490,6 +10888,67 @@
           "batterie plus vite",
           "batterie"
         ]
+      },
+      {
+        "id": "wallet",
+        "question": "Qu'est-ce que Pasaport Para et comment en gagner ?",
+        "answer": "**Pasaport Para** est le crédit virtuel de ton compte (valeur en euros).\n\n- Sur chaque commande, tu récupères **5 % du montant payé** – **10 %** pendant les promotions. Ça marche aussi avec un code promo.\n- Le crédit devient utilisable à la fin du **délai de remboursement (30 jours)** – en attendant, il apparaît « en attente ».\n- Chaque crédit est valable **1 an** et n'est pas remboursable en espèces.\n- En parrainant un ami, tu gagnes en plus **3 €**.\n\nSolde, historique et taux actuels : **Mon compte → Pasaport Para**.\n\n[Vers mon compte](account.html)",
+        "keywords": [
+          "pasaport para",
+          "cashback",
+          "crédit compte",
+          "crédit virtuel",
+          "cagnotte",
+          "points fidélité",
+          "5 pour cent remboursé",
+          "crédit en attente",
+          "quand utiliser mon crédit",
+          "validité du crédit",
+          "retirer le crédit",
+          "programme fidélité"
+        ]
+      },
+      {
+        "id": "wallet-use",
+        "question": "Comment utiliser mon solde Pasaport Para ?",
+        "answer": "Dans le panier, coche **« Utiliser mon solde Pasaport Para »** – ton crédit disponible est déduit du prix, **jusqu'à 100 %**. S'il couvre tout le montant, aucun paiement n'est nécessaire et ton eSIM est préparée tout de suite.\n\n- Le crédit qui expire le plus tôt est utilisé en premier.\n- Le crédit « en attente » (délai de remboursement en cours) n'est pas encore utilisable.\n- Si la commande est remboursée, le Pasaport Para utilisé revient sur ton solde.\n- Le crédit n'est pas versé en espèces ni transférable vers un autre compte.",
+        "keywords": [
+          "utiliser pasaport para",
+          "utiliser mon solde",
+          "payer avec mon crédit",
+          "crédit non déduit",
+          "solde absent du panier",
+          "dépenser ma cagnotte"
+        ]
+      },
+      {
+        "id": "referral",
+        "question": "Comment fonctionne le parrainage ?",
+        "answer": "Ton lien de parrainage personnel se trouve dans **Mon compte → Pasaport Para**. Partage-le :\n\n- Ton ami obtient **10 % de réduction sur sa première commande**.\n- Une fois sa commande payée, tu gagnes **3 € de Pasaport Para** (utilisables après le délai de remboursement).\n- Uniquement pour les **nouveaux comptes** : 30 jours maximum et aucune commande. Tu ne peux pas utiliser ton propre code.\n- Tu vois sur la même page combien d'amis ont rejoint.\n\n[Vers mon lien de parrainage](account.html)",
+        "keywords": [
+          "parrainer un ami",
+          "parrainage",
+          "inviter un ami",
+          "lien de parrainage",
+          "mon code de parrainage",
+          "prime de parrainage",
+          "programme de parrainage",
+          "gagner 3 euros"
+        ]
+      },
+      {
+        "id": "referral-friend",
+        "question": "Je viens du lien de parrainage d'un ami – comment obtenir la réduction ?",
+        "answer": "Après avoir cliqué sur le lien, crée un compte ou connecte-toi **dans les 30 jours** – le parrainage est ajouté automatiquement. Tu peux aussi saisir le code dans **Mon compte → Pasaport Para → Code de parrainage**.\n\n- Les 10 % sont déduits automatiquement au paiement de ta **première commande**.\n- Non cumulable avec un code promo – la réduction la plus élevée s'applique.\n- Condition : compte de 30 jours maximum et aucune commande.\n\nSi la réduction n'apparaît pas, ton compte est peut-être plus ancien ou tu as déjà commandé – le parrainage ne s'applique alors pas.",
+        "keywords": [
+          "lien de parrainage d'un ami",
+          "où saisir le code de parrainage",
+          "saisir code parrainage",
+          "réduction parrainage",
+          "code parrainage ne marche pas",
+          "réduction première commande",
+          "10 pour cent première commande"
+        ]
       }
     ]
   },
@@ -10583,7 +11042,7 @@
       {
         "id": "which-package",
         "question": "¿Qué plan de datos me conviene?",
-        "answer": "Como referencia diaria:\n\n- **Mensajería y mapas:** aprox. 0,3 GB\n- **Redes sociales y navegación:** aprox. 0,7–1 GB\n- **Streaming y hotspot:** 2 GB o más\n\nPara 7 días de vacaciones, a la mayoría le bastan **3–5 GB**. ¿Visitas varios países? Un plan regional o global sale más a cuenta.",
+        "answer": "Como referencia diaria:\n\n- **Mensajería y mapas:** aprox. 0,3 GB\n- **Redes sociales y navegación:** aprox. 0,7–1 GB\n- **Streaming y hotspot:** 2 GB o más\n\nPara 7 días de vacaciones, a la mayoría le bastan **3–5 GB**. ¿Visitas varios países? Un plan regional o global sale más a cuenta.\n\nSi sabes cuánto necesitas, un **paquete de datos** es más barato; para mucho vídeo o punto de acceso a diario, mira los planes **Ilimitado** (1–3 GB al día).",
         "keywords": [
           "qué plan",
           "volumen de datos",
@@ -10689,7 +11148,7 @@
       {
         "id": "refund",
         "question": "¿Puedo pedir el reembolso de mi reserva?",
-        "answer": "**eSIM:** mientras no se haya instalado, te devolvemos el importe íntegro en un plazo de 30 días.\n**Salas VIP y Fast Track:** puedes pedir el reembolso hasta que se entregue el voucher; después no es posible.",
+        "answer": "**eSIM:** mientras no se haya instalado, te devolvemos el importe íntegro en un plazo de 30 días.\n**Salas VIP y Fast Track:** puedes pedir el reembolso hasta que se entregue el voucher; después no es posible.\n\nSi usaste **Pasaport Para**, vuelve a tu saldo con el reembolso; el Pasaport Para ganado con un pedido reembolsado se anula.",
         "keywords": [
           "reembolso",
           "devolución",
@@ -11061,15 +11520,17 @@
       },
       {
         "id": "unlimited",
-        "question": "¿El plan ilimitado es realmente ilimitado?",
-        "answer": "El volumen es ilimitado, pero cada día hay una cantidad a **alta velocidad**. Al agotarla, la velocidad se reduce el resto del día (uso razonable), suficiente para mensajería y mapas. **Al día siguiente vuelve la velocidad completa.** Los detalles están en la descripción del plan.",
+        "question": "¿Cómo funciona el plan ilimitado (diario)? ¿De verdad es ilimitado?",
+        "answer": "Nuestros planes ilimitados son **pases diarios**: cada día tienes la cantidad elegida (**1, 2 o 3 GB/día**) a máxima velocidad – de 3 a 30 días.\n\n- Cuando gastas el volumen del día, **sigues navegando a velocidad reducida** (p. ej. 1 Mbit/s o 512 kbit/s – lo indica el recuadro amarillo del plan). Basta para WhatsApp y mapas, no para vídeo.\n- **Al día siguiente** se renueva y vuelve la máxima velocidad. Los GB no usados no se acumulan.\n\n**¿Ilimitado o paquete de datos?** Si sabes cuántos datos necesitas, un **paquete de datos** (p. ej. 10 GB / 30 días) siempre sale mejor. El ilimitado es para mucho vídeo o punto de acceso a diario, o para no tener que contar.",
         "keywords": [
           "ilimitado",
-          "realmente ilimitado",
-          "uso razonable",
-          "reducción de velocidad",
+          "de verdad ilimitado",
+          "uso justo",
+          "velocidad reducida",
           "límite diario",
-          "fup"
+          "pase diario",
+          "gb al día",
+          "ilimitado o paquete de datos"
         ]
       },
       {
@@ -11275,7 +11736,7 @@
       {
         "id": "discount-code",
         "question": "¿Cómo uso mi código de descuento? ¿Por qué no funciona?",
-        "answer": "Introduce el código en el campo **«Código de descuento»** al pagar. Si no funciona:\n\n- Puede haber **caducado** o aún no estar activo.\n- No se alcanza el **importe mínimo**.\n- Se alcanzó el **límite de uso**.\n- Revisa la escritura y los espacios.",
+        "answer": "Introduce el código en el **carrito**, campo «Código de descuento» – se aplica al **artículo más caro**, un código por carrito. No se combina con el descuento por invitación; se aplica el mayor. Si no funciona:\n\n- Puede haber **caducado** o aún no estar activo.\n- No se alcanza el **importe mínimo**.\n- Se alcanzó el **límite de uso**.\n- Revisa la escritura y los espacios.\n\nIgualmente ganas **Pasaport Para** sobre el importe que pagas.",
         "keywords": [
           "código de descuento",
           "cupón",
@@ -11623,7 +12084,7 @@
       {
         "id": "how-to-buy",
         "question": "¿Cómo compro una eSIM?",
-        "answer": "1. En la página de inicio **busca tu país** (p. ej. Turquía, Alemania).\n2. **Elige un paquete** (GB y días) y toca **Añadir al carrito**.\n3. En el carrito puedes introducir un **código de descuento** y luego **Pagar**.\n4. **Inicia sesión** o crea una cuenta gratis y **paga**.\n5. El código QR llega por correo en segundos y está en **Mi cuenta → Mis eSIM**.\n\nConsejo: instala la eSIM con Wi-Fi antes del viaje; el paquete suele empezar con la primera conexión en el país de destino.",
+        "answer": "1. En la página de inicio **busca tu país** (p. ej. Turquía, Alemania).\n2. **Elige un paquete** (GB y días) y toca **Añadir al carrito**.\n3. En el carrito puedes introducir un **código de descuento** y luego **Pagar**.\n4. **Inicia sesión** o crea una cuenta gratis y **paga**.\n5. El código QR llega por correo en segundos y está en **Mi cuenta → Mis eSIM**.\n\nConsejo: instala la eSIM con Wi-Fi antes del viaje; el paquete suele empezar con la primera conexión en el país de destino.\n\n¿Tienes **Pasaport Para**? Marca «Usar mi saldo de Pasaport Para» en el carrito.",
         "keywords": [
           "cómo compro",
           "cómo comprar",
@@ -11943,6 +12404,68 @@
           "batería dura menos",
           "batería"
         ]
+      },
+      {
+        "id": "wallet",
+        "question": "¿Qué es Pasaport Para y cómo lo consigo?",
+        "answer": "**Pasaport Para** es el saldo virtual de tu cuenta (con valor en euros).\n\n- En cada pedido recuperas el **5 % de lo que pagaste** – el **10 %** durante promociones. También vale si usas un código de descuento.\n- El saldo se puede usar cuando termina el **plazo de reembolso (30 días)** – hasta entonces aparece como «pendiente».\n- Cada abono vale **1 año** y no se paga en efectivo.\n- Si invitas a un amigo, ganas además **3 €**.\n\nTu saldo, historial y porcentajes actuales están en **Mi cuenta → Pasaport Para**.\n\n[Ir a mi cuenta](account.html)",
+        "keywords": [
+          "pasaport para",
+          "cashback",
+          "saldo de la cuenta",
+          "saldo virtual",
+          "monedero",
+          "puntos de recompensa",
+          "5 por ciento de vuelta",
+          "saldo pendiente",
+          "cuándo puedo usar el saldo",
+          "caducidad del saldo",
+          "retirar saldo",
+          "programa de fidelidad"
+        ]
+      },
+      {
+        "id": "wallet-use",
+        "question": "¿Cómo uso mi saldo de Pasaport Para?",
+        "answer": "En el carrito marca **«Usar mi saldo de Pasaport Para»** – tu saldo disponible se descuenta del precio, **hasta el 100 %**. Si cubre todo el importe, no hace falta pagar y tu eSIM se prepara al momento.\n\n- Primero se usa el saldo que caduca antes.\n- El saldo «pendiente» (plazo de reembolso en curso) aún no se puede usar.\n- Si se reembolsa el pedido, el Pasaport Para usado vuelve a tu saldo.\n- El saldo no se paga en efectivo ni se transfiere a otra cuenta.",
+        "keywords": [
+          "usar pasaport para",
+          "usar mi saldo",
+          "pagar con saldo",
+          "canjear saldo",
+          "no se descuenta el saldo",
+          "saldo no aparece en el carrito",
+          "gastar mi saldo"
+        ]
+      },
+      {
+        "id": "referral",
+        "question": "¿Cómo funciona «Invita a un amigo»?",
+        "answer": "Tu enlace de invitación personal está en **Mi cuenta → Pasaport Para**. Compártelo:\n\n- Tu amigo obtiene un **10 % de descuento en su primer pedido**.\n- Cuando su pedido esté pagado, ganas **3 € de Pasaport Para** (disponibles tras el plazo de reembolso).\n- Solo para **cuentas nuevas**: con un máximo de 30 días y sin pedidos. No puedes usar tu propio código.\n- En la misma página ves cuántos amigos se han unido.\n\n[Ir a mi enlace](account.html)",
+        "keywords": [
+          "invitar a un amigo",
+          "invita a un amigo",
+          "enlace de invitación",
+          "enlace de referido",
+          "mi código de invitación",
+          "recompensa por invitar",
+          "programa de referidos",
+          "ganar 3 euros"
+        ]
+      },
+      {
+        "id": "referral-friend",
+        "question": "Llegué con el enlace de invitación de un amigo, ¿cómo obtengo el descuento?",
+        "answer": "Tras pulsar el enlace, crea una cuenta o inicia sesión **en un plazo de 30 días** – la invitación se añade sola. También puedes introducir el código en **Mi cuenta → Pasaport Para → Código de invitación**.\n\n- El 10 % se descuenta automáticamente al pagar tu **primer pedido**.\n- No se combina con un código de descuento – se aplica el mayor.\n- Requisito: cuenta con un máximo de 30 días y sin pedidos.\n\nSi no ves el descuento, tu cuenta puede ser más antigua o ya hiciste un pedido – entonces la invitación no aplica.",
+        "keywords": [
+          "enlace de invitación de un amigo",
+          "dónde pongo el código de invitación",
+          "introducir código de invitación",
+          "descuento de amigo",
+          "código de invitación no funciona",
+          "descuento primer pedido",
+          "10 por ciento primer pedido"
+        ]
       }
     ]
   },
@@ -12037,7 +12560,7 @@
       {
         "id": "which-package",
         "question": "Quale piano dati fa per me?",
-        "answer": "Indicativamente al giorno:\n\n- **Messaggi e mappe:** circa 0,3 GB\n- **Social e navigazione:** circa 0,7–1 GB\n- **Streaming e hotspot:** 2 GB e oltre\n\nPer una vacanza di 7 giorni **3–5 GB** bastano alla maggior parte delle persone. Viaggi in più paesi? Conviene un piano regionale o globale.",
+        "answer": "Indicativamente al giorno:\n\n- **Messaggi e mappe:** circa 0,3 GB\n- **Social e navigazione:** circa 0,7–1 GB\n- **Streaming e hotspot:** 2 GB e oltre\n\nPer una vacanza di 7 giorni **3–5 GB** bastano alla maggior parte delle persone. Viaggi in più paesi? Conviene un piano regionale o globale.\n\nSe sai quanto ti serve, un **pacchetto dati** costa meno; per tanti video o hotspot ogni giorno, guarda i piani **Illimitato** (1–3 GB al giorno).",
         "keywords": [
           "quale piano",
           "quanti gb mi servono",
@@ -12146,7 +12669,7 @@
       {
         "id": "refund",
         "question": "Posso avere un rimborso della prenotazione?",
-        "answer": "**eSIM:** finché la eSIM non è stata installata, la rimborsiamo per intero entro 30 giorni.\n**Lounge & Fast Track:** rimborso possibile fino alla consegna del voucher; dopo non è più possibile.",
+        "answer": "**eSIM:** finché la eSIM non è stata installata, la rimborsiamo per intero entro 30 giorni.\n**Lounge & Fast Track:** rimborso possibile fino alla consegna del voucher; dopo non è più possibile.\n\nSe hai usato **Pasaport Para**, torna sul tuo saldo con il rimborso; il Pasaport Para guadagnato con un ordine rimborsato viene annullato.",
         "keywords": [
           "rimborso",
           "annullare",
@@ -12486,14 +13009,17 @@
       },
       {
         "id": "unlimited",
-        "question": "Il piano illimitato è davvero illimitato?",
-        "answer": "La quantità di dati è illimitata, ma una certa quota al giorno è ad **alta velocità**. Esaurita la quota giornaliera, la velocità si riduce per il resto della giornata (uso corretto) – di solito basta ancora per messaggi e mappe. **La velocità piena torna il giorno dopo.** Quota giornaliera e velocità ridotta sono indicate nei dettagli del piano.",
+        "question": "Come funziona il piano illimitato (giornaliero)? È davvero illimitato?",
+        "answer": "I nostri piani illimitati sono **pass giornalieri**: ogni giorno hai la quantità scelta (**1, 2 o 3 GB/giorno**) alla massima velocità – da 3 a 30 giorni.\n\n- Esaurito il volume del giorno, **continui a navigare a velocità ridotta** (es. 1 Mbit/s o 512 kbit/s – indicato nel riquadro giallo del piano). Basta per WhatsApp e mappe, non per i video.\n- **Il giorno dopo** il volume si rinnova e torna la piena velocità. I GB non usati non si accumulano.\n\n**Illimitato o pacchetto dati?** Se sai quanti dati ti servono, un **pacchetto dati** (es. 10 GB / 30 giorni) conviene sempre di più. L'illimitato è per chi guarda molti video o usa l'hotspot ogni giorno, o non vuole contare i dati.",
         "keywords": [
-          "illimitato davvero",
-          "piano illimitato",
-          "dati illimitati",
+          "illimitato",
+          "davvero illimitato",
+          "uso corretto",
+          "velocità ridotta",
           "limite giornaliero",
-          "velocità ridotta"
+          "pass giornaliero",
+          "gb al giorno",
+          "illimitato o pacchetto dati"
         ]
       },
       {
@@ -12671,7 +13197,7 @@
       {
         "id": "discount-code",
         "question": "Come uso il mio codice sconto? Perché non funziona?",
-        "answer": "Inserisci il codice nel campo **\"Codice sconto\"** al momento del pagamento. Se non funziona:\n\n- Potrebbe essere **scaduto** o non ancora valido.\n- Potrebbe non essere raggiunto l'**importo minimo d'ordine**.\n- Potrebbe essere raggiunto il **limite di utilizzo**.\n- Controlla ortografia e spazi.",
+        "answer": "Inserisci il codice nel **carrello**, campo \"Codice sconto\" – vale per l'**articolo più costoso**, un codice per carrello. Non è cumulabile con lo sconto invito amico; vale il più alto. Se non funziona:\n\n- Potrebbe essere **scaduto** o non ancora valido.\n- Potrebbe non essere raggiunto l'**importo minimo d'ordine**.\n- Potrebbe essere raggiunto il **limite di utilizzo**.\n- Controlla ortografia e spazi.\n\nRicevi comunque **Pasaport Para** sull'importo effettivamente pagato.",
         "keywords": [
           "codice sconto",
           "codice promo",
@@ -12975,7 +13501,7 @@
       {
         "id": "how-to-buy",
         "question": "Come compro una eSIM?",
-        "answer": "1. Nella home page **cerca il tuo paese** (ad es. Turchia, Germania).\n2. **Scegli un pacchetto** (GB e giorni) e tocca **Aggiungi al carrello**.\n3. Nel carrello puoi inserire un **codice sconto**, poi tocca **Procedi al pagamento**.\n4. **Accedi** o crea un account gratuito e **paga**.\n5. Il codice QR arriva via email in pochi secondi e si trova in **Il mio account → Le mie eSIM**.\n\nConsiglio: installa la eSIM con il Wi-Fi prima di partire; il pacchetto di solito inizia alla prima connessione nel paese di destinazione.",
+        "answer": "1. Nella home page **cerca il tuo paese** (ad es. Turchia, Germania).\n2. **Scegli un pacchetto** (GB e giorni) e tocca **Aggiungi al carrello**.\n3. Nel carrello puoi inserire un **codice sconto**, poi tocca **Procedi al pagamento**.\n4. **Accedi** o crea un account gratuito e **paga**.\n5. Il codice QR arriva via email in pochi secondi e si trova in **Il mio account → Le mie eSIM**.\n\nConsiglio: installa la eSIM con il Wi-Fi prima di partire; il pacchetto di solito inizia alla prima connessione nel paese di destinazione.\n\nHai **Pasaport Para**? Spunta «Usa il mio saldo Pasaport Para» nel carrello.",
         "keywords": [
           "come comprare",
           "come ordinare",
@@ -13284,6 +13810,66 @@
           "batteria dura meno",
           "batteria"
         ]
+      },
+      {
+        "id": "wallet",
+        "question": "Cos'è Pasaport Para e come lo ottengo?",
+        "answer": "**Pasaport Para** è il credito virtuale del tuo account (valore in euro).\n\n- Su ogni ordine ti torna il **5% dell'importo pagato** – il **10%** durante le promozioni. Vale anche con un codice sconto.\n- Il credito diventa utilizzabile alla fine del **periodo di rimborso (30 giorni)** – fino ad allora risulta «in attesa».\n- Ogni accredito vale **1 anno** e non viene pagato in contanti.\n- Se inviti un amico, ricevi in più **3 €**.\n\nSaldo, storico e percentuali attuali sono in **Il mio account → Pasaport Para**.\n\n[Vai al mio account](account.html)",
+        "keywords": [
+          "pasaport para",
+          "cashback",
+          "credito account",
+          "credito virtuale",
+          "punti fedeltà",
+          "5 per cento indietro",
+          "credito in attesa",
+          "quando posso usare il credito",
+          "scadenza credito",
+          "prelevare credito",
+          "programma fedeltà"
+        ]
+      },
+      {
+        "id": "wallet-use",
+        "question": "Come uso il mio saldo Pasaport Para?",
+        "answer": "Nel carrello spunta **«Usa il mio saldo Pasaport Para»** – il credito disponibile viene scalato dal prezzo, **fino al 100%**. Se copre l'intero importo non devi pagare e la tua eSIM viene preparata subito.\n\n- Si usa prima il credito che scade per primo.\n- Il credito «in attesa» (periodo di rimborso in corso) non è ancora utilizzabile.\n- Se l'ordine viene rimborsato, il Pasaport Para usato torna sul tuo saldo.\n- Il credito non viene pagato in contanti né trasferito su un altro account.",
+        "keywords": [
+          "usare pasaport para",
+          "usare il saldo",
+          "pagare con il credito",
+          "credito non scalato",
+          "saldo non compare nel carrello",
+          "spendere il credito"
+        ]
+      },
+      {
+        "id": "referral",
+        "question": "Come funziona «Invita un amico»?",
+        "answer": "Il tuo link d'invito personale è in **Il mio account → Pasaport Para**. Condividilo:\n\n- Il tuo amico ottiene il **10% di sconto sul primo ordine**.\n- Quando il suo ordine è pagato, ricevi **3 € di Pasaport Para** (utilizzabili dopo il periodo di rimborso).\n- Solo per **nuovi account**: al massimo 30 giorni e nessun ordine. Non puoi usare il tuo codice.\n- Sulla stessa pagina vedi quanti amici si sono iscritti.\n\n[Vai al mio link](account.html)",
+        "keywords": [
+          "invita un amico",
+          "invitare un amico",
+          "link di invito",
+          "link referral",
+          "il mio codice invito",
+          "premio invito",
+          "programma referral",
+          "guadagnare 3 euro"
+        ]
+      },
+      {
+        "id": "referral-friend",
+        "question": "Sono arrivato dal link d'invito di un amico: come ottengo lo sconto?",
+        "answer": "Dopo aver cliccato il link, crea un account o accedi **entro 30 giorni** – l'invito viene aggiunto in automatico. Puoi anche inserire il codice in **Il mio account → Pasaport Para → Codice invito**.\n\n- Il 10% viene scalato automaticamente al pagamento del **primo ordine**.\n- Non è cumulabile con un codice sconto – vale lo sconto più alto.\n- Requisito: account di massimo 30 giorni e nessun ordine.\n\nSe lo sconto non compare, l'account potrebbe essere più vecchio o hai già ordinato – in quel caso l'invito non vale.",
+        "keywords": [
+          "link invito di un amico",
+          "dove inserire il codice invito",
+          "inserire codice invito",
+          "sconto amico",
+          "codice invito non funziona",
+          "sconto primo ordine",
+          "10 per cento primo ordine"
+        ]
       }
     ]
   },
@@ -13378,7 +13964,7 @@
       {
         "id": "which-package",
         "question": "Qual plano de dados é ideal para mim?",
-        "answer": "Como regra geral, por dia:\n\n- **Mensagens e mapas:** cerca de 0,3 GB\n- **Redes sociais e navegação:** cerca de 0,7–1 GB\n- **Streaming e hotspot:** 2 GB ou mais\n\nPara férias de 7 dias, **3–5 GB** bastam para a maioria. Vai passar por vários países? Vale a pena um plano regional ou global.",
+        "answer": "Como regra geral, por dia:\n\n- **Mensagens e mapas:** cerca de 0,3 GB\n- **Redes sociais e navegação:** cerca de 0,7–1 GB\n- **Streaming e hotspot:** 2 GB ou mais\n\nPara férias de 7 dias, **3–5 GB** bastam para a maioria. Vai passar por vários países? Vale a pena um plano regional ou global.\n\nSe você sabe quanto precisa, um **pacote de dados** é mais barato; para muito vídeo ou hotspot todo dia, veja os planos **Ilimitado** (1–3 GB por dia).",
         "keywords": [
           "qual plano",
           "quantos gb preciso",
@@ -13486,7 +14072,7 @@
       {
         "id": "refund",
         "question": "Posso pedir reembolso da minha reserva?",
-        "answer": "**eSIM:** enquanto o eSIM não for instalado, reembolsamos o valor total em até 30 dias.\n**Salas VIP e Fast Track:** reembolso possível até a entrega do voucher; depois disso não há reembolso.",
+        "answer": "**eSIM:** enquanto o eSIM não for instalado, reembolsamos o valor total em até 30 dias.\n**Salas VIP e Fast Track:** reembolso possível até a entrega do voucher; depois disso não há reembolso.\n\nSe você usou **Pasaport Para**, ele volta ao seu saldo no reembolso; o Pasaport Para ganho com um pedido reembolsado é cancelado.",
         "keywords": [
           "reembolso",
           "cancelar",
@@ -13819,14 +14405,17 @@
       },
       {
         "id": "unlimited",
-        "question": "O plano ilimitado é ilimitado mesmo?",
-        "answer": "A quantidade de dados é ilimitada, mas uma parte por dia é em **alta velocidade**. Quando essa franquia diária acaba, a velocidade é reduzida pelo resto do dia (uso justo) – normalmente ainda dá para mensagens e mapas. **A velocidade total volta no dia seguinte.** A franquia diária e a velocidade reduzida aparecem nos detalhes do plano.",
+        "question": "Como funciona o plano ilimitado (diário)? É ilimitado mesmo?",
+        "answer": "Nossos planos ilimitados são **passes diários**: todo dia você tem a quantidade escolhida (**1, 2 ou 3 GB/dia**) em velocidade total – de 3 a 30 dias.\n\n- Quando o volume do dia acaba, você **continua navegando em velocidade reduzida** (ex.: 1 Mbit/s ou 512 kbit/s – aparece no quadro amarelo do plano). Dá para WhatsApp e mapas, não para vídeo.\n- **No dia seguinte** o volume renova e a velocidade total volta. GB não usados não acumulam.\n\n**Ilimitado ou pacote de dados?** Se você sabe quanto precisa, um **pacote de dados** (ex.: 10 GB / 30 dias) é sempre mais vantajoso. O ilimitado é para quem vê muito vídeo ou usa hotspot todo dia, ou não quer contar dados.",
         "keywords": [
+          "ilimitado",
           "ilimitado mesmo",
-          "plano ilimitado",
-          "dados ilimitados",
+          "uso justo",
+          "velocidade reduzida",
           "limite diário",
-          "velocidade reduzida"
+          "passe diário",
+          "gb por dia",
+          "ilimitado ou pacote de dados"
         ]
       },
       {
@@ -14003,7 +14592,7 @@
       {
         "id": "discount-code",
         "question": "Como uso meu código de desconto? Por que não funciona?",
-        "answer": "Digite o código no campo **\"Código de desconto\"** no pagamento. Se não funcionar:\n\n- Ele pode ter **expirado** ou ainda não ter começado.\n- O **valor mínimo do pedido** pode não ter sido atingido.\n- O **limite de uso** pode ter sido atingido.\n- Confira a grafia e os espaços.",
+        "answer": "Digite o código no **carrinho**, campo \"Código de desconto\" – ele vale para o **item mais caro**, um código por carrinho. Não é cumulativo com o desconto de indicação; vale o maior. Se não funcionar:\n\n- Ele pode ter **expirado** ou ainda não ter começado.\n- O **valor mínimo do pedido** pode não ter sido atingido.\n- O **limite de uso** pode ter sido atingido.\n- Confira a grafia e os espaços.\n\nVocê ainda ganha **Pasaport Para** sobre o valor pago.",
         "keywords": [
           "código de desconto",
           "cupom",
@@ -14307,7 +14896,7 @@
       {
         "id": "how-to-buy",
         "question": "Como compro um eSIM?",
-        "answer": "1. Na página inicial, **pesquise seu país** (ex.: Turquia, Alemanha).\n2. **Escolha um pacote** (GB e dias) e toque em **Adicionar ao carrinho**.\n3. No carrinho você pode digitar um **código de desconto** e depois tocar em **Ir para o pagamento**.\n4. **Entre** ou crie uma conta grátis e **pague**.\n5. O QR code chega por e-mail em segundos e fica em **Minha conta → Meus eSIMs**.\n\nDica: instale o eSIM no Wi-Fi antes de viajar; o pacote normalmente começa na primeira conexão no país de destino.",
+        "answer": "1. Na página inicial, **pesquise seu país** (ex.: Turquia, Alemanha).\n2. **Escolha um pacote** (GB e dias) e toque em **Adicionar ao carrinho**.\n3. No carrinho você pode digitar um **código de desconto** e depois tocar em **Ir para o pagamento**.\n4. **Entre** ou crie uma conta grátis e **pague**.\n5. O QR code chega por e-mail em segundos e fica em **Minha conta → Meus eSIMs**.\n\nDica: instale o eSIM no Wi-Fi antes de viajar; o pacote normalmente começa na primeira conexão no país de destino.\n\nTem **Pasaport Para**? Marque \"Usar meu saldo Pasaport Para\" no carrinho.",
         "keywords": [
           "como compro",
           "como comprar",
@@ -14611,6 +15200,67 @@
           "bateria acaba rápido",
           "bateria"
         ]
+      },
+      {
+        "id": "wallet",
+        "question": "O que é o Pasaport Para e como eu ganho?",
+        "answer": "**Pasaport Para** é o saldo virtual da sua conta (com valor em euros).\n\n- Em cada pedido você recebe de volta **5% do valor pago** – **10%** durante promoções. Também vale com código de desconto.\n- O saldo pode ser usado quando termina o **prazo de reembolso (30 dias)** – até lá aparece como \"pendente\".\n- Cada crédito vale por **1 ano** e não é pago em dinheiro.\n- Ao indicar um amigo, você ganha mais **3 €**.\n\nSaldo, histórico e porcentagens atuais ficam em **Minha conta → Pasaport Para**.\n\n[Ir para minha conta](account.html)",
+        "keywords": [
+          "pasaport para",
+          "cashback",
+          "saldo da conta",
+          "saldo virtual",
+          "pontos de recompensa",
+          "5 por cento de volta",
+          "saldo pendente",
+          "quando posso usar o saldo",
+          "validade do saldo",
+          "sacar saldo",
+          "programa de fidelidade"
+        ]
+      },
+      {
+        "id": "wallet-use",
+        "question": "Como uso meu saldo Pasaport Para?",
+        "answer": "No carrinho, marque **\"Usar meu saldo Pasaport Para\"** – seu saldo disponível é descontado do preço, **até 100%**. Se cobrir o valor total, não precisa pagar e seu eSIM é preparado na hora.\n\n- Primeiro é usado o saldo que vence antes.\n- Saldo \"pendente\" (prazo de reembolso em andamento) ainda não pode ser usado.\n- Se o pedido for reembolsado, o Pasaport Para usado volta para o seu saldo.\n- O saldo não é pago em dinheiro nem transferido para outra conta.",
+        "keywords": [
+          "usar pasaport para",
+          "usar meu saldo",
+          "pagar com saldo",
+          "resgatar saldo",
+          "saldo não foi descontado",
+          "saldo não aparece no carrinho",
+          "gastar meu saldo"
+        ]
+      },
+      {
+        "id": "referral",
+        "question": "Como funciona o \"Indique um amigo\"?",
+        "answer": "Seu link de indicação pessoal fica em **Minha conta → Pasaport Para**. Compartilhe:\n\n- Seu amigo ganha **10% de desconto no primeiro pedido**.\n- Quando o pedido dele for pago, você ganha **3 € em Pasaport Para** (disponíveis após o prazo de reembolso).\n- Só para **contas novas**: com no máximo 30 dias e sem pedidos. Você não pode usar o próprio código.\n- Na mesma página você vê quantos amigos entraram.\n\n[Ir para meu link](account.html)",
+        "keywords": [
+          "indique um amigo",
+          "indicar amigo",
+          "convidar amigo",
+          "link de indicação",
+          "meu código de indicação",
+          "recompensa por indicação",
+          "programa de indicação",
+          "ganhar 3 euros"
+        ]
+      },
+      {
+        "id": "referral-friend",
+        "question": "Cheguei pelo link de indicação de um amigo – como ganho o desconto?",
+        "answer": "Depois de clicar no link, crie uma conta ou faça login **em até 30 dias** – a indicação é adicionada automaticamente. Você também pode digitar o código em **Minha conta → Pasaport Para → Código de indicação**.\n\n- Os 10% são descontados automaticamente no pagamento do **primeiro pedido**.\n- Não é cumulativo com código de desconto – vale o maior.\n- Requisito: conta com no máximo 30 dias e sem pedidos.\n\nSe o desconto não aparecer, sua conta pode ser mais antiga ou você já fez um pedido – aí a indicação não vale.",
+        "keywords": [
+          "link de indicação de um amigo",
+          "onde colocar o código de indicação",
+          "inserir código de indicação",
+          "desconto de amigo",
+          "código de indicação não funciona",
+          "desconto primeiro pedido",
+          "10 por cento primeiro pedido"
+        ]
       }
     ]
   },
@@ -14708,7 +15358,7 @@
       {
         "id": "which-package",
         "question": "Welke databundel past bij mij?",
-        "answer": "Vuistregel per dag:\n\n- **Berichten en kaarten:** ca. 0,3 GB\n- **Social media en surfen:** ca. 0,7–1 GB\n- **Streamen en hotspot:** 2 GB of meer\n\nVoor een vakantie van 7 dagen is **3–5 GB** voor de meeste mensen genoeg. Reis je door meerdere landen? Dan loont een regionale of wereldwijde bundel.",
+        "answer": "Vuistregel per dag:\n\n- **Berichten en kaarten:** ca. 0,3 GB\n- **Social media en surfen:** ca. 0,7–1 GB\n- **Streamen en hotspot:** 2 GB of meer\n\nVoor een vakantie van 7 dagen is **3–5 GB** voor de meeste mensen genoeg. Reis je door meerdere landen? Dan loont een regionale of wereldwijde bundel.\n\nWeet je hoeveel je nodig hebt, dan is een **databundel** goedkoper; voor veel video of hotspot per dag kijk je naar **Onbeperkt** (1–3 GB per dag).",
         "keywords": [
           "welke bundel",
           "hoeveel gb heb ik nodig",
@@ -14810,7 +15460,7 @@
       {
         "id": "refund",
         "question": "Kan ik mijn boeking terugbetaald krijgen?",
-        "answer": "**eSIM:** zolang de eSIM niet is geïnstalleerd, betalen we hem binnen 30 dagen volledig terug.\n**Lounge & Fast Track:** terugbetaling mogelijk tot de voucher is geleverd; daarna niet meer.",
+        "answer": "**eSIM:** zolang de eSIM niet is geïnstalleerd, betalen we hem binnen 30 dagen volledig terug.\n**Lounge & Fast Track:** terugbetaling mogelijk tot de voucher is geleverd; daarna niet meer.\n\nHeb je **Pasaport Para** gebruikt, dan komt het bij de terugbetaling terug op je tegoed; het Pasaport Para van een terugbetaalde bestelling vervalt.",
         "keywords": [
           "terugbetaling",
           "annuleren",
@@ -15147,14 +15797,17 @@
       },
       {
         "id": "unlimited",
-        "question": "Is de onbeperkte bundel echt onbeperkt?",
-        "answer": "De hoeveelheid data is onbeperkt, maar een bepaalde hoeveelheid per dag is op **hoge snelheid**. Is dat dagtegoed op, dan wordt de snelheid voor de rest van de dag verlaagd (fair use) – meestal nog prima voor berichten en kaarten. **De volle snelheid komt de volgende dag terug.** Het dagtegoed en de verlaagde snelheid staan bij de bundeldetails.",
+        "question": "Hoe werkt de onbeperkte bundel (dagpas) – is hij echt onbeperkt?",
+        "answer": "Onze onbeperkte bundels zijn **dagpassen**: elke dag krijg je de gekozen hoeveelheid (**1, 2 of 3 GB/dag**) op volle snelheid – voor 3 tot 30 dagen.\n\n- Is het dagvolume op, dan **surf je op lagere snelheid verder** (bijv. 1 Mbit/s of 512 kbit/s – staat in het gele vak bij de bundel). Genoeg voor WhatsApp en kaarten, niet voor video.\n- **De volgende dag** is er weer volle snelheid. Ongebruikte GB worden niet meegenomen.\n\n**Onbeperkt of databundel?** Weet je hoeveel je nodig hebt, dan is een **databundel** (bijv. 10 GB / 30 dagen) altijd voordeliger. Onbeperkt is voor veel video of hotspot per dag, of als je niet wilt rekenen.",
         "keywords": [
+          "onbeperkt",
           "echt onbeperkt",
-          "onbeperkte bundel",
-          "onbeperkt data",
+          "redelijk gebruik",
+          "lagere snelheid",
           "daglimiet",
-          "verlaagde snelheid"
+          "dagpas",
+          "gb per dag",
+          "onbeperkt of databundel"
         ]
       },
       {
@@ -15332,7 +15985,7 @@
       {
         "id": "discount-code",
         "question": "Hoe gebruik ik mijn kortingscode? Waarom werkt hij niet?",
-        "answer": "Vul de code in het veld **\"Kortingscode\"** in bij het afrekenen. Werkt hij niet:\n\n- Hij kan **verlopen** zijn of nog niet gestart.\n- Het **minimale bestelbedrag** is misschien niet bereikt.\n- Het **gebruikslimiet** is misschien bereikt.\n- Controleer spelling en spaties.",
+        "answer": "Vul de code in de **winkelwagen** in bij \"Kortingscode\" – hij geldt voor het **duurste artikel**, één code per winkelwagen. Niet te combineren met de vriendenkorting (uitnodiging); de hoogste geldt. Werkt hij niet:\n\n- Hij kan **verlopen** zijn of nog niet gestart.\n- Het **minimale bestelbedrag** is misschien niet bereikt.\n- Het **gebruikslimiet** is misschien bereikt.\n- Controleer spelling en spaties.\n\nJe krijgt ook met korting **Pasaport Para** over het betaalde bedrag.",
         "keywords": [
           "kortingscode",
           "promocode",
@@ -15633,7 +16286,7 @@
       {
         "id": "how-to-buy",
         "question": "Hoe koop ik een eSIM?",
-        "answer": "1. **Zoek je land** op de startpagina (bijv. Turkije, Duitsland).\n2. **Kies een bundel** (GB en dagen) en tik op **In winkelwagen**.\n3. In de winkelwagen kun je een **kortingscode** invullen en daarna op **Verder naar afrekenen** tikken.\n4. **Log in** of maak een gratis account aan en **betaal**.\n5. De QR-code komt binnen seconden per e-mail en staat onder **Mijn account → Mijn eSIMs**.\n\nTip: installeer de eSIM vóór je reis via wifi; de bundel start meestal pas bij de eerste verbinding in het land van bestemming.",
+        "answer": "1. **Zoek je land** op de startpagina (bijv. Turkije, Duitsland).\n2. **Kies een bundel** (GB en dagen) en tik op **In winkelwagen**.\n3. In de winkelwagen kun je een **kortingscode** invullen en daarna op **Verder naar afrekenen** tikken.\n4. **Log in** of maak een gratis account aan en **betaal**.\n5. De QR-code komt binnen seconden per e-mail en staat onder **Mijn account → Mijn eSIMs**.\n\nTip: installeer de eSIM vóór je reis via wifi; de bundel start meestal pas bij de eerste verbinding in het land van bestemming.\n\nHeb je **Pasaport Para**? Vink in de winkelwagen \"Mijn Pasaport Para-tegoed gebruiken\" aan.",
         "keywords": [
           "hoe koop ik",
           "hoe bestel ik",
@@ -15937,6 +16590,67 @@
           "batterij",
           "accu"
         ]
+      },
+      {
+        "id": "wallet",
+        "question": "Wat is Pasaport Para en hoe krijg ik het?",
+        "answer": "**Pasaport Para** is het virtuele tegoed in je account (waarde in euro).\n\n- Bij elke bestelling krijg je **5% van het betaalde bedrag** terug – tijdens acties **10%**. Dat geldt ook met een kortingscode.\n- Het tegoed is bruikbaar zodra de **terugbetalingstermijn (30 dagen)** voorbij is – tot dan staat het als \"in afwachting\".\n- Elke bijschrijving is **1 jaar** geldig en wordt niet uitbetaald.\n- Nodig je een vriend uit, dan krijg je daarnaast **€3**.\n\nTegoed, geschiedenis en actuele percentages vind je onder **Mijn account → Pasaport Para**.\n\n[Naar mijn account](account.html)",
+        "keywords": [
+          "pasaport para",
+          "cashback",
+          "tegoed sparen",
+          "virtueel tegoed",
+          "spaarpunten",
+          "5 procent terug",
+          "tegoed in afwachting",
+          "wanneer tegoed gebruiken",
+          "tegoed geldig",
+          "tegoed uitbetalen",
+          "loyaliteitsprogramma"
+        ]
+      },
+      {
+        "id": "wallet-use",
+        "question": "Hoe gebruik ik mijn Pasaport Para-tegoed?",
+        "answer": "Vink in de winkelwagen **\"Mijn Pasaport Para-tegoed gebruiken\"** aan – je beschikbare tegoed gaat van de prijs af, **tot 100%**. Dekt het het hele bedrag, dan hoef je niet te betalen en wordt je eSIM meteen klaargezet.\n\n- Eerst wordt het tegoed gebruikt dat het eerst verloopt.\n- Tegoed \"in afwachting\" (terugbetalingstermijn loopt nog) is nog niet bruikbaar.\n- Wordt de bestelling terugbetaald, dan komt het gebruikte Pasaport Para terug op je tegoed.\n- Tegoed wordt niet uitbetaald en is niet overdraagbaar naar een ander account.",
+        "keywords": [
+          "pasaport para gebruiken",
+          "tegoed gebruiken",
+          "betalen met tegoed",
+          "tegoed inwisselen",
+          "tegoed niet afgetrokken",
+          "tegoed niet in winkelwagen",
+          "tegoed uitgeven"
+        ]
+      },
+      {
+        "id": "referral",
+        "question": "Hoe werkt \"Vrienden uitnodigen\"?",
+        "answer": "Je persoonlijke uitnodigingslink staat onder **Mijn account → Pasaport Para**. Deel hem:\n\n- Je vriend krijgt **10% korting op de eerste bestelling**.\n- Zodra die bestelling betaald is, krijg jij **€3 Pasaport Para** (bruikbaar na de terugbetalingstermijn).\n- Alleen voor **nieuwe accounts**: maximaal 30 dagen oud en nog zonder bestelling. Je eigen code kun je niet gebruiken.\n- Hoeveel vrienden meedoen, zie je op dezelfde pagina.\n\n[Naar mijn uitnodigingslink](account.html)",
+        "keywords": [
+          "vrienden uitnodigen",
+          "vriend uitnodigen",
+          "uitnodigingslink",
+          "verwijzingslink",
+          "mijn verwijzingscode",
+          "beloning uitnodiging",
+          "verwijzingsprogramma",
+          "3 euro verdienen"
+        ]
+      },
+      {
+        "id": "referral-friend",
+        "question": "Ik kom via de uitnodigingslink van een vriend – hoe krijg ik de korting?",
+        "answer": "Maak na het klikken op de link **binnen 30 dagen** een account aan of log in – de uitnodiging wordt automatisch toegevoegd. Je kunt de code ook invullen onder **Mijn account → Pasaport Para → Verwijzingscode**.\n\n- De 10% wordt bij je **eerste bestelling** automatisch afgetrokken bij het afrekenen.\n- Niet te combineren met een kortingscode – de hoogste korting geldt.\n- Voorwaarde: account maximaal 30 dagen oud en nog geen bestelling.\n\nZie je geen korting, dan is je account misschien ouder of heb je al besteld – dan geldt de uitnodiging niet.",
+        "keywords": [
+          "uitnodigingslink van vriend",
+          "waar verwijzingscode invullen",
+          "verwijzingscode invullen",
+          "vriendenkorting",
+          "verwijzingscode werkt niet",
+          "korting eerste bestelling",
+          "10 procent eerste bestelling"
+        ]
       }
     ]
   },
@@ -16029,7 +16743,7 @@
       {
         "id": "which-package",
         "question": "Który pakiet danych jest dla mnie?",
-        "answer": "Orientacyjnie na dzień:\n\n- **Komunikatory i mapy:** ok. 0,3 GB\n- **Media społecznościowe i przeglądanie:** ok. 0,7–1 GB\n- **Streaming i hotspot:** 2 GB i więcej\n\nNa 7-dniowe wakacje większości osób wystarczy **3–5 GB**. Podróżujesz przez kilka krajów? Opłaca się pakiet regionalny lub globalny.",
+        "answer": "Orientacyjnie na dzień:\n\n- **Komunikatory i mapy:** ok. 0,3 GB\n- **Media społecznościowe i przeglądanie:** ok. 0,7–1 GB\n- **Streaming i hotspot:** 2 GB i więcej\n\nNa 7-dniowe wakacje większości osób wystarczy **3–5 GB**. Podróżujesz przez kilka krajów? Opłaca się pakiet regionalny lub globalny.\n\nJeśli wiesz, ile potrzebujesz, **pakiet danych** jest tańszy; przy codziennym oglądaniu wideo lub hotspocie zobacz pakiety **Bez limitu** (1–3 GB dziennie).",
         "keywords": [
           "który pakiet",
           "ile gb potrzebuję",
@@ -16134,7 +16848,7 @@
       {
         "id": "refund",
         "question": "Czy mogę dostać zwrot za rezerwację?",
-        "answer": "**eSIM:** dopóki eSIM nie zostanie zainstalowany, zwracamy pełną kwotę w ciągu 30 dni.\n**Saloniki i Fast Track:** zwrot możliwy do momentu dostarczenia vouchera; potem nie jest możliwy.",
+        "answer": "**eSIM:** dopóki eSIM nie zostanie zainstalowany, zwracamy pełną kwotę w ciągu 30 dni.\n**Saloniki i Fast Track:** zwrot możliwy do momentu dostarczenia vouchera; potem nie jest możliwy.\n\nJeśli użyto **Pasaport Para**, przy zwrocie wraca ono na saldo; Pasaport Para naliczone za zwrócone zamówienie przepada.",
         "keywords": [
           "zwrot",
           "anulować",
@@ -16477,14 +17191,17 @@
       },
       {
         "id": "unlimited",
-        "question": "Czy pakiet bez limitu jest naprawdę bez limitu?",
-        "answer": "Ilość danych jest nielimitowana, ale określona ilość na dzień jest z **wysoką prędkością**. Po wykorzystaniu dziennego limitu prędkość spada do końca dnia (uczciwe użytkowanie) – zwykle wciąż wystarcza na komunikatory i mapy. **Pełna prędkość wraca następnego dnia.** Dzienny limit i obniżona prędkość są podane w szczegółach pakietu.",
+        "question": "Jak działa pakiet bez limitu (dzienny) – czy naprawdę jest bez limitu?",
+        "answer": "Nasze pakiety bez limitu to **pakiety dzienne**: każdego dnia dostajesz wybraną ilość (**1, 2 lub 3 GB/dzień**) z pełną prędkością – od 3 do 30 dni.\n\n- Po wykorzystaniu dziennego limitu **internet działa dalej z niższą prędkością** (np. 1 Mbit/s lub 512 kbit/s – podane w żółtej ramce pakietu). Wystarczy na WhatsApp i mapy, nie na wideo.\n- **Następnego dnia** limit się odnawia i wraca pełna prędkość. Niewykorzystane GB nie przechodzą na kolejny dzień.\n\n**Bez limitu czy pakiet danych?** Jeśli wiesz, ile potrzebujesz, **pakiet danych** (np. 10 GB / 30 dni) zawsze wychodzi korzystniej. Bez limitu jest dla tych, którzy codziennie dużo oglądają, korzystają z hotspotu albo nie chcą liczyć danych.",
         "keywords": [
+          "bez limitu",
           "naprawdę bez limitu",
-          "pakiet bez limitu",
-          "nielimitowane dane",
+          "uczciwe korzystanie",
+          "obniżona prędkość",
           "dzienny limit",
-          "obniżona prędkość"
+          "pakiet dzienny",
+          "gb dziennie",
+          "bez limitu czy pakiet danych"
         ]
       },
       {
@@ -16664,7 +17381,7 @@
       {
         "id": "discount-code",
         "question": "Jak użyć kodu rabatowego? Dlaczego nie działa?",
-        "answer": "Wpisz kod w polu **„Kod rabatowy”** przy płatności. Jeśli nie działa:\n\n- Mógł **wygasnąć** albo jeszcze nie obowiązuje.\n- Może nie być osiągnięta **minimalna wartość zamówienia**.\n- Mógł zostać osiągnięty **limit użyć**.\n- Sprawdź pisownię i spacje.",
+        "answer": "Wpisz kod w **koszyku** w polu „Kod rabatowy” – działa na **najdroższy produkt**, jeden kod na koszyk. Nie łączy się z rabatem z polecenia; obowiązuje wyższy. Jeśli nie działa:\n\n- Mógł **wygasnąć** albo jeszcze nie obowiązuje.\n- Może nie być osiągnięta **minimalna wartość zamówienia**.\n- Mógł zostać osiągnięty **limit użyć**.\n- Sprawdź pisownię i spacje.\n\nNawet z rabatem dostajesz **Pasaport Para** od zapłaconej kwoty.",
         "keywords": [
           "kod rabatowy",
           "kod promocyjny",
@@ -16968,7 +17685,7 @@
       {
         "id": "how-to-buy",
         "question": "Jak kupić eSIM?",
-        "answer": "1. Na stronie głównej **wyszukaj swój kraj** (np. Turcja, Niemcy).\n2. **Wybierz pakiet** (GB i dni) i stuknij **Dodaj do koszyka**.\n3. W koszyku możesz wpisać **kod rabatowy**, a potem stuknąć **Przejdź do płatności**.\n4. **Zaloguj się** lub załóż darmowe konto i **zapłać**.\n5. Kod QR przyjdzie e-mailem w kilka sekund i będzie w **Moje konto → Moje eSIM-y**.\n\nWskazówka: zainstaluj eSIM przez Wi-Fi przed podróżą; pakiet zwykle startuje przy pierwszym połączeniu w kraju docelowym.",
+        "answer": "1. Na stronie głównej **wyszukaj swój kraj** (np. Turcja, Niemcy).\n2. **Wybierz pakiet** (GB i dni) i stuknij **Dodaj do koszyka**.\n3. W koszyku możesz wpisać **kod rabatowy**, a potem stuknąć **Przejdź do płatności**.\n4. **Zaloguj się** lub załóż darmowe konto i **zapłać**.\n5. Kod QR przyjdzie e-mailem w kilka sekund i będzie w **Moje konto → Moje eSIM-y**.\n\nWskazówka: zainstaluj eSIM przez Wi-Fi przed podróżą; pakiet zwykle startuje przy pierwszym połączeniu w kraju docelowym.\n\nMasz **Pasaport Para**? Zaznacz w koszyku „Użyj mojego salda Pasaport Para”.",
         "keywords": [
           "jak kupić",
           "jak zamówić",
@@ -17274,6 +17991,66 @@
           "bateria szybciej",
           "bateria"
         ]
+      },
+      {
+        "id": "wallet",
+        "question": "Czym jest Pasaport Para i jak je zdobyć?",
+        "answer": "**Pasaport Para** to wirtualne saldo na twoim koncie (wartość w euro).\n\n- Przy każdym zamówieniu wraca do ciebie **5% zapłaconej kwoty** – w promocjach **10%**. Działa to także z kodem rabatowym.\n- Saldo można wykorzystać po upływie **okresu zwrotu (30 dni)** – do tego czasu widnieje jako „oczekujące”.\n- Każde naliczenie jest ważne **1 rok** i nie jest wypłacane w gotówce.\n- Za zaproszenie znajomego dostajesz dodatkowo **3 €**.\n\nSaldo, historię i aktualne stawki znajdziesz w **Moje konto → Pasaport Para**.\n\n[Do mojego konta](account.html)",
+        "keywords": [
+          "pasaport para",
+          "cashback",
+          "saldo konta",
+          "wirtualne saldo",
+          "punkty lojalnościowe",
+          "5 procent zwrotu",
+          "saldo oczekujące",
+          "kiedy mogę użyć salda",
+          "ważność salda",
+          "wypłacić saldo",
+          "program lojalnościowy"
+        ]
+      },
+      {
+        "id": "wallet-use",
+        "question": "Jak użyć salda Pasaport Para?",
+        "answer": "W koszyku zaznacz **„Użyj mojego salda Pasaport Para”** – dostępne saldo zostanie odjęte od ceny, **do 100%**. Jeśli pokrywa całą kwotę, nie musisz płacić, a eSIM jest przygotowywana od razu.\n\n- Najpierw wykorzystywane jest saldo, które wygasa najwcześniej.\n- Saldo „oczekujące” (trwa okres zwrotu) nie jest jeszcze dostępne.\n- Jeśli zamówienie zostanie zwrócone, użyte Pasaport Para wróci na saldo.\n- Saldo nie jest wypłacane w gotówce ani przenoszone na inne konto.",
+        "keywords": [
+          "użyć pasaport para",
+          "użyć salda",
+          "zapłacić saldem",
+          "saldo nie zostało odjęte",
+          "saldo nie widać w koszyku",
+          "wydać saldo"
+        ]
+      },
+      {
+        "id": "referral",
+        "question": "Jak działa „Poleć znajomemu”?",
+        "answer": "Twój osobisty link z zaproszeniem znajdziesz w **Moje konto → Pasaport Para**. Udostępnij go:\n\n- Znajomy dostaje **10% rabatu na pierwsze zamówienie**.\n- Gdy jego zamówienie zostanie opłacone, dostajesz **3 € Pasaport Para** (do wykorzystania po okresie zwrotu).\n- Tylko dla **nowych kont**: najwyżej 30-dniowych i bez zamówień. Nie możesz użyć własnego kodu.\n- Na tej samej stronie widzisz, ilu znajomych dołączyło.\n\n[Do mojego linku](account.html)",
+        "keywords": [
+          "poleć znajomemu",
+          "zaprosić znajomego",
+          "link z zaproszeniem",
+          "link polecający",
+          "mój kod polecający",
+          "nagroda za polecenie",
+          "program poleceń",
+          "zarobić 3 euro"
+        ]
+      },
+      {
+        "id": "referral-friend",
+        "question": "Przyszedłem z linku polecającego znajomego – jak dostać rabat?",
+        "answer": "Po kliknięciu linku załóż konto lub zaloguj się **w ciągu 30 dni** – zaproszenie zostanie dodane automatycznie. Kod możesz też wpisać w **Moje konto → Pasaport Para → Kod polecający**.\n\n- 10% rabatu odejmuje się automatycznie przy płatności za **pierwsze zamówienie**.\n- Nie łączy się z kodem rabatowym – obowiązuje wyższy rabat.\n- Warunek: konto najwyżej 30-dniowe i bez zamówień.\n\nJeśli rabatu nie widać, twoje konto może być starsze albo masz już zamówienie – wtedy zaproszenie nie obowiązuje.",
+        "keywords": [
+          "link polecający znajomego",
+          "gdzie wpisać kod polecający",
+          "wpisać kod polecający",
+          "rabat od znajomego",
+          "kod polecający nie działa",
+          "rabat na pierwsze zamówienie",
+          "10 procent pierwsze zamówienie"
+        ]
       }
     ]
   },
@@ -17369,7 +18146,7 @@
       {
         "id": "which-package",
         "question": "どのデータプランが合っていますか？",
-        "answer": "1日あたりの目安：\n\n- **メッセージと地図：** 約0.3 GB\n- **SNSとWeb閲覧：** 約0.7〜1 GB\n- **動画とテザリング：** 2 GB以上\n\n7日間の旅行なら、ほとんどの方は **3〜5 GB** で十分です。複数の国を回るなら、地域プランやグローバルプランがおすすめです。",
+        "answer": "1日あたりの目安：\n\n- **メッセージと地図：** 約0.3 GB\n- **SNSとWeb閲覧：** 約0.7〜1 GB\n- **動画とテザリング：** 2 GB以上\n\n7日間の旅行なら、ほとんどの方は **3〜5 GB** で十分です。複数の国を回るなら、地域プランやグローバルプランがおすすめです。\n\n必要な量が分かっているなら **データプラン** の方が安いです。毎日動画やテザリングを多く使うなら **無制限**（1日1〜3GB）をご覧ください。",
         "keywords": [
           "どのプラン",
           "何GB必要",
@@ -17480,7 +18257,7 @@
       {
         "id": "refund",
         "question": "予約を返金してもらえますか？",
-        "answer": "**eSIM：** eSIMをインストールしていなければ、30日以内なら全額返金します。\n**ラウンジ＆ファストトラック：**バウチャーのお届け前まで返金を申請できます。お届け後は返金できません。",
+        "answer": "**eSIM：** eSIMをインストールしていなければ、30日以内なら全額返金します。\n**ラウンジ＆ファストトラック：**バウチャーのお届け前まで返金を申請できます。お届け後は返金できません。\n\n**Pasaport Para** を使った場合、返金時に残高へ戻ります。返金された注文で貯まったPasaport Paraは取り消されます。",
         "keywords": [
           "返金",
           "キャンセル",
@@ -17817,14 +18594,18 @@
       },
       {
         "id": "unlimited",
-        "question": "無制限プランは本当に無制限ですか？",
-        "answer": "データ量は無制限ですが、1日のうち一定量までが **高速** です。その日の高速通信量を使い切ると、その日の残りは速度が制限されます（公正利用ポリシー）– メッセージや地図なら通常問題ありません。**翌日には速度が戻ります。** 1日の高速通信量と制限後の速度はプランの詳細に記載しています。",
+        "question": "無制限（デイリー）プランの仕組みは？本当に無制限ですか？",
+        "answer": "当店の無制限プランは **デイリープラン** です。毎日、選んだ容量（**1日1・2・3GB**）を高速で使えます（3〜30日間）。\n\n- その日の容量を使い切ると、**低速で通信が続きます**（例：1Mbpsまたは512kbps。プランの黄色い枠に記載）。WhatsAppや地図には十分ですが、動画には向きません。\n- **翌日** には容量がリセットされ、高速に戻ります。使い残したGBは繰り越されません。\n\n**無制限とデータプラン、どっち？** 必要なデータ量が分かっているなら、**データプラン**（例：10GB／30日）の方が常にお得です。無制限は、毎日動画やテザリングをたくさん使う人、データ量を気にしたくない人向けです。",
         "keywords": [
           "本当に無制限",
           "無制限プラン",
           "データ無制限",
           "1日の上限",
-          "速度制限"
+          "速度制限",
+          "デイリープラン",
+          "1日1gb",
+          "1日3gb",
+          "無制限とデータプランどちら"
         ]
       },
       {
@@ -18005,7 +18786,7 @@
       {
         "id": "discount-code",
         "question": "割引コードの使い方は？なぜ使えないのですか？",
-        "answer": "決済時に **「割引コード」** 欄にコードを入力してください。使えない場合：\n\n- **期限切れ** か、まだ有効期間前かもしれません。\n- **最低注文金額** に達していないかもしれません。\n- **利用回数の上限** に達しているかもしれません。\n- つづりやスペースを確認してください。",
+        "answer": "**カート** の「割引コード」欄にコードを入力してください。カート内の **最も高い商品** に適用され、1つのカートにつき1コードです。友だち紹介割引との併用はできません（高い方が適用）。使えない場合：\n\n- **期限切れ** か、まだ有効期間前かもしれません。\n- **最低注文金額** に達していないかもしれません。\n- **利用回数の上限** に達しているかもしれません。\n- つづりやスペースを確認してください。\n\n割引を使っても、実際の支払額に対して **Pasaport Para** が貯まります。",
         "keywords": [
           "割引コード",
           "クーポン",
@@ -18316,7 +19097,7 @@
       {
         "id": "how-to-buy",
         "question": "eSIMはどうやって購入しますか？",
-        "answer": "1. ホームページで **国を検索** します（例：トルコ、ドイツ）。\n2. **プランを選んで**（GBと日数）**カートに追加** をタップします。\n3. カートで **割引コード** を入力でき、**決済に進む** をタップします。\n4. **ログイン** するか無料アカウントを作成して **お支払い** ください。\n5. QRコードは数秒でメールに届き、**マイアカウント → マイeSIM** にも表示されます。\n\nヒント：出発前にWi-FiでeSIMをインストールしましょう。プランは通常、旅行先の国で初めて接続したときに始まります。",
+        "answer": "1. ホームページで **国を検索** します（例：トルコ、ドイツ）。\n2. **プランを選んで**（GBと日数）**カートに追加** をタップします。\n3. カートで **割引コード** を入力でき、**決済に進む** をタップします。\n4. **ログイン** するか無料アカウントを作成して **お支払い** ください。\n5. QRコードは数秒でメールに届き、**マイアカウント → マイeSIM** にも表示されます。\n\nヒント：出発前にWi-FiでeSIMをインストールしましょう。プランは通常、旅行先の国で初めて接続したときに始まります。\n\n**Pasaport Para** の残高があれば、カートで「Pasaport Paraの残高を使う」にチェックしてください。",
         "keywords": [
           "購入方法",
           "買い方",
@@ -18622,6 +19403,65 @@
           "バッテリー",
           "電池"
         ]
+      },
+      {
+        "id": "wallet",
+        "question": "Pasaport Paraとは？どうやって貯まりますか？",
+        "answer": "**Pasaport Para** はアカウント内の仮想残高です（ユーロ建て）。\n\n- 毎回の注文で **支払額の5%** が戻ります（キャンペーン中は **10%**）。割引コード利用時も対象です。\n- **返金期間（30日）** が過ぎると使えるようになります。それまでは「保留中」と表示されます。\n- 各付与分の有効期限は **1年** で、現金での払い出しはできません。\n- 友だちを招待すると、さらに **3 €** もらえます。\n\n残高・履歴・現在の還元率は **マイアカウント → Pasaport Para** で確認できます。\n\n[マイアカウントへ](account.html)",
+        "keywords": [
+          "pasaport para",
+          "キャッシュバック",
+          "ポイント還元",
+          "アカウント残高",
+          "仮想残高",
+          "5％還元",
+          "保留中の残高",
+          "残高いつ使え",
+          "残高の有効期限",
+          "現金化でき"
+        ]
+      },
+      {
+        "id": "wallet-use",
+        "question": "Pasaport Paraの残高はどう使いますか？",
+        "answer": "カートで **「Pasaport Paraの残高を使う」** にチェックを入れると、利用可能な残高が価格から差し引かれます（**最大100%**）。全額をまかなえる場合は支払い不要で、eSIMがすぐに準備されます。\n\n- 有効期限が早い残高から先に使われます。\n- 「保留中」の残高（返金期間中）はまだ使えません。\n- 注文が返金された場合、使ったPasaport Paraは残高に戻ります。\n- 残高は現金化できず、他のアカウントへ移せません。",
+        "keywords": [
+          "pasaport para 使い方",
+          "残高を使",
+          "残高で支払",
+          "残高が引かれな",
+          "カートに残高が表示されな",
+          "ポイントを使"
+        ]
+      },
+      {
+        "id": "referral",
+        "question": "友だち紹介はどういう仕組みですか？",
+        "answer": "あなた専用の紹介リンクは **マイアカウント → Pasaport Para** にあります。シェアすると：\n\n- 友だちは **初回注文が10%オフ** になります。\n- 友だちの注文の支払いが完了すると、あなたに **3 €分のPasaport Para** が付与されます（返金期間後に利用可能）。\n- **新規アカウント** のみ対象：作成から30日以内で注文履歴がないこと。自分のコードは使えません。\n- 参加した友だちの数も同じページで確認できます。\n\n[紹介リンクへ](account.html)",
+        "keywords": [
+          "友だち紹介",
+          "友達紹介",
+          "紹介リンク",
+          "紹介コード",
+          "招待リンク",
+          "紹介特典",
+          "紹介プログラム",
+          "友だちを招待"
+        ]
+      },
+      {
+        "id": "referral-friend",
+        "question": "友だちの紹介リンクから来ました。割引を受けるには？",
+        "answer": "紹介リンクをクリックしてから **30日以内** にアカウントを作成またはログインすると、紹介が自動で適用されます。**マイアカウント → Pasaport Para → 紹介コード** に手動で入力することもできます。\n\n- **初回注文** の決済時に10%が自動で差し引かれます。\n- 割引コードとの併用はできません（割引率の高い方が適用）。\n- 条件：アカウント作成から30日以内で、注文履歴がないこと。\n\n割引が表示されない場合は、アカウントが古いか、すでに注文済みの可能性があります。その場合、紹介は適用されません。",
+        "keywords": [
+          "友だちの紹介リンク",
+          "紹介コードどこに入力",
+          "紹介コードを入力",
+          "紹介割引が表示されな",
+          "紹介コードが使えな",
+          "初回注文の割引",
+          "10％オフ"
+        ]
       }
     ]
   },
@@ -18720,7 +19560,7 @@
       {
         "id": "which-package",
         "question": "나에게 맞는 데이터 요금제는?",
-        "answer": "하루 기준으로:\n\n- **메신저와 지도:** 약 0.3 GB\n- **SNS와 웹 서핑:** 약 0.7~1 GB\n- **스트리밍과 핫스팟:** 2 GB 이상\n\n7일 여행이라면 대부분 **3~5 GB**면 충분해요. 여러 나라를 여행한다면 지역 요금제나 글로벌 요금제가 좋아요.",
+        "answer": "하루 기준으로:\n\n- **메신저와 지도:** 약 0.3 GB\n- **SNS와 웹 서핑:** 약 0.7~1 GB\n- **스트리밍과 핫스팟:** 2 GB 이상\n\n7일 여행이라면 대부분 **3~5 GB**면 충분해요. 여러 나라를 여행한다면 지역 요금제나 글로벌 요금제가 좋아요.\n\n필요한 양을 안다면 **데이터 요금제**가 더 저렴해요. 매일 동영상이나 핫스팟을 많이 쓴다면 **무제한**(하루 1~3GB)을 확인하세요.",
         "keywords": [
           "어떤 요금제",
           "몇 GB 필요",
@@ -18827,7 +19667,7 @@
       {
         "id": "refund",
         "question": "예약을 환불받을 수 있나요?",
-        "answer": "**eSIM:** eSIM을 설치하지 않았다면 30일 이내 전액 환불해 드려요.\n**라운지 & 패스트트랙:** 바우처가 전달되기 전까지 환불을 신청할 수 있으며, 전달 후에는 환불되지 않습니다.",
+        "answer": "**eSIM:** eSIM을 설치하지 않았다면 30일 이내 전액 환불해 드려요.\n**라운지 & 패스트트랙:** 바우처가 전달되기 전까지 환불을 신청할 수 있으며, 전달 후에는 환불되지 않습니다.\n\n**Pasaport Para**를 사용했다면 환불 시 잔액으로 돌아와요. 환불된 주문으로 받은 Pasaport Para는 취소돼요.",
         "keywords": [
           "환불",
           "취소",
@@ -19184,15 +20024,18 @@
       },
       {
         "id": "unlimited",
-        "question": "무제한 요금제는 정말 무제한인가요?",
-        "answer": "데이터 양은 무제한이지만 하루에 일정량까지만 **고속**이에요. 그 하루 한도를 다 쓰면 그날 남은 시간 동안 속도가 제한돼요(공정 사용 정책) – 메신저와 지도는 보통 문제없어요. **다음 날이면 다시 최고 속도예요.** 하루 고속 한도와 제한 속도는 요금제 세부 정보에 있어요.",
+        "question": "무제한(데일리) 요금제는 어떻게 작동하나요? 정말 무제한인가요?",
+        "answer": "저희 무제한 요금제는 **데일리 요금제**예요. 매일 선택한 용량(**하루 1, 2, 3GB**)을 최고 속도로 쓸 수 있어요(3~30일).\n\n- 하루 용량을 다 쓰면 **낮은 속도로 계속 이용**할 수 있어요(예: 1Mbps 또는 512kbps, 요금제의 노란 안내에 표시). WhatsApp과 지도는 충분하지만 동영상은 어려워요.\n- **다음 날** 용량이 초기화되고 최고 속도가 돌아와요. 남은 GB는 이월되지 않아요.\n\n**무제한 vs 데이터 요금제** 필요한 데이터 양을 안다면 **데이터 요금제**(예: 10GB / 30일)가 항상 더 저렴해요. 무제한은 매일 동영상·핫스팟을 많이 쓰거나 데이터를 신경 쓰고 싶지 않은 분께 맞아요.",
         "keywords": [
           "정말 무제한",
           "무제한 요금제",
           "데이터 무제한",
           "하루 한도",
           "속도 제한",
-          "무제한은"
+          "데일리 요금제",
+          "하루 1gb",
+          "하루 3gb",
+          "무제한이랑 데이터 요금제"
         ]
       },
       {
@@ -19386,7 +20229,7 @@
       {
         "id": "discount-code",
         "question": "할인 코드는 어떻게 쓰나요? 왜 안 되나요?",
-        "answer": "결제할 때 **\"할인 코드\"** 칸에 코드를 입력하세요. 안 된다면:\n\n- **만료되었거나** 아직 시작 전일 수 있어요.\n- **최소 주문 금액**에 도달하지 않았을 수 있어요.\n- **사용 한도**에 도달했을 수 있어요.\n- 철자와 공백을 확인하세요.",
+        "answer": "**장바구니**의 \"할인 코드\" 칸에 입력하세요. 장바구니에서 **가장 비싼 상품**에 적용되며 장바구니당 코드 1개예요. 친구 초대 할인과 함께 쓸 수 없고 더 큰 할인이 적용돼요. 안 된다면:\n\n- **만료되었거나** 아직 시작 전일 수 있어요.\n- **최소 주문 금액**에 도달하지 않았을 수 있어요.\n- **사용 한도**에 도달했을 수 있어요.\n- 철자와 공백을 확인하세요.\n\n할인을 받아도 실제 결제 금액에 대해 **Pasaport Para**가 적립돼요.",
         "keywords": [
           "할인 코드",
           "쿠폰",
@@ -19704,7 +20547,7 @@
       {
         "id": "how-to-buy",
         "question": "eSIM은 어떻게 사나요?",
-        "answer": "1. 홈페이지에서 **나라를 검색**하세요(예: 튀르키예, 독일).\n2. **요금제를 고르고**(GB와 일수) **장바구니에 담기**를 누르세요.\n3. 장바구니에서 **할인 코드**를 입력할 수 있고, **결제하기**를 누르세요.\n4. **로그인**하거나 무료 계정을 만들고 **결제**하세요.\n5. QR 코드는 몇 초 안에 이메일로 오고 **내 계정 → 내 eSIM**에도 있어요.\n\n팁: 출발 전에 Wi-Fi로 eSIM을 설치하세요. 요금제는 보통 여행지에서 처음 연결될 때 시작돼요.",
+        "answer": "1. 홈페이지에서 **나라를 검색**하세요(예: 튀르키예, 독일).\n2. **요금제를 고르고**(GB와 일수) **장바구니에 담기**를 누르세요.\n3. 장바구니에서 **할인 코드**를 입력할 수 있고, **결제하기**를 누르세요.\n4. **로그인**하거나 무료 계정을 만들고 **결제**하세요.\n5. QR 코드는 몇 초 안에 이메일로 오고 **내 계정 → 내 eSIM**에도 있어요.\n\n팁: 출발 전에 Wi-Fi로 eSIM을 설치하세요. 요금제는 보통 여행지에서 처음 연결될 때 시작돼요.\n\n**Pasaport Para**가 있다면 장바구니에서 \"Pasaport Para 잔액 사용\"에 체크하세요.",
         "keywords": [
           "구매 방법",
           "사는 법",
@@ -20008,6 +20851,65 @@
           "배터리 소모",
           "충전 빨리 떨어",
           "배터리"
+        ]
+      },
+      {
+        "id": "wallet",
+        "question": "Pasaport Para가 뭐예요? 어떻게 받나요?",
+        "answer": "**Pasaport Para**는 계정에 쌓이는 가상 잔액이에요(유로 기준).\n\n- 주문할 때마다 **결제 금액의 5%**가 돌아와요. 프로모션 기간에는 **10%**예요. 할인 코드를 써도 적립돼요.\n- **환불 기간(30일)**이 지나면 사용할 수 있어요. 그전에는 \"대기 중\"으로 보여요.\n- 적립금마다 유효기간은 **1년**이며 현금으로 지급되지 않아요.\n- 친구를 초대하면 **3 €**를 추가로 받아요.\n\n잔액, 내역, 현재 적립률은 **내 계정 → Pasaport Para**에서 확인하세요.\n\n[내 계정으로](account.html)",
+        "keywords": [
+          "pasaport para",
+          "캐시백",
+          "적립금",
+          "계정 잔액",
+          "가상 잔액",
+          "5% 적립",
+          "대기 중 잔액",
+          "잔액 언제 사용",
+          "적립금 유효기간",
+          "현금으로 출금"
+        ]
+      },
+      {
+        "id": "wallet-use",
+        "question": "Pasaport Para 잔액은 어떻게 사용하나요?",
+        "answer": "장바구니에서 **\"Pasaport Para 잔액 사용\"**에 체크하세요. 사용 가능한 잔액이 가격에서 **최대 100%까지** 차감돼요. 전액을 충당하면 결제 없이 eSIM이 바로 준비돼요.\n\n- 유효기간이 먼저 끝나는 잔액부터 사용돼요.\n- \"대기 중\" 잔액(환불 기간 진행 중)은 아직 쓸 수 없어요.\n- 주문이 환불되면 사용한 Pasaport Para는 잔액으로 돌아와요.\n- 잔액은 현금으로 지급되지 않고 다른 계정으로 옮길 수 없어요.",
+        "keywords": [
+          "pasaport para 사용",
+          "잔액 사용",
+          "잔액으로 결제",
+          "적립금 사용",
+          "잔액이 차감되지 않",
+          "장바구니에 잔액이 안 보"
+        ]
+      },
+      {
+        "id": "referral",
+        "question": "친구 초대는 어떻게 하나요?",
+        "answer": "나만의 초대 링크는 **내 계정 → Pasaport Para**에 있어요. 링크를 공유하면:\n\n- 친구는 **첫 주문 10% 할인**을 받아요.\n- 친구의 주문이 결제되면 당신은 **3 € Pasaport Para**를 받아요(환불 기간 후 사용 가능).\n- **신규 계정**만 해당돼요: 가입 30일 이내이고 주문 내역이 없어야 해요. 본인 코드는 사용할 수 없어요.\n- 참여한 친구 수는 같은 페이지에서 볼 수 있어요.\n\n[내 초대 링크로](account.html)",
+        "keywords": [
+          "친구 초대",
+          "초대 링크",
+          "추천 링크",
+          "추천 코드",
+          "내 추천 코드",
+          "초대 보상",
+          "추천 프로그램",
+          "친구 추천"
+        ]
+      },
+      {
+        "id": "referral-friend",
+        "question": "친구 초대 링크로 왔어요. 할인은 어떻게 받나요?",
+        "answer": "초대 링크를 누른 뒤 **30일 이내**에 계정을 만들거나 로그인하면 초대가 자동으로 적용돼요. **내 계정 → Pasaport Para → 추천 코드**에 직접 입력할 수도 있어요.\n\n- **첫 주문** 결제 시 10%가 자동으로 차감돼요.\n- 할인 코드와 함께 쓸 수 없고, 더 큰 할인이 적용돼요.\n- 조건: 가입 30일 이내이고 주문 내역이 없어야 해요.\n\n할인이 보이지 않으면 계정이 더 오래됐거나 이미 주문한 적이 있을 수 있어요. 이 경우 초대는 적용되지 않아요.",
+        "keywords": [
+          "친구 초대 링크",
+          "추천 코드 어디에 입력",
+          "추천 코드 입력",
+          "친구 할인이 안 보",
+          "추천 코드가 안 돼",
+          "첫 주문 할인",
+          "10% 할인"
         ]
       }
     ]

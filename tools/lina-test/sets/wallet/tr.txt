@@ -1,0 +1,14 @@
+pasaport para nedir | wallet
+siparişten ne kadar para geri alıyorum | wallet
+bakiyem neden beklemede görünüyor | wallet
+pasaport parayı nakit çekebilir miyim | wallet,wallet-use
+bakiyemle nasıl ödeme yaparım | wallet-use
+sepette bakiye kullanamıyorum | wallet-use
+arkadaşımı davet edince ne kazanırım | referral
+davet linkimi nerede bulurum | referral
+arkadaşımın kodunu nereye yazacağım | referral-friend
+davet indirimi neden çıkmadı | referral-friend
+günlük 1 gb paket nasıl çalışıyor | unlimited
+sınırsız pakette gb bitince ne olur | unlimited,slow-internet
+sınırsız mı alsam 10 gb mı | unlimited,which-package
+indirim kodunu nereye giriyorum | discount-code
