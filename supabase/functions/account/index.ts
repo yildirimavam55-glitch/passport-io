@@ -208,8 +208,9 @@ Deno.serve(async (req) => {
       const amount = Math.max(0, Math.round((Number(plan.price) - disc.discount) * 100) / 100);
       const { data: order, error } = await db.from("orders").insert({
         user_id: user.id, customer_email: user.email, product: "esim", item_key: item, plan_id: plan.id,
-        title: `${plan.unlimited ? "Unlimited" : plan.gb + " GB"} · ${plan.days}`, amount, currency: found.currency,
-        plan_meta: { gb: plan.gb, days: plan.days, unlimited: !!plan.unlimited },
+        // Tagespass: „2 GB/day · 7“ (die Seite übersetzt „GB/day“ und „· 7“ in die Kundensprache)
+        title: `${plan.daily ? plan.daily + " GB/day" : plan.unlimited ? "Unlimited" : plan.gb + " GB"} · ${plan.days}`, amount, currency: found.currency,
+        plan_meta: { gb: plan.gb, days: plan.days, unlimited: !!plan.unlimited, ...(plan.daily ? { daily: plan.daily } : {}) },
         coupon: disc.code, discount: disc.discount,
       }).select().single();
       if (error) throw error;

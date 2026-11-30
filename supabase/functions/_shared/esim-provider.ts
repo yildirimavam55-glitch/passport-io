@@ -29,7 +29,7 @@ export type PlanMeta = {
   desc?: string;                                  // Beschreibung des Anbieters
   tier?: string;                                  // Unlimited-Stufe (lite / essential / plus)
 };
-export type CatalogPlan = { id: string; gb: number; days: number; price: number; unlimited?: boolean; name?: string; countries?: number; popular?: boolean; meta?: PlanMeta };
+export type CatalogPlan = { id: string; gb: number; days: number; price: number; unlimited?: boolean; daily?: number; name?: string; countries?: number; popular?: boolean; meta?: PlanMeta };
 export type Catalog = { countries: Record<string, { plans: CatalogPlan[] }>; regions: Record<string, { plans: CatalogPlan[] }>; global: { plans: CatalogPlan[] } };
 export type Provisioned = {
   iccid: string | null; lpa: string | null; smdp_address: string | null; activation_code: string | null;
@@ -78,7 +78,7 @@ const regionOf = (text: string) => REGION_WORDS.find(([re]) => re.test(text))?.[
 function add(cat: Catalog, kind: "country" | "region" | "global", key: string, plan: CatalogPlan) {
   const list = kind === "global" ? cat.global.plans : kind === "region" ? (cat.regions[key] ??= { plans: [] }).plans : (cat.countries[key] ??= { plans: [] }).plans;
   // Pro Volumen/Laufzeit nur EIN Tarif: Länder → günstigster, Regionen/Global → meiste Länder (dann günstigster)
-  const same = list.findIndex((p) => p.gb === plan.gb && p.days === plan.days && !!p.unlimited === !!plan.unlimited);
+  const same = list.findIndex((p) => p.gb === plan.gb && p.days === plan.days && !!p.unlimited === !!plan.unlimited && (p.daily ?? 0) === (plan.daily ?? 0));
   if (same < 0) return list.push(plan);
   const old = list[same];
   const better = kind === "country" ? plan.price < old.price : (plan.countries ?? 0) > (old.countries ?? 0) || ((plan.countries ?? 0) === (old.countries ?? 0) && plan.price < old.price);
@@ -86,18 +86,32 @@ function add(cat: Catalog, kind: "country" | "region" | "global", key: string, p
 }
 
 /** Einkaufspreise beider Anbieter; toEur rechnet Anbieterwährung → EUR (null = kein Kurs → Tarif fällt weg). */
+/** Tagespässe: angebotene Volumen pro Tag (wie Airalo „Unbegrenzt“ = 3 GB/Tag) und Laufzeiten (Tage × Tagespreis) */
+export const DAILY_GB = [1, 2, 3];
+export const DAILY_DAYS = [3, 5, 7, 10, 15, 30];
+
+/** eSIM Access: Datenpakete (dataType 1) + Tagespässe „Day Pass“ (dataType 2, Preis pro Tag, Kauf mit periodNum).
+ *  Unlimited kommt seit 11/2026 nur noch aus den Tagespässen (eSIM Go ist aus dem Shop genommen). */
 export async function esimAccessCatalog(toEur: (n: number, cur: string) => number | null): Promise<Catalog | null> {
   if (!accessOn()) return null;
-  const obj = await ea("/package/list", { locationCode: "", type: "BASE", packageCode: "", iccid: "" });
+  const base = { locationCode: "", type: "BASE", packageCode: "", iccid: "" };
+  // Laut eSIM Access kommen Tagespässe mit dataType=2 – beide Listen holen und zusammenführen
+  const [obj, daily] = await Promise.all([ea("/package/list", base), ea("/package/list", { ...base, dataType: 2 }).catch(() => null)]);
+  const all = new Map<string, any>();
+  for (const p of [...(obj?.packageList ?? []), ...(daily?.packageList ?? [])] as any[]) if (p?.packageCode && !all.has(p.packageCode)) all.set(p.packageCode, p);
   const cat: Catalog = { countries: {}, regions: {}, global: { plans: [] } };
-  for (const p of (obj?.packageList ?? []) as any[]) {
-    if (p.dataType != null && Number(p.dataType) !== 1) continue;            // nur „Daten gesamt“ – Tagespässe/Unlimited kommen von eSIM Go
+  for (const p of all.values()) {
+    const isDaily = Number(p.dataType) === 2;
+    if (p.dataType != null && Number(p.dataType) !== 1 && !isDaily) continue;
     if ((p.durationUnit ?? "DAY") !== "DAY") continue;
     const gb = Math.round((Number(p.volume) / GB) * 100) / 100, days = Number(p.duration);
     const cost = toEur(Number(p.price) / 10000, p.currencyCode || "USD");   // price = USD × 10 000
-    // 999 GB u. Ä. sind verkappte Unlimited-Tarife – Unlimited kommt von eSIM Go
-    if (!(gb >= 1) || gb > 200 || !(days > 0) || !cost) continue;
-    const locs = String(p.location ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+    if (!cost || !(days > 0)) continue;
+    // Datenpakete: 999 GB u. Ä. sind verkappte Unlimited-Tarife → weglassen
+    if (!isDaily && (!(gb >= 1) || gb > 200)) continue;
+    // Tagespässe: nur 1/2/3 GB pro Tag
+    if (isDaily && !DAILY_GB.includes(gb)) continue;
+    const locs = String(p.location ?? "").split(",").map((x) => x.trim()).filter(Boolean);
     const ops = (p.locationNetworkList ?? []).flatMap((l: any) => (l.operatorList ?? []).map((o: any) => ({ n: String(o.operatorName ?? "").trim(), t: o.networkType ? String(o.networkType) : undefined }))).filter((o: any) => o.n);
     const meta: PlanMeta = {
       spd: p.speed ? String(p.speed) : undefined,
@@ -109,12 +123,19 @@ export async function esimAccessCatalog(toEur: (n: number, cur: string) => numbe
       ip: p.ipExport ? String(p.ipExport).toUpperCase() : null,
       sms: Number(p.smsStatus) > 0, voice: false,
       loc: locs.length > 1 ? [...new Set(locs.map((x) => x.toUpperCase()).filter((x) => ISO2.test(x)))].sort() : undefined,
+      ...(isDaily ? { hs: gb, hsDay: true } : {}),
     };
-    const plan: CatalogPlan = { id: `ea:${p.packageCode}`, gb, days, price: Math.round(cost * 100) / 100, meta };
-    if (locs.length === 1 && ISO2.test(locs[0])) add(cat, "country", locs[0].toLowerCase(), plan);
-    else {
-      const reg = regionOf(`${p.name} ${p.description ?? ""}`);
-      if (reg) add(cat, reg === "global" ? "global" : "region", reg, { ...plan, name: p.name, countries: locs.length });
+    // Tagespass → je Laufzeit ein Tarif (Tagespreis × Tage); ID ead:<Paket>:<Tage>
+    const perDay = cost / Math.max(1, days);
+    const plans: CatalogPlan[] = isDaily
+      ? DAILY_DAYS.map((d) => ({ id: `ead:${p.packageCode}:${d}`, gb: 0, days: d, daily: gb, unlimited: true, price: Math.round(perDay * d * 100) / 100, meta }))
+      : [{ id: `ea:${p.packageCode}`, gb, days, price: Math.round(cost * 100) / 100, meta }];
+    for (const plan of plans) {
+      if (locs.length === 1 && ISO2.test(locs[0])) add(cat, "country", locs[0].toLowerCase(), plan);
+      else {
+        const reg = regionOf(`${p.name} ${p.description ?? ""}`);
+        if (reg) add(cat, reg === "global" ? "global" : "region", reg, { ...plan, name: p.name, countries: locs.length });
+      }
     }
   }
   return cat;
@@ -294,20 +315,25 @@ export async function provision(plan: { id: string; gb: number; days: number; un
     if (env("ALLOW_TEST_ORDERS") !== "true") throw new Error("Kein eSIM-Anbieter angebunden.");
     return testEsim(plan);
   }
-  if (prov === "ea") {
+  if (prov === "ea" || prov === "ead") {
     if (!accessOn()) throw new Error("ESIMACCESS_ACCESS_CODE fehlt");
-    const o = await ea("/esim/order", { transactionId: opts.ref, packageInfoList: [{ packageCode: code, count: 1 }] });
+    // Tagespass: ead:<Paket>:<Tage> → Paket mit periodNum = Tage bestellen
+    const [pkg, period] = prov === "ead" ? [code.split(":")[0], Number(code.split(":")[1]) || plan.days] : [code, 0];
+    const info: Record<string, unknown> = { packageCode: pkg, count: 1 };
+    if (prov === "ead") info.periodNum = period;
+    const o = await ea("/esim/order", { transactionId: opts.ref, packageInfoList: [info] });
+    const isUnl = prov === "ead";
     // Profile werden asynchron erzeugt (bis ca. 30 s) – kurz warten, sonst später nachladen
     for (let i = 0; i < 12; i++) {
       await sleep(i === 0 ? 2000 : 3500);
       try {
         const q = await ea("/esim/query", { orderNo: o.orderNo, iccid: "", pager: { pageNum: 1, pageSize: 5 } });
         const e = q?.esimList?.[0];
-        if (e?.ac) return { ...eaProfile(e), validity_days: plan.days, provider: "esimaccess", test: false, unlimited: false, status: "ready" } as Provisioned;
+        if (e?.ac) return { ...eaProfile(e), validity_days: plan.days, provider: "esimaccess", test: false, unlimited: isUnl, status: "ready" } as Provisioned;
       } catch (err: any) { if (err.code !== "200010") throw err; }
     }
-    return { iccid: null, lpa: null, smdp_address: null, activation_code: null, data_total_mb: Math.round(plan.gb * 1024), validity_days: plan.days,
-      provider_ref: `ea-order:${o.orderNo}`, provider: "esimaccess", test: false, unlimited: false, status: "processing" };
+    return { iccid: null, lpa: null, smdp_address: null, activation_code: null, data_total_mb: isUnl ? null : Math.round(plan.gb * 1024), validity_days: plan.days,
+      provider_ref: `ea-order:${o.orderNo}`, provider: "esimaccess", test: false, unlimited: isUnl, status: "processing" };
   }
   if (prov === "eg") {
     if (!goOn()) throw new Error("ESIMGO_API_KEY fehlt");

@@ -4,7 +4,7 @@
    1. Festes Sortiment für jedes Land/jede Region:
       Standard: 1, 2, 3, 5, 10, 20, 50 GB – je Größe EIN Paket (bevorzugt 30 Tage,
       sonst die längste Laufzeit bis 30 Tage, sonst die nächstlängere).
-      Unlimited: 3, 5, 7, 10, 15, 30 Tage.
+      Unlimited: Tagespässe 1/2/3 GB pro Tag × 3, 5, 7, 10, 15, 30 Tage.
       Hat der Anbieter eine Größe nicht, fehlt sie einfach (nie erfundene Pakete).
    2. Preisstaffel nach der Preisregel: ein kleineres Paket kostet nie mehr als ein
       größeres. Es wird mindestens 1 € unter das größere gesenkt – fiele es dadurch unter die
@@ -61,6 +61,7 @@ export function applyAssortment(body: any) {
       const cands = ofSize.sort((a, b) => daysRank(Number(a.days)) - daysRank(Number(b.days)) || Number(a.price) - Number(b.price));
       if (cands[0]) keepData.push(cands[0]);
     }
+    // Unlimited = Tagespässe 1/2/3 GB pro Tag × 3–30 Tage (je Volumen/Laufzeit eins, schon im Katalog)
     const keepUnl = unl.filter((p) => UNL_DAYS.has(Number(p.days)));
     let out = [...(keepData.length ? keepData : data), ...(keepUnl.length ? keepUnl : unl)];
     if (!out.length) out = plans;
@@ -96,7 +97,12 @@ export function enforceStaircase(body: any, floorOf: (p: any) => number) {
   const fix = (plans: any[] | undefined, key = "") => {
     if (!plans?.length) return plans;
     const data = stair(plans.filter((p) => !p.unlimited), (p) => Number(p.gb) * 1000 + Number(p.days));
-    const unl = stair(plans.filter((p) => p.unlimited), (p) => Number(p.days));
+    // Tagespässe zweistufig: je GB/Tag nach Laufzeit, dann je Laufzeit nach GB/Tag (weniger GB/Tag nie teurer)
+    let unl = plans.filter((p) => p.unlimited);
+    const dailies = [...new Set(unl.map((p) => Number(p.daily ?? 0)))];
+    unl = dailies.flatMap((g) => stair(unl.filter((p) => Number(p.daily ?? 0) === g), (p) => Number(p.days)));
+    const daysSet = [...new Set(unl.map((p) => Number(p.days)))];
+    unl = daysSet.flatMap((d) => stair(unl.filter((p) => Number(p.days) === d), (p) => Number(p.daily ?? 0)));
     const out = [...data, ...unl];
     if (!out.some((p) => p.popular)) markPopular(out, key);
     return out;

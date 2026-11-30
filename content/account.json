@@ -150,7 +150,8 @@
     "bookingDone": "Rezervasyonun alındı. Voucher hazır olunca burada görürsün.",
     "bookingTooSoon": "Bu teklif için kalkışa çok az kaldı. Lütfen daha erken bir uçuş seç veya bize yaz.",
     "bookingInvalid": "Rezervasyon bilgilerini kontrol et (tarih, saat, isimler, uçuş numarası).",
-    "bookingUnavailable": "Lounge/Fast Track rezervasyonu şu an kapalı."
+    "bookingUnavailable": "Lounge/Fast Track rezervasyonu şu an kapalı.",
+    "perDay": "{gb} GB/gün"
   },
   "en": {
     "title": "My account",
@@ -303,7 +304,8 @@
     "bookingDone": "Your booking has been received. You will see the voucher here once it is ready.",
     "bookingTooSoon": "Departure is too close for this offer. Please choose a later flight or write to us.",
     "bookingInvalid": "Please check the booking details (date, time, names, flight number).",
-    "bookingUnavailable": "Lounge/fast track booking is currently closed."
+    "bookingUnavailable": "Lounge/fast track booking is currently closed.",
+    "perDay": "{gb} GB/day"
   },
   "de": {
     "title": "Mein Konto",
@@ -456,7 +458,8 @@
     "bookingDone": "Deine Buchung ist eingegangen. Sobald der Voucher fertig ist, siehst du ihn hier.",
     "bookingTooSoon": "Für dieses Angebot ist der Abflug zu nah. Bitte wähle einen späteren Flug oder schreib uns.",
     "bookingInvalid": "Bitte prüf die Buchungsdaten (Datum, Uhrzeit, Namen, Flugnummer).",
-    "bookingUnavailable": "Lounge/Fast-Track-Buchung ist gerade geschlossen."
+    "bookingUnavailable": "Lounge/Fast-Track-Buchung ist gerade geschlossen.",
+    "perDay": "{gb} GB/Tag"
   },
   "ar": {
     "title": "حسابي",
@@ -609,7 +612,8 @@
     "bookingDone": "تم استلام حجزك. ستجد القسيمة هنا عندما تجهز.",
     "bookingTooSoon": "موعد الإقلاع قريب جدًا لهذا العرض. اختر رحلة لاحقة أو راسلنا.",
     "bookingInvalid": "تحقق من بيانات الحجز (التاريخ، الوقت، الأسماء، رقم الرحلة).",
-    "bookingUnavailable": "حجز الصالات والمسار السريع مغلق حاليًا."
+    "bookingUnavailable": "حجز الصالات والمسار السريع مغلق حاليًا.",
+    "perDay": "{gb} غيغابايت/يوم"
   },
   "ru": {
     "title": "Мой аккаунт",
@@ -762,7 +766,8 @@
     "bookingDone": "Бронь получена. Ваучер появится здесь, как только будет готов.",
     "bookingTooSoon": "До вылета слишком мало времени для этого предложения. Выберите более поздний рейс или напишите нам.",
     "bookingInvalid": "Проверьте данные брони (дата, время, имена, номер рейса).",
-    "bookingUnavailable": "Бронирование бизнес-залов и Fast Track сейчас недоступно."
+    "bookingUnavailable": "Бронирование бизнес-залов и Fast Track сейчас недоступно.",
+    "perDay": "{gb} ГБ/день"
   },
   "fr": {
     "title": "Mon compte",
@@ -915,7 +920,8 @@
     "bookingDone": "Ta réservation a bien été reçue. Tu verras le voucher ici dès qu'il sera prêt.",
     "bookingTooSoon": "Le départ est trop proche pour cette offre. Choisis un vol plus tardif ou écris-nous.",
     "bookingInvalid": "Vérifie les détails de la réservation (date, heure, noms, numéro de vol).",
-    "bookingUnavailable": "La réservation de salons/Fast Track est actuellement fermée."
+    "bookingUnavailable": "La réservation de salons/Fast Track est actuellement fermée.",
+    "perDay": "{gb} Go/jour"
   },
   "es": {
     "title": "Mi cuenta",
@@ -1068,7 +1074,8 @@
     "bookingDone": "Hemos recibido tu reserva. Verás el voucher aquí en cuanto esté listo.",
     "bookingTooSoon": "La salida está demasiado cerca para esta oferta. Elige un vuelo posterior o escríbenos.",
     "bookingInvalid": "Revisa los datos de la reserva (fecha, hora, nombres, número de vuelo).",
-    "bookingUnavailable": "La reserva de salas VIP/Fast Track está cerrada en este momento."
+    "bookingUnavailable": "La reserva de salas VIP/Fast Track está cerrada en este momento.",
+    "perDay": "{gb} GB/día"
   },
   "it": {
     "title": "Il mio account",
@@ -1221,7 +1228,8 @@
     "bookingDone": "Abbiamo ricevuto la prenotazione. Vedrai il voucher qui appena sarà pronto.",
     "bookingTooSoon": "La partenza è troppo vicina per questa offerta. Scegli un volo successivo o scrivici.",
     "bookingInvalid": "Controlla i dati della prenotazione (data, ora, nomi, numero di volo).",
-    "bookingUnavailable": "La prenotazione di lounge/Fast Track è al momento chiusa."
+    "bookingUnavailable": "La prenotazione di lounge/Fast Track è al momento chiusa.",
+    "perDay": "{gb} GB/giorno"
   },
   "pt": {
     "title": "Minha conta",
@@ -1374,7 +1382,8 @@
     "bookingDone": "Recebemos sua reserva. O voucher aparece aqui assim que estiver pronto.",
     "bookingTooSoon": "A partida está muito próxima para esta oferta. Escolha um voo mais tarde ou fale com a gente.",
     "bookingInvalid": "Confira os dados da reserva (data, horário, nomes, número do voo).",
-    "bookingUnavailable": "A reserva de salas VIP/Fast Track está fechada no momento."
+    "bookingUnavailable": "A reserva de salas VIP/Fast Track está fechada no momento.",
+    "perDay": "{gb} GB/dia"
   },
   "nl": {
     "title": "Mijn account",
@@ -1527,7 +1536,8 @@
     "bookingDone": "Je boeking is ontvangen. Zodra de voucher klaar is, zie je hem hier.",
     "bookingTooSoon": "Het vertrek is te dichtbij voor dit aanbod. Kies een latere vlucht of stuur ons een bericht.",
     "bookingInvalid": "Controleer de boekingsgegevens (datum, tijd, namen, vluchtnummer).",
-    "bookingUnavailable": "Lounge-/Fast Track-boeken is momenteel gesloten."
+    "bookingUnavailable": "Lounge-/Fast Track-boeken is momenteel gesloten.",
+    "perDay": "{gb} GB/dag"
   },
   "pl": {
     "title": "Moje konto",
@@ -1680,7 +1690,8 @@
     "bookingDone": "Otrzymaliśmy Twoją rezerwację. Voucher zobaczysz tutaj, gdy będzie gotowy.",
     "bookingTooSoon": "Do odlotu zostało za mało czasu dla tej oferty. Wybierz późniejszy lot lub napisz do nas.",
     "bookingInvalid": "Sprawdź dane rezerwacji (data, godzina, nazwiska, numer lotu).",
-    "bookingUnavailable": "Rezerwacja saloników/Fast Track jest obecnie zamknięta."
+    "bookingUnavailable": "Rezerwacja saloników/Fast Track jest obecnie zamknięta.",
+    "perDay": "{gb} GB/dzień"
   },
   "ja": {
     "title": "マイアカウント",
@@ -1833,7 +1844,8 @@
     "bookingDone": "ご予約を受け付けました。バウチャーの準備ができ次第ここに表示されます。",
     "bookingTooSoon": "このプランには出発までの時間が足りません。後の便を選ぶか、お問い合わせください。",
     "bookingInvalid": "予約内容（日付、時刻、氏名、便名）をご確認ください。",
-    "bookingUnavailable": "ラウンジ／ファストトラックの予約は現在受け付けていません。"
+    "bookingUnavailable": "ラウンジ／ファストトラックの予約は現在受け付けていません。",
+    "perDay": "1日{gb}GB"
   },
   "ko": {
     "title": "내 계정",
@@ -1986,6 +1998,7 @@
     "bookingDone": "예약이 접수되었습니다. 바우처가 준비되면 여기에서 볼 수 있습니다.",
     "bookingTooSoon": "이 상품은 출발까지 시간이 너무 촉박합니다. 더 늦은 항공편을 선택하거나 문의해 주세요.",
     "bookingInvalid": "예약 정보(날짜, 시간, 이름, 항공편 번호)를 확인해 주세요.",
-    "bookingUnavailable": "라운지/패스트트랙 예약이 현재 닫혀 있습니다."
+    "bookingUnavailable": "라운지/패스트트랙 예약이 현재 닫혀 있습니다.",
+    "perDay": "하루 {gb}GB"
   }
 }

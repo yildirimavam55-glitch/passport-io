@@ -247,7 +247,11 @@
     "countriesN": "{n} ülke",
     "detCountries": "Ülkeler ({n})",
     "upToDays": "{n} güne",
-    "covShow": "Ülkeleri göster ({n})"
+    "covShow": "Ülkeleri göster ({n})",
+    "perDay": "{gb} GB/gün",
+    "perDayDays": "{gb} GB/gün · {days} gün",
+    "perDayPick": "Günlük hızlı veri",
+    "pricePerDay": "günlük {p}"
   },
   "en": {
     "metaTitle": "passport.io – eSIM, lounge and Fast Track for your trip",
@@ -497,7 +501,11 @@
     "countriesN": "{n} countries",
     "detCountries": "Countries ({n})",
     "upToDays": "up to {n}",
-    "covShow": "Show countries ({n})"
+    "covShow": "Show countries ({n})",
+    "perDay": "{gb} GB/day",
+    "perDayDays": "{gb} GB/day · {days} days",
+    "perDayPick": "High-speed data per day",
+    "pricePerDay": "{p} per day"
   },
   "de": {
     "metaTitle": "passport.io – eSIM, Lounge & Fast Track für deine Reise",
@@ -747,7 +755,11 @@
     "countriesN": "{n} Länder",
     "detCountries": "Länder ({n})",
     "upToDays": "bis {n}",
-    "covShow": "Länder anzeigen ({n})"
+    "covShow": "Länder anzeigen ({n})",
+    "perDay": "{gb} GB/Tag",
+    "perDayDays": "{gb} GB/Tag · {days} Tage",
+    "perDayPick": "Schnelles Volumen pro Tag",
+    "pricePerDay": "{p} pro Tag"
   },
   "ar": {
     "metaTitle": "passport.io – شريحة eSIM وصالات المطار والمسار السريع لرحلتك",
@@ -997,7 +1009,11 @@
     "countriesN": "{n} دولة",
     "detCountries": "الدول ({n})",
     "upToDays": "حتى {n}",
-    "covShow": "عرض الدول ({n})"
+    "covShow": "عرض الدول ({n})",
+    "perDay": "{gb} غيغابايت/يوم",
+    "perDayDays": "{gb} غيغابايت/يوم · {days} أيام",
+    "perDayPick": "بيانات عالية السرعة يوميًا",
+    "pricePerDay": "{p} يوميًا"
   },
   "ru": {
     "metaTitle": "passport.io – eSIM, бизнес-залы и Fast Track для вашей поездки",
@@ -1247,7 +1263,11 @@
     "countriesN": "{n} стран",
     "detCountries": "Страны ({n})",
     "upToDays": "до {n}",
-    "covShow": "Показать страны ({n})"
+    "covShow": "Показать страны ({n})",
+    "perDay": "{gb} ГБ/день",
+    "perDayDays": "{gb} ГБ/день · {days} дн.",
+    "perDayPick": "Скоростной трафик в день",
+    "pricePerDay": "{p} в день"
   },
   "fr": {
     "metaTitle": "passport.io – eSIM, salons et Fast Track pour votre voyage",
@@ -1497,7 +1517,11 @@
     "countriesN": "{n} pays",
     "detCountries": "Pays ({n})",
     "upToDays": "jusqu'à {n}",
-    "covShow": "Voir les pays ({n})"
+    "covShow": "Voir les pays ({n})",
+    "perDay": "{gb} Go/jour",
+    "perDayDays": "{gb} Go/jour · {days} jours",
+    "perDayPick": "Données haut débit par jour",
+    "pricePerDay": "{p} par jour"
   },
   "es": {
     "metaTitle": "passport.io – eSIM, salas VIP y Fast Track para tu viaje",
@@ -1747,7 +1771,11 @@
     "countriesN": "{n} países",
     "detCountries": "Países ({n})",
     "upToDays": "hasta {n}",
-    "covShow": "Ver países ({n})"
+    "covShow": "Ver países ({n})",
+    "perDay": "{gb} GB/día",
+    "perDayDays": "{gb} GB/día · {days} días",
+    "perDayPick": "Datos de alta velocidad al día",
+    "pricePerDay": "{p} al día"
   },
   "it": {
     "metaTitle": "passport.io – eSIM, lounge e Fast Track per il tuo viaggio",
@@ -1997,7 +2025,11 @@
     "countriesN": "{n} paesi",
     "detCountries": "Paesi ({n})",
     "upToDays": "fino a {n}",
-    "covShow": "Mostra paesi ({n})"
+    "covShow": "Mostra paesi ({n})",
+    "perDay": "{gb} GB/giorno",
+    "perDayDays": "{gb} GB/giorno · {days} giorni",
+    "perDayPick": "Dati ad alta velocità al giorno",
+    "pricePerDay": "{p} al giorno"
   },
   "pt": {
     "metaTitle": "passport.io – eSIM, sala VIP e Fast Track para sua viagem",
@@ -2247,7 +2279,11 @@
     "countriesN": "{n} países",
     "detCountries": "Países ({n})",
     "upToDays": "até {n}",
-    "covShow": "Ver países ({n})"
+    "covShow": "Ver países ({n})",
+    "perDay": "{gb} GB/dia",
+    "perDayDays": "{gb} GB/dia · {days} dias",
+    "perDayPick": "Dados em alta velocidade por dia",
+    "pricePerDay": "{p} por dia"
   },
   "nl": {
     "metaTitle": "passport.io – eSIM, lounge en Fast Track voor je reis",
@@ -2497,7 +2533,11 @@
     "countriesN": "{n} landen",
     "detCountries": "Landen ({n})",
     "upToDays": "tot {n}",
-    "covShow": "Landen tonen ({n})"
+    "covShow": "Landen tonen ({n})",
+    "perDay": "{gb} GB/dag",
+    "perDayDays": "{gb} GB/dag · {days} dagen",
+    "perDayPick": "Snelle data per dag",
+    "pricePerDay": "{p} per dag"
   },
   "pl": {
     "metaTitle": "passport.io – eSIM, saloniki i Fast Track na Twoją podróż",
@@ -2747,7 +2787,11 @@
     "countriesN": "{n} krajów",
     "detCountries": "Kraje ({n})",
     "upToDays": "do {n}",
-    "covShow": "Pokaż kraje ({n})"
+    "covShow": "Pokaż kraje ({n})",
+    "perDay": "{gb} GB/dzień",
+    "perDayDays": "{gb} GB/dzień · {days} dni",
+    "perDayPick": "Szybkie dane na dzień",
+    "pricePerDay": "{p} dziennie"
   },
   "ja": {
     "metaTitle": "passport.io – 旅行のためのeSIM、ラウンジ、ファストトラック",
@@ -2997,7 +3041,11 @@
     "countriesN": "{n}か国",
     "detCountries": "対象国（{n}）",
     "upToDays": "最大{n}",
-    "covShow": "対象国を表示（{n}）"
+    "covShow": "対象国を表示（{n}）",
+    "perDay": "1日{gb}GB",
+    "perDayDays": "1日{gb}GB・{days}日間",
+    "perDayPick": "1日あたりの高速データ",
+    "pricePerDay": "1日あたり{p}"
   },
   "ko": {
     "metaTitle": "passport.io – 여행을 위한 eSIM, 라운지, 패스트트랙",
@@ -3247,6 +3295,10 @@
     "countriesN": "{n}개국",
     "detCountries": "국가 ({n})",
     "upToDays": "최대 {n}",
-    "covShow": "국가 보기 ({n})"
+    "covShow": "국가 보기 ({n})",
+    "perDay": "하루 {gb}GB",
+    "perDayDays": "하루 {gb}GB · {days}일",
+    "perDayPick": "하루 고속 데이터",
+    "pricePerDay": "하루 {p}"
   }
 }

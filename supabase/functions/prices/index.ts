@@ -25,7 +25,7 @@ import { applyPricing, loadCompetitors, loadSettings } from "../_shared/pricing.
 import { applyAssortment, enforceStaircase } from "../_shared/assortment.ts";
 import { offerList } from "../_shared/airport.ts";
 import { knownNetworks } from "../_shared/networks.ts";
-import { accessOn, type Catalog, esimAccessCatalog, goTier, esimGoCatalog, goOn, mergeCatalogs, providerConfigured } from "../_shared/esim-provider.ts";
+import { accessOn, type Catalog, esimAccessCatalog, mergeCatalogs, providerConfigured } from "../_shared/esim-provider.ts";
 
 const CACHE_SECONDS = 15 * 60;
 /* ---------- Währungen ----------
@@ -91,12 +91,11 @@ async function esim(): Promise<Esim | null> {
   if (!providerConfigured()) return null;
   const fx = await rates("EUR");
   const toEur = (n: number, cur: string) => { cur = (cur || "EUR").toUpperCase(); if (cur === "EUR") return n; const r = fx?.rates?.[cur]; return r ? n / r : null; };
-  const [a, g] = await Promise.all([
-    cachedCatalog("cat:esimaccess5", 3600, () => esimAccessCatalog(toEur)),
-    cachedCatalog(`cat:esimgo11-${goTier()}`, 6 * 3600, () => esimGoCatalog(toEur)),
-  ]);
-  if (!a && !g) throw new Error("Kein eSIM-Katalog verfügbar");
-  return mergeCatalogs(a, g) as Esim;
+  // Seit 11/2026 nur eSIM Access: Datenpakete + Tagespässe (Unlimited). eSIM Go ist aus dem Shop genommen
+  // (Einkauf lag über den Verkaufspreisen der Konkurrenz); bestehende eSIM-Go-eSIMs laufen über provision/refresh weiter.
+  const a = await cachedCatalog("cat:esimaccess6", 3600, () => esimAccessCatalog(toEur));
+  if (!a) throw new Error("Kein eSIM-Katalog verfügbar");
+  return mergeCatalogs(a) as Esim;
 }
 
 /* ---------- Adapter: „ab“-Preise (Lounge, Fast Track, Vignette) ---------- */
@@ -172,18 +171,18 @@ Deno.serve(async (req) => {
     // Noch kein Anbieter angebunden → Testdaten (auf der Seite als „Testdaten“ gekennzeichnet)
     body = { ...structuredClone(MOCK), source: "mock" };
   } else {
-    const { data: row } = await db.from("price_cache").select("body, updated_at").eq("id", "current9").maybeSingle();
+    const { data: row } = await db.from("price_cache").select("body, updated_at").eq("id", "current10").maybeSingle();
     body = row?.body ?? null;
     const age = row ? (Date.now() - new Date(row.updated_at).getTime()) / 1000 : Infinity;
     // Leerer Katalog (z. B. Schlüssel falsch) → nach 60 s erneut versuchen statt 15 min warten
     const empty = !Object.keys(body?.esim?.countries ?? {}).length;
     // Neu eingetragener oder zuletzt fehlerhafter Anbieter → sofort neu laden (höchstens alle 60 s)
     const pv = body?.providers ?? {};
-    const pending = (accessOn() && !String(pv.esimaccess ?? "").startsWith("ok")) || (goOn() && !String(pv.esimgo ?? "").startsWith("ok"));
+    const pending = accessOn() && !String(pv.esimaccess ?? "").startsWith("ok");
     if (!body || age > CACHE_SECONDS || ((empty || pending) && age > 60)) {
       try {
         body = await fetchAll(body);
-        await db.from("price_cache").upsert({ id: "current9", body, updated_at: new Date().toISOString() });
+        await db.from("price_cache").upsert({ id: "current10", body, updated_at: new Date().toISOString() });
       } catch (err) {
         console.error(err);
         if (!body) return json({ error: "prices_unavailable" }, 503);

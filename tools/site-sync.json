@@ -5195,6 +5195,62 @@
    "pl": "08dd2d717d71",
    "ja": "08dd2d717d71",
    "ko": "08dd2d717d71"
+  },
+  "perDay": {
+   "en": "3fb2d15aa44b",
+   "de": "3fb2d15aa44b",
+   "ar": "3fb2d15aa44b",
+   "ru": "3fb2d15aa44b",
+   "fr": "3fb2d15aa44b",
+   "es": "3fb2d15aa44b",
+   "it": "3fb2d15aa44b",
+   "pt": "3fb2d15aa44b",
+   "nl": "3fb2d15aa44b",
+   "pl": "3fb2d15aa44b",
+   "ja": "3fb2d15aa44b",
+   "ko": "3fb2d15aa44b"
+  },
+  "perDayDays": {
+   "en": "ab556500ff30",
+   "de": "ab556500ff30",
+   "ar": "ab556500ff30",
+   "ru": "ab556500ff30",
+   "fr": "ab556500ff30",
+   "es": "ab556500ff30",
+   "it": "ab556500ff30",
+   "pt": "ab556500ff30",
+   "nl": "ab556500ff30",
+   "pl": "ab556500ff30",
+   "ja": "ab556500ff30",
+   "ko": "ab556500ff30"
+  },
+  "perDayPick": {
+   "en": "9ca4dd7f51e2",
+   "de": "9ca4dd7f51e2",
+   "ar": "9ca4dd7f51e2",
+   "ru": "9ca4dd7f51e2",
+   "fr": "9ca4dd7f51e2",
+   "es": "9ca4dd7f51e2",
+   "it": "9ca4dd7f51e2",
+   "pt": "9ca4dd7f51e2",
+   "nl": "9ca4dd7f51e2",
+   "pl": "9ca4dd7f51e2",
+   "ja": "9ca4dd7f51e2",
+   "ko": "9ca4dd7f51e2"
+  },
+  "pricePerDay": {
+   "en": "621d41bbe3cf",
+   "de": "621d41bbe3cf",
+   "ar": "621d41bbe3cf",
+   "ru": "621d41bbe3cf",
+   "fr": "621d41bbe3cf",
+   "es": "621d41bbe3cf",
+   "it": "621d41bbe3cf",
+   "pt": "621d41bbe3cf",
+   "nl": "621d41bbe3cf",
+   "pl": "621d41bbe3cf",
+   "ja": "621d41bbe3cf",
+   "ko": "621d41bbe3cf"
   }
  },
  "content/account.json": {
@@ -7311,6 +7367,20 @@
    "pl": "f427c519d6ba",
    "ja": "f427c519d6ba",
    "ko": "f427c519d6ba"
+  },
+  "perDay": {
+   "en": "3fb2d15aa44b",
+   "de": "3fb2d15aa44b",
+   "ar": "3fb2d15aa44b",
+   "ru": "3fb2d15aa44b",
+   "fr": "3fb2d15aa44b",
+   "es": "3fb2d15aa44b",
+   "it": "3fb2d15aa44b",
+   "pt": "3fb2d15aa44b",
+   "nl": "3fb2d15aa44b",
+   "pl": "3fb2d15aa44b",
+   "ja": "3fb2d15aa44b",
+   "ko": "3fb2d15aa44b"
   }
  },
  "content/install.json": {

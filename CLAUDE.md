@@ -17,7 +17,7 @@ Reise-Shop: eSIM (live), Lounge/Fast Track (noch ohne Anbieter), Vignette (spät
 - **Automatische Übersetzung (alle Inhalte):** Workflow „Webseite übersetzen“ (`tools/site-translate.mjs`, Fingerabdrücke `tools/site-sync.json`) übersetzt neue/geänderte tr-Texte aller `content/*.json` + Blogartikel in alle Sprachen; neue Sprache in `languages.json` → alles. Lina-FAQs: „Lina übersetzen“. Beide brauchen GitHub-Secret `ANTHROPIC_API_KEY`. Von Hand: `--export=it` / `--import=it datei.json`. Neue Sprache außerdem in `admin/panel*.js`, `admin/config.yml`, `account/index.ts`, `_shared/popup.ts`, `_shared/lina-prompt.js` eintragen.
 - Inhalte: `content/*.json` je `{tr,en,…}`; Fremdsprachen werden über `id`/`code` bzw. Index gemischt. Blog: `content/posts/*.json` → `tools/build-blog.js` erzeugt `blog.json` beim Deploy (draft=true wird ausgelassen).
 - Supabase-Funktionen (`supabase/functions`): `prices` (Katalog+Preisregel, `?item=` Details, `?currency=`), `account` (Bestellung, Rabattcode, Erstattung, Support), `admin` (Panel-API inkl. GitHub-Inhalte), `questions` (Lina-Fragen, Support, Newsletter), `lina` (KI, optional).
-- Shared: `_shared/esim-provider.ts` (eSIM Access = Datenvolumen, eSIM Go = Unlimited Stufe essential), `pricing.ts`, `assortment.ts`.
+- Shared: `_shared/esim-provider.ts` (nur noch eSIM Access: Datenpakete + Tagespässe „Day Pass“ als Unlimited; eSIM Go aus dem Shop genommen 11/2026, Code bleibt für bestehende eSIMs/Panel-Vergleich), `pricing.ts`, `assortment.ts`.
 - Panel: `admin/panel.html|js|css` + `admin/panel-editor.js` (Shopify-artiger Editor, Felder aus `admin/config.yml`, Speichern über Admin-Funktion → GitHub).
 
 - **Keine Fremd-CDNs:** Schriften (`fonts/`, `css/fonts*.css`), Bibliotheken (`vendor/js`, Liste in `vendor/LICENSES.md`), Weltkarte (`vendor/data`) und Flaggen (`img/flags/1x1|4x3`, flag-icons) liegen im Repo. CSP-Meta in jeder HTML-Seite erlaubt nur `'self'`, Supabase und (Platzhalter-)Bilder von Unsplash. Neue externe Quellen nur mit CSP- und Datenschutz-Anpassung.
@@ -51,7 +51,7 @@ Reise-Shop: eSIM (live), Lounge/Fast Track (noch ohne Anbieter), Vignette (spät
 ## Preis- und Sortimentslogik
 - Wettbewerbspreise in Tabelle `competitor_prices` (gb=0 = Unlimited). Aktiv: Airalo (EUR, neu abgelesen 29.11.2026 von airalo.com/de: Länder, Regionen nur Regionspaket ohne „Discover“, Global = Discover ohne Sprache) + Saily (EUR, 24.11.). Nomad abgeschaltet (active=false; Aktionspreise schwanken zu stark). Abgleich nur bei exakt gleichem GB + Tagen. Laden seitenweise (Supabase max 1000 Zeilen).
 - Regel: Wettbewerber vorhanden → nächster ,99-Preis darunter; sonst Einkauf × 2 auf ,99; min 2,99 €; Verlustschutz Einkauf + min_margin_pct (Panel → Fiyatlar).
-- Sortiment je Land: 1/7, 2/15, 3/15, 3/30, 5/30, 10/30, 20/30, 50/30, 50/180 (GB/Tage) + Unlimited 3/5/7/10/15/30 Tage. Staffel: kleineres Paket nie teurer als größeres.
+- Sortiment je Land: 1/7, 2/15, 3/15, 3/30, 5/30, 10/30, 20/30, 50/30, 50/180 (GB/Tage) + Unlimited = Tagespässe 1/2/3 GB pro Tag × 3/5/7/10/15/30 Tage (eSIM Access dataType 2, Tarif-ID `ead:<Paket>:<Tage>`, Feld `daily`, Kauf mit `periodNum`). Preis: 3 GB/Tag gegen Airalo-Unlimited (= 3 GB/Tag), 1/2 GB/Tag ohne Wettbewerber; Unlimited mit Verlustschutz über Konkurrenzpreis wird ausgeblendet. Staffel: kleineres Paket nie teurer als größeres (Tagespässe je GB/Tag nach Tagen und je Laufzeit nach GB/Tag). Seite: Reiter „Unbegrenzt“ mit Auswahl GB/Tag, Zeilen = Tage + Preis pro Tag.
 - „Beliebt“ je Ziel (`POPULAR_GB` in `_shared/assortment.ts`, Recherche 11/2026): Fernreisen/lange Aufenthalte (tr, ma, th, id, jp, us …) 10 GB, sonst 5 GB, Regionen 10 GB; fehlt die Größe → nächstgrößere. „Preis-Leistung“ (Frontend `valuePlan`): Datenpaket über „Beliebt“ mit dem niedrigsten Preis/GB – Länderkarten zeigen beide, Paketfenster markiert beide.
 - Einkauf nie öffentlich (debug-Felder werden in `prices` entfernt).
 - **Unlimited-Vergleich** (Panel → Fiyatlar, nur Anzeige, 11/2026): `admin` `?view=unlimited[&fresh=1]` → je Ziel/Laufzeit eSIM Go alle Stufen (`esimGoAllTiers`) + eSIM Access Day Pass (`esimAccessDaily`, dataType 2, Preis = Tagespreis × Tage) + Airalo/Saily + Preis nach unserer Regel. Cache `price_cache` `diag:unl1` (6 h). Day Pass wird im Shop noch nicht verkauft (Filter in `esimAccessCatalog`).
@@ -74,7 +74,7 @@ Prüfen: GitHub-Workflow `check-secrets.yml` (nur Namen) – `gh workflow run ch
 - Push auf main → `gh run watch` → Jobs: Seite bauen, GitHub Pages, Supabase (Migrationen + Funktionen).
 - Lokal: `.claude/launch.json` „passport“ (node server.js, Port 5173). Lokale Seite nutzt Live-Supabase.
 - Syntaxcheck TS: Datei nach `$TEMP/x.mts` kopieren, `node --check`.
-- Caches: `prices` nutzt price_cache-IDs `current9`, `cat:esimaccess5`, `cat:esimgo11-<tier>` – bei Formatänderungen Nummer erhöhen.
+- Caches: `prices` nutzt price_cache-IDs `current10`, `cat:esimaccess6` (eSIM Go `cat:esimgo11-<tier>` ungenutzt) – bei Formatänderungen Nummer erhöhen.
 - **Fallen:** In Node-`String.replace` wird `$$` zu `$` → Ersatz als Funktion übergeben. Backslashes in Regex gehen in Bash-Heredocs/Template-Strings verloren → `[.]`, `[/]` statt `\.`/`\/` verwenden oder Edit-Tool nutzen.
 
 ## Offen

@@ -7,6 +7,8 @@
 window.PP_ACCOUNT = function (ctx) {
   "use strict";
   const { root, A, esc, icon, flag, LANG, LOCALE, LANGS, CUR, ESIM, toast, cfg } = ctx;
+  // Tarifname aus der Bestellung in die Kundensprache: „2 GB/day · 7“ → „2 GB/Tag · 7 Tage“, „Unlimited“ → „Unbegrenzt“
+  const planTitle = (t) => String(t).replace(/^([0-9.]+) GB[/]day/, (m, g) => A("perDay", { gb: g })).replace(/^Unlimited/, A("unlimited")).replace(/·\s*(\d+)$/, (m, n) => "· " + A("days", { n }));
   const $ = (s, el = root) => el.querySelector(s);
   const $$ = (s, el = root) => [...el.querySelectorAll(s)];
   const params = new URLSearchParams(location.search);
@@ -154,7 +156,7 @@ window.PP_ACCOUNT = function (ctx) {
       <article class="esim ${"esim--" + esc(e.status)}">
         <header class="esim__head">
           ${e.country && e.country.length === 2 ? `<img class="esim__flag" src="${flag(e.country)}" alt="">` : `<span class="esim__flag esim__flag--globe">${icon("globe")}</span>`}
-          <div><h3>${esc(countryName(e.country))}</h3><p>${esc(e.plan_name ? e.plan_name.replace(/^Unlimited/, A("unlimited")).replace(/·\s*(\d+)$/, (m, n) => "· " + A("days", { n })) : "")}</p></div>
+          <div><h3>${esc(countryName(e.country))}</h3><p>${esc(e.plan_name ? planTitle(e.plan_name) : "")}</p></div>
           <span class="esim__badge">${esc(statusLabel(e.status))}</span>
         </header>
         ${e.test ? `<p class="esim__test">${esc(A("testBadge"))}</p>` : ""}
@@ -200,7 +202,7 @@ window.PP_ACCOUNT = function (ctx) {
         const bk = (a.bookings || []).find((x) => x.order_id === o.id);
         const isAir = String(o.item_key || "").startsWith("airport:");
         return `
-        <div class="order order--wrap"><div><b>${esc(isAir ? `${A("bkTitle")} · ${(o.item_key || "").split(":")[1]}` : countryName((o.item_key || "").split(":")[1]))}</b><span>${esc(fmtDate(o.created_at))} · ${esc((o.title || "").replace(/·\s*(\d+)$/, (m, n) => "· " + A("days", { n })))}</span></div>
+        <div class="order order--wrap"><div><b>${esc(isAir ? `${A("bkTitle")} · ${(o.item_key || "").split(":")[1]}` : countryName((o.item_key || "").split(":")[1]))}</b><span>${esc(fmtDate(o.created_at))} · ${esc(planTitle(o.title || ""))}</span></div>
         <div class="order__right"><b>${esc(money(o.amount, o.currency))}</b><span class="order__st order__st--${esc(o.status)}">${esc(A("order_" + o.status))}${o.test ? " · Test" : ""}</span></div>
         ${bk ? `<div class="order__voucher"><span class="order__st order__st--${bk.status === "delivered" ? "fulfilled" : bk.status === "failed" ? "failed" : "pending"}">${esc(A("bk_" + bk.status))}</span> <span class="acct-hint">${esc(bk.travel_date)}${bk.travel_time ? " · " + esc(bk.travel_time) : ""}${bk.flight ? " · " + esc(bk.flight) : ""} · ${bk.persons}×</span>
           ${(bk.files || []).length ? `<div class="order__files">${bk.files.map((f, i) => `<a class="btn btn--green btn--sm" href="${esc(f.url)}" target="_blank" rel="noopener">${icon("qr")} ${esc(A("voucherOpen"))}${bk.files.length > 1 ? " " + (i + 1) : ""}</a>`).join("")}</div><p class="acct-hint">${esc(A("voucherHint"))}</p>` : ""}</div>` : ""}

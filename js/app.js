@@ -278,8 +278,9 @@
   const offered = (key) => !PRICES || plansOf(key).length > 0;
   const popularPlan = (plans) => plans.find((p) => p.popular) || plans[Math.min(2, plans.length - 1)];
   // Volumen-Beschriftung: „5 GB“ oder „Unbegrenzt“ (Unlimited-Tarife von eSIM Go)
-  const vol = (p) => (p.unlimited ? t("unlimited") : `${p.gb} GB`);
-  const volDays = (p) => (p.unlimited ? t("unlimitedDays", { days: p.days }) : t("gbDays", { gb: p.gb, days: p.days }));
+  // Tagespass (daily = GB pro Tag): „2 GB/Tag“; altes Unlimited ohne Tagesvolumen: „Unbegrenzt“
+  const vol = (p) => (p.daily ? t("perDay", { gb: String(p.daily).replace(".", ",") }) : p.unlimited ? t("unlimited") : `${p.gb} GB`);
+  const volDays = (p) => (p.daily ? t("perDayDays", { gb: String(p.daily).replace(".", ","), days: p.days }) : p.unlimited ? t("unlimitedDays", { days: p.days }) : t("gbDays", { gb: p.gb, days: p.days }));
   /* Länderzahl live aus der Anbieter-API (auf 10 abgerundet, z. B. 213 → „210“); ohne API bleibt die Zahl aus dem Text */
   const liveCountries = () => {
     const n = Object.values(PRICES?.esim?.countries || {}).filter((c) => (c.plans || []).length).length;
@@ -426,7 +427,7 @@
   // Zwei Pakete für die aufgeklappte Karte: „Beliebt“ + „Preis-Leistung“ (ohne größeres Paket: günstigstes Unlimited)
   const destPicks = (plans, pop) => {
     const val = valuePlan(plans, pop);
-    const unl = plans.filter((p) => p.unlimited && p !== pop).sort((a, b) => a.price - b.price)[0];
+    const unl = plans.filter((p) => p.unlimited && p !== pop).sort((a, b) => (b.daily || 0) - (a.daily || 0) || a.price - b.price)[0];
     return [pop, val || unl].filter(Boolean);
   };
   sections.destinations = {
@@ -1839,8 +1840,11 @@
     const all = plansOf(KEY);
     const plans = [
       ...all.filter((p) => !p.unlimited).sort((a, b) => a.gb - b.gb || a.days - b.days || a.price - b.price),
-      ...all.filter((p) => p.unlimited).sort((a, b) => a.days - b.days || a.price - b.price),
+      ...all.filter((p) => p.unlimited).sort((a, b) => (a.daily || 0) - (b.daily || 0) || a.days - b.days || a.price - b.price),
     ];
+    // Tagespässe: Auswahl „1 / 2 / 3 GB pro Tag“ im Reiter Unbegrenzt (Standard: 3 GB = wie Airalo, sonst das größte)
+    const dailies = [...new Set(all.filter((p) => p.daily).map((p) => Number(p.daily)))].sort((a, b) => a - b);
+    let dSel = dailies.includes(3) ? 3 : dailies[dailies.length - 1];
     const hasData = plans.some((p) => !p.unlimited), hasUnl = plans.some((p) => p.unlimited);
     const pre = Math.max(0, plans.findIndex((p) => p.popular));
     const bestVal = valuePlan(plans, plans[pre]);
@@ -1859,12 +1863,15 @@
             <button type="button" role="tab" class="plan-tab ${plans[pre].unlimited ? "" : "is-active"}" aria-selected="${!plans[pre].unlimited}" data-ptab="data">${esc(t("tabData"))}</button>
             <button type="button" role="tab" class="plan-tab ${plans[pre].unlimited ? "is-active" : ""}" aria-selected="${!!plans[pre].unlimited}" data-ptab="unl">${icon("wifi")} ${esc(t("tabUnlimited"))}</button>
           </div>` : ""}
+          ${dailies.length > 1 ? `<div class="plan-daily" data-dailybar role="group" aria-label="${esc(t("perDayPick"))}" ${plans[pre].unlimited || !hasData ? "" : "hidden"}><span>${esc(t("perDayPick"))}</span>${dailies.map((g) => `<button type="button" class="${g === dSel ? "is-active" : ""}" data-daily="${g}">${esc(t("perDay", { gb: String(g).replace(".", ",") }))}</button>`).join("")}</div>` : ""}
           <div class="plan-list" role="radiogroup" aria-label="${esc(t("dataVolume"))}">
           ${plans.map((p, i) => `
-            <div class="plan-row" data-kind="${p.unlimited ? "unl" : "data"}" ${hasData && hasUnl && !!p.unlimited !== !!plans[pre].unlimited ? "hidden" : ""}>
+            <div class="plan-row" data-kind="${p.unlimited ? "unl" : "data"}" ${p.daily ? `data-dg="${p.daily}"` : ""} ${(hasData && hasUnl && !!p.unlimited !== !!plans[pre].unlimited) || (p.daily && dailies.length > 1 && Number(p.daily) !== dSel) ? "hidden" : ""}>
               <label class="plan ${i === pre ? "is-active" : ""} ${p.unlimited ? "plan--unl" : ""}">
                 <input type="radio" name="plan" value="${i}" ${i === pre ? "checked" : ""}>
-                <span class="plan__gb">${esc(vol(p))}</span><span class="plan__days">${esc(t("days", { n: p.days }))}${!item.code && p.countries ? ` · ${esc(t("countriesN", { n: p.countries }))}` : ""}</span>
+                ${p.daily && dailies.length > 1
+                  ? `<span class="plan__gb">${esc(t("days", { n: p.days }))}</span><span class="plan__days">${esc(t("pricePerDay", { p: eur(Math.round((p.price / p.days) * 100) / 100) }))}${!item.code && p.countries ? ` · ${esc(t("countriesN", { n: p.countries }))}` : ""}</span>`
+                  : `<span class="plan__gb">${esc(vol(p))}</span><span class="plan__days">${esc(t("days", { n: p.days }))}${!item.code && p.countries ? ` · ${esc(t("countriesN", { n: p.countries }))}` : ""}</span>`}
                 ${p.popular ? `<span class="plan__pop">${esc(t("popular"))}</span>` : p === bestVal ? `<span class="plan__pop plan__pop--value">${esc(t("bestValue"))}</span>` : ""}
                 <span class="plan__price">${eur(p.price)}</span>
                 <button type="button" class="plan__info" data-info="${i}" aria-expanded="false" aria-controls="pd-${i}" aria-label="${esc(t("detToggle"))}" title="${esc(t("detToggle"))}">${icon("chev-r")}</button>
@@ -1886,17 +1893,31 @@
       if (e.target.closest("[data-close-modal]")) return close();
       const info = e.target.closest("[data-info]");
       if (info) { e.preventDefault(); e.stopPropagation(); toggleDetails(info); return; }
+      const dg = e.target.closest("[data-daily]");
+      if (dg) {
+        dSel = Number(dg.dataset.daily);
+        $$("[data-daily]", modal).forEach((b) => b.classList.toggle("is-active", b === dg));
+        const rows = $$(".plan-row[data-dg]", modal);
+        rows.forEach((l) => (l.hidden = Number(l.dataset.dg) !== dSel));
+        // gleiche Laufzeit wie vorher auswählen, sonst die erste
+        const cur = plans[+($("input[name=plan]:checked", modal)?.value ?? -1)];
+        const next = rows.find((l) => !l.hidden && plans[+$("input", l).value].days === cur?.days) || rows.find((l) => !l.hidden);
+        if (next) { const inp = $("input", next); inp.checked = true; inp.dispatchEvent(new Event("change", { bubbles: true })); }
+        return;
+      }
       const tab = e.target.closest("[data-ptab]");
       if (!tab) return;
       // Reiter wechseln: passende Tarife zeigen und den ersten (bzw. beliebten) auswählen
       const kind = tab.dataset.ptab;
       $$(".plan-tab", modal).forEach((b) => { b.classList.toggle("is-active", b === tab); b.setAttribute("aria-selected", b === tab); });
       const rows = $$(".plan-row", modal);
-      rows.forEach((l) => (l.hidden = l.dataset.kind !== kind));
+      rows.forEach((l) => (l.hidden = l.dataset.kind !== kind || (!!l.dataset.dg && dailies.length > 1 && Number(l.dataset.dg) !== dSel)));
+      const bar = $("[data-dailybar]", modal);
+      if (bar) bar.hidden = kind !== "unl";
       const hint = $(".plan-hint", modal);
       if (hint) hint.hidden = kind !== "unl";
       renderInfo(kind);
-      const first = rows.find((l) => l.dataset.kind === kind && plans[+$("input", l).value].popular) || rows.find((l) => l.dataset.kind === kind);
+      const first = rows.find((l) => !l.hidden && plans[+$("input", l).value].popular) || rows.find((l) => !l.hidden);
       if (first) { const inp = $("input", first); inp.checked = true; inp.dispatchEvent(new Event("change", { bubbles: true })); }
     });
     modal.addEventListener("change", (e) => {

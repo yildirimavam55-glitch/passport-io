@@ -61,8 +61,8 @@ export function applyPricing(body: any, s: Settings, comps: Competitor[], toBase
   const eur = (n: number) => toBase(n, "EUR") ?? n;
   const minPrice = eur(s.min_price_eur), undercut = eur(s.undercut_eur);
 
-  const price = (key: string, cost: number, gb: number | null, days: number | null) => {
-    const matches = comps.filter((c) => c.item_key === key && (c.gb == null || gb == null || Number(c.gb) === Number(gb)) && (c.days == null || days == null || Number(c.days) === Number(days)));
+  const price = (key: string, cost: number, gb: number | null, days: number | null, noComp = false) => {
+    const matches = noComp ? [] : comps.filter((c) => c.item_key === key && (c.gb == null || gb == null || Number(c.gb) === Number(gb)) && (c.days == null || days == null || Number(c.days) === Number(days)));
     const prices = matches.map((c) => ({ c, v: toBase(c.price, c.currency) })).filter((x) => x.v != null && x.v > 0) as { c: Competitor; v: number }[];
     const floor = Math.max(minPrice, cost * (1 + s.min_margin_pct / 100));
     let value: number, rule: string, competitor: string | undefined;
@@ -81,13 +81,19 @@ export function applyPricing(body: any, s: Settings, comps: Competitor[], toBase
 
   const plans = (key: string, list: any[] | undefined) => list?.forEach((p) => {
     const cost = Number(p.price);
-    const res = price(key, cost, p.gb ?? null, p.days ?? null);
+    // Tagespässe: Wettbewerbs-„Unbegrenzt“ (Airalo = 3 GB/Tag) gilt nur für 3 GB/Tag; 1 und 2 GB/Tag → Einkauf × Faktor,
+    // die Staffel hält sie danach unter dem 3-GB-Paket
+    const res = price(key, cost, p.gb ?? null, p.days ?? null, p.daily != null && Number(p.daily) < 3);
     p.price = res.value;
     if (debug) { p.cost = cost; p.rule = res.rule; if (res.competitor) p.competitor = res.competitor; }
+    // Unlimited, das wegen des Verlustschutzes teurer als die Konkurrenz wäre → ausblenden (Regel 11/2026)
+    if (p.unlimited && res.competitor && res.rule.includes("+floor")) p._drop = true;
   });
   for (const [code, c] of Object.entries<any>(out.esim?.countries ?? {})) plans(`country:${code}`, c.plans);
   for (const [id, c] of Object.entries<any>(out.esim?.regions ?? {})) plans(`region:${id}`, c.plans);
   plans("global", out.esim?.global?.plans);
+  const keep = (g: any) => { if (g?.plans) g.plans = g.plans.filter((p: any) => !p._drop); };
+  Object.values<any>(out.esim?.countries ?? {}).forEach(keep); Object.values<any>(out.esim?.regions ?? {}).forEach(keep); keep(out.esim?.global);
   for (const k of ["lounge", "fasttrack", "vignette"]) {
     if (out[k]?.from == null) continue;
     const cost = Number(out[k].from);
