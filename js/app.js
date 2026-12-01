@@ -564,7 +564,7 @@
                     <div class="wdetail__cov" data-cov="global"></div>
                     <div class="wdetail__foot">
                       <span class="wdetail__price">${P("global", t("priceFrom"))}</span>
-                      <button class="btn btn--dark" type="button" data-region="global" data-name="${esc(r.name)}">${esc(t("viewPlans"))} ${icon("arrow")}</button>
+                      <button class="btn btn--green" type="button" data-region="global" data-name="${esc(r.name)}">${esc(t("viewPlans"))} ${icon("arrow")}</button>
                     </div>` : `
                     <h3>${esc(r.name)}</h3>
                     <p class="wdetail__note">${esc(r.note)}</p>
@@ -572,7 +572,7 @@
                     <div class="wdetail__cov" data-cov="${esc(r.id)}"></div>
                     <div class="wdetail__foot">
                       <span class="wdetail__price">${P("region:" + r.id, t("priceFrom"))}</span>
-                      <button class="btn btn--dark" type="button" data-region="${esc(r.id)}">${esc(t("viewPlans"))} ${icon("arrow")}</button>
+                      <button class="btn btn--green" type="button" data-region="${esc(r.id)}">${esc(t("viewPlans"))} ${icon("arrow")}</button>
                     </div>`}
                 </div>`).join("")}
             </div>
@@ -722,6 +722,19 @@
         </div>
       </div>`;
   }
+  // Vertrauen direkt unter den beliebten Ländern (Geld zurück, Geräte-Check, Anleitung)
+  sections.trust = {
+    render: (c = SITE.howto) => `
+      <section class="section section--tight" id="trust">
+        <div class="container">
+          ${trustBlock(new URLSearchParams(location.search).get("trust") || c.trustVariant || "a")}
+          <div class="how__actions how2__actions">
+            <button class="btn btn--line" type="button" data-open-device-check>${icon("phone")} ${esc(c.button)}</button>
+            ${c.guideLink ? `<a class="link-arrow" href="install.html">${esc(c.guideLink)} ${icon("arrow")}</a>` : ""}
+          </div>
+        </div>
+      </section>`,
+  };
   sections.howto = {
     render: (c = SITE.howto) => `
       <section class="section" id="howto">
@@ -733,11 +746,6 @@
           </div>
           ${esimAnim(c)}
           <div class="eanim__cta"><button class="btn btn--green" type="button" data-find-package>${icon("search")} ${esc(t("eaFind"))}</button></div>
-          ${trustBlock(new URLSearchParams(location.search).get("trust") || c.trustVariant || "a")}
-          <div class="how__actions how2__actions">
-            <button class="btn btn--line" type="button" data-open-device-check>${icon("phone")} ${esc(c.button)}</button>
-            ${c.guideLink ? `<a class="link-arrow" href="install.html">${esc(c.guideLink)} ${icon("arrow")}</a>` : ""}
-          </div>
         </div>
       </section>`,
     init(el) {
@@ -1001,17 +1009,6 @@
       <section class="section section--paper" id="assistant">
         <div class="container">
           <div class="hbanner">
-            <div class="hbanner__intro${c.image ? " has-bg" : ""}">
-              ${c.image ? `<img class="hbanner__bg" src="${esc(img(c.image, 1200))}" alt="" loading="lazy" decoding="async">` : ""}
-              <img class="hbanner__lina" src="img/lina-wave.webp" alt="${esc(PERSONA.name)}" width="900" height="861" loading="lazy">
-              <div class="hbanner__talk">
-                <div class="hbanner__bubble">
-                  <p class="hbanner__hi">${esc(t("hbHello"))}</p>
-                  <p>${esc(t("hbIntro", { name: PERSONA.name }))}</p>
-                </div>
-                <a class="btn btn--green hbanner__cta" href="#esim">${esc(t("hbCta"))} ${icon("arrow")}</a>
-              </div>
-            </div>
             <div class="hbanner__card">
               <div class="hbanner__head">
                 <span class="hbanner__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4.5" height="7" rx="2"/><rect x="17" y="13" width="4.5" height="7" rx="2"/><path d="M19 20c0 1.5-2 2.5-5 2.5"/></svg></span>
@@ -1037,7 +1034,6 @@
               </ul>
             </div>
           </div>
-          ${questionBand()}
           <div class="faq" id="faq">
             <div class="faq__side">
               <h3 class="h3">${esc(c.faqTitle)}</h3>
@@ -1192,7 +1188,7 @@
             <a href="${esc(c.linkUrl)}" class="link-arrow">${esc(c.linkText)} ${icon("arrow")}</a>
           </div>
           <div class="blog">
-            ${(BLOG.posts || []).slice(0, 5).map((p, i) => `
+            ${(BLOG.posts || []).slice(0, 3).map((p, i) => `
               <a class="post ${i === 0 ? "post--lead" : ""}" href="${esc(postUrl(p))}">
                 <div class="post__img"><img src="${img(postImage(p), i === 0 ? 1200 : 700)}" alt="" loading="lazy"></div>
                 <span class="post__meta"><b>${esc(p.category)}</b> · ${esc(t("readTime", { t: p.readTime }))}</span>
@@ -1852,7 +1848,8 @@
         <div class="footer__brand"><a href="index.html" class="logo"><svg class="logo__mark"><use href="#i-pass"/></svg>${brand}</a><p>${esc(F.tagline)}</p></div>
         ${(F.columns || []).map((col) => `<div><h4>${esc(col.title)}</h4>${(col.links || []).map((l) => `<a href="${esc(href(l.url))}">${esc(l.label)}</a>`).join("")}</div>`).join("")}
       </div>
-      <div class="footer__pay" role="group" aria-label="${esc(t("payMethods"))}">${(F.payments || []).map(payLogo).join("")}</div>
+      ${(F.payments || []).length ? `<div class="footer__pay" role="group" aria-label="${esc(t("payMethods"))}">${F.payments.map(payLogo).join("")}</div>` : ""}
+      ${AI.contactEmail ? `<p class="footer__contact">${icon("mail")} <a href="mailto:${esc(AI.contactEmail)}">${esc(AI.contactEmail)}</a></p>` : ""}
       <div class="footer__bottom"><span>${esc(F.copyright)}</span><nav>${(F.legal || []).map((l) => `<a href="${esc(href(l.url))}">${esc(l.label)}</a>`).join("")}</nav></div>
     </div>`;
 

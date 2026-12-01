@@ -2253,3 +2253,48 @@ body.lina-open .lina-fab__tip { display: none; }
 /* Produktleiste im Startbild: „Preis folgt“ und „Bald“ einheitlich ruhig (nicht kursiv, grau) */
 .strip .price--na { font-style: normal; opacity: 1; color: rgba(255,255,255,.5); font-weight: 500; }
 .strip__item--soon .strip__price { color: rgba(255,255,255,.5); }
+
+
+/* ================================================================
+   Feinschliff 12/2026: Schriftstufen 12/14/16/20/28/40, gleichmäßige
+   Abstände, einheitliche Überschriften, Hauptknopf überall grün
+   ================================================================ */
+body { font-size: 16px; line-height: 1.6; }
+.h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.12; letter-spacing: -.025em; }
+.h3 { font-size: 20px; line-height: 1.25; }
+.lead { font-size: 18px; line-height: 1.55; margin-top: 14px; }
+.kicker, .section .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: .12em; margin-bottom: 12px; }
+.section .kicker::before { content: ""; width: 18px; height: 2px; border-radius: 2px; background: currentColor; }
+/* gleiche Abstände für alle Bereiche */
+.section, #howto.section, #blog.section, #airport.section { padding: clamp(56px, 6vw, 88px) 0; }
+.section--tight, #trust.section { padding: clamp(32px, 4vw, 56px) 0; }
+#trust .trust { margin-top: 0; }
+/* Hauptknopf: grün, Nebenknopf: Umriss (auch im Dunkelmodus) */
+.btn--dark, [data-theme="dark"] .btn--dark { background: var(--green); color: var(--dark); border-color: var(--green); }
+.btn--dark:hover, [data-theme="dark"] .btn--dark:hover { background: var(--green); filter: brightness(1.08); }
+.btn--dark:disabled { opacity: .5; filter: none; }
+/* Lina auf der Startseite: nur Chat-Karte, mittig */
+.hbanner { grid-template-columns: minmax(0, 720px); justify-content: center; }
+/* Blog: 3 Beiträge */
+.post--lead { grid-row: span 2; }
+/* Vertrauenszeile unter der Suche: alle Punkte sichtbar */
+.hero__facts li:nth-child(n+2) { display: inline-flex; }
+/* Fußzeile: Kontakt */
+.footer__contact { display: flex; align-items: center; gap: 8px; margin: 22px 0 0; font-size: 14px; color: inherit; opacity: .85; }
+.footer__contact svg { width: 18px; height: 18px; color: var(--green); }
+.footer__contact a { text-decoration: underline; text-underline-offset: 3px; }
+/* Überschriften schneller einblenden (Desktop wirkte blass) */
+@supports (animation-timeline: view()) {
+  .has-scrolly :is(#page .head-split, .how2__head, .faq__side, .cta__inner) { animation-range: entry 0% entry 60%; }
+  .has-scrolly :is(.rail, .wmap, .airport-search, .reviews-bar, .marquee, .banners, .helpdesk, .faq__list, .blog > .post, .footer__grid) { animation-range: entry 0% entry 70%; }
+}
+@media (max-width: 760px) {
+  body { font-size: 16px; line-height: 1.65; }
+  .lead { font-size: 16px; line-height: 1.6; }
+  .h2 { line-height: 1.15; }
+  p { line-height: 1.65; }
+  .section, #howto.section, #airport.section, #blog.section { padding: 48px 0; }
+  .section--tight, #trust.section { padding: 28px 0; }
+  .hero__facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; font-size: 13px; }
+  .hero__facts li { display: inline-flex; min-width: 0; }
+}

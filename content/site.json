@@ -27,11 +27,6 @@
         "url": "#airport"
       },
       {
-        "label": "Vinyetler",
-        "url": "#vignette",
-        "badge": "yakında"
-      },
-      {
         "label": "Yardım",
         "url": "#assistant"
       },
@@ -47,6 +42,10 @@
       },
       {
         "type": "destinations",
+        "enabled": true
+      },
+      {
+        "type": "trust",
         "enabled": true
       },
       {
@@ -97,6 +96,14 @@
         {
           "icon": "shield",
           "text": "30 gün para iade garantisi"
+        },
+        {
+          "icon": "chat",
+          "text": "7/24 destek"
+        },
+        {
+          "icon": "globe",
+          "text": "13 dilde"
         }
       ],
       "products": [
@@ -308,12 +315,7 @@
           ]
         }
       ],
-      "payments": [
-        "applepay",
-        "googlepay",
-        "visa",
-        "mastercard"
-      ],
+      "payments": [],
       "legal": [
         {
           "label": "Künye",
@@ -346,7 +348,7 @@
       "modalUnavailableText": "Güncel fiyatlar şu anda yüklenemedi. Lütfen birazdan tekrar deneyin."
     },
     "preview": {
-      "enabled": true,
+      "enabled": false,
       "text": "Önizleme – değerlendirmeler, fiyatlar ve görseller örnek veya test verisidir."
     }
   },
@@ -363,10 +365,6 @@
       },
       {
         "label": "Fast Track"
-      },
-      {
-        "label": "Vignettes",
-        "badge": "soon"
       },
       {
         "label": "Help"
@@ -387,6 +385,12 @@
         },
         {
           "text": "30-day money-back guarantee"
+        },
+        {
+          "text": "24/7 support"
+        },
+        {
+          "text": "13 languages"
         }
       ],
       "products": [
@@ -607,10 +611,6 @@
         "label": "Fast Track"
       },
       {
-        "label": "Vignetten",
-        "badge": "bald"
-      },
-      {
         "label": "Hilfe"
       },
       {
@@ -629,6 +629,12 @@
         },
         {
           "text": "30 Tage Geld-zurück"
+        },
+        {
+          "text": "Hilfe rund um die Uhr"
+        },
+        {
+          "text": "13 Sprachen"
         }
       ],
       "products": [
@@ -849,10 +855,6 @@
         "label": "المسار السريع"
       },
       {
-        "label": "ملصقات الطرق",
-        "badge": "قريبًا"
-      },
-      {
         "label": "المساعدة"
       },
       {
@@ -871,6 +873,12 @@
         },
         {
           "text": "ضمان استرداد خلال 30 يومًا"
+        },
+        {
+          "text": "دعم على مدار الساعة"
+        },
+        {
+          "text": "13 لغة"
         }
       ],
       "products": [
@@ -1091,10 +1099,6 @@
         "label": "Fast Track"
       },
       {
-        "label": "Виньетки",
-        "badge": "скоро"
-      },
-      {
         "label": "Помощь"
       },
       {
@@ -1113,6 +1117,12 @@
         },
         {
           "text": "Возврат денег в течение 30 дней"
+        },
+        {
+          "text": "Поддержка 24/7"
+        },
+        {
+          "text": "13 языков"
         }
       ],
       "products": [
@@ -1333,10 +1343,6 @@
         "label": "Fast Track"
       },
       {
-        "label": "Vignettes",
-        "badge": "bientôt"
-      },
-      {
         "label": "Aide"
       },
       {
@@ -1355,6 +1361,12 @@
         },
         {
           "text": "Satisfait ou remboursé 30 jours"
+        },
+        {
+          "text": "Assistance 24h/24"
+        },
+        {
+          "text": "13 langues"
         }
       ],
       "products": [
@@ -1575,10 +1587,6 @@
         "label": "Fast Track"
       },
       {
-        "label": "Viñetas",
-        "badge": "pronto"
-      },
-      {
         "label": "Ayuda"
       },
       {
@@ -1597,6 +1605,12 @@
         },
         {
           "text": "Reembolso en 30 días"
+        },
+        {
+          "text": "Soporte 24/7"
+        },
+        {
+          "text": "13 idiomas"
         }
       ],
       "products": [
@@ -1817,10 +1831,6 @@
         "label": "Fast Track"
       },
       {
-        "label": "Vignette",
-        "badge": "presto"
-      },
-      {
         "label": "Aiuto"
       },
       {
@@ -1839,6 +1849,12 @@
         },
         {
           "text": "Garanzia soddisfatti o rimborsati di 30 giorni"
+        },
+        {
+          "text": "Assistenza 24/7"
+        },
+        {
+          "text": "13 lingue"
         }
       ],
       "products": [
@@ -2057,10 +2073,6 @@
         "label": "Fast Track"
       },
       {
-        "label": "Vinhetas",
-        "badge": "em breve"
-      },
-      {
         "label": "Ajuda"
       },
       {
@@ -2079,6 +2091,12 @@
         },
         {
           "text": "Garantia de reembolso de 30 dias"
+        },
+        {
+          "text": "Suporte 24/7"
+        },
+        {
+          "text": "13 idiomas"
         }
       ],
       "products": [
@@ -2297,10 +2315,6 @@
         "label": "Fast Track"
       },
       {
-        "label": "Vignetten",
-        "badge": "binnenkort"
-      },
-      {
         "label": "Hulp"
       },
       {
@@ -2319,6 +2333,12 @@
         },
         {
           "text": "30 dagen geld-terug-garantie"
+        },
+        {
+          "text": "24/7 hulp"
+        },
+        {
+          "text": "13 talen"
         }
       ],
       "products": [
@@ -2537,10 +2557,6 @@
         "label": "Fast Track"
       },
       {
-        "label": "Winiety",
-        "badge": "wkrótce"
-      },
-      {
         "label": "Pomoc"
       },
       {
@@ -2559,6 +2575,12 @@
         },
         {
           "text": "30-dniowa gwarancja zwrotu pieniędzy"
+        },
+        {
+          "text": "Pomoc 24/7"
+        },
+        {
+          "text": "13 języków"
         }
       ],
       "products": [
@@ -2777,10 +2799,6 @@
         "label": "ファストトラック"
       },
       {
-        "label": "ビネット",
-        "badge": "近日公開"
-      },
-      {
         "label": "ヘルプ"
       },
       {
@@ -2799,6 +2817,12 @@
         },
         {
           "text": "30日間返金保証"
+        },
+        {
+          "text": "24時間サポート"
+        },
+        {
+          "text": "13言語対応"
         }
       ],
       "products": [
@@ -3017,10 +3041,6 @@
         "label": "패스트트랙"
       },
       {
-        "label": "비넷",
-        "badge": "출시 예정"
-      },
-      {
         "label": "도움말"
       },
       {
@@ -3039,6 +3059,12 @@
         },
         {
           "text": "30일 환불 보장"
+        },
+        {
+          "text": "24시간 지원"
+        },
+        {
+          "text": "13개 언어"
         }
       ],
       "products": [
