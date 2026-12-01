@@ -1319,7 +1319,13 @@ a.strip__item:hover::after { opacity: 1; transform: none; }
 .acct-empty .btn { margin-top: 8px; }
 /* Kundenkonto: Hilfe (Lina, Geräte-Check, Ratgeber) */
 .acct-help { display: grid; gap: 12px; margin-top: 20px; }
-.acct-install { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 18px; background: linear-gradient(135deg, rgba(46,245,138,.10), transparent 60%), var(--surface); border: 1px solid rgba(46,245,138,.35); color: var(--ink); text-decoration: none; transition: border-color .15s; }
+.acct-install { font: inherit; text-align: start; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 18px; background: linear-gradient(135deg, rgba(46,245,138,.10), transparent 60%), var(--surface); border: 1px solid rgba(46,245,138,.35); color: var(--ink); text-decoration: none; transition: border-color .15s; }
+.acct-swipe { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 760px) {
+  .acct-swipe { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--gutter, 16px) * -1); padding-inline: var(--gutter, 16px); scroll-padding-inline: var(--gutter, 16px); }
+  .acct-swipe::-webkit-scrollbar { display: none; }
+  .acct-swipe__card { flex: 0 0 86%; scroll-snap-align: start; }
+}
 .acct-install:hover { border-color: var(--green); }
 .acct-install__art { flex: none; width: 76px; height: 76px; }
 .acct-install__art svg { width: 100%; height: 100%; }
@@ -1342,12 +1348,6 @@ a.strip__item:hover::after { opacity: 1; transform: none; }
 .acct-lina__qs a { flex: none; scroll-snap-align: start; white-space: nowrap; font-size: 13px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); color: var(--ink-2); text-decoration: none; }
 .acct-lina__qs a:hover { border-color: var(--green-ink); color: var(--ink); }
 @media (max-width: 560px) { .acct-lina__txt p:not(.acct-lina__hi) { display: none; } .acct-lina__btn span { display: none; } .acct-lina__btn { padding: 9px; } }
-.acct-device { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
-.acct-device > div { flex: 1; min-width: 0; }
-.acct-device h3 { font-size: 15px; }
-.acct-device p { font-size: 13px; color: var(--ink-3); }
-.acct-device__ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex: none; background: rgba(46,245,138,.14); color: var(--green-ink); }
-.acct-device__ic svg { width: 20px; height: 20px; }
 .acct-guides__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
 .acct-guides__head h3 { font-size: 18px; }
 .acct-guides__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
@@ -1357,7 +1357,6 @@ a.strip__item:hover::after { opacity: 1; transform: none; }
 .acct-guide b { font-size: 15px; line-height: 1.35; }
 .acct-guide > svg { position: absolute; inset-inline-end: 14px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: var(--ink-3); }
 [dir="rtl"] .acct-guide > svg { transform: translateY(-50%) scaleX(-1); }
-@media (max-width: 560px) { .acct-device p { display: none; } .acct-device .btn { flex: none; } }
 .orders { display: grid; gap: 10px; }
 .order { display: flex; justify-content: space-between; gap: 16px; padding: 16px 18px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
 .order > div { display: grid; gap: 2px; }
