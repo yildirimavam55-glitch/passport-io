@@ -1995,7 +1995,7 @@ html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
 }
 
 /* ---------- „Was ist eine eSIM?“ – 7-Sekunden-Animation (12/2026) ---------- */
-.eanim { --T: 7s; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: clamp(20px, 4vw, 56px); padding: clamp(18px, 3vw, 36px); border-radius: 28px; background: radial-gradient(90% 120% at 25% 10%, rgba(46,245,138,.16), transparent 60%), #0f1513; color: #fff; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
+.eanim { --T: 10s; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: clamp(20px, 4vw, 56px); padding: clamp(18px, 3vw, 36px); border-radius: 28px; background: radial-gradient(90% 120% at 25% 10%, rgba(46,245,138,.16), transparent 60%), #0f1513; color: #fff; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
 .eanim__stage { position: relative; height: 300px; direction: ltr; }
 .ea-glow { position: absolute; left: 62%; top: 50%; width: 260px; height: 260px; margin: -130px 0 0 -130px; border-radius: 50%; background: radial-gradient(circle, rgba(46,245,138,.28), transparent 65%); opacity: .35; }
 .ea-phone { position: absolute; left: 62%; top: 50%; width: 132px; height: 262px; margin: -131px 0 0 -66px; border-radius: 28px; background: #070a09; box-shadow: 0 0 0 5px #222a27, 0 30px 60px -20px rgba(0,0,0,.8); overflow: hidden; }
@@ -2036,7 +2036,7 @@ html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
 .ea-cap em { direction: ltr; unicode-bidi: isolate; }
 [dir="rtl"] .ea-cap em { text-align: right; }
 
-/* Zeitleiste: 4 Szenen à 1,75 s */
+/* Zeitleiste: 4 Szenen à 2,5 s (10 s) */
 .eanim .ea-sim { animation: eaSim var(--T) linear infinite; }
 .eanim .ea-x { animation: eaX var(--T) linear infinite; }
 .eanim .ea-chip { animation: eaChip var(--T) linear infinite; }
@@ -2106,3 +2106,7 @@ html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
   .ea-cap em::after { content: ""; }
   .eanim__bar { display: none; }
 }
+
+.eanim__cta { display: flex; justify-content: center; margin-top: 20px; }
+.eanim__cta .btn { min-width: min(100%, 320px); justify-content: center; }
+@media (max-width: 760px) { .eanim__cta .btn { width: 100%; } }

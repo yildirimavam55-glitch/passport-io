@@ -732,13 +732,9 @@
             <p class="lead">${esc(c.text)}</p>
           </div>
           ${esimAnim(c)}
-          <ol class="how3">
-            ${(c.steps || []).map((s, i) => `
-              <li><span class="how3__n">${String(i + 1).padStart(2, "0")}</span><div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div></li>`).join("")}
-          </ol>
+          <div class="eanim__cta"><button class="btn btn--green" type="button" data-find-package>${icon("search")} ${esc(t("eaFind"))}</button></div>
           ${trustBlock(new URLSearchParams(location.search).get("trust") || c.trustVariant || "a")}
           <div class="how__actions how2__actions">
-            <button class="btn btn--green" type="button" data-find-package>${icon("search")} ${esc(t("findPackage"))}</button>
             <button class="btn btn--line" type="button" data-open-device-check>${icon("phone")} ${esc(c.button)}</button>
             ${c.guideLink ? `<a class="link-arrow" href="install.html">${esc(c.guideLink)} ${icon("arrow")}</a>` : ""}
           </div>
@@ -1794,7 +1790,7 @@
     }), { rootMargin: "0px 0px -8% 0px" });
     const mark = (sel, cls = "reveal") => $$(sel).forEach((n) => { n.classList.add(cls); io.observe(n); });
     $$(".blog > .post").forEach((n, i) => n.style.setProperty("--d", `${Math.min(i, 4) * 0.08}s`));
-    mark(".hero__content > *, .strip, #page .head-split, .how2__head, .eanim, .how3, .rail, .wmap, .airport-search, .reviews-bar, .marquee, .qband, .helpdesk, .faq__side, .faq__list, .blog > .post, .cta__inner, .footer__grid");
+    mark(".hero__content > *, .strip, #page .head-split, .how2__head, .eanim, .eanim__cta, .rail, .wmap, .airport-search, .reviews-bar, .marquee, .qband, .helpdesk, .faq__side, .faq__list, .blog > .post, .cta__inner, .footer__grid");
     mark(".how2__track, .airport", "reveal-kids");
   }
 
