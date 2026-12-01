@@ -1637,6 +1637,20 @@
    "pl": "06808574a005",
    "ja": "06808574a005",
    "ko": "06808574a005"
+  },
+  "hero.facts.[3].text": {
+   "en": "fb15a04f92da",
+   "de": "fb15a04f92da",
+   "ar": "fb15a04f92da",
+   "ru": "fb15a04f92da",
+   "fr": "fb15a04f92da",
+   "es": "fb15a04f92da",
+   "it": "fb15a04f92da",
+   "pt": "fb15a04f92da",
+   "nl": "fb15a04f92da",
+   "pl": "fb15a04f92da",
+   "ja": "fb15a04f92da",
+   "ko": "fb15a04f92da"
   }
  },
  "content/ui.json": {
