@@ -1971,6 +1971,9 @@
     if (dailies.length && !quoteOf(dSel, dDays)) dDays = DAY_CHIPS.find((d) => quoteOf(dSel, d)) || 7;
     const dayPick = !!(dailies.length && DQ);
     // Transparenz: was nach dem Tagesvolumen passiert (Tempo aus der Anbieter-API)
+    // Kurz und neutral unter der GB/Tag-Auswahl; ausführlich steht es oben unter „Netz & Drosselung“
+    const dailyShort = (g) => { const sp = speedTxt(all.find((p) => Number(p.daily) === g && p.fup)?.fup); return sp ? t("sumUnl", { hs: String(g).replace(".", ","), fup: sp }) : t("detDataUnlPlain"); };
+    const noPrefix = (x) => String(x).replace(/^[^:：]{1,28}\s?[:：]\s*/, "");
     const dailyNote = (g) => { const sp = speedTxt(all.find((p) => Number(p.daily) === g && p.fup)?.fup); const gb = String(g).replace(".", ","); return sp ? t("dailyNote", { gb, speed: sp }) : t("dailyNotePlain", { gb }); };
     const hasData = plans.some((p) => !p.unlimited), hasUnl = plans.some((p) => p.unlimited);
     const pre = Math.max(0, plans.findIndex((p) => p.popular));
@@ -1994,7 +1997,7 @@
             <button type="button" role="tab" class="plan-tab ${plans[pre].unlimited ? "is-active" : ""}" aria-selected="${!!plans[pre].unlimited}" data-ptab="unl">${icon("wifi")} ${esc(t("tabUnlimited"))}</button>
           </div>` : ""}
           ${dailies.length > 1 ? `<div class="plan-daily" data-dailybar role="group" aria-label="${esc(t("perDayPick"))}" ${plans[pre].unlimited || !hasData ? "" : "hidden"}><span>${esc(t("perDayPick"))}</span>${dailies.map((g) => `<button type="button" class="${g === dSel ? "is-active" : ""}" data-daily="${g}">${esc(t("perDay", { gb: String(g).replace(".", ",") }))}</button>`).join("")}</div>` : ""}
-          ${dailies.length ? `<p class="plan-dnote" data-dnote ${plans[pre].unlimited || !hasData ? "" : "hidden"}>${icon("info")} <span>${esc(dailyNote(dSel))}</span></p>` : ""}
+          ${dailies.length ? `<p class="plan-dnote" data-dnote ${plans[pre].unlimited || !hasData ? "" : "hidden"}>${icon("info")} <span>${esc(dailyShort(dSel))}</span></p>` : ""}
           ${dayPick ? `<div class="plan-days" data-daypick ${plans[pre].unlimited || !hasData ? "" : "hidden"}>
             <span class="plan-days__l">${esc(t("dayPickLabel"))}</span>
             <div class="plan-days__chips">${DAY_CHIPS.map((d) => `<button type="button" data-dpick="${d}">${d}</button>`).join("")}</div>
@@ -2047,14 +2050,14 @@
         if (dg.classList.contains("is-off")) return;
         dSel = Number(dg.dataset.daily);
         $$("[data-daily]", modal).forEach((b) => b.classList.toggle("is-active", b === dg));
-        const dn = $("[data-dnote] span", modal); if (dn) dn.textContent = dailyNote(dSel);
+        const dn = $("[data-dnote] span", modal); if (dn) dn.textContent = dailyShort(dSel); renderInfo("unl");
         syncDays();
         return;
       }
       if (dg) {
         dSel = Number(dg.dataset.daily);
         $$("[data-daily]", modal).forEach((b) => b.classList.toggle("is-active", b === dg));
-        const dn = $("[data-dnote] span", modal); if (dn) dn.textContent = dailyNote(dSel);
+        const dn = $("[data-dnote] span", modal); if (dn) dn.textContent = dailyShort(dSel); renderInfo("unl");
         const rows = $$(".plan-row[data-dg]", modal);
         rows.forEach((l) => (l.hidden = Number(l.dataset.dg) !== dSel));
         // gleiche Laufzeit wie vorher auswählen, sonst die erste
@@ -2159,7 +2162,7 @@
       const rows = [];
       if (nets.length || top) rows.push(`<div><dt>${esc(t("detNetwork"))}</dt><dd>${esc([nets.join(" · "), top].filter(Boolean).join(" · "))}</dd></div>`);
       rows.push(`<div><dt>${esc(t("infoLimit"))}</dt><dd>${esc(kind === "unl"
-        ? (fupM ? t("sumUnl", { hs: String(fupM.hs).replace(".", ","), fup: fupM.fup }) : t("detDataUnlPlain"))
+        ? (dailies.length ? noPrefix(dailyNote(dSel)) : fupM ? t("sumUnl", { hs: String(fupM.hs).replace(".", ","), fup: fupM.fup }) : t("detDataUnlPlain"))
         : t(metas.some((m) => m.top === false) ? "infoNoLimitStop" : "infoNoLimit"))}</dd></div>`);
       if (!item.code) {
         const locs = metas.map((m) => (m.loc || []).join(",")).filter(Boolean);
