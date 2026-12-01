@@ -1337,7 +1337,7 @@ a.strip__item:hover::after { opacity: 1; transform: none; }
 .acct-guides__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
 .acct-guides__head h3 { font-size: 18px; }
 .acct-guides__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
-.acct-guide { position: relative; display: grid; gap: 4px; padding: 14px 40px 14px 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: border-color .15s; }
+.acct-guide { position: relative; display: grid; gap: 4px; padding-block: 14px; padding-inline: 16px 40px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: border-color .15s; }
 .acct-guide:hover { border-color: var(--green-ink); }
 .acct-guide__meta { font-size: 12px; font-weight: 600; color: var(--green-ink); }
 .acct-guide b { font-size: 15px; line-height: 1.35; }
