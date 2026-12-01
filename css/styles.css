@@ -1065,13 +1065,14 @@ a.strip__item:hover::after { opacity: 1; transform: none; }
   .hero__pay .pay-logo--applepay, .hero__pay .pay-logo--googlepay { height: 22px; }
   [dir="rtl"] .hero__pay { padding-left: 0; padding-right: 16px; }
   .strip { background: rgba(10,13,12,.75); }
-  .strip__inner { display: flex; overflow-x: auto; scrollbar-width: none; gap: 0; padding: 0 var(--gutter); }
-  .strip__inner::-webkit-scrollbar { display: none; }
-  .strip__item, .strip__item:nth-child(n+3), .strip__item:nth-child(2), .strip__item:last-child { flex: 1 0 auto; border: 0; border-inline-start: 1px solid rgba(255,255,255,.1); padding: 14px 16px 16px; gap: 0; }
-  .strip__item:first-child { border-inline-start: 0; padding-inline-start: 0; }
+  /* Handy: 2 × 2 gleich große Felder statt seitlich abgeschnittener Leiste */
+  .strip__inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; }
+  .strip__item, .strip__item:nth-child(n+3), .strip__item:nth-child(2), .strip__item:last-child { border: 0; padding: 14px var(--gutter) 15px; gap: 2px; }
+  .strip__item:nth-child(even) { border-inline-start: 1px solid rgba(255,255,255,.1); }
+  .strip__item:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.1); }
   .strip__text { display: none; }
   .strip__label { font-size: 15px; white-space: nowrap; }
-  .strip__price { margin-top: 2px; font-size: 13px; white-space: nowrap; }
+  .strip__price { margin-top: 0; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   a.strip__item::after { display: none; }
   .preview-bar { font-size: 12px; padding: 5px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
@@ -2248,3 +2249,7 @@ body.lina-open .lina-fab__tip { display: none; }
 [data-theme="light"] .footer a:hover { color: var(--ink); }
 [data-theme="light"] :is(.footer__pay, .footer__bottom) { border-top-color: var(--line); }
 [data-theme="light"] .footer__pay .pay-logo { filter: none; opacity: .75; }
+
+/* Produktleiste im Startbild: „Preis folgt“ und „Bald“ einheitlich ruhig (nicht kursiv, grau) */
+.strip .price--na { font-style: normal; opacity: 1; color: rgba(255,255,255,.5); font-weight: 500; }
+.strip__item--soon .strip__price { color: rgba(255,255,255,.5); }
