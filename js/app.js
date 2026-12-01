@@ -1988,7 +1988,6 @@
           </div>` : ""}
           ${dailies.length > 1 ? `<div class="plan-daily" data-dailybar role="group" aria-label="${esc(t("perDayPick"))}" ${plans[pre].unlimited || !hasData ? "" : "hidden"}><span>${esc(t("perDayPick"))}</span>${dailies.map((g) => `<button type="button" class="${g === dSel ? "is-active" : ""}" data-daily="${g}">${esc(t("perDay", { gb: String(g).replace(".", ",") }))}</button>`).join("")}</div>` : ""}
           ${dailies.length ? `<p class="plan-dnote" data-dnote ${plans[pre].unlimited || !hasData ? "" : "hidden"}>${icon("info")} <span>${esc(dailyNote(dSel))}</span></p>` : ""}
-          ${tipPlan && hasUnl ? `<p class="plan-hint plan-dtip" ${plans[pre].unlimited ? "" : "hidden"}><span>${esc(t("dailyTip", { vol: vol(tipPlan), days: tipPlan.days, price: eur(tipPlan.price) }))}</span> <button type="button" class="plan-dtip__go" data-ptab="data">${esc(t("dailyTipGo"))}</button></p>` : ""}
           ${dayPick ? `<div class="plan-days" data-daypick ${plans[pre].unlimited || !hasData ? "" : "hidden"}>
             <span class="plan-days__l">${esc(t("dayPickLabel"))}</span>
             <div class="plan-days__chips">${DAY_CHIPS.map((d) => `<button type="button" data-dpick="${d}">${d}</button>`).join("")}</div>
@@ -1999,6 +1998,7 @@
             </div>
             <div class="plan-days__sum" data-dsum></div>
           </div>` : ""}
+          ${tipPlan && hasUnl ? `<p class="plan-hint plan-dtip" ${plans[pre].unlimited ? "" : "hidden"}><span>${esc(t("dailyTip", { vol: vol(tipPlan), days: tipPlan.days, price: eur(tipPlan.price) }))}</span> <button type="button" class="plan-dtip__go" data-ptab="data">${esc(t("dailyTipGo"))}</button></p>` : ""}
           <div class="plan-list" role="radiogroup" aria-label="${esc(t("dataVolume"))}">
           ${plans.map((p, i) => dayPick && p.daily ? "" : `
             <div class="plan-row" data-kind="${p.unlimited ? "unl" : "data"}" ${p.daily ? `data-dg="${p.daily}"` : ""} ${(hasData && hasUnl && !!p.unlimited !== !!plans[pre].unlimited) || (p.daily && dailies.length > 1 && Number(p.daily) !== dSel) ? "hidden" : ""}>
