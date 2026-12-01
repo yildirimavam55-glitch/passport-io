@@ -9,8 +9,8 @@
     },
     "greeting": "Merhaba, ben Lina! Sana nasıl yardımcı olabilirim? Bana istediğini sorabilirsin – örneğin telefonunun eSIM uyumlu olup olmadığını.",
     "fallback": "Bu konuda henüz kesin bir yanıtım yok. Müşteri hizmetleri ekibimiz sana memnuniyetle yardımcı olur – genellikle 2 saat içinde.",
-    "contactText": "Memnuniyetle! Bize yaz – 2 saat içinde dönüş yapıyoruz. support@passport.io · her gün 08:00–22:00",
-    "contactEmail": "support@passport.io",
+    "contactText": "Memnuniyetle! Bize yaz – 2 saat içinde dönüş yapıyoruz. support@pasaport.io · her gün 08:00–22:00",
+    "contactEmail": "support@pasaport.io",
     "banners": [
       {
         "title": "Telefonum eSIM uyumlu mu?",
@@ -200,7 +200,7 @@
         "id": "keep-number",
         "category": "esim",
         "question": "Normal numaram kalır mı?",
-        "answer": "Evet. eSIM ek olarak kurulur. Ana SIM kartın yerinde kalır – SMS için açık bırakıp mobil veri için passport.io eSIM'ini kullanabilirsin.",
+        "answer": "Evet. eSIM ek olarak kurulur. Ana SIM kartın yerinde kalır – SMS için açık bırakıp mobil veri için pasaport.io eSIM'ini kullanabilirsin.",
         "keywords": [
           "kalır",
           "ana sim",
@@ -363,7 +363,7 @@
         "id": "delivery",
         "category": "allgemein",
         "question": "Siparişim ne zaman gelir?",
-        "answer": "Anında. Ödemeden hemen sonra eSIM QR kodun ve kurulum bilgilerin passport.io hesabında **eSIM'lerim** altında hazır olur.",
+        "answer": "Anında. Ödemeden hemen sonra eSIM QR kodun ve kurulum bilgilerin pasaport.io hesabında **eSIM'lerim** altında hazır olur.",
         "keywords": [
           "ne zaman gelir",
           "teslimat",
@@ -428,7 +428,7 @@
         "id": "no-internet",
         "category": "probleme",
         "question": "eSIM bağlı ama internet yok, ne yapmalıyım?",
-        "answer": "Sırayla şunları dene, çoğu sorun 1–2 dakikada çözülür:\n\n- **Veri dolaşımı (roaming) açık mı?** eSIM hattında **Veri Dolaşımı** mutlaka açık olmalı.\n- **Mobil veri için eSIM seçili mi?** Ayarlar → Hücresel/Mobil veri → **Mobil Veri** hattı olarak passport.io eSIM'ini seç.\n- **Uçak modunu** 15 saniye açıp kapat.\n- **Telefonu yeniden başlat.**\n- Olmazsa ağ modunu **5G yerine 4G/LTE** yap ve operatörü **manuel seç**.\n- APN alanı boşsa **APN'i otomatik** yap.\n\nHâlâ çalışmıyorsa ekran görüntüsüyle bize yaz.",
+        "answer": "Sırayla şunları dene, çoğu sorun 1–2 dakikada çözülür:\n\n- **Veri dolaşımı (roaming) açık mı?** eSIM hattında **Veri Dolaşımı** mutlaka açık olmalı.\n- **Mobil veri için eSIM seçili mi?** Ayarlar → Hücresel/Mobil veri → **Mobil Veri** hattı olarak pasaport.io eSIM'ini seç.\n- **Uçak modunu** 15 saniye açıp kapat.\n- **Telefonu yeniden başlat.**\n- Olmazsa ağ modunu **5G yerine 4G/LTE** yap ve operatörü **manuel seç**.\n- APN alanı boşsa **APN'i otomatik** yap.\n\nHâlâ çalışmıyorsa ekran görüntüsüyle bize yaz.",
         "keywords": [
           "internet yok",
           "internet gitmiyor",
@@ -486,7 +486,7 @@
         "id": "code-invalid",
         "category": "probleme",
         "question": "\"Bu kod artık geçerli değil\" hatası alıyorum",
-        "answer": "Bu hata çoğunlukla **eSIM zaten yüklü olduğunda** çıkar – her QR kod yalnızca **bir kez** kullanılabilir.\n\n- Ayarlar → Hücresel/SIM'ler bölümüne bak: passport.io eSIM'i listede görünüyor mu? Görünüyorsa kurulum tamamdır, sadece hattı aç.\n- Tarama yarıda kaldıysa: **VPN'i kapat**, güçlü bir Wi-Fi'ye bağlan, yazılımı güncelle ve tekrar dene.\n- Kullanmadığın eski eSIM'leri kaldırabilirsin – ama **passport.io eSIM'ini asla silme**.\n\neSIM listede yoksa sipariş numaranla bize yaz, kontrol edelim.",
+        "answer": "Bu hata çoğunlukla **eSIM zaten yüklü olduğunda** çıkar – her QR kod yalnızca **bir kez** kullanılabilir.\n\n- Ayarlar → Hücresel/SIM'ler bölümüne bak: pasaport.io eSIM'i listede görünüyor mu? Görünüyorsa kurulum tamamdır, sadece hattı aç.\n- Tarama yarıda kaldıysa: **VPN'i kapat**, güçlü bir Wi-Fi'ye bağlan, yazılımı güncelle ve tekrar dene.\n- Kullanmadığın eski eSIM'leri kaldırabilirsin – ama **pasaport.io eSIM'ini asla silme**.\n\neSIM listede yoksa sipariş numaranla bize yaz, kontrol edelim.",
         "keywords": [
           "artık geçerli değil",
           "kod geçersiz",
@@ -683,7 +683,7 @@
         "id": "apn",
         "category": "probleme",
         "question": "APN ayarı nedir, değiştirmem gerekir mi?",
-        "answer": "APN, telefonunun internete hangi kapıdan bağlanacağını belirler. passport.io eSIM'lerinde APN **genellikle otomatik** ayarlanır.\n\n- **iPhone:** Ayarlar → Hücresel → eSIM → **Hücresel Veri Şebekesi**.\n- **Android:** Ayarlar → Bağlantılar → Mobil ağlar → **Erişim Noktası Adları** → menüden **Varsayılana sıfırla**.\n\nAlan boşsa ve internet çalışmıyorsa bize yaz, doğru APN'i hemen iletelim.",
+        "answer": "APN, telefonunun internete hangi kapıdan bağlanacağını belirler. pasaport.io eSIM'lerinde APN **genellikle otomatik** ayarlanır.\n\n- **iPhone:** Ayarlar → Hücresel → eSIM → **Hücresel Veri Şebekesi**.\n- **Android:** Ayarlar → Bağlantılar → Mobil ağlar → **Erişim Noktası Adları** → menüden **Varsayılana sıfırla**.\n\nAlan boşsa ve internet çalışmıyorsa bize yaz, doğru APN'i hemen iletelim.",
         "keywords": [
           "apn",
           "erişim noktası",
@@ -728,7 +728,7 @@
         "id": "avoid-roaming-costs",
         "category": "esim",
         "question": "Normal hattımdan yurt dışında ücret çıkmasını nasıl önlerim?",
-        "answer": "- **Mobil veri** için yalnızca passport.io eSIM'ini seç.\n- Ana hattında **Veri Dolaşımı'nı kapat** (iPhone'da her hattın kendi ayarı var).\n- iPhone: **Hücresel Veri Geçişine İzin Ver** seçeneğini **kapat** – yoksa eSIM zayıfladığında telefon ana hattına geçebilir.\n- Ana hattını SMS/arama için açık bırakabilirsin; gelen aramalar ve SMS için operatörünün yurt dışı tarifeleri geçerli olabilir.",
+        "answer": "- **Mobil veri** için yalnızca pasaport.io eSIM'ini seç.\n- Ana hattında **Veri Dolaşımı'nı kapat** (iPhone'da her hattın kendi ayarı var).\n- iPhone: **Hücresel Veri Geçişine İzin Ver** seçeneğini **kapat** – yoksa eSIM zayıfladığında telefon ana hattına geçebilir.\n- Ana hattını SMS/arama için açık bırakabilirsin; gelen aramalar ve SMS için operatörünün yurt dışı tarifeleri geçerli olabilir.",
         "keywords": [
           "dolaşım ücreti",
           "roaming ücreti",
@@ -909,7 +909,7 @@
         "id": "multiple-esims",
         "category": "esim",
         "question": "Telefonumda birden fazla eSIM olabilir mi?",
-        "answer": "Evet. Çoğu telefon **birden fazla eSIM profilini kaydedebilir**, ancak aynı anda genellikle **1–2 hat aktif** olur (ör. ana hattın + passport.io eSIM'in). Farklı ülkeler için aldığın eSIM'ler arasında Ayarlar'dan kolayca geçiş yapabilirsin.",
+        "answer": "Evet. Çoğu telefon **birden fazla eSIM profilini kaydedebilir**, ancak aynı anda genellikle **1–2 hat aktif** olur (ör. ana hattın + pasaport.io eSIM'in). Farklı ülkeler için aldığın eSIM'ler arasında Ayarlar'dan kolayca geçiş yapabilirsin.",
         "keywords": [
           "birden fazla esim",
           "iki esim",
@@ -996,7 +996,7 @@
         "id": "phone-number",
         "category": "esim",
         "question": "eSIM ile yerel bir telefon numarası alıyor muyum?",
-        "answer": "Hayır, passport.io eSIM'leri **yalnızca veri** içerir, yerel numara yoktur. Kendi numaran ana hattında kalır; aramaları WhatsApp, FaceTime veya Telegram üzerinden yapabilirsin.",
+        "answer": "Hayır, pasaport.io eSIM'leri **yalnızca veri** içerir, yerel numara yoktur. Kendi numaran ana hattında kalır; aramaları WhatsApp, FaceTime veya Telegram üzerinden yapabilirsin.",
         "keywords": [
           "numara var mı",
           "yerel numara",
@@ -1151,7 +1151,7 @@
         "id": "esim-vs-roaming",
         "category": "allgemein",
         "question": "eSIM mi, operatör roaming'i mi, yerel SIM kart mı?",
-        "answer": "- **Operatör roaming'i:** Pratik ama çoğu zaman çok pahalı.\n- **Yerel SIM kart:** Ucuz olabilir ama dükkan aramak, pasaportla kayıt ve kart değiştirmek gerekir.\n- **passport.io eSIM:** Yola çıkmadan 2 dakikada kurulur, inişte hemen internet, ana numaran açık kalır ve fiyat baştan bellidir – sürpriz fatura yok.",
+        "answer": "- **Operatör roaming'i:** Pratik ama çoğu zaman çok pahalı.\n- **Yerel SIM kart:** Ucuz olabilir ama dükkan aramak, pasaportla kayıt ve kart değiştirmek gerekir.\n- **pasaport.io eSIM:** Yola çıkmadan 2 dakikada kurulur, inişte hemen internet, ana numaran açık kalır ve fiyat baştan bellidir – sürpriz fatura yok.",
         "keywords": [
           "roaming mi",
           "yerel sim",
@@ -1595,7 +1595,7 @@
         "id": "data-roaming",
         "category": "probleme",
         "question": "Veri dolaşımı (roaming) nedir, eSIM için nasıl açarım?",
-        "answer": "**Veri dolaşımı (roaming)**, telefonunun kendi ülkesinin dışında yabancı bir şebekeyi kullanması demektir. Seyahat eSIM'leri yurt dışında **dolaşım** ile çalışır – bu yüzden eSIM hattında veri dolaşımı açık olmalı. Bu ek ücret yaratmaz.\n\n- **iPhone:** Ayarlar → Hücresel → passport.io eSIM'e dokun → **Veri Dolaşımı** aç.\n- **Samsung:** Ayarlar → Bağlantılar → Mobil ağlar → **Veri dolaşımı** aç.\n- **Google Pixel:** Ayarlar → Ağ ve internet → SIM'ler → eSIM'e dokun → **Dolaşım** aç.\n- **Xiaomi / Redmi:** Ayarlar → SIM kartlar ve mobil ağlar → eSIM'e dokun → **Veri dolaşımı** aç.\n\nAna hattında (Türk/Alman hattın) veri dolaşımı **kapalı** kalsın.",
+        "answer": "**Veri dolaşımı (roaming)**, telefonunun kendi ülkesinin dışında yabancı bir şebekeyi kullanması demektir. Seyahat eSIM'leri yurt dışında **dolaşım** ile çalışır – bu yüzden eSIM hattında veri dolaşımı açık olmalı. Bu ek ücret yaratmaz.\n\n- **iPhone:** Ayarlar → Hücresel → pasaport.io eSIM'e dokun → **Veri Dolaşımı** aç.\n- **Samsung:** Ayarlar → Bağlantılar → Mobil ağlar → **Veri dolaşımı** aç.\n- **Google Pixel:** Ayarlar → Ağ ve internet → SIM'ler → eSIM'e dokun → **Dolaşım** aç.\n- **Xiaomi / Redmi:** Ayarlar → SIM kartlar ve mobil ağlar → eSIM'e dokun → **Veri dolaşımı** aç.\n\nAna hattında (Türk/Alman hattın) veri dolaşımı **kapalı** kalsın.",
         "keywords": [
           "veri dolaşımı",
           "roaming açmak",
@@ -1627,7 +1627,7 @@
         "id": "data-line",
         "category": "probleme",
         "question": "Mobil veri için eSIM'i nasıl seçerim?",
-        "answer": "İnternetin passport.io eSIM'den gelmesi için mobil veri hattı olarak onu seç:\n\n- **iPhone:** Ayarlar → Hücresel → **Hücresel Veri** → passport.io eSIM. **Hücresel Veri Geçişine İzin Ver** seçeneğini **kapat**.\n- **Samsung:** Ayarlar → Bağlantılar → SIM yöneticisi → **Mobil veri** → eSIM.\n- **Google Pixel:** Ayarlar → Ağ ve internet → SIM'ler → eSIM → **Mobil veri** aç (ana hatta kapat).\n- **Xiaomi / Redmi:** Ayarlar → SIM kartlar ve mobil ağlar → **Mobil veri / Veri için varsayılan SIM** → eSIM.\n\nAramalar ve SMS için ana hattın seçili kalabilir.",
+        "answer": "İnternetin pasaport.io eSIM'den gelmesi için mobil veri hattı olarak onu seç:\n\n- **iPhone:** Ayarlar → Hücresel → **Hücresel Veri** → pasaport.io eSIM. **Hücresel Veri Geçişine İzin Ver** seçeneğini **kapat**.\n- **Samsung:** Ayarlar → Bağlantılar → SIM yöneticisi → **Mobil veri** → eSIM.\n- **Google Pixel:** Ayarlar → Ağ ve internet → SIM'ler → eSIM → **Mobil veri** aç (ana hatta kapat).\n- **Xiaomi / Redmi:** Ayarlar → SIM kartlar ve mobil ağlar → **Mobil veri / Veri için varsayılan SIM** → eSIM.\n\nAramalar ve SMS için ana hattın seçili kalabilir.",
         "keywords": [
           "mobil veri hattı",
           "veri hattı seçmek",
@@ -1713,7 +1713,7 @@
         "id": "install-iphone",
         "category": "esim",
         "question": "iPhone'a eSIM nasıl kurulur? (adım adım)",
-        "answer": "1. **Wi-Fi'ye bağlan.**\n2. iPhone'da Hesabım → Benim eSIM'lerim'i aç ve **\"Doğrudan iPhone'a yükle\"**ye dokun (iOS 17.4 ve üzeri). Ya da: Ayarlar → Hücresel → **eSIM Ekle** → QR Kodu Kullan.\n3. Hatta bir isim ver, örn. **passport.io Seyahat**.\n4. Aramalar için ana hattını bırak; **Hücresel Veri** için passport.io eSIM'i seç.\n5. Hedef ülkeye varınca: hattın açık olsun ve **Veri Dolaşımı**'nı aç.\n\n[Hesabıma git](account.html)",
+        "answer": "1. **Wi-Fi'ye bağlan.**\n2. iPhone'da Hesabım → Benim eSIM'lerim'i aç ve **\"Doğrudan iPhone'a yükle\"**ye dokun (iOS 17.4 ve üzeri). Ya da: Ayarlar → Hücresel → **eSIM Ekle** → QR Kodu Kullan.\n3. Hatta bir isim ver, örn. **pasaport.io Seyahat**.\n4. Aramalar için ana hattını bırak; **Hücresel Veri** için pasaport.io eSIM'i seç.\n5. Hedef ülkeye varınca: hattın açık olsun ve **Veri Dolaşımı**'nı aç.\n\n[Hesabıma git](account.html)",
         "keywords": [
           "iphone kurulum",
           "iphone a esim",
@@ -1776,7 +1776,7 @@
         "id": "hotspot-setup",
         "category": "esim",
         "question": "Hotspot (kişisel erişim noktası) nasıl açılır?",
-        "answer": "Hotspot, **mobil veri hattının** internetini paylaşır – önce passport.io eSIM'in mobil veri hattı olduğundan emin ol.\n\n- **iPhone:** Ayarlar → **Kişisel Erişim Noktası** → **Başkalarının Katılmasına İzin Ver**.\n- **Samsung:** Ayarlar → Bağlantılar → **Mobil Erişim Noktası ve Bağlantı Paylaşımı** → Mobil Erişim Noktası.\n- **Google Pixel:** Ayarlar → Ağ ve internet → **Hotspot ve tethering** → Wi-Fi hotspot.\n- **Xiaomi / Redmi:** Ayarlar → Bağlantı ve paylaşım → **Taşınabilir erişim noktası**.\n\nHotspot çok veri harcar; paketin hotspot'a izin verip vermediği paket detaylarında yazar.",
+        "answer": "Hotspot, **mobil veri hattının** internetini paylaşır – önce pasaport.io eSIM'in mobil veri hattı olduğundan emin ol.\n\n- **iPhone:** Ayarlar → **Kişisel Erişim Noktası** → **Başkalarının Katılmasına İzin Ver**.\n- **Samsung:** Ayarlar → Bağlantılar → **Mobil Erişim Noktası ve Bağlantı Paylaşımı** → Mobil Erişim Noktası.\n- **Google Pixel:** Ayarlar → Ağ ve internet → **Hotspot ve tethering** → Wi-Fi hotspot.\n- **Xiaomi / Redmi:** Ayarlar → Bağlantı ve paylaşım → **Taşınabilir erişim noktası**.\n\nHotspot çok veri harcar; paketin hotspot'a izin verip vermediği paket detaylarında yazar.",
         "keywords": [
           "hotspot nasıl açılır",
           "kişisel erişim noktası",
@@ -1973,7 +1973,7 @@
         "id": "networks-which",
         "category": "esim",
         "question": "Hangi operatörün şebekesini kullanacağım?",
-        "answer": "Paket detaylarında her ülke için **hangi yerel şebekelere** bağlanabileceğin yazar. Telefonun varışta otomatik olarak en iyi şebekeyi seçer; çekim zayıfsa şebekeyi elle de seçebilirsin.\n\nNot: passport.io bu operatörlerle bağlantılı değildir; eSIM'ler onların şebekelerini kullanır.",
+        "answer": "Paket detaylarında her ülke için **hangi yerel şebekelere** bağlanabileceğin yazar. Telefonun varışta otomatik olarak en iyi şebekeyi seçer; çekim zayıfsa şebekeyi elle de seçebilirsin.\n\nNot: pasaport.io bu operatörlerle bağlantılı değildir; eSIM'ler onların şebekelerini kullanır.",
         "keywords": [
           "hangi operatör",
           "hangi şebeke",
@@ -2758,7 +2758,7 @@
     },
     "greeting": "Hi, I'm Lina! How can I help you? Just ask – for example, whether your phone supports eSIM.",
     "fallback": "I don't have a reliable answer to that yet. Our service team will be happy to help you personally – usually within 2 hours.",
-    "contactText": "Of course! Write to us – we'll get back to you within 2 hours. support@passport.io · daily 8 am–10 pm",
+    "contactText": "Of course! Write to us – we'll get back to you within 2 hours. support@pasaport.io · daily 8 am–10 pm",
     "banners": [
       {
         "title": "Is my phone eSIM compatible?",
@@ -2883,7 +2883,7 @@
       {
         "id": "keep-number",
         "question": "Do I keep my regular number?",
-        "answer": "Yes. The eSIM is installed in addition. Your main SIM stays – you can keep it active for texts and use the passport.io eSIM just for mobile data.",
+        "answer": "Yes. The eSIM is installed in addition. Your main SIM stays – you can keep it active for texts and use the pasaport.io eSIM just for mobile data.",
         "keywords": [
           "number",
           "keep",
@@ -3000,7 +3000,7 @@
       {
         "id": "delivery",
         "question": "When will I receive my order?",
-        "answer": "Instantly. Right after payment, your eSIM QR code and installation details are ready in your passport.io account under **My eSIMs**.",
+        "answer": "Instantly. Right after payment, your eSIM QR code and installation details are ready in your pasaport.io account under **My eSIMs**.",
         "keywords": [
           "when will i receive",
           "delivery",
@@ -3047,7 +3047,7 @@
       {
         "id": "no-internet",
         "question": "My eSIM is connected but there's no internet – what should I do?",
-        "answer": "Work through these steps – most issues are fixed in 1–2 minutes:\n\n- **Is data roaming on?** **Data Roaming** must be switched on for the eSIM line.\n- **Is the eSIM selected for mobile data?** Settings → Cellular/Mobile data → choose the passport.io eSIM as your **Mobile Data** line.\n- Turn **airplane mode** on for 15 seconds, then off.\n- **Restart your phone.**\n- Still nothing? Switch from **5G to 4G/LTE** and **select the network manually**.\n- If the APN field is empty, set the **APN to automatic**.\n\nStill stuck? Send us a screenshot and we'll help.",
+        "answer": "Work through these steps – most issues are fixed in 1–2 minutes:\n\n- **Is data roaming on?** **Data Roaming** must be switched on for the eSIM line.\n- **Is the eSIM selected for mobile data?** Settings → Cellular/Mobile data → choose the pasaport.io eSIM as your **Mobile Data** line.\n- Turn **airplane mode** on for 15 seconds, then off.\n- **Restart your phone.**\n- Still nothing? Switch from **5G to 4G/LTE** and **select the network manually**.\n- If the APN field is empty, set the **APN to automatic**.\n\nStill stuck? Send us a screenshot and we'll help.",
         "keywords": [
           "no internet",
           "internet not working",
@@ -3082,7 +3082,7 @@
       {
         "id": "code-invalid",
         "question": "I get the error \"This code is no longer valid\"",
-        "answer": "This error usually appears when the **eSIM is already installed** – each QR code can only be used **once**.\n\n- Check Settings → Cellular/SIMs: is the passport.io eSIM listed? If so, installation is done – just turn the line on.\n- If the scan was interrupted: **turn off your VPN**, connect to strong Wi-Fi, update your software and try again.\n- You can remove old eSIMs you no longer use – but **never delete your passport.io eSIM**.\n\nIf the eSIM isn't listed, message us with your order number and we'll check.",
+        "answer": "This error usually appears when the **eSIM is already installed** – each QR code can only be used **once**.\n\n- Check Settings → Cellular/SIMs: is the pasaport.io eSIM listed? If so, installation is done – just turn the line on.\n- If the scan was interrupted: **turn off your VPN**, connect to strong Wi-Fi, update your software and try again.\n- You can remove old eSIMs you no longer use – but **never delete your pasaport.io eSIM**.\n\nIf the eSIM isn't listed, message us with your order number and we'll check.",
         "keywords": [
           "no longer valid",
           "code invalid",
@@ -3230,7 +3230,7 @@
       {
         "id": "apn",
         "question": "What is the APN and do I need to change it?",
-        "answer": "The APN tells your phone which gateway to use for the internet. On passport.io eSIMs the APN is **usually set automatically**.\n\n- **iPhone:** Settings → Cellular → eSIM → **Cellular Data Network**.\n- **Android:** Settings → Connections → Mobile networks → **Access Point Names** → menu → **Reset to default**.\n\nIf the field is empty and the internet doesn't work, message us and we'll send you the right APN.",
+        "answer": "The APN tells your phone which gateway to use for the internet. On pasaport.io eSIMs the APN is **usually set automatically**.\n\n- **iPhone:** Settings → Cellular → eSIM → **Cellular Data Network**.\n- **Android:** Settings → Connections → Mobile networks → **Access Point Names** → menu → **Reset to default**.\n\nIf the field is empty and the internet doesn't work, message us and we'll send you the right APN.",
         "keywords": [
           "apn",
           "access point",
@@ -3258,7 +3258,7 @@
       {
         "id": "avoid-roaming-costs",
         "question": "How do I avoid roaming charges on my regular SIM?",
-        "answer": "- Select only the passport.io eSIM for **mobile data**.\n- **Turn off Data Roaming** on your main line (on iPhone each line has its own setting).\n- iPhone: turn **off** **Allow Cellular Data Switching** – otherwise the phone may jump to your main line when the eSIM signal is weak.\n- You can keep your main line on for calls/SMS; your home carrier's roaming rates may apply to those.",
+        "answer": "- Select only the pasaport.io eSIM for **mobile data**.\n- **Turn off Data Roaming** on your main line (on iPhone each line has its own setting).\n- iPhone: turn **off** **Allow Cellular Data Switching** – otherwise the phone may jump to your main line when the eSIM signal is weak.\n- You can keep your main line on for calls/SMS; your home carrier's roaming rates may apply to those.",
         "keywords": [
           "roaming charges",
           "roaming fees",
@@ -3396,7 +3396,7 @@
       {
         "id": "multiple-esims",
         "question": "Can I have more than one eSIM on my phone?",
-        "answer": "Yes. Most phones can **store several eSIM profiles**, but usually only **1–2 lines are active** at a time (e.g. your main line + the passport.io eSIM). You can switch between eSIMs for different countries in Settings.",
+        "answer": "Yes. Most phones can **store several eSIM profiles**, but usually only **1–2 lines are active** at a time (e.g. your main line + the pasaport.io eSIM). You can switch between eSIMs for different countries in Settings.",
         "keywords": [
           "multiple esims",
           "two esims",
@@ -3464,7 +3464,7 @@
       {
         "id": "phone-number",
         "question": "Do I get a local phone number with the eSIM?",
-        "answer": "No, passport.io eSIMs are **data-only** and don't include a local number. Your own number stays on your main line; you can call via WhatsApp, FaceTime or Telegram.",
+        "answer": "No, pasaport.io eSIMs are **data-only** and don't include a local number. Your own number stays on your main line; you can call via WhatsApp, FaceTime or Telegram.",
         "keywords": [
           "phone number",
           "local number",
@@ -3581,7 +3581,7 @@
       {
         "id": "esim-vs-roaming",
         "question": "eSIM vs. carrier roaming vs. local SIM card?",
-        "answer": "- **Carrier roaming:** Convenient but often very expensive.\n- **Local SIM card:** Can be cheap, but you have to find a shop, register with your passport and swap cards.\n- **passport.io eSIM:** Set up in 2 minutes before you leave, online the moment you land, your main number stays on and the price is fixed upfront – no bill shock.",
+        "answer": "- **Carrier roaming:** Convenient but often very expensive.\n- **Local SIM card:** Can be cheap, but you have to find a shop, register with your passport and swap cards.\n- **pasaport.io eSIM:** Set up in 2 minutes before you leave, online the moment you land, your main number stays on and the price is fixed upfront – no bill shock.",
         "keywords": [
           "roaming or esim",
           "local sim",
@@ -3948,7 +3948,7 @@
       {
         "id": "data-roaming",
         "question": "What is data roaming and how do I turn it on for the eSIM?",
-        "answer": "**Data roaming** means your phone uses a foreign network outside its home country. Travel eSIMs work abroad via **roaming** – so data roaming must be on for the eSIM line. It doesn't cost extra.\n\n- **iPhone:** Settings → Cellular/Mobile Data → tap the passport.io eSIM → turn on **Data Roaming**.\n- **Samsung:** Settings → Connections → Mobile networks → turn on **Data roaming**.\n- **Google Pixel:** Settings → Network & internet → SIMs → tap the eSIM → turn on **Roaming**.\n- **Xiaomi / Redmi:** Settings → SIM cards & mobile networks → tap the eSIM → turn on **Data roaming**.\n\nKeep data roaming **off** on your main SIM.",
+        "answer": "**Data roaming** means your phone uses a foreign network outside its home country. Travel eSIMs work abroad via **roaming** – so data roaming must be on for the eSIM line. It doesn't cost extra.\n\n- **iPhone:** Settings → Cellular/Mobile Data → tap the pasaport.io eSIM → turn on **Data Roaming**.\n- **Samsung:** Settings → Connections → Mobile networks → turn on **Data roaming**.\n- **Google Pixel:** Settings → Network & internet → SIMs → tap the eSIM → turn on **Roaming**.\n- **Xiaomi / Redmi:** Settings → SIM cards & mobile networks → tap the eSIM → turn on **Data roaming**.\n\nKeep data roaming **off** on your main SIM.",
         "keywords": [
           "data roaming",
           "turn on roaming",
@@ -3970,7 +3970,7 @@
       {
         "id": "data-line",
         "question": "How do I select the eSIM for mobile data?",
-        "answer": "So your internet comes from the passport.io eSIM, set it as your mobile data line:\n\n- **iPhone:** Settings → Cellular/Mobile Data → **Cellular Data** → passport.io eSIM. Turn **off** **Allow Cellular Data Switching**.\n- **Samsung:** Settings → Connections → SIM manager → **Mobile data** → eSIM.\n- **Google Pixel:** Settings → Network & internet → SIMs → eSIM → turn on **Mobile data** (off on your main SIM).\n- **Xiaomi / Redmi:** Settings → SIM cards & mobile networks → **Mobile data / Default data SIM** → eSIM.\n\nYour main SIM can stay selected for calls and SMS.",
+        "answer": "So your internet comes from the pasaport.io eSIM, set it as your mobile data line:\n\n- **iPhone:** Settings → Cellular/Mobile Data → **Cellular Data** → pasaport.io eSIM. Turn **off** **Allow Cellular Data Switching**.\n- **Samsung:** Settings → Connections → SIM manager → **Mobile data** → eSIM.\n- **Google Pixel:** Settings → Network & internet → SIMs → eSIM → turn on **Mobile data** (off on your main SIM).\n- **Xiaomi / Redmi:** Settings → SIM cards & mobile networks → **Mobile data / Default data SIM** → eSIM.\n\nYour main SIM can stay selected for calls and SMS.",
         "keywords": [
           "mobile data line",
           "select esim for data",
@@ -4034,7 +4034,7 @@
       {
         "id": "install-iphone",
         "question": "How do I install the eSIM on an iPhone? (step by step)",
-        "answer": "1. **Connect to Wi-Fi.**\n2. On your iPhone open My account → My eSIMs and tap **\"Install directly on iPhone\"** (iOS 17.4 or later). Or: Settings → Cellular/Mobile Data → **Add eSIM** → Use QR Code.\n3. Give the line a label, e.g. **passport.io Travel**.\n4. Keep your main line for calls; choose the passport.io eSIM for **Cellular Data**.\n5. When you arrive: make sure the line is on and turn on **Data Roaming**.\n\n[Go to my account](account.html)",
+        "answer": "1. **Connect to Wi-Fi.**\n2. On your iPhone open My account → My eSIMs and tap **\"Install directly on iPhone\"** (iOS 17.4 or later). Or: Settings → Cellular/Mobile Data → **Add eSIM** → Use QR Code.\n3. Give the line a label, e.g. **pasaport.io Travel**.\n4. Keep your main line for calls; choose the pasaport.io eSIM for **Cellular Data**.\n5. When you arrive: make sure the line is on and turn on **Data Roaming**.\n\n[Go to my account](account.html)",
         "keywords": [
           "install on iphone",
           "iphone esim install",
@@ -4079,7 +4079,7 @@
       {
         "id": "hotspot-setup",
         "question": "How do I turn on a hotspot?",
-        "answer": "A hotspot shares the internet of your **mobile data line** – first make sure the passport.io eSIM is your data line.\n\n- **iPhone:** Settings → **Personal Hotspot** → **Allow Others to Join**.\n- **Samsung:** Settings → Connections → **Mobile Hotspot and Tethering** → Mobile Hotspot.\n- **Google Pixel:** Settings → Network & internet → **Hotspot & tethering** → Wi-Fi hotspot.\n- **Xiaomi / Redmi:** Settings → Connection & sharing → **Portable hotspot**.\n\nHotspot uses a lot of data; whether your plan allows it is in the plan details.",
+        "answer": "A hotspot shares the internet of your **mobile data line** – first make sure the pasaport.io eSIM is your data line.\n\n- **iPhone:** Settings → **Personal Hotspot** → **Allow Others to Join**.\n- **Samsung:** Settings → Connections → **Mobile Hotspot and Tethering** → Mobile Hotspot.\n- **Google Pixel:** Settings → Network & internet → **Hotspot & tethering** → Wi-Fi hotspot.\n- **Xiaomi / Redmi:** Settings → Connection & sharing → **Portable hotspot**.\n\nHotspot uses a lot of data; whether your plan allows it is in the plan details.",
         "keywords": [
           "turn on hotspot",
           "personal hotspot",
@@ -4247,7 +4247,7 @@
       {
         "id": "networks-which",
         "question": "Which network will I use?",
-        "answer": "The package details list **which local networks** you can connect to in each country. Your phone automatically picks the best network on arrival; if the signal is weak, you can also select a network manually.\n\nNote: passport.io is not affiliated with these operators; the eSIMs use their networks.",
+        "answer": "The package details list **which local networks** you can connect to in each country. Your phone automatically picks the best network on arrival; if the signal is weak, you can also select a network manually.\n\nNote: pasaport.io is not affiliated with these operators; the eSIMs use their networks.",
         "keywords": [
           "which network",
           "which operator",
@@ -4626,7 +4626,7 @@
     },
     "greeting": "Hallo, ich bin Lina! Wobei kann ich dir helfen? Frag mich einfach – zum Beispiel, ob dein Handy eSIM-fähig ist.",
     "fallback": "Dazu habe ich leider noch keine sichere Antwort. Unser Service-Team hilft dir gern persönlich weiter – meist innerhalb von 2 Stunden.",
-    "contactText": "Gern! Schreib uns – wir melden uns innerhalb von 2 Stunden. support@passport.io · täglich 8–22 Uhr",
+    "contactText": "Gern! Schreib uns – wir melden uns innerhalb von 2 Stunden. support@pasaport.io · täglich 8–22 Uhr",
     "banners": [
       {
         "title": "Ist mein Handy eSIM-fähig?",
@@ -4755,7 +4755,7 @@
       {
         "id": "keep-number",
         "question": "Behalte ich meine normale Nummer?",
-        "answer": "Ja. Die eSIM wird zusätzlich installiert. Deine Haupt-SIM bleibt erhalten – du kannst sie für SMS aktiv lassen und nur für mobile Daten die passport.io eSIM nutzen.",
+        "answer": "Ja. Die eSIM wird zusätzlich installiert. Deine Haupt-SIM bleibt erhalten – du kannst sie für SMS aktiv lassen und nur für mobile Daten die pasaport.io eSIM nutzen.",
         "keywords": [
           "nummer",
           "behalten",
@@ -4876,7 +4876,7 @@
       {
         "id": "delivery",
         "question": "Wann erhalte ich meine Bestellung?",
-        "answer": "Sofort. Direkt nach der Zahlung liegen dein eSIM-QR-Code und die Installationsdaten in deinem passport.io Konto unter **Meine eSIMs**.",
+        "answer": "Sofort. Direkt nach der Zahlung liegen dein eSIM-QR-Code und die Installationsdaten in deinem pasaport.io Konto unter **Meine eSIMs**.",
         "keywords": [
           "wann erhalte",
           "lieferung",
@@ -4923,7 +4923,7 @@
       {
         "id": "no-internet",
         "question": "Meine eSIM ist verbunden, aber ich habe kein Internet – was tun?",
-        "answer": "Geh diese Schritte der Reihe nach durch – meist ist das Problem in 1–2 Minuten gelöst:\n\n- **Ist Daten-Roaming an?** Für die eSIM-Leitung muss **Daten-Roaming** eingeschaltet sein.\n- **Ist die eSIM für mobile Daten ausgewählt?** Einstellungen → Mobilfunk → bei **Mobile Daten** die passport.io eSIM wählen.\n- **Flugmodus** 15 Sekunden ein- und wieder ausschalten.\n- **Handy neu starten.**\n- Hilft nichts? Von **5G auf 4G/LTE** umstellen und das **Netz manuell wählen**.\n- Ist das APN-Feld leer, den **APN auf automatisch** stellen.\n\nKlappt es immer noch nicht, schick uns einen Screenshot.",
+        "answer": "Geh diese Schritte der Reihe nach durch – meist ist das Problem in 1–2 Minuten gelöst:\n\n- **Ist Daten-Roaming an?** Für die eSIM-Leitung muss **Daten-Roaming** eingeschaltet sein.\n- **Ist die eSIM für mobile Daten ausgewählt?** Einstellungen → Mobilfunk → bei **Mobile Daten** die pasaport.io eSIM wählen.\n- **Flugmodus** 15 Sekunden ein- und wieder ausschalten.\n- **Handy neu starten.**\n- Hilft nichts? Von **5G auf 4G/LTE** umstellen und das **Netz manuell wählen**.\n- Ist das APN-Feld leer, den **APN auf automatisch** stellen.\n\nKlappt es immer noch nicht, schick uns einen Screenshot.",
         "keywords": [
           "kein internet",
           "internet geht nicht",
@@ -4959,7 +4959,7 @@
       {
         "id": "code-invalid",
         "question": "Ich bekomme den Fehler \"Dieser Code ist nicht mehr gültig\"",
-        "answer": "Der Fehler erscheint meist, wenn die **eSIM schon installiert ist** – jeder QR-Code funktioniert nur **ein einziges Mal**.\n\n- Schau unter Einstellungen → Mobilfunk/SIMs: Ist die passport.io eSIM dort aufgeführt? Dann ist alles installiert – nur noch die Leitung einschalten.\n- Wurde der Scan unterbrochen: **VPN ausschalten**, starkes WLAN nutzen, Software aktualisieren und erneut versuchen.\n- Alte, ungenutzte eSIMs kannst du entfernen – die **passport.io eSIM aber niemals löschen**.\n\nIst die eSIM nicht aufgeführt, schreib uns mit deiner Bestellnummer.",
+        "answer": "Der Fehler erscheint meist, wenn die **eSIM schon installiert ist** – jeder QR-Code funktioniert nur **ein einziges Mal**.\n\n- Schau unter Einstellungen → Mobilfunk/SIMs: Ist die pasaport.io eSIM dort aufgeführt? Dann ist alles installiert – nur noch die Leitung einschalten.\n- Wurde der Scan unterbrochen: **VPN ausschalten**, starkes WLAN nutzen, Software aktualisieren und erneut versuchen.\n- Alte, ungenutzte eSIMs kannst du entfernen – die **pasaport.io eSIM aber niemals löschen**.\n\nIst die eSIM nicht aufgeführt, schreib uns mit deiner Bestellnummer.",
         "keywords": [
           "nicht mehr gültig",
           "code ungültig",
@@ -5122,7 +5122,7 @@
       {
         "id": "apn",
         "question": "Was ist der APN und muss ich ihn ändern?",
-        "answer": "Der APN legt fest, über welchen Zugangspunkt dein Handy ins Internet geht. Bei passport.io eSIMs wird er **in der Regel automatisch** gesetzt.\n\n- **iPhone:** Einstellungen → Mobilfunk → eSIM → **Mobiles Datennetzwerk**.\n- **Android:** Einstellungen → Verbindungen → Mobile Netzwerke → **Zugangspunkte (APN)** → Menü → **Auf Standard zurücksetzen**.\n\nIst das Feld leer und das Internet geht nicht, schreib uns – wir nennen dir den richtigen APN.",
+        "answer": "Der APN legt fest, über welchen Zugangspunkt dein Handy ins Internet geht. Bei pasaport.io eSIMs wird er **in der Regel automatisch** gesetzt.\n\n- **iPhone:** Einstellungen → Mobilfunk → eSIM → **Mobiles Datennetzwerk**.\n- **Android:** Einstellungen → Verbindungen → Mobile Netzwerke → **Zugangspunkte (APN)** → Menü → **Auf Standard zurücksetzen**.\n\nIst das Feld leer und das Internet geht nicht, schreib uns – wir nennen dir den richtigen APN.",
         "keywords": [
           "apn",
           "zugangspunkt",
@@ -5151,7 +5151,7 @@
       {
         "id": "avoid-roaming-costs",
         "question": "Wie vermeide ich Roaming-Kosten auf meiner normalen SIM?",
-        "answer": "- Wähle für **mobile Daten** nur die passport.io eSIM.\n- Auf deiner Haupt-SIM **Daten-Roaming ausschalten** (beim iPhone hat jede Leitung eine eigene Einstellung).\n- iPhone: **Wechsel der mobilen Daten zulassen** **ausschalten** – sonst springt das Handy bei schwachem eSIM-Empfang auf deine Haupt-SIM.\n- Deine Haupt-SIM kannst du für Anrufe/SMS anlassen; dafür gelten die Roaming-Preise deines Anbieters.",
+        "answer": "- Wähle für **mobile Daten** nur die pasaport.io eSIM.\n- Auf deiner Haupt-SIM **Daten-Roaming ausschalten** (beim iPhone hat jede Leitung eine eigene Einstellung).\n- iPhone: **Wechsel der mobilen Daten zulassen** **ausschalten** – sonst springt das Handy bei schwachem eSIM-Empfang auf deine Haupt-SIM.\n- Deine Haupt-SIM kannst du für Anrufe/SMS anlassen; dafür gelten die Roaming-Preise deines Anbieters.",
         "keywords": [
           "roaming kosten",
           "hohe rechnung",
@@ -5295,7 +5295,7 @@
       {
         "id": "multiple-esims",
         "question": "Kann ich mehrere eSIMs auf meinem Handy haben?",
-        "answer": "Ja. Die meisten Handys können **mehrere eSIM-Profile speichern**, aktiv sind aber meist nur **1–2 Leitungen gleichzeitig** (z. B. deine Haupt-SIM + die passport.io eSIM). Zwischen eSIMs für verschiedene Länder wechselst du einfach in den Einstellungen.",
+        "answer": "Ja. Die meisten Handys können **mehrere eSIM-Profile speichern**, aktiv sind aber meist nur **1–2 Leitungen gleichzeitig** (z. B. deine Haupt-SIM + die pasaport.io eSIM). Zwischen eSIMs für verschiedene Länder wechselst du einfach in den Einstellungen.",
         "keywords": [
           "mehrere esims",
           "zwei esims",
@@ -5360,7 +5360,7 @@
       {
         "id": "phone-number",
         "question": "Bekomme ich mit der eSIM eine lokale Telefonnummer?",
-        "answer": "Nein, passport.io eSIMs sind **reine Datentarife** ohne lokale Nummer. Deine eigene Nummer bleibt auf der Haupt-SIM; telefonieren kannst du über WhatsApp, FaceTime oder Telegram.",
+        "answer": "Nein, pasaport.io eSIMs sind **reine Datentarife** ohne lokale Nummer. Deine eigene Nummer bleibt auf der Haupt-SIM; telefonieren kannst du über WhatsApp, FaceTime oder Telegram.",
         "keywords": [
           "lokale nummer",
           "bekomme ich eine nummer",
@@ -5481,7 +5481,7 @@
       {
         "id": "esim-vs-roaming",
         "question": "eSIM, Roaming beim Anbieter oder lokale SIM-Karte?",
-        "answer": "- **Roaming beim Anbieter:** Bequem, aber oft sehr teuer.\n- **Lokale SIM-Karte:** Kann günstig sein, aber du musst einen Shop suchen, dich mit Reisepass registrieren und Karten tauschen.\n- **passport.io eSIM:** In 2 Minuten vor der Abreise eingerichtet, direkt nach der Landung online, deine Nummer bleibt aktiv und der Preis steht vorher fest – keine Überraschungsrechnung.",
+        "answer": "- **Roaming beim Anbieter:** Bequem, aber oft sehr teuer.\n- **Lokale SIM-Karte:** Kann günstig sein, aber du musst einen Shop suchen, dich mit Reisepass registrieren und Karten tauschen.\n- **pasaport.io eSIM:** In 2 Minuten vor der Abreise eingerichtet, direkt nach der Landung online, deine Nummer bleibt aktiv und der Preis steht vorher fest – keine Überraschungsrechnung.",
         "keywords": [
           "roaming oder esim",
           "lokale sim",
@@ -5852,7 +5852,7 @@
       {
         "id": "data-roaming",
         "question": "Was ist Datenroaming und wie schalte ich es für die eSIM ein?",
-        "answer": "**Datenroaming** heißt: Dein Handy nutzt außerhalb seines Heimatlandes ein fremdes Netz. Reise-eSIMs funktionieren im Ausland über **Roaming** – Daten-Roaming muss für die eSIM-Leitung also an sein. Das kostet nichts extra.\n\n- **iPhone:** Einstellungen → Mobilfunk → passport.io eSIM antippen → **Datenroaming** einschalten (bei manchen iOS-Versionen unter **Datenoptionen**).\n- **Samsung:** Einstellungen → Verbindungen → Mobile Netzwerke → **Daten-Roaming** einschalten.\n- **Google Pixel:** Einstellungen → Netzwerk & Internet → SIMs → eSIM antippen → **Roaming** einschalten.\n- **Xiaomi / Redmi:** Einstellungen → SIM-Karten & Mobilfunknetze → eSIM antippen → **Daten-Roaming** einschalten.\n\nBei deiner Haupt-SIM bleibt Daten-Roaming **aus**.",
+        "answer": "**Datenroaming** heißt: Dein Handy nutzt außerhalb seines Heimatlandes ein fremdes Netz. Reise-eSIMs funktionieren im Ausland über **Roaming** – Daten-Roaming muss für die eSIM-Leitung also an sein. Das kostet nichts extra.\n\n- **iPhone:** Einstellungen → Mobilfunk → pasaport.io eSIM antippen → **Datenroaming** einschalten (bei manchen iOS-Versionen unter **Datenoptionen**).\n- **Samsung:** Einstellungen → Verbindungen → Mobile Netzwerke → **Daten-Roaming** einschalten.\n- **Google Pixel:** Einstellungen → Netzwerk & Internet → SIMs → eSIM antippen → **Roaming** einschalten.\n- **Xiaomi / Redmi:** Einstellungen → SIM-Karten & Mobilfunknetze → eSIM antippen → **Daten-Roaming** einschalten.\n\nBei deiner Haupt-SIM bleibt Daten-Roaming **aus**.",
         "keywords": [
           "daten roaming",
           "datenroaming",
@@ -5873,7 +5873,7 @@
       {
         "id": "data-line",
         "question": "Wie wähle ich die eSIM für mobile Daten aus?",
-        "answer": "Damit das Internet über die passport.io eSIM läuft, stell sie als Datenleitung ein:\n\n- **iPhone:** Einstellungen → Mobilfunk → **Mobile Daten** → passport.io eSIM. **Wechsel der mobilen Daten zulassen** **ausschalten**.\n- **Samsung:** Einstellungen → Verbindungen → SIM-Manager → **Mobile Daten** → eSIM.\n- **Google Pixel:** Einstellungen → Netzwerk & Internet → SIMs → eSIM → **Mobile Daten** einschalten (bei der Haupt-SIM aus).\n- **Xiaomi / Redmi:** Einstellungen → SIM-Karten & Mobilfunknetze → **Mobile Daten / Standard-SIM für Daten** → eSIM.\n\nFür Anrufe und SMS kann deine Haupt-SIM ausgewählt bleiben.",
+        "answer": "Damit das Internet über die pasaport.io eSIM läuft, stell sie als Datenleitung ein:\n\n- **iPhone:** Einstellungen → Mobilfunk → **Mobile Daten** → pasaport.io eSIM. **Wechsel der mobilen Daten zulassen** **ausschalten**.\n- **Samsung:** Einstellungen → Verbindungen → SIM-Manager → **Mobile Daten** → eSIM.\n- **Google Pixel:** Einstellungen → Netzwerk & Internet → SIMs → eSIM → **Mobile Daten** einschalten (bei der Haupt-SIM aus).\n- **Xiaomi / Redmi:** Einstellungen → SIM-Karten & Mobilfunknetze → **Mobile Daten / Standard-SIM für Daten** → eSIM.\n\nFür Anrufe und SMS kann deine Haupt-SIM ausgewählt bleiben.",
         "keywords": [
           "datenleitung",
           "esim für daten",
@@ -5934,7 +5934,7 @@
       {
         "id": "install-iphone",
         "question": "Wie installiere ich die eSIM auf dem iPhone? (Schritt für Schritt)",
-        "answer": "1. **Mit WLAN verbinden.**\n2. Auf dem iPhone Mein Konto → Meine eSIMs öffnen und **„Direkt auf dem iPhone installieren“** antippen (ab iOS 17.4). Oder: Einstellungen → Mobilfunk → **eSIM hinzufügen** → QR-Code verwenden.\n3. Der Leitung einen Namen geben, z. B. **passport.io Reise**.\n4. Für Anrufe deine Haupt-SIM lassen; für **Mobile Daten** die passport.io eSIM wählen.\n5. Am Reiseziel: Leitung ist an, **Datenroaming** einschalten.\n\n[Zu meinem Konto](account.html)",
+        "answer": "1. **Mit WLAN verbinden.**\n2. Auf dem iPhone Mein Konto → Meine eSIMs öffnen und **„Direkt auf dem iPhone installieren“** antippen (ab iOS 17.4). Oder: Einstellungen → Mobilfunk → **eSIM hinzufügen** → QR-Code verwenden.\n3. Der Leitung einen Namen geben, z. B. **pasaport.io Reise**.\n4. Für Anrufe deine Haupt-SIM lassen; für **Mobile Daten** die pasaport.io eSIM wählen.\n5. Am Reiseziel: Leitung ist an, **Datenroaming** einschalten.\n\n[Zu meinem Konto](account.html)",
         "keywords": [
           "iphone installieren",
           "esim auf iphone",
@@ -5982,7 +5982,7 @@
       {
         "id": "hotspot-setup",
         "question": "Wie schalte ich einen Hotspot ein?",
-        "answer": "Ein Hotspot teilt das Internet deiner **Datenleitung** – stell zuerst sicher, dass die passport.io eSIM für mobile Daten gewählt ist.\n\n- **iPhone:** Einstellungen → **Persönlicher Hotspot** → **Zugriff für andere erlauben**.\n- **Samsung:** Einstellungen → Verbindungen → **Mobile Hotspot und Tethering** → Mobile Hotspot.\n- **Google Pixel:** Einstellungen → Netzwerk & Internet → **Hotspot & Tethering** → WLAN-Hotspot.\n- **Xiaomi / Redmi:** Einstellungen → Verbindung & Freigabe → **Mobiler Hotspot**.\n\nHotspot braucht viel Volumen; ob dein Paket ihn erlaubt, steht in den Paketdetails.",
+        "answer": "Ein Hotspot teilt das Internet deiner **Datenleitung** – stell zuerst sicher, dass die pasaport.io eSIM für mobile Daten gewählt ist.\n\n- **iPhone:** Einstellungen → **Persönlicher Hotspot** → **Zugriff für andere erlauben**.\n- **Samsung:** Einstellungen → Verbindungen → **Mobile Hotspot und Tethering** → Mobile Hotspot.\n- **Google Pixel:** Einstellungen → Netzwerk & Internet → **Hotspot & Tethering** → WLAN-Hotspot.\n- **Xiaomi / Redmi:** Einstellungen → Verbindung & Freigabe → **Mobiler Hotspot**.\n\nHotspot braucht viel Volumen; ob dein Paket ihn erlaubt, steht in den Paketdetails.",
         "keywords": [
           "hotspot einschalten",
           "persönlicher hotspot",
@@ -6146,7 +6146,7 @@
       {
         "id": "networks-which",
         "question": "Welches Netz nutze ich?",
-        "answer": "In den Paketdetails steht für jedes Land, **mit welchen lokalen Netzen** du dich verbinden kannst. Dein Handy wählt nach der Landung automatisch das beste Netz; ist der Empfang schwach, kannst du das Netz auch manuell wählen.\n\nHinweis: passport.io ist nicht mit diesen Betreibern verbunden; die eSIMs nutzen deren Netze.",
+        "answer": "In den Paketdetails steht für jedes Land, **mit welchen lokalen Netzen** du dich verbinden kannst. Dein Handy wählt nach der Landung automatisch das beste Netz; ist der Empfang schwach, kannst du das Netz auch manuell wählen.\n\nHinweis: pasaport.io ist nicht mit diesen Betreibern verbunden; die eSIMs nutzen deren Netze.",
         "keywords": [
           "welches netz",
           "welcher anbieter",
@@ -6521,7 +6521,7 @@
     },
     "greeting": "مرحبًا، أنا لينا! كيف يمكنني مساعدتك؟ اسألني ما تشاء – مثلاً هل يدعم هاتفك eSIM.",
     "fallback": "ليس لدي إجابة مؤكدة عن ذلك بعد. يسعد فريق خدمة العملاء بمساعدتك شخصيًا – عادةً خلال ساعتين.",
-    "contactText": "بكل سرور! راسلنا – سنرد خلال ساعتين. support@passport.io · يوميًا من 8 صباحًا حتى 10 مساءً",
+    "contactText": "بكل سرور! راسلنا – سنرد خلال ساعتين. support@pasaport.io · يوميًا من 8 صباحًا حتى 10 مساءً",
     "banners": [
       {
         "title": "هل هاتفي يدعم eSIM؟",
@@ -6640,7 +6640,7 @@
       {
         "id": "keep-number",
         "question": "هل أحتفظ برقمي المعتاد؟",
-        "answer": "نعم. تُثبَّت شريحة eSIM بشكل إضافي. تبقى شريحتك الأساسية – يمكنك إبقاؤها للرسائل واستخدام eSIM من passport.io للبيانات فقط.",
+        "answer": "نعم. تُثبَّت شريحة eSIM بشكل إضافي. تبقى شريحتك الأساسية – يمكنك إبقاؤها للرسائل واستخدام eSIM من pasaport.io للبيانات فقط.",
         "keywords": [
           "رقم",
           "احتفظ",
@@ -6751,7 +6751,7 @@
       {
         "id": "delivery",
         "question": "متى أستلم طلبي؟",
-        "answer": "فورًا. بعد الدفع مباشرة يكون رمز QR الخاص بشريحة eSIM وبيانات التثبيت جاهزة في حسابك على passport.io ضمن **شرائح eSIM الخاصة بي**.",
+        "answer": "فورًا. بعد الدفع مباشرة يكون رمز QR الخاص بشريحة eSIM وبيانات التثبيت جاهزة في حسابك على pasaport.io ضمن **شرائح eSIM الخاصة بي**.",
         "keywords": [
           "متى استلم",
           "التسليم",
@@ -6791,7 +6791,7 @@
       {
         "id": "no-internet",
         "question": "شريحة eSIM متصلة لكن لا يوجد إنترنت، ماذا أفعل؟",
-        "answer": "اتبع هذه الخطوات بالترتيب، فأغلب المشكلات تُحل خلال دقيقة أو دقيقتين:\n\n- **هل تجوال البيانات مفعّل؟** يجب تفعيله لخط eSIM.\n- **هل eSIM مختارة للبيانات الخلوية؟** الإعدادات ← الخلوي ← اختر eSIM من passport.io كخط **البيانات الخلوية**.\n- فعّل **وضع الطيران** 15 ثانية ثم أوقفه.\n- **أعد تشغيل الهاتف.**\n- لم ينجح؟ بدّل من **5G إلى 4G/LTE** و**اختر الشبكة يدويًا**.\n- إذا كان حقل APN فارغًا، اجعل **APN تلقائيًا**.\n\nما زالت المشكلة قائمة؟ أرسل لنا لقطة شاشة.",
+        "answer": "اتبع هذه الخطوات بالترتيب، فأغلب المشكلات تُحل خلال دقيقة أو دقيقتين:\n\n- **هل تجوال البيانات مفعّل؟** يجب تفعيله لخط eSIM.\n- **هل eSIM مختارة للبيانات الخلوية؟** الإعدادات ← الخلوي ← اختر eSIM من pasaport.io كخط **البيانات الخلوية**.\n- فعّل **وضع الطيران** 15 ثانية ثم أوقفه.\n- **أعد تشغيل الهاتف.**\n- لم ينجح؟ بدّل من **5G إلى 4G/LTE** و**اختر الشبكة يدويًا**.\n- إذا كان حقل APN فارغًا، اجعل **APN تلقائيًا**.\n\nما زالت المشكلة قائمة؟ أرسل لنا لقطة شاشة.",
         "keywords": [
           "لا يوجد إنترنت",
           "الإنترنت لا يعمل",
@@ -6820,7 +6820,7 @@
       {
         "id": "code-invalid",
         "question": "تظهر رسالة «هذا الرمز لم يعد صالحًا»",
-        "answer": "تظهر عادةً عندما تكون **eSIM مثبتة بالفعل**، فكل رمز QR يُستخدم **مرة واحدة فقط**.\n\n- افتح الإعدادات ← الخلوي/الشرائح: هل تظهر eSIM من passport.io؟ إذن التثبيت تم، فقط فعّل الخط.\n- إذا انقطع المسح: **أوقف VPN**، اتصل بشبكة Wi-Fi قوية، حدّث النظام وحاول مجددًا.\n- يمكنك حذف شرائح eSIM القديمة غير المستخدمة، لكن **لا تحذف eSIM من passport.io أبدًا**.\n\nإذا لم تظهر، راسلنا مع رقم الطلب.",
+        "answer": "تظهر عادةً عندما تكون **eSIM مثبتة بالفعل**، فكل رمز QR يُستخدم **مرة واحدة فقط**.\n\n- افتح الإعدادات ← الخلوي/الشرائح: هل تظهر eSIM من pasaport.io؟ إذن التثبيت تم، فقط فعّل الخط.\n- إذا انقطع المسح: **أوقف VPN**، اتصل بشبكة Wi-Fi قوية، حدّث النظام وحاول مجددًا.\n- يمكنك حذف شرائح eSIM القديمة غير المستخدمة، لكن **لا تحذف eSIM من pasaport.io أبدًا**.\n\nإذا لم تظهر، راسلنا مع رقم الطلب.",
         "keywords": [
           "لم يعد صالحا",
           "رمز غير صالح",
@@ -6938,7 +6938,7 @@
       {
         "id": "apn",
         "question": "ما هو APN وهل يجب تغييره؟",
-        "answer": "APN هو نقطة الوصول التي يستخدمها هاتفك للإنترنت. في شرائح passport.io يُضبط **تلقائيًا عادةً**.\n\n- **iPhone:** الإعدادات ← الخلوي ← eSIM ← **شبكة البيانات الخلوية**.\n- **Android:** الإعدادات ← الاتصالات ← شبكات الجوال ← **أسماء نقاط الوصول** ← القائمة ← **إعادة الضبط**.\n\nإذا كان الحقل فارغًا والإنترنت لا يعمل، راسلنا لنرسل لك APN الصحيح.",
+        "answer": "APN هو نقطة الوصول التي يستخدمها هاتفك للإنترنت. في شرائح pasaport.io يُضبط **تلقائيًا عادةً**.\n\n- **iPhone:** الإعدادات ← الخلوي ← eSIM ← **شبكة البيانات الخلوية**.\n- **Android:** الإعدادات ← الاتصالات ← شبكات الجوال ← **أسماء نقاط الوصول** ← القائمة ← **إعادة الضبط**.\n\nإذا كان الحقل فارغًا والإنترنت لا يعمل، راسلنا لنرسل لك APN الصحيح.",
         "keywords": [
           "apn",
           "نقطة الوصول",
@@ -6963,7 +6963,7 @@
       {
         "id": "avoid-roaming-costs",
         "question": "كيف أتجنب رسوم التجوال على شريحتي الأساسية؟",
-        "answer": "- اختر eSIM من passport.io فقط **للبيانات الخلوية**.\n- **أوقف تجوال البيانات** على خطك الأساسي.\n- iPhone: **أوقف** **السماح بتبديل البيانات الخلوية**.\n- يمكنك إبقاء الخط الأساسي للمكالمات والرسائل، وتطبَّق عليها أسعار التجوال لدى مشغلك.",
+        "answer": "- اختر eSIM من pasaport.io فقط **للبيانات الخلوية**.\n- **أوقف تجوال البيانات** على خطك الأساسي.\n- iPhone: **أوقف** **السماح بتبديل البيانات الخلوية**.\n- يمكنك إبقاء الخط الأساسي للمكالمات والرسائل، وتطبَّق عليها أسعار التجوال لدى مشغلك.",
         "keywords": [
           "رسوم التجوال",
           "فاتورة",
@@ -7079,7 +7079,7 @@
       {
         "id": "multiple-esims",
         "question": "هل يمكن وجود أكثر من eSIM على هاتفي؟",
-        "answer": "نعم. تحفظ معظم الهواتف **عدة ملفات eSIM**، لكن عادةً يكون **خط أو خطان فقط نشطين** في الوقت نفسه (مثل خطك الأساسي + eSIM من passport.io). يمكنك التبديل بينها من الإعدادات.",
+        "answer": "نعم. تحفظ معظم الهواتف **عدة ملفات eSIM**، لكن عادةً يكون **خط أو خطان فقط نشطين** في الوقت نفسه (مثل خطك الأساسي + eSIM من pasaport.io). يمكنك التبديل بينها من الإعدادات.",
         "keywords": [
           "أكثر من eSIM",
           "شريحتان",
@@ -7137,7 +7137,7 @@
       {
         "id": "phone-number",
         "question": "هل أحصل على رقم هاتف محلي مع eSIM؟",
-        "answer": "لا، شرائح passport.io **للبيانات فقط** ولا تتضمن رقمًا محليًا. يبقى رقمك على خطك الأساسي، ويمكنك الاتصال عبر واتساب أو FaceTime أو تيليجرام.",
+        "answer": "لا، شرائح pasaport.io **للبيانات فقط** ولا تتضمن رقمًا محليًا. يبقى رقمك على خطك الأساسي، ويمكنك الاتصال عبر واتساب أو FaceTime أو تيليجرام.",
         "keywords": [
           "رقم هاتف",
           "رقم محلي",
@@ -7240,7 +7240,7 @@
       {
         "id": "esim-vs-roaming",
         "question": "eSIM أم تجوال المشغل أم شريحة محلية؟",
-        "answer": "- **تجوال المشغل:** مريح لكنه غالبًا مكلف جدًا.\n- **شريحة محلية:** قد تكون رخيصة، لكن تحتاج للبحث عن متجر والتسجيل بجواز السفر وتبديل الشريحة.\n- **eSIM من passport.io:** إعداد في دقيقتين قبل السفر، إنترنت فور الهبوط، رقمك يبقى فعالًا والسعر معروف مسبقًا.",
+        "answer": "- **تجوال المشغل:** مريح لكنه غالبًا مكلف جدًا.\n- **شريحة محلية:** قد تكون رخيصة، لكن تحتاج للبحث عن متجر والتسجيل بجواز السفر وتبديل الشريحة.\n- **eSIM من pasaport.io:** إعداد في دقيقتين قبل السفر، إنترنت فور الهبوط، رقمك يبقى فعالًا والسعر معروف مسبقًا.",
         "keywords": [
           "تجوال أم eSIM",
           "شريحة محلية",
@@ -7562,7 +7562,7 @@
       {
         "id": "data-roaming",
         "question": "ما هو تجوال البيانات وكيف أفعّله لشريحة eSIM؟",
-        "answer": "**تجوال البيانات** يعني أن هاتفك يستخدم شبكة أجنبية خارج بلده الأصلي. تعمل شرائح eSIM السياحية في الخارج عبر **التجوال**، لذا يجب تفعيله لخط eSIM. لا توجد رسوم إضافية.\n\n- **iPhone:** الإعدادات ← الخلوي ← اختر eSIM من passport.io ← فعّل **تجوال البيانات**.\n- **Samsung:** الإعدادات ← الاتصالات ← شبكات الجوال ← فعّل **تجوال البيانات**.\n- **Google Pixel:** الإعدادات ← الشبكة والإنترنت ← شرائح SIM ← eSIM ← فعّل **التجوال**.\n- **Xiaomi / Redmi:** الإعدادات ← بطاقات SIM وشبكات الجوال ← eSIM ← فعّل **تجوال البيانات**.\n\nأبقِ التجوال **مغلقًا** في شريحتك الأساسية.",
+        "answer": "**تجوال البيانات** يعني أن هاتفك يستخدم شبكة أجنبية خارج بلده الأصلي. تعمل شرائح eSIM السياحية في الخارج عبر **التجوال**، لذا يجب تفعيله لخط eSIM. لا توجد رسوم إضافية.\n\n- **iPhone:** الإعدادات ← الخلوي ← اختر eSIM من pasaport.io ← فعّل **تجوال البيانات**.\n- **Samsung:** الإعدادات ← الاتصالات ← شبكات الجوال ← فعّل **تجوال البيانات**.\n- **Google Pixel:** الإعدادات ← الشبكة والإنترنت ← شرائح SIM ← eSIM ← فعّل **التجوال**.\n- **Xiaomi / Redmi:** الإعدادات ← بطاقات SIM وشبكات الجوال ← eSIM ← فعّل **تجوال البيانات**.\n\nأبقِ التجوال **مغلقًا** في شريحتك الأساسية.",
         "keywords": [
           "تجوال البيانات",
           "تفعيل التجوال",
@@ -7577,7 +7577,7 @@
       {
         "id": "data-line",
         "question": "كيف أختار eSIM للبيانات الخلوية؟",
-        "answer": "ليعمل الإنترنت عبر eSIM من passport.io، اخترها كخط للبيانات:\n\n- **iPhone:** الإعدادات ← الخلوي ← **البيانات الخلوية** ← eSIM من passport.io. وأوقف **السماح بتبديل البيانات الخلوية**.\n- **Samsung:** الإعدادات ← الاتصالات ← مدير SIM ← **بيانات الجوال** ← eSIM.\n- **Google Pixel:** الإعدادات ← الشبكة والإنترنت ← شرائح SIM ← eSIM ← فعّل **بيانات الجوال**.\n- **Xiaomi / Redmi:** الإعدادات ← بطاقات SIM وشبكات الجوال ← **بيانات الجوال** ← eSIM.",
+        "answer": "ليعمل الإنترنت عبر eSIM من pasaport.io، اخترها كخط للبيانات:\n\n- **iPhone:** الإعدادات ← الخلوي ← **البيانات الخلوية** ← eSIM من pasaport.io. وأوقف **السماح بتبديل البيانات الخلوية**.\n- **Samsung:** الإعدادات ← الاتصالات ← مدير SIM ← **بيانات الجوال** ← eSIM.\n- **Google Pixel:** الإعدادات ← الشبكة والإنترنت ← شرائح SIM ← eSIM ← فعّل **بيانات الجوال**.\n- **Xiaomi / Redmi:** الإعدادات ← بطاقات SIM وشبكات الجوال ← **بيانات الجوال** ← eSIM.",
         "keywords": [
           "خط البيانات",
           "اختيار eSIM",
@@ -7624,7 +7624,7 @@
       {
         "id": "install-iphone",
         "question": "كيف أثبّت eSIM على iPhone؟ (خطوة بخطوة)",
-        "answer": "1. **اتصل بشبكة Wi-Fi.**\n2. على iPhone افتح حسابي ← شرائحي واضغط **«التثبيت مباشرة على iPhone»** (iOS 17.4 أو أحدث). أو: الإعدادات ← الخلوي ← **إضافة eSIM** ← استخدام رمز QR.\n3. سمِّ الخط، مثل **passport.io سفر**.\n4. أبقِ خطك الأساسي للمكالمات، واختر eSIM من passport.io لـ **البيانات الخلوية**.\n5. عند الوصول: الخط مفعّل و**تجوال البيانات** مفعّل.\n\n[الذهاب إلى حسابي](account.html)",
+        "answer": "1. **اتصل بشبكة Wi-Fi.**\n2. على iPhone افتح حسابي ← شرائحي واضغط **«التثبيت مباشرة على iPhone»** (iOS 17.4 أو أحدث). أو: الإعدادات ← الخلوي ← **إضافة eSIM** ← استخدام رمز QR.\n3. سمِّ الخط، مثل **pasaport.io سفر**.\n4. أبقِ خطك الأساسي للمكالمات، واختر eSIM من pasaport.io لـ **البيانات الخلوية**.\n5. عند الوصول: الخط مفعّل و**تجوال البيانات** مفعّل.\n\n[الذهاب إلى حسابي](account.html)",
         "keywords": [
           "تثبيت على iphone",
           "eSIM ايفون",
@@ -7663,7 +7663,7 @@
       {
         "id": "hotspot-setup",
         "question": "كيف أشغّل نقطة الاتصال (مشاركة الإنترنت)؟",
-        "answer": "تشارك نقطة الاتصال إنترنت **خط البيانات**، لذا تأكد أولًا أن eSIM من passport.io مختارة للبيانات.\n\n- **iPhone:** الإعدادات ← **نقطة الاتصال الشخصية** ← **السماح للآخرين بالانضمام**.\n- **Samsung:** الإعدادات ← الاتصالات ← **نقطة الاتصال والربط**.\n- **Google Pixel:** الإعدادات ← الشبكة والإنترنت ← **نقطة الاتصال والتوصيل**.\n- **Xiaomi / Redmi:** الإعدادات ← الاتصال والمشاركة ← **نقطة اتصال محمولة**.",
+        "answer": "تشارك نقطة الاتصال إنترنت **خط البيانات**، لذا تأكد أولًا أن eSIM من pasaport.io مختارة للبيانات.\n\n- **iPhone:** الإعدادات ← **نقطة الاتصال الشخصية** ← **السماح للآخرين بالانضمام**.\n- **Samsung:** الإعدادات ← الاتصالات ← **نقطة الاتصال والربط**.\n- **Google Pixel:** الإعدادات ← الشبكة والإنترنت ← **نقطة الاتصال والتوصيل**.\n- **Xiaomi / Redmi:** الإعدادات ← الاتصال والمشاركة ← **نقطة اتصال محمولة**.",
         "keywords": [
           "نقطة الاتصال",
           "مشاركة الإنترنت",
@@ -7809,7 +7809,7 @@
       {
         "id": "networks-which",
         "question": "ما الشبكة التي سأستخدمها؟",
-        "answer": "تذكر تفاصيل الباقة **الشبكات المحلية** المتاحة في كل دولة. يختار هاتفك تلقائيًا أفضل شبكة عند الوصول، ويمكنك اختيارها يدويًا إذا كانت الإشارة ضعيفة.\n\nملاحظة: passport.io غير مرتبطة بهذه الشركات؛ الشرائح تستخدم شبكاتها.",
+        "answer": "تذكر تفاصيل الباقة **الشبكات المحلية** المتاحة في كل دولة. يختار هاتفك تلقائيًا أفضل شبكة عند الوصول، ويمكنك اختيارها يدويًا إذا كانت الإشارة ضعيفة.\n\nملاحظة: pasaport.io غير مرتبطة بهذه الشركات؛ الشرائح تستخدم شبكاتها.",
         "keywords": [
           "أي شبكة",
           "أي مشغل",
@@ -8095,7 +8095,7 @@
     },
     "greeting": "Здравствуйте, я Лина! Чем могу помочь? Спрашивайте – например, поддерживает ли ваш телефон eSIM.",
     "fallback": "На этот вопрос у меня пока нет точного ответа. Наша служба поддержки с радостью поможет лично – обычно в течение 2 часов.",
-    "contactText": "Конечно! Напишите нам – ответим в течение 2 часов. support@passport.io · ежедневно 8:00–22:00",
+    "contactText": "Конечно! Напишите нам – ответим в течение 2 часов. support@pasaport.io · ежедневно 8:00–22:00",
     "banners": [
       {
         "title": "Поддерживает ли мой телефон eSIM?",
@@ -8208,7 +8208,7 @@
       {
         "id": "keep-number",
         "question": "Сохранится ли мой обычный номер?",
-        "answer": "Да. eSIM устанавливается дополнительно. Основная SIM-карта остаётся – можно оставить её для SMS, а для мобильного интернета использовать eSIM от passport.io.",
+        "answer": "Да. eSIM устанавливается дополнительно. Основная SIM-карта остаётся – можно оставить её для SMS, а для мобильного интернета использовать eSIM от pasaport.io.",
         "keywords": [
           "номер",
           "сохранится",
@@ -8314,7 +8314,7 @@
       {
         "id": "delivery",
         "question": "Когда я получу заказ?",
-        "answer": "Сразу. Сразу после оплаты QR-код eSIM и данные для установки появляются в вашем личном кабинете passport.io в разделе **Мои eSIM**.",
+        "answer": "Сразу. Сразу после оплаты QR-код eSIM и данные для установки появляются в вашем личном кабинете pasaport.io в разделе **Мои eSIM**.",
         "keywords": [
           "когда получу",
           "доставка",
@@ -8350,7 +8350,7 @@
       {
         "id": "no-internet",
         "question": "eSIM подключена, но интернета нет — что делать?",
-        "answer": "Пройди шаги по порядку — обычно всё решается за 1–2 минуты:\n\n- **Включён ли роуминг данных?** Для линии eSIM он должен быть включён.\n- **Выбрана ли eSIM для мобильных данных?** Настройки → Сотовая связь → в **Сотовые данные** выбери eSIM passport.io.\n- Включи **авиарежим** на 15 секунд и выключи.\n- **Перезагрузи телефон.**\n- Не помогло? Переключи **5G на 4G/LTE** и **выбери сеть вручную**.\n- Если поле APN пустое, поставь **APN автоматически**.\n\nВсё ещё не работает? Пришли нам скриншот.",
+        "answer": "Пройди шаги по порядку — обычно всё решается за 1–2 минуты:\n\n- **Включён ли роуминг данных?** Для линии eSIM он должен быть включён.\n- **Выбрана ли eSIM для мобильных данных?** Настройки → Сотовая связь → в **Сотовые данные** выбери eSIM pasaport.io.\n- Включи **авиарежим** на 15 секунд и выключи.\n- **Перезагрузи телефон.**\n- Не помогло? Переключи **5G на 4G/LTE** и **выбери сеть вручную**.\n- Если поле APN пустое, поставь **APN автоматически**.\n\nВсё ещё не работает? Пришли нам скриншот.",
         "keywords": [
           "нет интернета",
           "интернет не работает",
@@ -8379,7 +8379,7 @@
       {
         "id": "code-invalid",
         "question": "Ошибка «Этот код больше недействителен»",
-        "answer": "Обычно это значит, что **eSIM уже установлена** — каждый QR-код можно использовать **только один раз**.\n\n- Проверь Настройки → Сотовая связь/SIM: есть там eSIM passport.io? Значит, установка выполнена — просто включи линию.\n- Если сканирование прервалось: **выключи VPN**, подключись к хорошему Wi-Fi, обнови систему и попробуй снова.\n- Старые ненужные eSIM можно удалить — но **никогда не удаляй eSIM passport.io**.\n\nЕсли её нет в списке, напиши нам с номером заказа.",
+        "answer": "Обычно это значит, что **eSIM уже установлена** — каждый QR-код можно использовать **только один раз**.\n\n- Проверь Настройки → Сотовая связь/SIM: есть там eSIM pasaport.io? Значит, установка выполнена — просто включи линию.\n- Если сканирование прервалось: **выключи VPN**, подключись к хорошему Wi-Fi, обнови систему и попробуй снова.\n- Старые ненужные eSIM можно удалить — но **никогда не удаляй eSIM pasaport.io**.\n\nЕсли её нет в списке, напиши нам с номером заказа.",
         "keywords": [
           "больше недействителен",
           "код недействителен",
@@ -8502,7 +8502,7 @@
       {
         "id": "apn",
         "question": "Что такое APN и нужно ли его менять?",
-        "answer": "APN — это точка доступа, через которую телефон выходит в интернет. На eSIM passport.io он **обычно настраивается автоматически**.\n\n- **iPhone:** Настройки → Сотовая связь → eSIM → **Сотовая сеть передачи данных**.\n- **Android:** Настройки → Подключения → Мобильные сети → **Точки доступа** → меню → **Сброс**.\n\nЕсли поле пустое и интернета нет, напиши нам — пришлём правильный APN.",
+        "answer": "APN — это точка доступа, через которую телефон выходит в интернет. На eSIM pasaport.io он **обычно настраивается автоматически**.\n\n- **iPhone:** Настройки → Сотовая связь → eSIM → **Сотовая сеть передачи данных**.\n- **Android:** Настройки → Подключения → Мобильные сети → **Точки доступа** → меню → **Сброс**.\n\nЕсли поле пустое и интернета нет, напиши нам — пришлём правильный APN.",
         "keywords": [
           "apn",
           "точка доступа",
@@ -8528,7 +8528,7 @@
       {
         "id": "avoid-roaming-costs",
         "question": "Как избежать роуминговых расходов на основной SIM?",
-        "answer": "- Выбери для **мобильных данных** только eSIM passport.io.\n- **Выключи роуминг данных** на основной линии.\n- iPhone: **выключи** **Разрешить переключение сотовых данных**.\n- Основную линию можно оставить для звонков/SMS — для них действуют роуминговые тарифы твоего оператора.",
+        "answer": "- Выбери для **мобильных данных** только eSIM pasaport.io.\n- **Выключи роуминг данных** на основной линии.\n- iPhone: **выключи** **Разрешить переключение сотовых данных**.\n- Основную линию можно оставить для звонков/SMS — для них действуют роуминговые тарифы твоего оператора.",
         "keywords": [
           "роуминг",
           "расходы в роуминге",
@@ -8645,7 +8645,7 @@
       {
         "id": "multiple-esims",
         "question": "Можно ли иметь несколько eSIM на телефоне?",
-        "answer": "Да. Большинство телефонов **хранят несколько профилей eSIM**, но активны обычно **1–2 линии** одновременно (например, основная + eSIM passport.io). Переключаться можно в Настройках.",
+        "answer": "Да. Большинство телефонов **хранят несколько профилей eSIM**, но активны обычно **1–2 линии** одновременно (например, основная + eSIM pasaport.io). Переключаться можно в Настройках.",
         "keywords": [
           "несколько esim",
           "две esim",
@@ -8699,7 +8699,7 @@
       {
         "id": "phone-number",
         "question": "Будет ли у меня местный номер с eSIM?",
-        "answer": "Нет, eSIM passport.io — **только интернет**, без местного номера. Твой номер остаётся на основной линии; звонить можно через WhatsApp, FaceTime или Telegram.",
+        "answer": "Нет, eSIM pasaport.io — **только интернет**, без местного номера. Твой номер остаётся на основной линии; звонить можно через WhatsApp, FaceTime или Telegram.",
         "keywords": [
           "номер телефона",
           "местный номер",
@@ -8805,7 +8805,7 @@
       {
         "id": "esim-vs-roaming",
         "question": "eSIM, роуминг оператора или местная SIM-карта?",
-        "answer": "- **Роуминг:** удобно, но часто очень дорого.\n- **Местная SIM:** может быть дешевле, но нужно искать салон, регистрироваться по паспорту и менять карту.\n- **eSIM passport.io:** настройка за 2 минуты до поездки, интернет сразу после посадки, твой номер активен, цена известна заранее.",
+        "answer": "- **Роуминг:** удобно, но часто очень дорого.\n- **Местная SIM:** может быть дешевле, но нужно искать салон, регистрироваться по паспорту и менять карту.\n- **eSIM pasaport.io:** настройка за 2 минуты до поездки, интернет сразу после посадки, твой номер активен, цена известна заранее.",
         "keywords": [
           "роуминг или esim",
           "местная sim",
@@ -9117,7 +9117,7 @@
       {
         "id": "data-roaming",
         "question": "Что такое роуминг данных и как включить его для eSIM?",
-        "answer": "**Роуминг данных** — это когда телефон за пределами своей страны пользуется чужой сетью. Туристические eSIM работают за границей через **роуминг**, поэтому он должен быть включён для линии eSIM. Доплат нет.\n\n- **iPhone:** Настройки → Сотовая связь → eSIM passport.io → включи **Роуминг данных**.\n- **Samsung:** Настройки → Подключения → Мобильные сети → включи **Роуминг данных**.\n- **Google Pixel:** Настройки → Сеть и интернет → SIM-карты → eSIM → включи **Роуминг**.\n- **Xiaomi / Redmi:** Настройки → SIM-карты и мобильные сети → eSIM → включи **Роуминг данных**.\n\nНа основной SIM роуминг оставь **выключенным**.",
+        "answer": "**Роуминг данных** — это когда телефон за пределами своей страны пользуется чужой сетью. Туристические eSIM работают за границей через **роуминг**, поэтому он должен быть включён для линии eSIM. Доплат нет.\n\n- **iPhone:** Настройки → Сотовая связь → eSIM pasaport.io → включи **Роуминг данных**.\n- **Samsung:** Настройки → Подключения → Мобильные сети → включи **Роуминг данных**.\n- **Google Pixel:** Настройки → Сеть и интернет → SIM-карты → eSIM → включи **Роуминг**.\n- **Xiaomi / Redmi:** Настройки → SIM-карты и мобильные сети → eSIM → включи **Роуминг данных**.\n\nНа основной SIM роуминг оставь **выключенным**.",
         "keywords": [
           "роуминг данных",
           "включить роуминг",
@@ -9132,7 +9132,7 @@
       {
         "id": "data-line",
         "question": "Как выбрать eSIM для мобильного интернета?",
-        "answer": "Чтобы интернет шёл через eSIM passport.io, выбери её линией для данных:\n\n- **iPhone:** Настройки → Сотовая связь → **Сотовые данные** → eSIM passport.io. Выключи **Переключение сотовых данных**.\n- **Samsung:** Настройки → Подключения → Диспетчер SIM → **Мобильные данные** → eSIM.\n- **Google Pixel:** Настройки → Сеть и интернет → SIM-карты → eSIM → включи **Мобильный интернет**.\n- **Xiaomi / Redmi:** Настройки → SIM-карты и мобильные сети → **Мобильный интернет** → eSIM.",
+        "answer": "Чтобы интернет шёл через eSIM pasaport.io, выбери её линией для данных:\n\n- **iPhone:** Настройки → Сотовая связь → **Сотовые данные** → eSIM pasaport.io. Выключи **Переключение сотовых данных**.\n- **Samsung:** Настройки → Подключения → Диспетчер SIM → **Мобильные данные** → eSIM.\n- **Google Pixel:** Настройки → Сеть и интернет → SIM-карты → eSIM → включи **Мобильный интернет**.\n- **Xiaomi / Redmi:** Настройки → SIM-карты и мобильные сети → **Мобильный интернет** → eSIM.",
         "keywords": [
           "линия для данных",
           "выбрать esim",
@@ -9178,7 +9178,7 @@
       {
         "id": "install-iphone",
         "question": "Как установить eSIM на iPhone? (по шагам)",
-        "answer": "1. **Подключись к Wi-Fi.**\n2. На iPhone открой Мой аккаунт → Мои eSIM и нажми **«Установить прямо на iPhone»** (iOS 17.4 и новее). Или: Настройки → Сотовая связь → **Добавить eSIM** → Использовать QR-код.\n3. Дай линии название, например **passport.io Поездка**.\n4. Основную линию оставь для звонков; для **Сотовых данных** выбери eSIM passport.io.\n5. По прилёте: линия включена, **Роуминг данных** включён.\n\n[Перейти в аккаунт](account.html)",
+        "answer": "1. **Подключись к Wi-Fi.**\n2. На iPhone открой Мой аккаунт → Мои eSIM и нажми **«Установить прямо на iPhone»** (iOS 17.4 и новее). Или: Настройки → Сотовая связь → **Добавить eSIM** → Использовать QR-код.\n3. Дай линии название, например **pasaport.io Поездка**.\n4. Основную линию оставь для звонков; для **Сотовых данных** выбери eSIM pasaport.io.\n5. По прилёте: линия включена, **Роуминг данных** включён.\n\n[Перейти в аккаунт](account.html)",
         "keywords": [
           "установить на iphone",
           "esim iphone",
@@ -9217,7 +9217,7 @@
       {
         "id": "hotspot-setup",
         "question": "Как включить точку доступа (раздачу интернета)?",
-        "answer": "Раздача использует **линию для данных** — сначала убедись, что для данных выбрана eSIM passport.io.\n\n- **iPhone:** Настройки → **Режим модема** → **Разрешать другим**.\n- **Samsung:** Настройки → Подключения → **Мобильная точка доступа и модем**.\n- **Google Pixel:** Настройки → Сеть и интернет → **Точка доступа и модем**.\n- **Xiaomi / Redmi:** Настройки → Подключение и общий доступ → **Точка доступа Wi-Fi**.",
+        "answer": "Раздача использует **линию для данных** — сначала убедись, что для данных выбрана eSIM pasaport.io.\n\n- **iPhone:** Настройки → **Режим модема** → **Разрешать другим**.\n- **Samsung:** Настройки → Подключения → **Мобильная точка доступа и модем**.\n- **Google Pixel:** Настройки → Сеть и интернет → **Точка доступа и модем**.\n- **Xiaomi / Redmi:** Настройки → Подключение и общий доступ → **Точка доступа Wi-Fi**.",
         "keywords": [
           "режим модема",
           "точка доступа",
@@ -9360,7 +9360,7 @@
       {
         "id": "networks-which",
         "question": "Какую сеть я буду использовать?",
-        "answer": "В деталях пакета для каждой страны указано, **к каким местным сетям** можно подключиться. Телефон по прилёте сам выбирает лучшую сеть; при слабом сигнале сеть можно выбрать вручную.\n\nПримечание: passport.io не связан с этими операторами; eSIM используют их сети.",
+        "answer": "В деталях пакета для каждой страны указано, **к каким местным сетям** можно подключиться. Телефон по прилёте сам выбирает лучшую сеть; при слабом сигнале сеть можно выбрать вручную.\n\nПримечание: pasaport.io не связан с этими операторами; eSIM используют их сети.",
         "keywords": [
           "какая сеть",
           "какой оператор",
@@ -9654,7 +9654,7 @@
     },
     "greeting": "Bonjour, je suis Lina ! Comment puis-je vous aider ? Posez-moi votre question – par exemple, si votre téléphone est compatible eSIM.",
     "fallback": "Je n'ai pas encore de réponse fiable à cette question. Notre service client se fera un plaisir de vous aider personnellement – en général sous 2 heures.",
-    "contactText": "Avec plaisir ! Écrivez-nous – nous répondons sous 2 heures. support@passport.io · tous les jours de 8 h à 22 h",
+    "contactText": "Avec plaisir ! Écrivez-nous – nous répondons sous 2 heures. support@pasaport.io · tous les jours de 8 h à 22 h",
     "banners": [
       {
         "title": "Mon téléphone est-il compatible eSIM ?",
@@ -9757,7 +9757,7 @@
       {
         "id": "keep-number",
         "question": "Est-ce que je garde mon numéro habituel ?",
-        "answer": "Oui. L'eSIM est installée en plus. Votre SIM principale reste en place – vous pouvez la garder active pour les SMS et n'utiliser l'eSIM passport.io que pour les données mobiles.",
+        "answer": "Oui. L'eSIM est installée en plus. Votre SIM principale reste en place – vous pouvez la garder active pour les SMS et n'utiliser l'eSIM pasaport.io que pour les données mobiles.",
         "keywords": [
           "numéro",
           "garder",
@@ -9864,7 +9864,7 @@
       {
         "id": "delivery",
         "question": "Quand vais-je recevoir ma commande ?",
-        "answer": "Immédiatement. Juste après le paiement, le QR code de votre eSIM et les infos d'installation sont prêts dans votre compte passport.io, rubrique **Mes eSIM**.",
+        "answer": "Immédiatement. Juste après le paiement, le QR code de votre eSIM et les infos d'installation sont prêts dans votre compte pasaport.io, rubrique **Mes eSIM**.",
         "keywords": [
           "quand recevoir",
           "livraison",
@@ -9900,7 +9900,7 @@
       {
         "id": "no-internet",
         "question": "Mon eSIM est connectée mais je n'ai pas Internet – que faire ?",
-        "answer": "Suis ces étapes dans l'ordre – la plupart des problèmes se règlent en 1 à 2 minutes :\n\n- **L'itinérance des données est-elle activée ?** Elle doit être activée pour la ligne eSIM.\n- **L'eSIM est-elle choisie pour les données mobiles ?** Réglages → Données cellulaires → choisis l'eSIM passport.io comme ligne de **Données**.\n- Active le **mode avion** 15 secondes, puis désactive-le.\n- **Redémarre ton téléphone.**\n- Toujours rien ? Passe de la **5G à la 4G/LTE** et **choisis le réseau manuellement**.\n- Si le champ APN est vide, mets l'**APN en automatique**.\n\nToujours bloqué ? Envoie-nous une capture d'écran.",
+        "answer": "Suis ces étapes dans l'ordre – la plupart des problèmes se règlent en 1 à 2 minutes :\n\n- **L'itinérance des données est-elle activée ?** Elle doit être activée pour la ligne eSIM.\n- **L'eSIM est-elle choisie pour les données mobiles ?** Réglages → Données cellulaires → choisis l'eSIM pasaport.io comme ligne de **Données**.\n- Active le **mode avion** 15 secondes, puis désactive-le.\n- **Redémarre ton téléphone.**\n- Toujours rien ? Passe de la **5G à la 4G/LTE** et **choisis le réseau manuellement**.\n- Si le champ APN est vide, mets l'**APN en automatique**.\n\nToujours bloqué ? Envoie-nous une capture d'écran.",
         "keywords": [
           "pas d internet",
           "internet ne marche pas",
@@ -9932,7 +9932,7 @@
       {
         "id": "code-invalid",
         "question": "J'ai l'erreur « Ce code n'est plus valide »",
-        "answer": "Cette erreur apparaît généralement quand l'**eSIM est déjà installée** – chaque QR code ne s'utilise **qu'une seule fois**.\n\n- Regarde dans Réglages → Données cellulaires/SIM : l'eSIM passport.io y figure ? Alors l'installation est faite, active simplement la ligne.\n- Si le scan a été interrompu : **désactive ton VPN**, connecte-toi à un bon Wi-Fi, mets à jour le système et réessaie.\n- Tu peux supprimer d'anciennes eSIM inutilisées – mais **ne supprime jamais l'eSIM passport.io**.\n\nSi elle n'apparaît pas, écris-nous avec ton numéro de commande.",
+        "answer": "Cette erreur apparaît généralement quand l'**eSIM est déjà installée** – chaque QR code ne s'utilise **qu'une seule fois**.\n\n- Regarde dans Réglages → Données cellulaires/SIM : l'eSIM pasaport.io y figure ? Alors l'installation est faite, active simplement la ligne.\n- Si le scan a été interrompu : **désactive ton VPN**, connecte-toi à un bon Wi-Fi, mets à jour le système et réessaie.\n- Tu peux supprimer d'anciennes eSIM inutilisées – mais **ne supprime jamais l'eSIM pasaport.io**.\n\nSi elle n'apparaît pas, écris-nous avec ton numéro de commande.",
         "keywords": [
           "plus valide",
           "code invalide",
@@ -10056,7 +10056,7 @@
       {
         "id": "apn",
         "question": "Qu'est-ce que l'APN et dois-je le modifier ?",
-        "answer": "L'APN indique à ton téléphone par quelle passerelle aller sur Internet. Sur les eSIM passport.io, il est **généralement réglé automatiquement**.\n\n- **iPhone :** Réglages → Données cellulaires → eSIM → **Réseau de données cellulaires**.\n- **Android :** Réglages → Connexions → Réseaux mobiles → **Noms des points d'accès** → menu → **Réinitialiser**.\n\nSi le champ est vide et qu'Internet ne marche pas, écris-nous : nous t'enverrons le bon APN.",
+        "answer": "L'APN indique à ton téléphone par quelle passerelle aller sur Internet. Sur les eSIM pasaport.io, il est **généralement réglé automatiquement**.\n\n- **iPhone :** Réglages → Données cellulaires → eSIM → **Réseau de données cellulaires**.\n- **Android :** Réglages → Connexions → Réseaux mobiles → **Noms des points d'accès** → menu → **Réinitialiser**.\n\nSi le champ est vide et qu'Internet ne marche pas, écris-nous : nous t'enverrons le bon APN.",
         "keywords": [
           "apn",
           "point d accès",
@@ -10081,7 +10081,7 @@
       {
         "id": "avoid-roaming-costs",
         "question": "Comment éviter les frais d'itinérance sur ma SIM habituelle ?",
-        "answer": "- Choisis uniquement l'eSIM passport.io pour les **données mobiles**.\n- **Désactive l'itinérance des données** sur ta ligne principale.\n- iPhone : **désactive** **Autoriser le basculement des données cellulaires**.\n- Tu peux garder ta ligne principale pour appels/SMS ; les tarifs d'itinérance de ton opérateur s'appliquent alors.",
+        "answer": "- Choisis uniquement l'eSIM pasaport.io pour les **données mobiles**.\n- **Désactive l'itinérance des données** sur ta ligne principale.\n- iPhone : **désactive** **Autoriser le basculement des données cellulaires**.\n- Tu peux garder ta ligne principale pour appels/SMS ; les tarifs d'itinérance de ton opérateur s'appliquent alors.",
         "keywords": [
           "frais d itinérance",
           "roaming",
@@ -10192,7 +10192,7 @@
       {
         "id": "multiple-esims",
         "question": "Puis-je avoir plusieurs eSIM sur mon téléphone ?",
-        "answer": "Oui. La plupart des téléphones **enregistrent plusieurs profils eSIM**, mais seules **1 à 2 lignes sont actives** à la fois (ex. ta ligne principale + l'eSIM passport.io). Tu peux passer de l'une à l'autre dans les Réglages.",
+        "answer": "Oui. La plupart des téléphones **enregistrent plusieurs profils eSIM**, mais seules **1 à 2 lignes sont actives** à la fois (ex. ta ligne principale + l'eSIM pasaport.io). Tu peux passer de l'une à l'autre dans les Réglages.",
         "keywords": [
           "plusieurs esim",
           "deux esim",
@@ -10246,7 +10246,7 @@
       {
         "id": "phone-number",
         "question": "Ai-je un numéro de téléphone local avec l'eSIM ?",
-        "answer": "Non, les eSIM passport.io sont **data uniquement**, sans numéro local. Ton numéro reste sur ta ligne principale ; tu peux appeler via WhatsApp, FaceTime ou Telegram.",
+        "answer": "Non, les eSIM pasaport.io sont **data uniquement**, sans numéro local. Ton numéro reste sur ta ligne principale ; tu peux appeler via WhatsApp, FaceTime ou Telegram.",
         "keywords": [
           "numéro de téléphone",
           "numéro local",
@@ -10349,7 +10349,7 @@
       {
         "id": "esim-vs-roaming",
         "question": "eSIM, itinérance de l'opérateur ou carte SIM locale ?",
-        "answer": "- **Itinérance :** pratique mais souvent très chère.\n- **SIM locale :** peut être bon marché, mais il faut trouver une boutique, s'enregistrer avec son passeport et changer de carte.\n- **eSIM passport.io :** installée en 2 minutes avant le départ, en ligne dès l'atterrissage, ton numéro reste actif et le prix est connu d'avance.",
+        "answer": "- **Itinérance :** pratique mais souvent très chère.\n- **SIM locale :** peut être bon marché, mais il faut trouver une boutique, s'enregistrer avec son passeport et changer de carte.\n- **eSIM pasaport.io :** installée en 2 minutes avant le départ, en ligne dès l'atterrissage, ton numéro reste actif et le prix est connu d'avance.",
         "keywords": [
           "itinérance ou esim",
           "sim locale",
@@ -10373,7 +10373,7 @@
           "piratage",
           "fiable",
           "sécurisé",
-          "passport io"
+          "pasaport io"
         ]
       },
       {
@@ -10656,7 +10656,7 @@
       {
         "id": "data-roaming",
         "question": "Qu'est-ce que l'itinérance des données et comment l'activer pour l'eSIM ?",
-        "answer": "L'**itinérance des données (roaming)**, c'est quand ton téléphone utilise un réseau étranger hors de son pays d'origine. Les eSIM de voyage fonctionnent à l'étranger en **itinérance** : elle doit être activée pour la ligne eSIM. Sans frais supplémentaires.\n\n- **iPhone :** Réglages → Données cellulaires → touche l'eSIM passport.io → active **Itinérance des données**.\n- **Samsung :** Paramètres → Connexions → Réseaux mobiles → active **Itinérance des données**.\n- **Google Pixel :** Paramètres → Réseau et Internet → SIM → touche l'eSIM → active **Itinérance**.\n- **Xiaomi / Redmi :** Paramètres → Cartes SIM et réseaux mobiles → eSIM → active **Itinérance des données**.\n\nGarde l'itinérance **désactivée** sur ta SIM principale.",
+        "answer": "L'**itinérance des données (roaming)**, c'est quand ton téléphone utilise un réseau étranger hors de son pays d'origine. Les eSIM de voyage fonctionnent à l'étranger en **itinérance** : elle doit être activée pour la ligne eSIM. Sans frais supplémentaires.\n\n- **iPhone :** Réglages → Données cellulaires → touche l'eSIM pasaport.io → active **Itinérance des données**.\n- **Samsung :** Paramètres → Connexions → Réseaux mobiles → active **Itinérance des données**.\n- **Google Pixel :** Paramètres → Réseau et Internet → SIM → touche l'eSIM → active **Itinérance**.\n- **Xiaomi / Redmi :** Paramètres → Cartes SIM et réseaux mobiles → eSIM → active **Itinérance des données**.\n\nGarde l'itinérance **désactivée** sur ta SIM principale.",
         "keywords": [
           "itinérance des données",
           "activer l itinérance",
@@ -10672,7 +10672,7 @@
       {
         "id": "data-line",
         "question": "Comment choisir l'eSIM pour les données mobiles ?",
-        "answer": "Pour qu'Internet passe par l'eSIM passport.io, choisis-la comme ligne de données :\n\n- **iPhone :** Réglages → Données cellulaires → **Données cellulaires** → eSIM passport.io. Désactive **Autoriser le basculement des données**.\n- **Samsung :** Paramètres → Connexions → Gestionnaire SIM → **Données mobiles** → eSIM.\n- **Google Pixel :** Paramètres → Réseau et Internet → SIM → eSIM → active **Données mobiles**.\n- **Xiaomi / Redmi :** Paramètres → Cartes SIM et réseaux mobiles → **Données mobiles** → eSIM.",
+        "answer": "Pour qu'Internet passe par l'eSIM pasaport.io, choisis-la comme ligne de données :\n\n- **iPhone :** Réglages → Données cellulaires → **Données cellulaires** → eSIM pasaport.io. Désactive **Autoriser le basculement des données**.\n- **Samsung :** Paramètres → Connexions → Gestionnaire SIM → **Données mobiles** → eSIM.\n- **Google Pixel :** Paramètres → Réseau et Internet → SIM → eSIM → active **Données mobiles**.\n- **Xiaomi / Redmi :** Paramètres → Cartes SIM et réseaux mobiles → **Données mobiles** → eSIM.",
         "keywords": [
           "ligne de données",
           "choisir l esim",
@@ -10714,7 +10714,7 @@
       {
         "id": "install-iphone",
         "question": "Comment installer l'eSIM sur un iPhone ? (étape par étape)",
-        "answer": "1. **Connecte-toi au Wi-Fi.**\n2. Sur l'iPhone, ouvre Mon compte → Mes eSIM et touche **« Installer directement sur l'iPhone »** (iOS 17.4 ou plus). Ou : Réglages → Données cellulaires → **Ajouter une eSIM** → Utiliser un code QR.\n3. Donne un nom à la ligne, ex. **passport.io Voyage**.\n4. Garde ta ligne principale pour les appels ; choisis l'eSIM passport.io pour les **données cellulaires**.\n5. À l'arrivée : ligne activée et **Itinérance des données** activée.\n\n[Aller à mon compte](account.html)",
+        "answer": "1. **Connecte-toi au Wi-Fi.**\n2. Sur l'iPhone, ouvre Mon compte → Mes eSIM et touche **« Installer directement sur l'iPhone »** (iOS 17.4 ou plus). Ou : Réglages → Données cellulaires → **Ajouter une eSIM** → Utiliser un code QR.\n3. Donne un nom à la ligne, ex. **pasaport.io Voyage**.\n4. Garde ta ligne principale pour les appels ; choisis l'eSIM pasaport.io pour les **données cellulaires**.\n5. À l'arrivée : ligne activée et **Itinérance des données** activée.\n\n[Aller à mon compte](account.html)",
         "keywords": [
           "installer sur iphone",
           "esim iphone",
@@ -10752,7 +10752,7 @@
       {
         "id": "hotspot-setup",
         "question": "Comment activer le partage de connexion (hotspot) ?",
-        "answer": "Le partage utilise ta **ligne de données** : vérifie d'abord que l'eSIM passport.io est choisie pour les données.\n\n- **iPhone :** Réglages → **Partage de connexion** → **Autoriser d'autres utilisateurs**.\n- **Samsung :** Paramètres → Connexions → **Point d'accès mobile et modem**.\n- **Google Pixel :** Paramètres → Réseau et Internet → **Point d'accès et partage de connexion**.\n- **Xiaomi / Redmi :** Paramètres → Connexion et partage → **Point d'accès portable**.",
+        "answer": "Le partage utilise ta **ligne de données** : vérifie d'abord que l'eSIM pasaport.io est choisie pour les données.\n\n- **iPhone :** Réglages → **Partage de connexion** → **Autoriser d'autres utilisateurs**.\n- **Samsung :** Paramètres → Connexions → **Point d'accès mobile et modem**.\n- **Google Pixel :** Paramètres → Réseau et Internet → **Point d'accès et partage de connexion**.\n- **Xiaomi / Redmi :** Paramètres → Connexion et partage → **Point d'accès portable**.",
         "keywords": [
           "partage de connexion",
           "point d accès",
@@ -10894,7 +10894,7 @@
       {
         "id": "networks-which",
         "question": "Quel réseau vais-je utiliser ?",
-        "answer": "Les détails du forfait indiquent pour chaque pays **à quels réseaux locaux** tu peux te connecter. Ton téléphone choisit automatiquement le meilleur réseau à l'arrivée ; si le signal est faible, tu peux aussi le choisir manuellement.\n\nRemarque : passport.io n'est pas lié à ces opérateurs ; les eSIM utilisent leurs réseaux.",
+        "answer": "Les détails du forfait indiquent pour chaque pays **à quels réseaux locaux** tu peux te connecter. Ton téléphone choisit automatiquement le meilleur réseau à l'arrivée ; si le signal est faible, tu peux aussi le choisir manuellement.\n\nRemarque : pasaport.io n'est pas lié à ces opérateurs ; les eSIM utilisent leurs réseaux.",
         "keywords": [
           "quel réseau",
           "quel opérateur",
@@ -11175,7 +11175,7 @@
     },
     "greeting": "¡Hola, soy Lina! ¿En qué puedo ayudarte? Pregúntame lo que quieras – por ejemplo, si tu móvil es compatible con eSIM.",
     "fallback": "Todavía no tengo una respuesta segura para eso. Nuestro equipo de atención te ayudará personalmente – normalmente en menos de 2 horas.",
-    "contactText": "¡Claro! Escríbenos – respondemos en menos de 2 horas. support@passport.io · todos los días de 8:00 a 22:00",
+    "contactText": "¡Claro! Escríbenos – respondemos en menos de 2 horas. support@pasaport.io · todos los días de 8:00 a 22:00",
     "banners": [
       {
         "title": "¿Mi móvil es compatible con eSIM?",
@@ -11283,7 +11283,7 @@
       {
         "id": "keep-number",
         "question": "¿Conservo mi número habitual?",
-        "answer": "Sí. La eSIM se instala de forma adicional. Tu SIM principal se mantiene – puedes dejarla activa para los SMS y usar la eSIM de passport.io solo para los datos móviles.",
+        "answer": "Sí. La eSIM se instala de forma adicional. Tu SIM principal se mantiene – puedes dejarla activa para los SMS y usar la eSIM de pasaport.io solo para los datos móviles.",
         "keywords": [
           "número",
           "conservar",
@@ -11390,7 +11390,7 @@
       {
         "id": "delivery",
         "question": "¿Cuándo recibo mi pedido?",
-        "answer": "Al instante. Justo después del pago, el código QR de tu eSIM y los datos de instalación están listos en tu cuenta de passport.io, en **Mis eSIM**.",
+        "answer": "Al instante. Justo después del pago, el código QR de tu eSIM y los datos de instalación están listos en tu cuenta de pasaport.io, en **Mis eSIM**.",
         "keywords": [
           "cuándo recibo",
           "entrega",
@@ -11424,7 +11424,7 @@
       {
         "id": "no-internet",
         "question": "Mi eSIM está conectada pero no tengo internet, ¿qué hago?",
-        "answer": "Sigue estos pasos en orden; la mayoría de los problemas se resuelven en 1–2 minutos:\n\n- **¿Está activado el roaming de datos?** Debe estar activado para la línea eSIM.\n- **¿La eSIM está elegida para datos móviles?** Ajustes → Datos móviles → elige la eSIM de passport.io como línea de **Datos**.\n- Activa el **modo avión** 15 segundos y desactívalo.\n- **Reinicia el teléfono.**\n- ¿Nada? Cambia de **5G a 4G/LTE** y **elige la red manualmente**.\n- Si el campo APN está vacío, pon el **APN en automático**.\n\n¿Sigue sin funcionar? Envíanos una captura de pantalla.",
+        "answer": "Sigue estos pasos en orden; la mayoría de los problemas se resuelven en 1–2 minutos:\n\n- **¿Está activado el roaming de datos?** Debe estar activado para la línea eSIM.\n- **¿La eSIM está elegida para datos móviles?** Ajustes → Datos móviles → elige la eSIM de pasaport.io como línea de **Datos**.\n- Activa el **modo avión** 15 segundos y desactívalo.\n- **Reinicia el teléfono.**\n- ¿Nada? Cambia de **5G a 4G/LTE** y **elige la red manualmente**.\n- Si el campo APN está vacío, pon el **APN en automático**.\n\n¿Sigue sin funcionar? Envíanos una captura de pantalla.",
         "keywords": [
           "no tengo internet",
           "internet no funciona",
@@ -11457,7 +11457,7 @@
       {
         "id": "code-invalid",
         "question": "Me aparece el error «Este código ya no es válido»",
-        "answer": "Suele aparecer cuando la **eSIM ya está instalada**: cada código QR solo se puede usar **una vez**.\n\n- Mira en Ajustes → Datos móviles/SIM: ¿aparece la eSIM de passport.io? Entonces ya está instalada; solo activa la línea.\n- Si el escaneo se interrumpió: **desactiva la VPN**, conéctate a un buen Wi-Fi, actualiza el sistema e inténtalo de nuevo.\n- Puedes eliminar eSIM antiguas que no uses, pero **nunca borres la eSIM de passport.io**.\n\nSi no aparece, escríbenos con tu número de pedido.",
+        "answer": "Suele aparecer cuando la **eSIM ya está instalada**: cada código QR solo se puede usar **una vez**.\n\n- Mira en Ajustes → Datos móviles/SIM: ¿aparece la eSIM de pasaport.io? Entonces ya está instalada; solo activa la línea.\n- Si el escaneo se interrumpió: **desactiva la VPN**, conéctate a un buen Wi-Fi, actualiza el sistema e inténtalo de nuevo.\n- Puedes eliminar eSIM antiguas que no uses, pero **nunca borres la eSIM de pasaport.io**.\n\nSi no aparece, escríbenos con tu número de pedido.",
         "keywords": [
           "ya no es válido",
           "código inválido",
@@ -11587,7 +11587,7 @@
       {
         "id": "apn",
         "question": "¿Qué es el APN y tengo que cambiarlo?",
-        "answer": "El APN indica a tu teléfono por qué puerta salir a internet. En las eSIM de passport.io se configura **normalmente de forma automática**.\n\n- **iPhone:** Ajustes → Datos móviles → eSIM → **Red de datos móviles**.\n- **Android:** Ajustes → Conexiones → Redes móviles → **Nombres de punto de acceso** → menú → **Restablecer**.\n\nSi el campo está vacío y no hay internet, escríbenos y te enviamos el APN correcto.",
+        "answer": "El APN indica a tu teléfono por qué puerta salir a internet. En las eSIM de pasaport.io se configura **normalmente de forma automática**.\n\n- **iPhone:** Ajustes → Datos móviles → eSIM → **Red de datos móviles**.\n- **Android:** Ajustes → Conexiones → Redes móviles → **Nombres de punto de acceso** → menú → **Restablecer**.\n\nSi el campo está vacío y no hay internet, escríbenos y te enviamos el APN correcto.",
         "keywords": [
           "apn",
           "punto de acceso",
@@ -11612,7 +11612,7 @@
       {
         "id": "avoid-roaming-costs",
         "question": "¿Cómo evito cargos de roaming en mi SIM habitual?",
-        "answer": "- Elige solo la eSIM de passport.io para **datos móviles**.\n- **Desactiva el roaming de datos** en tu línea principal.\n- iPhone: **desactiva** **Permitir cambio de datos móviles**.\n- Puedes dejar tu línea principal para llamadas/SMS; se aplican las tarifas de roaming de tu operador.",
+        "answer": "- Elige solo la eSIM de pasaport.io para **datos móviles**.\n- **Desactiva el roaming de datos** en tu línea principal.\n- iPhone: **desactiva** **Permitir cambio de datos móviles**.\n- Puedes dejar tu línea principal para llamadas/SMS; se aplican las tarifas de roaming de tu operador.",
         "keywords": [
           "cargos de roaming",
           "roaming",
@@ -11721,7 +11721,7 @@
       {
         "id": "multiple-esims",
         "question": "¿Puedo tener varias eSIM en mi teléfono?",
-        "answer": "Sí. La mayoría de teléfonos **guardan varios perfiles eSIM**, pero solo **1–2 líneas están activas** a la vez (p. ej. tu línea principal + la eSIM de passport.io). Puedes cambiar entre ellas en Ajustes.",
+        "answer": "Sí. La mayoría de teléfonos **guardan varios perfiles eSIM**, pero solo **1–2 líneas están activas** a la vez (p. ej. tu línea principal + la eSIM de pasaport.io). Puedes cambiar entre ellas en Ajustes.",
         "keywords": [
           "varias esim",
           "dos esim",
@@ -11774,7 +11774,7 @@
       {
         "id": "phone-number",
         "question": "¿Recibo un número de teléfono local con la eSIM?",
-        "answer": "No, las eSIM de passport.io son **solo de datos**, sin número local. Tu número sigue en tu línea principal; puedes llamar por WhatsApp, FaceTime o Telegram.",
+        "answer": "No, las eSIM de pasaport.io son **solo de datos**, sin número local. Tu número sigue en tu línea principal; puedes llamar por WhatsApp, FaceTime o Telegram.",
         "keywords": [
           "número de teléfono",
           "número local",
@@ -11876,7 +11876,7 @@
       {
         "id": "esim-vs-roaming",
         "question": "¿eSIM, roaming del operador o SIM local?",
-        "answer": "- **Roaming del operador:** cómodo pero a menudo muy caro.\n- **SIM local:** puede ser barata, pero hay que buscar tienda, registrarse con pasaporte y cambiar la tarjeta.\n- **eSIM de passport.io:** se configura en 2 minutos antes de salir, internet al aterrizar, tu número sigue activo y el precio es fijo de antemano.",
+        "answer": "- **Roaming del operador:** cómodo pero a menudo muy caro.\n- **SIM local:** puede ser barata, pero hay que buscar tienda, registrarse con pasaporte y cambiar la tarjeta.\n- **eSIM de pasaport.io:** se configura en 2 minutos antes de salir, internet al aterrizar, tu número sigue activo y el precio es fijo de antemano.",
         "keywords": [
           "roaming o esim",
           "sim local",
@@ -12184,7 +12184,7 @@
       {
         "id": "data-roaming",
         "question": "¿Qué es el roaming de datos y cómo lo activo para la eSIM?",
-        "answer": "El **roaming de datos (itinerancia)** significa que tu teléfono usa una red extranjera fuera de su país de origen. Las eSIM de viaje funcionan en el extranjero en **roaming**: debe estar activado para la línea eSIM. No cuesta nada extra.\n\n- **iPhone:** Ajustes → Datos móviles → toca la eSIM de passport.io → activa **Itinerancia de datos**.\n- **Samsung:** Ajustes → Conexiones → Redes móviles → activa **Itinerancia de datos**.\n- **Google Pixel:** Ajustes → Redes e Internet → SIMs → toca la eSIM → activa **Roaming**.\n- **Xiaomi / Redmi:** Ajustes → Tarjetas SIM y redes móviles → eSIM → activa **Itinerancia de datos**.\n\nMantén el roaming **desactivado** en tu SIM principal.",
+        "answer": "El **roaming de datos (itinerancia)** significa que tu teléfono usa una red extranjera fuera de su país de origen. Las eSIM de viaje funcionan en el extranjero en **roaming**: debe estar activado para la línea eSIM. No cuesta nada extra.\n\n- **iPhone:** Ajustes → Datos móviles → toca la eSIM de pasaport.io → activa **Itinerancia de datos**.\n- **Samsung:** Ajustes → Conexiones → Redes móviles → activa **Itinerancia de datos**.\n- **Google Pixel:** Ajustes → Redes e Internet → SIMs → toca la eSIM → activa **Roaming**.\n- **Xiaomi / Redmi:** Ajustes → Tarjetas SIM y redes móviles → eSIM → activa **Itinerancia de datos**.\n\nMantén el roaming **desactivado** en tu SIM principal.",
         "keywords": [
           "roaming de datos",
           "itinerancia de datos",
@@ -12199,7 +12199,7 @@
       {
         "id": "data-line",
         "question": "¿Cómo elijo la eSIM para los datos móviles?",
-        "answer": "Para que internet vaya por la eSIM de passport.io, elígela como línea de datos:\n\n- **iPhone:** Ajustes → Datos móviles → **Datos móviles** → eSIM de passport.io. Desactiva **Permitir cambio de datos móviles**.\n- **Samsung:** Ajustes → Conexiones → Administrador de SIM → **Datos móviles** → eSIM.\n- **Google Pixel:** Ajustes → Redes e Internet → SIMs → eSIM → activa **Datos móviles**.\n- **Xiaomi / Redmi:** Ajustes → Tarjetas SIM y redes móviles → **Datos móviles** → eSIM.",
+        "answer": "Para que internet vaya por la eSIM de pasaport.io, elígela como línea de datos:\n\n- **iPhone:** Ajustes → Datos móviles → **Datos móviles** → eSIM de pasaport.io. Desactiva **Permitir cambio de datos móviles**.\n- **Samsung:** Ajustes → Conexiones → Administrador de SIM → **Datos móviles** → eSIM.\n- **Google Pixel:** Ajustes → Redes e Internet → SIMs → eSIM → activa **Datos móviles**.\n- **Xiaomi / Redmi:** Ajustes → Tarjetas SIM y redes móviles → **Datos móviles** → eSIM.",
         "keywords": [
           "línea de datos",
           "elegir la esim",
@@ -12245,7 +12245,7 @@
       {
         "id": "install-iphone",
         "question": "¿Cómo instalo la eSIM en un iPhone? (paso a paso)",
-        "answer": "1. **Conéctate a Wi-Fi.**\n2. En el iPhone abre Mi cuenta → Mis eSIM y toca **«Instalar directamente en el iPhone»** (iOS 17.4 o posterior). O: Ajustes → Datos móviles → **Añadir eSIM** → Usar código QR.\n3. Pon un nombre a la línea, p. ej. **passport.io Viaje**.\n4. Deja tu línea principal para llamadas; elige la eSIM de passport.io para **Datos móviles**.\n5. Al llegar: línea activada e **Itinerancia de datos** activada.\n\n[Ir a mi cuenta](account.html)",
+        "answer": "1. **Conéctate a Wi-Fi.**\n2. En el iPhone abre Mi cuenta → Mis eSIM y toca **«Instalar directamente en el iPhone»** (iOS 17.4 o posterior). O: Ajustes → Datos móviles → **Añadir eSIM** → Usar código QR.\n3. Pon un nombre a la línea, p. ej. **pasaport.io Viaje**.\n4. Deja tu línea principal para llamadas; elige la eSIM de pasaport.io para **Datos móviles**.\n5. Al llegar: línea activada e **Itinerancia de datos** activada.\n\n[Ir a mi cuenta](account.html)",
         "keywords": [
           "instalar en iphone",
           "esim iphone",
@@ -12284,7 +12284,7 @@
       {
         "id": "hotspot-setup",
         "question": "¿Cómo activo el hotspot (compartir datos)?",
-        "answer": "El hotspot comparte tu **línea de datos**: primero asegúrate de que la eSIM de passport.io está elegida para datos.\n\n- **iPhone:** Ajustes → **Compartir Internet** → **Permitir a otros conectarse**.\n- **Samsung:** Ajustes → Conexiones → **Zona Wi-Fi y módem**.\n- **Google Pixel:** Ajustes → Redes e Internet → **Compartir Internet**.\n- **Xiaomi / Redmi:** Ajustes → Conexión y uso compartido → **Zona Wi-Fi portátil**.",
+        "answer": "El hotspot comparte tu **línea de datos**: primero asegúrate de que la eSIM de pasaport.io está elegida para datos.\n\n- **iPhone:** Ajustes → **Compartir Internet** → **Permitir a otros conectarse**.\n- **Samsung:** Ajustes → Conexiones → **Zona Wi-Fi y módem**.\n- **Google Pixel:** Ajustes → Redes e Internet → **Compartir Internet**.\n- **Xiaomi / Redmi:** Ajustes → Conexión y uso compartido → **Zona Wi-Fi portátil**.",
         "keywords": [
           "compartir internet",
           "zona wifi",
@@ -12428,7 +12428,7 @@
       {
         "id": "networks-which",
         "question": "¿Qué red voy a usar?",
-        "answer": "En los detalles del paquete aparece, para cada país, **a qué redes locales** puedes conectarte. Tu móvil elige automáticamente la mejor red al llegar; si la señal es débil, también puedes elegirla manualmente.\n\nNota: passport.io no está vinculado a estos operadores; las eSIM usan sus redes.",
+        "answer": "En los detalles del paquete aparece, para cada país, **a qué redes locales** puedes conectarte. Tu móvil elige automáticamente la mejor red al llegar; si la señal es débil, también puedes elegirla manualmente.\n\nNota: pasaport.io no está vinculado a estos operadores; las eSIM usan sus redes.",
         "keywords": [
           "qué red",
           "qué operador",
@@ -12711,7 +12711,7 @@
     },
     "greeting": "Ciao, sono Lina! Come posso aiutarti? Chiedi pure – per esempio se il tuo telefono supporta l'eSIM.",
     "fallback": "Su questo non ho ancora una risposta affidabile. Il nostro team di assistenza ti aiuterà volentieri di persona – di solito entro 2 ore.",
-    "contactText": "Certo! Scrivici – ti risponderemo entro 2 ore. support@passport.io · tutti i giorni 8–22",
+    "contactText": "Certo! Scrivici – ti risponderemo entro 2 ore. support@pasaport.io · tutti i giorni 8–22",
     "banners": [
       {
         "title": "Il mio telefono è compatibile con l'eSIM?",
@@ -12822,7 +12822,7 @@
       {
         "id": "keep-number",
         "question": "Mantengo il mio numero abituale?",
-        "answer": "Sì. La eSIM viene installata in aggiunta. La tua SIM principale resta – puoi tenerla attiva per gli SMS e usare la eSIM passport.io solo per i dati mobili.",
+        "answer": "Sì. La eSIM viene installata in aggiunta. La tua SIM principale resta – puoi tenerla attiva per gli SMS e usare la eSIM pasaport.io solo per i dati mobili.",
         "keywords": [
           "mantengo il numero",
           "il mio numero resta",
@@ -12929,7 +12929,7 @@
       {
         "id": "delivery",
         "question": "Quando ricevo il mio ordine?",
-        "answer": "Subito. Appena dopo il pagamento, il codice QR della eSIM e i dati di installazione sono pronti nel tuo account passport.io, in **Le mie eSIM**.",
+        "answer": "Subito. Appena dopo il pagamento, il codice QR della eSIM e i dati di installazione sono pronti nel tuo account pasaport.io, in **Le mie eSIM**.",
         "keywords": [
           "quando ricevo",
           "quando arriva",
@@ -12966,7 +12966,7 @@
       {
         "id": "no-internet",
         "question": "La eSIM è connessa ma non c'è internet – cosa faccio?",
-        "answer": "Segui questi passaggi – la maggior parte dei problemi si risolve in 1–2 minuti:\n\n- **Il roaming dati è attivo?** Il **Roaming dati** deve essere attivo per la linea eSIM.\n- **La eSIM è scelta per i dati mobili?** Impostazioni → Cellulare/Dati mobili → scegli la eSIM passport.io come linea per i **Dati cellulare**.\n- Attiva la **modalità aereo** per 15 secondi, poi disattivala.\n- **Riavvia il telefono.**\n- Ancora niente? Passa da **5G a 4G/LTE** e **seleziona la rete manualmente**.\n- Se il campo APN è vuoto, imposta l'**APN su automatico**.\n\nAncora bloccato? Mandaci uno screenshot e ti aiutiamo.",
+        "answer": "Segui questi passaggi – la maggior parte dei problemi si risolve in 1–2 minuti:\n\n- **Il roaming dati è attivo?** Il **Roaming dati** deve essere attivo per la linea eSIM.\n- **La eSIM è scelta per i dati mobili?** Impostazioni → Cellulare/Dati mobili → scegli la eSIM pasaport.io come linea per i **Dati cellulare**.\n- Attiva la **modalità aereo** per 15 secondi, poi disattivala.\n- **Riavvia il telefono.**\n- Ancora niente? Passa da **5G a 4G/LTE** e **seleziona la rete manualmente**.\n- Se il campo APN è vuoto, imposta l'**APN su automatico**.\n\nAncora bloccato? Mandaci uno screenshot e ti aiutiamo.",
         "keywords": [
           "niente internet",
           "internet non funziona",
@@ -12995,7 +12995,7 @@
       {
         "id": "code-invalid",
         "question": "Ricevo l'errore \"Questo codice non è più valido\"",
-        "answer": "Questo errore compare di solito quando la **eSIM è già installata** – ogni codice QR si può usare **una sola volta**.\n\n- Controlla Impostazioni → Cellulare/SIM: la eSIM passport.io è nell'elenco? Allora l'installazione è fatta – attiva solo la linea.\n- Se la scansione si è interrotta: **disattiva la VPN**, collegati a un Wi-Fi forte, aggiorna il software e riprova.\n- Puoi rimuovere vecchie eSIM che non usi più – ma **non eliminare mai la eSIM passport.io**.\n\nSe la eSIM non compare, scrivici con il numero d'ordine e controlliamo.",
+        "answer": "Questo errore compare di solito quando la **eSIM è già installata** – ogni codice QR si può usare **una sola volta**.\n\n- Controlla Impostazioni → Cellulare/SIM: la eSIM pasaport.io è nell'elenco? Allora l'installazione è fatta – attiva solo la linea.\n- Se la scansione si è interrotta: **disattiva la VPN**, collegati a un Wi-Fi forte, aggiorna il software e riprova.\n- Puoi rimuovere vecchie eSIM che non usi più – ma **non eliminare mai la eSIM pasaport.io**.\n\nSe la eSIM non compare, scrivici con il numero d'ordine e controlliamo.",
         "keywords": [
           "codice non più valido",
           "codice non valido",
@@ -13104,7 +13104,7 @@
       {
         "id": "apn",
         "question": "Cos'è l'APN e devo cambiarlo?",
-        "answer": "L'APN indica al telefono quale accesso usare per internet. Sulle eSIM passport.io l'APN è **di solito impostato automaticamente**.\n\n- **iPhone:** Impostazioni → Cellulare → eSIM → **Rete dati cellulare**.\n- **Android:** Impostazioni → Connessioni → Reti mobili → **Nomi punti di accesso** → menu → **Ripristina predefiniti**.\n\nSe il campo è vuoto e internet non funziona, scrivici e ti inviamo l'APN corretto.",
+        "answer": "L'APN indica al telefono quale accesso usare per internet. Sulle eSIM pasaport.io l'APN è **di solito impostato automaticamente**.\n\n- **iPhone:** Impostazioni → Cellulare → eSIM → **Rete dati cellulare**.\n- **Android:** Impostazioni → Connessioni → Reti mobili → **Nomi punti di accesso** → menu → **Ripristina predefiniti**.\n\nSe il campo è vuoto e internet non funziona, scrivici e ti inviamo l'APN corretto.",
         "keywords": [
           "apn",
           "impostazioni apn",
@@ -13128,7 +13128,7 @@
       {
         "id": "avoid-roaming-costs",
         "question": "Come evito i costi di roaming sulla mia SIM abituale?",
-        "answer": "- Scegli solo la eSIM passport.io per i **dati mobili**.\n- **Disattiva il roaming dati** sulla linea principale (su iPhone ogni linea ha la sua impostazione).\n- iPhone: **disattiva** **Consenti cambio dati cellulare** – altrimenti il telefono può passare alla linea principale quando il segnale della eSIM è debole.\n- Puoi tenere attiva la linea principale per chiamate/SMS; per quelle possono valere le tariffe roaming del tuo operatore.",
+        "answer": "- Scegli solo la eSIM pasaport.io per i **dati mobili**.\n- **Disattiva il roaming dati** sulla linea principale (su iPhone ogni linea ha la sua impostazione).\n- iPhone: **disattiva** **Consenti cambio dati cellulare** – altrimenti il telefono può passare alla linea principale quando il segnale della eSIM è debole.\n- Puoi tenere attiva la linea principale per chiamate/SMS; per quelle possono valere le tariffe roaming del tuo operatore.",
         "keywords": [
           "costi di roaming",
           "evitare il roaming",
@@ -13230,7 +13230,7 @@
       {
         "id": "multiple-esims",
         "question": "Posso avere più di una eSIM sul telefono?",
-        "answer": "Sì. La maggior parte dei telefoni può **memorizzare più profili eSIM**, ma di solito solo **1–2 linee sono attive** contemporaneamente (ad es. la linea principale + la eSIM passport.io). Nelle impostazioni puoi passare da una eSIM all'altra per paesi diversi.",
+        "answer": "Sì. La maggior parte dei telefoni può **memorizzare più profili eSIM**, ma di solito solo **1–2 linee sono attive** contemporaneamente (ad es. la linea principale + la eSIM pasaport.io). Nelle impostazioni puoi passare da una eSIM all'altra per paesi diversi.",
         "keywords": [
           "più esim",
           "due esim",
@@ -13282,7 +13282,7 @@
       {
         "id": "phone-number",
         "question": "Ricevo un numero di telefono locale con la eSIM?",
-        "answer": "No, le eSIM passport.io sono **solo dati** e non includono un numero locale. Il tuo numero resta sulla linea principale; puoi chiamare con WhatsApp, FaceTime o Telegram.",
+        "answer": "No, le eSIM pasaport.io sono **solo dati** e non includono un numero locale. Il tuo numero resta sulla linea principale; puoi chiamare con WhatsApp, FaceTime o Telegram.",
         "keywords": [
           "numero di telefono",
           "numero locale",
@@ -13368,7 +13368,7 @@
       {
         "id": "esim-vs-roaming",
         "question": "eSIM, roaming dell'operatore o SIM locale?",
-        "answer": "- **Roaming dell'operatore:** comodo ma spesso molto caro.\n- **SIM locale:** può essere economica, ma devi trovare un negozio, registrarti con il passaporto e cambiare scheda.\n- **eSIM passport.io:** configurata in 2 minuti prima di partire, online appena atterri, il tuo numero resta attivo e il prezzo è fisso in anticipo – nessuna sorpresa in bolletta.",
+        "answer": "- **Roaming dell'operatore:** comodo ma spesso molto caro.\n- **SIM locale:** può essere economica, ma devi trovare un negozio, registrarti con il passaporto e cambiare scheda.\n- **eSIM pasaport.io:** configurata in 2 minuti prima di partire, online appena atterri, il tuo numero resta attivo e il prezzo è fisso in anticipo – nessuna sorpresa in bolletta.",
         "keywords": [
           "esim o roaming",
           "esim vs roaming",
@@ -13631,7 +13631,7 @@
       {
         "id": "data-roaming",
         "question": "Cos'è il roaming dati e come lo attivo per la eSIM?",
-        "answer": "Il **roaming dati** significa che il telefono usa una rete straniera fuori dal suo Paese d'origine. Le eSIM da viaggio funzionano all'estero tramite **roaming** – quindi il roaming dati deve essere attivo per la linea eSIM. Non costa nulla in più.\n\n- **iPhone:** Impostazioni → Cellulare → tocca la eSIM passport.io → attiva **Roaming dati**.\n- **Samsung:** Impostazioni → Connessioni → Reti mobili → attiva **Roaming dati**.\n- **Google Pixel:** Impostazioni → Rete e Internet → SIM → tocca la eSIM → attiva **Roaming**.\n- **Xiaomi / Redmi:** Impostazioni → Schede SIM e reti mobili → tocca la eSIM → attiva **Roaming dati**.\n\nTieni il roaming dati **disattivato** sulla SIM principale.",
+        "answer": "Il **roaming dati** significa che il telefono usa una rete straniera fuori dal suo Paese d'origine. Le eSIM da viaggio funzionano all'estero tramite **roaming** – quindi il roaming dati deve essere attivo per la linea eSIM. Non costa nulla in più.\n\n- **iPhone:** Impostazioni → Cellulare → tocca la eSIM pasaport.io → attiva **Roaming dati**.\n- **Samsung:** Impostazioni → Connessioni → Reti mobili → attiva **Roaming dati**.\n- **Google Pixel:** Impostazioni → Rete e Internet → SIM → tocca la eSIM → attiva **Roaming**.\n- **Xiaomi / Redmi:** Impostazioni → Schede SIM e reti mobili → tocca la eSIM → attiva **Roaming dati**.\n\nTieni il roaming dati **disattivato** sulla SIM principale.",
         "keywords": [
           "roaming dati",
           "attivare roaming",
@@ -13646,7 +13646,7 @@
       {
         "id": "data-line",
         "question": "Come scelgo la eSIM per i dati mobili?",
-        "answer": "Perché internet arrivi dalla eSIM passport.io, impostala come linea dati mobili:\n\n- **iPhone:** Impostazioni → Cellulare → **Dati cellulare** → eSIM passport.io. **Disattiva** **Consenti cambio dati cellulare**.\n- **Samsung:** Impostazioni → Connessioni → Gestione SIM → **Dati mobili** → eSIM.\n- **Google Pixel:** Impostazioni → Rete e Internet → SIM → eSIM → attiva **Dati mobili** (disattiva sulla SIM principale).\n- **Xiaomi / Redmi:** Impostazioni → Schede SIM e reti mobili → **Dati mobili / SIM dati predefinita** → eSIM.\n\nLa SIM principale può restare selezionata per chiamate e SMS.",
+        "answer": "Perché internet arrivi dalla eSIM pasaport.io, impostala come linea dati mobili:\n\n- **iPhone:** Impostazioni → Cellulare → **Dati cellulare** → eSIM pasaport.io. **Disattiva** **Consenti cambio dati cellulare**.\n- **Samsung:** Impostazioni → Connessioni → Gestione SIM → **Dati mobili** → eSIM.\n- **Google Pixel:** Impostazioni → Rete e Internet → SIM → eSIM → attiva **Dati mobili** (disattiva sulla SIM principale).\n- **Xiaomi / Redmi:** Impostazioni → Schede SIM e reti mobili → **Dati mobili / SIM dati predefinita** → eSIM.\n\nLa SIM principale può restare selezionata per chiamate e SMS.",
         "keywords": [
           "linea dati",
           "dati mobili su esim",
@@ -13689,7 +13689,7 @@
       {
         "id": "install-iphone",
         "question": "Come installo la eSIM su iPhone? (passo passo)",
-        "answer": "1. **Collegati al Wi-Fi.**\n2. Sull'iPhone apri Il mio account → Le mie eSIM e tocca **\"Installa direttamente su iPhone\"** (iOS 17.4 o successivi). Oppure: Impostazioni → Cellulare → **Aggiungi eSIM** → Usa codice QR.\n3. Dai un nome alla linea, ad es. **passport.io Viaggio**.\n4. Tieni la linea principale per le chiamate; scegli la eSIM passport.io per i **Dati cellulare**.\n5. All'arrivo: assicurati che la linea sia attiva e attiva il **Roaming dati**.\n\n[Vai al mio account](account.html)",
+        "answer": "1. **Collegati al Wi-Fi.**\n2. Sull'iPhone apri Il mio account → Le mie eSIM e tocca **\"Installa direttamente su iPhone\"** (iOS 17.4 o successivi). Oppure: Impostazioni → Cellulare → **Aggiungi eSIM** → Usa codice QR.\n3. Dai un nome alla linea, ad es. **pasaport.io Viaggio**.\n4. Tieni la linea principale per le chiamate; scegli la eSIM pasaport.io per i **Dati cellulare**.\n5. All'arrivo: assicurati che la linea sia attiva e attiva il **Roaming dati**.\n\n[Vai al mio account](account.html)",
         "keywords": [
           "installare su iphone",
           "esim iphone",
@@ -13725,7 +13725,7 @@
       {
         "id": "hotspot-setup",
         "question": "Come attivo l'hotspot?",
-        "answer": "L'hotspot condivide internet della tua **linea dati mobili** – assicurati prima che la eSIM passport.io sia la linea dati.\n\n- **iPhone:** Impostazioni → **Hotspot personale** → **Consenti accesso ad altri**.\n- **Samsung:** Impostazioni → Connessioni → **Router Wi-Fi e tethering** → Router Wi-Fi.\n- **Google Pixel:** Impostazioni → Rete e Internet → **Hotspot e tethering** → Hotspot Wi-Fi.\n- **Xiaomi / Redmi:** Impostazioni → Connessione e condivisione → **Hotspot portatile**.\n\nL'hotspot consuma molti dati; se il tuo piano lo consente è indicato nei dettagli del piano.",
+        "answer": "L'hotspot condivide internet della tua **linea dati mobili** – assicurati prima che la eSIM pasaport.io sia la linea dati.\n\n- **iPhone:** Impostazioni → **Hotspot personale** → **Consenti accesso ad altri**.\n- **Samsung:** Impostazioni → Connessioni → **Router Wi-Fi e tethering** → Router Wi-Fi.\n- **Google Pixel:** Impostazioni → Rete e Internet → **Hotspot e tethering** → Hotspot Wi-Fi.\n- **Xiaomi / Redmi:** Impostazioni → Connessione e condivisione → **Hotspot portatile**.\n\nL'hotspot consuma molti dati; se il tuo piano lo consente è indicato nei dettagli del piano.",
         "keywords": [
           "attivare hotspot",
           "configurare hotspot",
@@ -13853,7 +13853,7 @@
       {
         "id": "networks-which",
         "question": "Quale rete userò?",
-        "answer": "Nei dettagli del pacchetto trovi per ogni paese **a quali reti locali** puoi connetterti. Il telefono sceglie automaticamente la rete migliore all'arrivo; se il segnale è debole puoi sceglierla anche manualmente.\n\nNota: passport.io non è collegato a questi operatori; le eSIM usano le loro reti.",
+        "answer": "Nei dettagli del pacchetto trovi per ogni paese **a quali reti locali** puoi connetterti. Il telefono sceglie automaticamente la rete migliore all'arrivo; se il segnale è debole puoi sceglierla anche manualmente.\n\nNota: pasaport.io non è collegato a questi operatori; le eSIM usano le loro reti.",
         "keywords": [
           "quale rete",
           "quale operatore",
@@ -14133,7 +14133,7 @@
     },
     "greeting": "Oi, eu sou a Lina! Como posso ajudar? É só perguntar – por exemplo, se seu celular aceita eSIM.",
     "fallback": "Ainda não tenho uma resposta confiável para isso. Nossa equipe de atendimento terá prazer em ajudar você pessoalmente – normalmente em até 2 horas.",
-    "contactText": "Claro! Escreva para nós – respondemos em até 2 horas. support@passport.io · todos os dias, das 8h às 22h",
+    "contactText": "Claro! Escreva para nós – respondemos em até 2 horas. support@pasaport.io · todos os dias, das 8h às 22h",
     "banners": [
       {
         "title": "Meu celular é compatível com eSIM?",
@@ -14243,7 +14243,7 @@
       {
         "id": "keep-number",
         "question": "Continuo com meu número de sempre?",
-        "answer": "Sim. O eSIM é instalado como adicional. Seu chip principal continua – você pode mantê-lo ativo para SMS e usar o eSIM da passport.io só para dados móveis.",
+        "answer": "Sim. O eSIM é instalado como adicional. Seu chip principal continua – você pode mantê-lo ativo para SMS e usar o eSIM da pasaport.io só para dados móveis.",
         "keywords": [
           "mantenho meu número",
           "meu número continua",
@@ -14350,7 +14350,7 @@
       {
         "id": "delivery",
         "question": "Quando recebo meu pedido?",
-        "answer": "Na hora. Logo após o pagamento, o QR code do seu eSIM e os dados de instalação ficam prontos na sua conta passport.io, em **Meus eSIMs**.",
+        "answer": "Na hora. Logo após o pagamento, o QR code do seu eSIM e os dados de instalação ficam prontos na sua conta pasaport.io, em **Meus eSIMs**.",
         "keywords": [
           "quando recebo",
           "quando chega",
@@ -14388,7 +14388,7 @@
       {
         "id": "no-internet",
         "question": "Meu eSIM está conectado, mas sem internet – o que faço?",
-        "answer": "Siga estes passos – a maioria dos problemas se resolve em 1–2 minutos:\n\n- **O roaming de dados está ligado?** O **Roaming de Dados** precisa estar ativo na linha do eSIM.\n- **O eSIM está escolhido para dados móveis?** Ajustes → Celular/Dados móveis → escolha o eSIM da passport.io como linha de **Dados Celulares**.\n- Ative o **modo avião** por 15 segundos e desative.\n- **Reinicie o celular.**\n- Ainda nada? Mude de **5G para 4G/LTE** e **selecione a rede manualmente**.\n- Se o campo APN estiver vazio, deixe o **APN no automático**.\n\nAinda com problema? Mande um print e a gente ajuda.",
+        "answer": "Siga estes passos – a maioria dos problemas se resolve em 1–2 minutos:\n\n- **O roaming de dados está ligado?** O **Roaming de Dados** precisa estar ativo na linha do eSIM.\n- **O eSIM está escolhido para dados móveis?** Ajustes → Celular/Dados móveis → escolha o eSIM da pasaport.io como linha de **Dados Celulares**.\n- Ative o **modo avião** por 15 segundos e desative.\n- **Reinicie o celular.**\n- Ainda nada? Mude de **5G para 4G/LTE** e **selecione a rede manualmente**.\n- Se o campo APN estiver vazio, deixe o **APN no automático**.\n\nAinda com problema? Mande um print e a gente ajuda.",
         "keywords": [
           "sem internet",
           "internet não funciona",
@@ -14414,7 +14414,7 @@
       {
         "id": "code-invalid",
         "question": "Aparece o erro \"Este código não é mais válido\"",
-        "answer": "Esse erro costuma aparecer quando o **eSIM já está instalado** – cada QR code só pode ser usado **uma vez**.\n\n- Confira Ajustes → Celular/SIMs: o eSIM da passport.io aparece na lista? Então a instalação está feita – é só ligar a linha.\n- Se o escaneamento foi interrompido: **desative a VPN**, conecte-se a um Wi-Fi forte, atualize o sistema e tente de novo.\n- Você pode remover eSIMs antigos que não usa mais – mas **nunca apague o eSIM da passport.io**.\n\nSe o eSIM não aparecer, fale com a gente informando o número do pedido e verificamos.",
+        "answer": "Esse erro costuma aparecer quando o **eSIM já está instalado** – cada QR code só pode ser usado **uma vez**.\n\n- Confira Ajustes → Celular/SIMs: o eSIM da pasaport.io aparece na lista? Então a instalação está feita – é só ligar a linha.\n- Se o escaneamento foi interrompido: **desative a VPN**, conecte-se a um Wi-Fi forte, atualize o sistema e tente de novo.\n- Você pode remover eSIMs antigos que não usa mais – mas **nunca apague o eSIM da pasaport.io**.\n\nSe o eSIM não aparecer, fale com a gente informando o número do pedido e verificamos.",
         "keywords": [
           "código não é mais válido",
           "código inválido",
@@ -14521,7 +14521,7 @@
       {
         "id": "apn",
         "question": "O que é APN e preciso mudar?",
-        "answer": "O APN diz ao celular qual acesso usar para a internet. Nos eSIMs da passport.io o APN **normalmente é configurado automaticamente**.\n\n- **iPhone:** Ajustes → Celular → eSIM → **Rede de Dados Celulares**.\n- **Android:** Configurações → Conexões → Redes móveis → **Nomes de pontos de acesso** → menu → **Restaurar padrão**.\n\nSe o campo estiver vazio e a internet não funcionar, fale com a gente que mandamos o APN certo.",
+        "answer": "O APN diz ao celular qual acesso usar para a internet. Nos eSIMs da pasaport.io o APN **normalmente é configurado automaticamente**.\n\n- **iPhone:** Ajustes → Celular → eSIM → **Rede de Dados Celulares**.\n- **Android:** Configurações → Conexões → Redes móveis → **Nomes de pontos de acesso** → menu → **Restaurar padrão**.\n\nSe o campo estiver vazio e a internet não funcionar, fale com a gente que mandamos o APN certo.",
         "keywords": [
           "apn",
           "configurar apn",
@@ -14545,7 +14545,7 @@
       {
         "id": "avoid-roaming-costs",
         "question": "Como evito cobranças de roaming no meu chip normal?",
-        "answer": "- Escolha só o eSIM da passport.io para **dados móveis**.\n- **Desative o Roaming de Dados** na sua linha principal (no iPhone cada linha tem sua configuração).\n- iPhone: **desative** **Permitir Troca de Dados Celulares** – senão o celular pode pular para a linha principal quando o sinal do eSIM estiver fraco.\n- Você pode deixar a linha principal ligada para ligações/SMS; para isso podem valer as tarifas de roaming da sua operadora.",
+        "answer": "- Escolha só o eSIM da pasaport.io para **dados móveis**.\n- **Desative o Roaming de Dados** na sua linha principal (no iPhone cada linha tem sua configuração).\n- iPhone: **desative** **Permitir Troca de Dados Celulares** – senão o celular pode pular para a linha principal quando o sinal do eSIM estiver fraco.\n- Você pode deixar a linha principal ligada para ligações/SMS; para isso podem valer as tarifas de roaming da sua operadora.",
         "keywords": [
           "cobrança de roaming",
           "evitar roaming",
@@ -14644,7 +14644,7 @@
       {
         "id": "multiple-esims",
         "question": "Posso ter mais de um eSIM no celular?",
-        "answer": "Sim. A maioria dos celulares consegue **guardar vários perfis de eSIM**, mas normalmente só **1–2 linhas ficam ativas** ao mesmo tempo (por exemplo, sua linha principal + o eSIM da passport.io). Nos ajustes você alterna entre eSIMs de países diferentes.",
+        "answer": "Sim. A maioria dos celulares consegue **guardar vários perfis de eSIM**, mas normalmente só **1–2 linhas ficam ativas** ao mesmo tempo (por exemplo, sua linha principal + o eSIM da pasaport.io). Nos ajustes você alterna entre eSIMs de países diferentes.",
         "keywords": [
           "vários esims",
           "dois esims",
@@ -14696,7 +14696,7 @@
       {
         "id": "phone-number",
         "question": "Recebo um número de telefone local com o eSIM?",
-        "answer": "Não, os eSIMs da passport.io são **só de dados** e não incluem número local. Seu número continua na linha principal; você pode ligar pelo WhatsApp, FaceTime ou Telegram.",
+        "answer": "Não, os eSIMs da pasaport.io são **só de dados** e não incluem número local. Seu número continua na linha principal; você pode ligar pelo WhatsApp, FaceTime ou Telegram.",
         "keywords": [
           "número de telefone",
           "número local",
@@ -14782,7 +14782,7 @@
       {
         "id": "esim-vs-roaming",
         "question": "eSIM, roaming da operadora ou chip local?",
-        "answer": "- **Roaming da operadora:** prático, mas muitas vezes bem caro.\n- **Chip local:** pode ser barato, mas você precisa achar uma loja, se cadastrar com o passaporte e trocar o chip.\n- **eSIM da passport.io:** configurado em 2 minutos antes de viajar, online assim que pousa, seu número continua ativo e o preço é fixo desde o início – sem susto na conta.",
+        "answer": "- **Roaming da operadora:** prático, mas muitas vezes bem caro.\n- **Chip local:** pode ser barato, mas você precisa achar uma loja, se cadastrar com o passaporte e trocar o chip.\n- **eSIM da pasaport.io:** configurado em 2 minutos antes de viajar, online assim que pousa, seu número continua ativo e o preço é fixo desde o início – sem susto na conta.",
         "keywords": [
           "esim ou roaming",
           "esim vs roaming",
@@ -15043,7 +15043,7 @@
       {
         "id": "data-roaming",
         "question": "O que é roaming de dados e como ativo para o eSIM?",
-        "answer": "**Roaming de dados** significa que seu celular usa uma rede estrangeira fora do país de origem. eSIMs de viagem funcionam no exterior por **roaming** – então o roaming de dados precisa estar ligado na linha do eSIM. Não tem custo extra.\n\n- **iPhone:** Ajustes → Celular → toque no eSIM da passport.io → ative **Roaming de Dados**.\n- **Samsung:** Configurações → Conexões → Redes móveis → ative **Roaming de dados**.\n- **Google Pixel:** Configurações → Rede e Internet → SIMs → toque no eSIM → ative **Roaming**.\n- **Xiaomi / Redmi:** Configurações → Cartões SIM e redes móveis → toque no eSIM → ative **Roaming de dados**.\n\nDeixe o roaming de dados **desligado** no seu chip principal.",
+        "answer": "**Roaming de dados** significa que seu celular usa uma rede estrangeira fora do país de origem. eSIMs de viagem funcionam no exterior por **roaming** – então o roaming de dados precisa estar ligado na linha do eSIM. Não tem custo extra.\n\n- **iPhone:** Ajustes → Celular → toque no eSIM da pasaport.io → ative **Roaming de Dados**.\n- **Samsung:** Configurações → Conexões → Redes móveis → ative **Roaming de dados**.\n- **Google Pixel:** Configurações → Rede e Internet → SIMs → toque no eSIM → ative **Roaming**.\n- **Xiaomi / Redmi:** Configurações → Cartões SIM e redes móveis → toque no eSIM → ative **Roaming de dados**.\n\nDeixe o roaming de dados **desligado** no seu chip principal.",
         "keywords": [
           "roaming de dados",
           "ativar roaming",
@@ -15060,7 +15060,7 @@
       {
         "id": "data-line",
         "question": "Como escolho o eSIM para dados móveis?",
-        "answer": "Para a internet vir do eSIM da passport.io, defina-o como linha de dados móveis:\n\n- **iPhone:** Ajustes → Celular → **Dados Celulares** → eSIM da passport.io. **Desative** **Permitir Troca de Dados Celulares**.\n- **Samsung:** Configurações → Conexões → Gerenciador de SIM → **Dados móveis** → eSIM.\n- **Google Pixel:** Configurações → Rede e Internet → SIMs → eSIM → ative **Dados móveis** (desative no chip principal).\n- **Xiaomi / Redmi:** Configurações → Cartões SIM e redes móveis → **Dados móveis / SIM de dados padrão** → eSIM.\n\nSeu chip principal pode continuar escolhido para ligações e SMS.",
+        "answer": "Para a internet vir do eSIM da pasaport.io, defina-o como linha de dados móveis:\n\n- **iPhone:** Ajustes → Celular → **Dados Celulares** → eSIM da pasaport.io. **Desative** **Permitir Troca de Dados Celulares**.\n- **Samsung:** Configurações → Conexões → Gerenciador de SIM → **Dados móveis** → eSIM.\n- **Google Pixel:** Configurações → Rede e Internet → SIMs → eSIM → ative **Dados móveis** (desative no chip principal).\n- **Xiaomi / Redmi:** Configurações → Cartões SIM e redes móveis → **Dados móveis / SIM de dados padrão** → eSIM.\n\nSeu chip principal pode continuar escolhido para ligações e SMS.",
         "keywords": [
           "linha de dados",
           "dados móveis no esim",
@@ -15103,7 +15103,7 @@
       {
         "id": "install-iphone",
         "question": "Como instalo o eSIM no iPhone? (passo a passo)",
-        "answer": "1. **Conecte-se ao Wi-Fi.**\n2. No iPhone, abra Minha conta → Meus eSIMs e toque em **\"Instalar direto no iPhone\"** (iOS 17.4 ou mais recente). Ou: Ajustes → Celular → **Adicionar eSIM** → Usar Código QR.\n3. Dê um nome à linha, por exemplo **passport.io Viagem**.\n4. Mantenha sua linha principal para ligações; escolha o eSIM da passport.io para **Dados Celulares**.\n5. Ao chegar: confira se a linha está ligada e ative o **Roaming de Dados**.\n\n[Ir para minha conta](account.html)",
+        "answer": "1. **Conecte-se ao Wi-Fi.**\n2. No iPhone, abra Minha conta → Meus eSIMs e toque em **\"Instalar direto no iPhone\"** (iOS 17.4 ou mais recente). Ou: Ajustes → Celular → **Adicionar eSIM** → Usar Código QR.\n3. Dê um nome à linha, por exemplo **pasaport.io Viagem**.\n4. Mantenha sua linha principal para ligações; escolha o eSIM da pasaport.io para **Dados Celulares**.\n5. Ao chegar: confira se a linha está ligada e ative o **Roaming de Dados**.\n\n[Ir para minha conta](account.html)",
         "keywords": [
           "instalar no iphone",
           "esim iphone",
@@ -15138,7 +15138,7 @@
       {
         "id": "hotspot-setup",
         "question": "Como ligo o hotspot?",
-        "answer": "O hotspot compartilha a internet da sua **linha de dados móveis** – primeiro confira se o eSIM da passport.io é sua linha de dados.\n\n- **iPhone:** Ajustes → **Acesso Pessoal** → **Permitir Que Outros Acessem**.\n- **Samsung:** Configurações → Conexões → **Roteador Wi-Fi e Ancoragem** → Roteador Wi-Fi.\n- **Google Pixel:** Configurações → Rede e Internet → **Ponto de acesso e tethering** → Ponto de acesso Wi-Fi.\n- **Xiaomi / Redmi:** Configurações → Conexão e compartilhamento → **Ponto de acesso portátil**.\n\nO hotspot gasta muitos dados; se o seu plano permite, está nos detalhes do plano.",
+        "answer": "O hotspot compartilha a internet da sua **linha de dados móveis** – primeiro confira se o eSIM da pasaport.io é sua linha de dados.\n\n- **iPhone:** Ajustes → **Acesso Pessoal** → **Permitir Que Outros Acessem**.\n- **Samsung:** Configurações → Conexões → **Roteador Wi-Fi e Ancoragem** → Roteador Wi-Fi.\n- **Google Pixel:** Configurações → Rede e Internet → **Ponto de acesso e tethering** → Ponto de acesso Wi-Fi.\n- **Xiaomi / Redmi:** Configurações → Conexão e compartilhamento → **Ponto de acesso portátil**.\n\nO hotspot gasta muitos dados; se o seu plano permite, está nos detalhes do plano.",
         "keywords": [
           "ligar hotspot",
           "configurar hotspot",
@@ -15260,7 +15260,7 @@
       {
         "id": "networks-which",
         "question": "Qual rede vou usar?",
-        "answer": "Os detalhes do pacote mostram, para cada país, **a quais redes locais** você pode se conectar. O celular escolhe automaticamente a melhor rede ao chegar; se o sinal estiver fraco, você também pode escolher manualmente.\n\nObs.: a passport.io não tem vínculo com essas operadoras; os eSIMs usam as redes delas.",
+        "answer": "Os detalhes do pacote mostram, para cada país, **a quais redes locais** você pode se conectar. O celular escolhe automaticamente a melhor rede ao chegar; se o sinal estiver fraco, você também pode escolher manualmente.\n\nObs.: a pasaport.io não tem vínculo com essas operadoras; os eSIMs usam as redes delas.",
         "keywords": [
           "qual rede",
           "qual operadora",
@@ -15542,7 +15542,7 @@
     },
     "greeting": "Hoi, ik ben Lina! Waarmee kan ik je helpen? Vraag gerust – bijvoorbeeld of je telefoon eSIM ondersteunt.",
     "fallback": "Daar heb ik nog geen betrouwbaar antwoord op. Ons serviceteam helpt je graag persoonlijk – meestal binnen 2 uur.",
-    "contactText": "Natuurlijk! Stuur ons een bericht – we reageren binnen 2 uur. support@passport.io · dagelijks 8–22 uur",
+    "contactText": "Natuurlijk! Stuur ons een bericht – we reageren binnen 2 uur. support@pasaport.io · dagelijks 8–22 uur",
     "banners": [
       {
         "title": "Is mijn telefoon geschikt voor eSIM?",
@@ -15652,7 +15652,7 @@
       {
         "id": "keep-number",
         "question": "Houd ik mijn gewone nummer?",
-        "answer": "Ja. De eSIM wordt extra geïnstalleerd. Je hoofdsimkaart blijft – je kunt hem aan laten voor sms'jes en de passport.io-eSIM alleen voor mobiele data gebruiken.",
+        "answer": "Ja. De eSIM wordt extra geïnstalleerd. Je hoofdsimkaart blijft – je kunt hem aan laten voor sms'jes en de pasaport.io-eSIM alleen voor mobiele data gebruiken.",
         "keywords": [
           "houd ik mijn nummer",
           "mijn nummer blijft",
@@ -15755,7 +15755,7 @@
       {
         "id": "delivery",
         "question": "Wanneer ontvang ik mijn bestelling?",
-        "answer": "Direct. Meteen na de betaling staan je eSIM-QR-code en installatiegegevens klaar in je passport.io-account onder **Mijn eSIM's**.",
+        "answer": "Direct. Meteen na de betaling staan je eSIM-QR-code en installatiegegevens klaar in je pasaport.io-account onder **Mijn eSIM's**.",
         "keywords": [
           "wanneer ontvang ik",
           "wanneer komt het",
@@ -15794,7 +15794,7 @@
       {
         "id": "no-internet",
         "question": "Mijn eSIM is verbonden maar er is geen internet – wat nu?",
-        "answer": "Loop deze stappen door – de meeste problemen zijn in 1–2 minuten opgelost:\n\n- **Staat dataroaming aan?** **Dataroaming** moet aanstaan voor de eSIM-lijn.\n- **Is de eSIM gekozen voor mobiele data?** Instellingen → Mobiel netwerk/Mobiele data → kies de passport.io-eSIM als lijn voor **Mobiele data**.\n- Zet de **vliegtuigmodus** 15 seconden aan en daarna uit.\n- **Herstart je telefoon.**\n- Nog steeds niets? Schakel van **5G naar 4G/LTE** en **kies het netwerk handmatig**.\n- Is het APN-veld leeg, zet de **APN dan op automatisch**.\n\nKom je er niet uit? Stuur ons een screenshot, dan helpen we.",
+        "answer": "Loop deze stappen door – de meeste problemen zijn in 1–2 minuten opgelost:\n\n- **Staat dataroaming aan?** **Dataroaming** moet aanstaan voor de eSIM-lijn.\n- **Is de eSIM gekozen voor mobiele data?** Instellingen → Mobiel netwerk/Mobiele data → kies de pasaport.io-eSIM als lijn voor **Mobiele data**.\n- Zet de **vliegtuigmodus** 15 seconden aan en daarna uit.\n- **Herstart je telefoon.**\n- Nog steeds niets? Schakel van **5G naar 4G/LTE** en **kies het netwerk handmatig**.\n- Is het APN-veld leeg, zet de **APN dan op automatisch**.\n\nKom je er niet uit? Stuur ons een screenshot, dan helpen we.",
         "keywords": [
           "geen internet",
           "internet werkt niet",
@@ -15820,7 +15820,7 @@
       {
         "id": "code-invalid",
         "question": "Ik krijg de fout \"Deze code is niet meer geldig\"",
-        "answer": "Deze fout verschijnt meestal als de **eSIM al is geïnstalleerd** – elke QR-code kan maar **één keer** worden gebruikt.\n\n- Kijk bij Instellingen → Mobiel netwerk/Simkaarten: staat de passport.io-eSIM in de lijst? Dan is de installatie klaar – zet alleen de lijn aan.\n- Is het scannen onderbroken: **zet je VPN uit**, maak verbinding met sterke wifi, update je software en probeer het opnieuw.\n- Je kunt oude eSIMs die je niet meer gebruikt verwijderen – maar **verwijder nooit je passport.io-eSIM**.\n\nStaat de eSIM er niet bij, stuur ons dan je bestelnummer, dan zoeken we het uit.",
+        "answer": "Deze fout verschijnt meestal als de **eSIM al is geïnstalleerd** – elke QR-code kan maar **één keer** worden gebruikt.\n\n- Kijk bij Instellingen → Mobiel netwerk/Simkaarten: staat de pasaport.io-eSIM in de lijst? Dan is de installatie klaar – zet alleen de lijn aan.\n- Is het scannen onderbroken: **zet je VPN uit**, maak verbinding met sterke wifi, update je software en probeer het opnieuw.\n- Je kunt oude eSIMs die je niet meer gebruikt verwijderen – maar **verwijder nooit je pasaport.io-eSIM**.\n\nStaat de eSIM er niet bij, stuur ons dan je bestelnummer, dan zoeken we het uit.",
         "keywords": [
           "code niet meer geldig",
           "ongeldige code",
@@ -15929,7 +15929,7 @@
       {
         "id": "apn",
         "question": "Wat is de APN en moet ik die wijzigen?",
-        "answer": "De APN vertelt je telefoon welk toegangspunt hij voor internet gebruikt. Bij passport.io-eSIMs wordt de APN **meestal automatisch ingesteld**.\n\n- **iPhone:** Instellingen → Mobiel netwerk → eSIM → **Mobiel datanetwerk**.\n- **Android:** Instellingen → Verbindingen → Mobiele netwerken → **Toegangspuntnamen** → menu → **Standaardinstellingen herstellen**.\n\nIs het veld leeg en werkt internet niet, stuur ons dan een bericht, dan sturen we je de juiste APN.",
+        "answer": "De APN vertelt je telefoon welk toegangspunt hij voor internet gebruikt. Bij pasaport.io-eSIMs wordt de APN **meestal automatisch ingesteld**.\n\n- **iPhone:** Instellingen → Mobiel netwerk → eSIM → **Mobiel datanetwerk**.\n- **Android:** Instellingen → Verbindingen → Mobiele netwerken → **Toegangspuntnamen** → menu → **Standaardinstellingen herstellen**.\n\nIs het veld leeg en werkt internet niet, stuur ons dan een bericht, dan sturen we je de juiste APN.",
         "keywords": [
           "apn",
           "apn instellen",
@@ -15954,7 +15954,7 @@
       {
         "id": "avoid-roaming-costs",
         "question": "Hoe voorkom ik roamingkosten op mijn gewone simkaart?",
-        "answer": "- Kies alleen de passport.io-eSIM voor **mobiele data**.\n- **Zet dataroaming uit** op je hoofdlijn (op iPhone heeft elke lijn een eigen instelling).\n- iPhone: zet **Sta wisselen van mobiele data toe** **uit** – anders kan de telefoon naar je hoofdlijn springen als het eSIM-signaal zwak is.\n- Je kunt je hoofdlijn aan laten voor bellen/sms; daarvoor kunnen de roamingtarieven van je eigen provider gelden.",
+        "answer": "- Kies alleen de pasaport.io-eSIM voor **mobiele data**.\n- **Zet dataroaming uit** op je hoofdlijn (op iPhone heeft elke lijn een eigen instelling).\n- iPhone: zet **Sta wisselen van mobiele data toe** **uit** – anders kan de telefoon naar je hoofdlijn springen als het eSIM-signaal zwak is.\n- Je kunt je hoofdlijn aan laten voor bellen/sms; daarvoor kunnen de roamingtarieven van je eigen provider gelden.",
         "keywords": [
           "roamingkosten",
           "roaming voorkomen",
@@ -16054,7 +16054,7 @@
       {
         "id": "multiple-esims",
         "question": "Kan ik meer dan één eSIM op mijn telefoon hebben?",
-        "answer": "Ja. De meeste telefoons kunnen **meerdere eSIM-profielen opslaan**, maar meestal zijn er maar **1–2 lijnen tegelijk actief** (bijv. je hoofdlijn + de passport.io-eSIM). In de instellingen wissel je tussen eSIMs voor verschillende landen.",
+        "answer": "Ja. De meeste telefoons kunnen **meerdere eSIM-profielen opslaan**, maar meestal zijn er maar **1–2 lijnen tegelijk actief** (bijv. je hoofdlijn + de pasaport.io-eSIM). In de instellingen wissel je tussen eSIMs voor verschillende landen.",
         "keywords": [
           "meerdere esims",
           "twee esims",
@@ -16106,7 +16106,7 @@
       {
         "id": "phone-number",
         "question": "Krijg ik een lokaal telefoonnummer bij de eSIM?",
-        "answer": "Nee, passport.io-eSIMs zijn **alleen voor data** en hebben geen lokaal nummer. Je eigen nummer blijft op je hoofdlijn; je kunt bellen via WhatsApp, FaceTime of Telegram.",
+        "answer": "Nee, pasaport.io-eSIMs zijn **alleen voor data** en hebben geen lokaal nummer. Je eigen nummer blijft op je hoofdlijn; je kunt bellen via WhatsApp, FaceTime of Telegram.",
         "keywords": [
           "telefoonnummer",
           "lokaal nummer",
@@ -16190,7 +16190,7 @@
       {
         "id": "esim-vs-roaming",
         "question": "eSIM, roaming van je provider of lokale simkaart?",
-        "answer": "- **Roaming van je provider:** handig maar vaak erg duur.\n- **Lokale simkaart:** kan goedkoop zijn, maar je moet een winkel zoeken, je registreren met je paspoort en kaartjes wisselen.\n- **passport.io-eSIM:** in 2 minuten ingesteld voor vertrek, online zodra je landt, je hoofdnummer blijft aan en de prijs staat vooraf vast – geen schrikrekening.",
+        "answer": "- **Roaming van je provider:** handig maar vaak erg duur.\n- **Lokale simkaart:** kan goedkoop zijn, maar je moet een winkel zoeken, je registreren met je paspoort en kaartjes wisselen.\n- **pasaport.io-eSIM:** in 2 minuten ingesteld voor vertrek, online zodra je landt, je hoofdnummer blijft aan en de prijs staat vooraf vast – geen schrikrekening.",
         "keywords": [
           "esim of roaming",
           "esim vs roaming",
@@ -16210,7 +16210,7 @@
           "veiligheid esim",
           "is het betrouwbaar",
           "is veilig",
-          "passport io is"
+          "pasaport io is"
         ]
       },
       {
@@ -16453,7 +16453,7 @@
       {
         "id": "data-roaming",
         "question": "Wat is dataroaming en hoe zet ik het aan voor de eSIM?",
-        "answer": "**Dataroaming** betekent dat je telefoon buiten het eigen land een buitenlands netwerk gebruikt. Reis-eSIMs werken in het buitenland via **roaming** – daarom moet dataroaming aanstaan voor de eSIM-lijn. Dat kost niets extra.\n\n- **iPhone:** Instellingen → Mobiel netwerk → tik op de passport.io-eSIM → zet **Dataroaming** aan.\n- **Samsung:** Instellingen → Verbindingen → Mobiele netwerken → zet **Dataroaming** aan.\n- **Google Pixel:** Instellingen → Netwerk en internet → Simkaarten → tik op de eSIM → zet **Roaming** aan.\n- **Xiaomi / Redmi:** Instellingen → Simkaarten en mobiele netwerken → tik op de eSIM → zet **Dataroaming** aan.\n\nLaat dataroaming **uit** op je hoofdsimkaart.",
+        "answer": "**Dataroaming** betekent dat je telefoon buiten het eigen land een buitenlands netwerk gebruikt. Reis-eSIMs werken in het buitenland via **roaming** – daarom moet dataroaming aanstaan voor de eSIM-lijn. Dat kost niets extra.\n\n- **iPhone:** Instellingen → Mobiel netwerk → tik op de pasaport.io-eSIM → zet **Dataroaming** aan.\n- **Samsung:** Instellingen → Verbindingen → Mobiele netwerken → zet **Dataroaming** aan.\n- **Google Pixel:** Instellingen → Netwerk en internet → Simkaarten → tik op de eSIM → zet **Roaming** aan.\n- **Xiaomi / Redmi:** Instellingen → Simkaarten en mobiele netwerken → tik op de eSIM → zet **Dataroaming** aan.\n\nLaat dataroaming **uit** op je hoofdsimkaart.",
         "keywords": [
           "dataroaming",
           "roaming aanzetten",
@@ -16469,7 +16469,7 @@
       {
         "id": "data-line",
         "question": "Hoe kies ik de eSIM voor mobiele data?",
-        "answer": "Zodat je internet van de passport.io-eSIM komt, stel je hem in als lijn voor mobiele data:\n\n- **iPhone:** Instellingen → Mobiel netwerk → **Mobiele data** → passport.io-eSIM. Zet **Sta wisselen van mobiele data toe** **uit**.\n- **Samsung:** Instellingen → Verbindingen → Simkaartbeheer → **Mobiele data** → eSIM.\n- **Google Pixel:** Instellingen → Netwerk en internet → Simkaarten → eSIM → zet **Mobiele data** aan (uit op je hoofdsimkaart).\n- **Xiaomi / Redmi:** Instellingen → Simkaarten en mobiele netwerken → **Mobiele data / Standaard data-sim** → eSIM.\n\nJe hoofdsimkaart kan gekozen blijven voor bellen en sms.",
+        "answer": "Zodat je internet van de pasaport.io-eSIM komt, stel je hem in als lijn voor mobiele data:\n\n- **iPhone:** Instellingen → Mobiel netwerk → **Mobiele data** → pasaport.io-eSIM. Zet **Sta wisselen van mobiele data toe** **uit**.\n- **Samsung:** Instellingen → Verbindingen → Simkaartbeheer → **Mobiele data** → eSIM.\n- **Google Pixel:** Instellingen → Netwerk en internet → Simkaarten → eSIM → zet **Mobiele data** aan (uit op je hoofdsimkaart).\n- **Xiaomi / Redmi:** Instellingen → Simkaarten en mobiele netwerken → **Mobiele data / Standaard data-sim** → eSIM.\n\nJe hoofdsimkaart kan gekozen blijven voor bellen en sms.",
         "keywords": [
           "datalijn",
           "mobiele data op esim",
@@ -16510,7 +16510,7 @@
       {
         "id": "install-iphone",
         "question": "Hoe installeer ik de eSIM op een iPhone? (stap voor stap)",
-        "answer": "1. **Maak verbinding met wifi.**\n2. Open op je iPhone Mijn account → Mijn eSIMs en tik op **\"Direct installeren op iPhone\"** (iOS 17.4 of nieuwer). Of: Instellingen → Mobiel netwerk → **Voeg eSIM toe** → Gebruik QR-code.\n3. Geef de lijn een naam, bijv. **passport.io Reis**.\n4. Houd je hoofdlijn voor bellen; kies de passport.io-eSIM voor **Mobiele data**.\n5. Bij aankomst: zorg dat de lijn aanstaat en zet **Dataroaming** aan.\n\n[Naar mijn account](account.html)",
+        "answer": "1. **Maak verbinding met wifi.**\n2. Open op je iPhone Mijn account → Mijn eSIMs en tik op **\"Direct installeren op iPhone\"** (iOS 17.4 of nieuwer). Of: Instellingen → Mobiel netwerk → **Voeg eSIM toe** → Gebruik QR-code.\n3. Geef de lijn een naam, bijv. **pasaport.io Reis**.\n4. Houd je hoofdlijn voor bellen; kies de pasaport.io-eSIM voor **Mobiele data**.\n5. Bij aankomst: zorg dat de lijn aanstaat en zet **Dataroaming** aan.\n\n[Naar mijn account](account.html)",
         "keywords": [
           "installeren op iphone",
           "esim iphone",
@@ -16547,7 +16547,7 @@
       {
         "id": "hotspot-setup",
         "question": "Hoe zet ik een hotspot aan?",
-        "answer": "Een hotspot deelt het internet van je **lijn voor mobiele data** – zorg eerst dat de passport.io-eSIM je datalijn is.\n\n- **iPhone:** Instellingen → **Persoonlijke hotspot** → **Sta anderen toe verbinding te maken**.\n- **Samsung:** Instellingen → Verbindingen → **Mobiele hotspot en tethering** → Mobiele hotspot.\n- **Google Pixel:** Instellingen → Netwerk en internet → **Hotspot en tethering** → Wifi-hotspot.\n- **Xiaomi / Redmi:** Instellingen → Verbinding en delen → **Draagbare hotspot**.\n\nEen hotspot verbruikt veel data; of je bundel het toestaat, staat bij de bundeldetails.",
+        "answer": "Een hotspot deelt het internet van je **lijn voor mobiele data** – zorg eerst dat de pasaport.io-eSIM je datalijn is.\n\n- **iPhone:** Instellingen → **Persoonlijke hotspot** → **Sta anderen toe verbinding te maken**.\n- **Samsung:** Instellingen → Verbindingen → **Mobiele hotspot en tethering** → Mobiele hotspot.\n- **Google Pixel:** Instellingen → Netwerk en internet → **Hotspot en tethering** → Wifi-hotspot.\n- **Xiaomi / Redmi:** Instellingen → Verbinding en delen → **Draagbare hotspot**.\n\nEen hotspot verbruikt veel data; of je bundel het toestaat, staat bij de bundeldetails.",
         "keywords": [
           "hotspot aanzetten",
           "hotspot instellen",
@@ -16669,7 +16669,7 @@
       {
         "id": "networks-which",
         "question": "Welk netwerk gebruik ik?",
-        "answer": "In de bundeldetails staat per land **met welke lokale netwerken** je verbinding kunt maken. Je telefoon kiest bij aankomst automatisch het beste netwerk; bij zwak bereik kun je ook handmatig kiezen.\n\nLet op: passport.io is niet verbonden aan deze providers; de eSIMs gebruiken hun netwerken.",
+        "answer": "In de bundeldetails staat per land **met welke lokale netwerken** je verbinding kunt maken. Je telefoon kiest bij aankomst automatisch het beste netwerk; bij zwak bereik kun je ook handmatig kiezen.\n\nLet op: pasaport.io is niet verbonden aan deze providers; de eSIMs gebruiken hun netwerken.",
         "keywords": [
           "welk netwerk",
           "welke provider",
@@ -16950,7 +16950,7 @@
     },
     "greeting": "Cześć, jestem Lina! Jak mogę pomóc? Pytaj śmiało – na przykład, czy Twój telefon obsługuje eSIM.",
     "fallback": "Na to nie mam jeszcze pewnej odpowiedzi. Nasz zespół obsługi chętnie pomoże Ci osobiście – zwykle w ciągu 2 godzin.",
-    "contactText": "Jasne! Napisz do nas – odpowiemy w ciągu 2 godzin. support@passport.io · codziennie 8–22",
+    "contactText": "Jasne! Napisz do nas – odpowiemy w ciągu 2 godzin. support@pasaport.io · codziennie 8–22",
     "banners": [
       {
         "title": "Czy mój telefon obsługuje eSIM?",
@@ -17056,7 +17056,7 @@
       {
         "id": "keep-number",
         "question": "Czy zachowam swój numer?",
-        "answer": "Tak. eSIM instalujesz dodatkowo. Twoja główna karta SIM zostaje – możesz ją mieć włączoną dla SMS-ów, a eSIM passport.io używać tylko do internetu.",
+        "answer": "Tak. eSIM instalujesz dodatkowo. Twoja główna karta SIM zostaje – możesz ją mieć włączoną dla SMS-ów, a eSIM pasaport.io używać tylko do internetu.",
         "keywords": [
           "zachowam numer",
           "mój numer zostaje",
@@ -17163,7 +17163,7 @@
       {
         "id": "delivery",
         "question": "Kiedy dostanę zamówienie?",
-        "answer": "Od razu. Zaraz po płatności kod QR eSIM i dane do instalacji czekają na Twoim koncie passport.io w sekcji **Moje eSIM**.",
+        "answer": "Od razu. Zaraz po płatności kod QR eSIM i dane do instalacji czekają na Twoim koncie pasaport.io w sekcji **Moje eSIM**.",
         "keywords": [
           "kiedy dostanę",
           "kiedy przyjdzie",
@@ -17201,7 +17201,7 @@
       {
         "id": "no-internet",
         "question": "eSIM jest połączony, ale nie ma internetu – co robić?",
-        "answer": "Przejdź przez te kroki – większość problemów znika w 1–2 minuty:\n\n- **Czy roaming danych jest włączony?** **Roaming danych** musi być włączony dla linii eSIM.\n- **Czy eSIM jest wybrany do danych mobilnych?** Ustawienia → Sieć komórkowa/Dane mobilne → wybierz eSIM passport.io jako linię **danych komórkowych**.\n- Włącz **tryb samolotowy** na 15 sekund, potem wyłącz.\n- **Uruchom telefon ponownie.**\n- Nadal nic? Przełącz z **5G na 4G/LTE** i **wybierz sieć ręcznie**.\n- Jeśli pole APN jest puste, ustaw **APN na automatyczny**.\n\nNadal problem? Wyślij nam zrzut ekranu, a pomożemy.",
+        "answer": "Przejdź przez te kroki – większość problemów znika w 1–2 minuty:\n\n- **Czy roaming danych jest włączony?** **Roaming danych** musi być włączony dla linii eSIM.\n- **Czy eSIM jest wybrany do danych mobilnych?** Ustawienia → Sieć komórkowa/Dane mobilne → wybierz eSIM pasaport.io jako linię **danych komórkowych**.\n- Włącz **tryb samolotowy** na 15 sekund, potem wyłącz.\n- **Uruchom telefon ponownie.**\n- Nadal nic? Przełącz z **5G na 4G/LTE** i **wybierz sieć ręcznie**.\n- Jeśli pole APN jest puste, ustaw **APN na automatyczny**.\n\nNadal problem? Wyślij nam zrzut ekranu, a pomożemy.",
         "keywords": [
           "brak internetu",
           "internet nie działa",
@@ -17229,7 +17229,7 @@
       {
         "id": "code-invalid",
         "question": "Pojawia się błąd „Ten kod jest już nieważny”",
-        "answer": "Ten błąd pojawia się zwykle, gdy **eSIM jest już zainstalowany** – każdego kodu QR można użyć **tylko raz**.\n\n- Sprawdź Ustawienia → Sieć komórkowa/Karty SIM: czy eSIM passport.io jest na liście? Jeśli tak, instalacja jest gotowa – włącz tylko linię.\n- Jeśli skanowanie się przerwało: **wyłącz VPN**, połącz się z mocnym Wi-Fi, zaktualizuj oprogramowanie i spróbuj ponownie.\n- Możesz usunąć stare eSIM-y, których już nie używasz – ale **nigdy nie usuwaj eSIM passport.io**.\n\nJeśli eSIM-a nie ma na liście, napisz do nas z numerem zamówienia, a sprawdzimy.",
+        "answer": "Ten błąd pojawia się zwykle, gdy **eSIM jest już zainstalowany** – każdego kodu QR można użyć **tylko raz**.\n\n- Sprawdź Ustawienia → Sieć komórkowa/Karty SIM: czy eSIM pasaport.io jest na liście? Jeśli tak, instalacja jest gotowa – włącz tylko linię.\n- Jeśli skanowanie się przerwało: **wyłącz VPN**, połącz się z mocnym Wi-Fi, zaktualizuj oprogramowanie i spróbuj ponownie.\n- Możesz usunąć stare eSIM-y, których już nie używasz – ale **nigdy nie usuwaj eSIM pasaport.io**.\n\nJeśli eSIM-a nie ma na liście, napisz do nas z numerem zamówienia, a sprawdzimy.",
         "keywords": [
           "kod jest już nieważny",
           "nieprawidłowy kod",
@@ -17339,7 +17339,7 @@
       {
         "id": "apn",
         "question": "Co to jest APN i czy muszę go zmieniać?",
-        "answer": "APN mówi telefonowi, przez jaką bramę łączyć się z internetem. W eSIM-ach passport.io APN **zwykle ustawia się automatycznie**.\n\n- **iPhone:** Ustawienia → Sieć komórkowa → eSIM → **Sieć danych komórkowych**.\n- **Android:** Ustawienia → Połączenia → Sieci telefonii komórkowej → **Nazwy punktów dostępu** → menu → **Przywróć domyślne**.\n\nJeśli pole jest puste, a internet nie działa, napisz do nas – wyślemy Ci właściwy APN.",
+        "answer": "APN mówi telefonowi, przez jaką bramę łączyć się z internetem. W eSIM-ach pasaport.io APN **zwykle ustawia się automatycznie**.\n\n- **iPhone:** Ustawienia → Sieć komórkowa → eSIM → **Sieć danych komórkowych**.\n- **Android:** Ustawienia → Połączenia → Sieci telefonii komórkowej → **Nazwy punktów dostępu** → menu → **Przywróć domyślne**.\n\nJeśli pole jest puste, a internet nie działa, napisz do nas – wyślemy Ci właściwy APN.",
         "keywords": [
           "apn",
           "ustawienia apn",
@@ -17364,7 +17364,7 @@
       {
         "id": "avoid-roaming-costs",
         "question": "Jak uniknąć opłat za roaming na mojej zwykłej karcie SIM?",
-        "answer": "- Do **danych mobilnych** wybierz tylko eSIM passport.io.\n- **Wyłącz roaming danych** na głównej linii (w iPhonie każda linia ma osobne ustawienie).\n- iPhone: **wyłącz** **Pozwalaj przełączać dane komórkowe** – inaczej telefon może przeskoczyć na główną linię, gdy sygnał eSIM jest słaby.\n- Główną linię możesz zostawić włączoną do rozmów/SMS-ów; mogą wtedy obowiązywać stawki roamingowe Twojego operatora.",
+        "answer": "- Do **danych mobilnych** wybierz tylko eSIM pasaport.io.\n- **Wyłącz roaming danych** na głównej linii (w iPhonie każda linia ma osobne ustawienie).\n- iPhone: **wyłącz** **Pozwalaj przełączać dane komórkowe** – inaczej telefon może przeskoczyć na główną linię, gdy sygnał eSIM jest słaby.\n- Główną linię możesz zostawić włączoną do rozmów/SMS-ów; mogą wtedy obowiązywać stawki roamingowe Twojego operatora.",
         "keywords": [
           "opłaty za roaming",
           "uniknąć roamingu",
@@ -17466,7 +17466,7 @@
       {
         "id": "multiple-esims",
         "question": "Czy mogę mieć więcej niż jeden eSIM w telefonie?",
-        "answer": "Tak. Większość telefonów może **przechowywać kilka profili eSIM**, ale zwykle **aktywne są 1–2 linie** naraz (np. główna linia + eSIM passport.io). W ustawieniach przełączasz się między eSIM-ami na różne kraje.",
+        "answer": "Tak. Większość telefonów może **przechowywać kilka profili eSIM**, ale zwykle **aktywne są 1–2 linie** naraz (np. główna linia + eSIM pasaport.io). W ustawieniach przełączasz się między eSIM-ami na różne kraje.",
         "keywords": [
           "kilka esimów",
           "dwa esimy",
@@ -17518,7 +17518,7 @@
       {
         "id": "phone-number",
         "question": "Czy dostanę lokalny numer telefonu z eSIM?",
-        "answer": "Nie, eSIM-y passport.io obsługują **tylko dane** i nie mają lokalnego numeru. Twój numer zostaje na głównej linii; możesz dzwonić przez WhatsApp, FaceTime lub Telegram.",
+        "answer": "Nie, eSIM-y pasaport.io obsługują **tylko dane** i nie mają lokalnego numeru. Twój numer zostaje na głównej linii; możesz dzwonić przez WhatsApp, FaceTime lub Telegram.",
         "keywords": [
           "numer telefonu",
           "lokalny numer",
@@ -17603,7 +17603,7 @@
       {
         "id": "esim-vs-roaming",
         "question": "eSIM, roaming operatora czy lokalna karta SIM?",
-        "answer": "- **Roaming operatora:** wygodny, ale często bardzo drogi.\n- **Lokalna karta SIM:** może być tania, ale trzeba znaleźć sklep, zarejestrować się z paszportem i wymienić kartę.\n- **eSIM passport.io:** konfiguracja w 2 minuty przed wyjazdem, online zaraz po wylądowaniu, Twój numer działa dalej, a cena jest znana z góry – bez szoku na rachunku.",
+        "answer": "- **Roaming operatora:** wygodny, ale często bardzo drogi.\n- **Lokalna karta SIM:** może być tania, ale trzeba znaleźć sklep, zarejestrować się z paszportem i wymienić kartę.\n- **eSIM pasaport.io:** konfiguracja w 2 minuty przed wyjazdem, online zaraz po wylądowaniu, Twój numer działa dalej, a cena jest znana z góry – bez szoku na rachunku.",
         "keywords": [
           "esim czy roaming",
           "esim vs roaming",
@@ -17623,7 +17623,7 @@
           "oszustwo",
           "bezpieczeństwo esim",
           "czy to wiarygodne",
-          "czy passport io",
+          "czy pasaport io",
           "jest bezpieczna"
         ]
       },
@@ -17869,7 +17869,7 @@
       {
         "id": "data-roaming",
         "question": "Czym jest roaming danych i jak go włączyć dla eSIM?",
-        "answer": "**Roaming danych** oznacza, że telefon poza swoim krajem korzysta z obcej sieci. eSIM-y podróżne działają za granicą w **roamingu** – dlatego roaming danych musi być włączony dla linii eSIM. Nic dodatkowo nie kosztuje.\n\n- **iPhone:** Ustawienia → Sieć komórkowa → stuknij eSIM passport.io → włącz **Roaming danych**.\n- **Samsung:** Ustawienia → Połączenia → Sieci telefonii komórkowej → włącz **Roaming danych**.\n- **Google Pixel:** Ustawienia → Sieć i internet → Karty SIM → stuknij eSIM → włącz **Roaming**.\n- **Xiaomi / Redmi:** Ustawienia → Karty SIM i sieci komórkowe → stuknij eSIM → włącz **Roaming danych**.\n\nNa głównej karcie SIM zostaw roaming danych **wyłączony**.",
+        "answer": "**Roaming danych** oznacza, że telefon poza swoim krajem korzysta z obcej sieci. eSIM-y podróżne działają za granicą w **roamingu** – dlatego roaming danych musi być włączony dla linii eSIM. Nic dodatkowo nie kosztuje.\n\n- **iPhone:** Ustawienia → Sieć komórkowa → stuknij eSIM pasaport.io → włącz **Roaming danych**.\n- **Samsung:** Ustawienia → Połączenia → Sieci telefonii komórkowej → włącz **Roaming danych**.\n- **Google Pixel:** Ustawienia → Sieć i internet → Karty SIM → stuknij eSIM → włącz **Roaming**.\n- **Xiaomi / Redmi:** Ustawienia → Karty SIM i sieci komórkowe → stuknij eSIM → włącz **Roaming danych**.\n\nNa głównej karcie SIM zostaw roaming danych **wyłączony**.",
         "keywords": [
           "roaming danych",
           "włączyć roaming",
@@ -17884,7 +17884,7 @@
       {
         "id": "data-line",
         "question": "Jak wybrać eSIM do danych mobilnych?",
-        "answer": "Żeby internet szedł z eSIM passport.io, ustaw go jako linię danych mobilnych:\n\n- **iPhone:** Ustawienia → Sieć komórkowa → **Dane sieci komórkowej** → eSIM passport.io. **Wyłącz** **Pozwalaj przełączać dane komórkowe**.\n- **Samsung:** Ustawienia → Połączenia → Menedżer kart SIM → **Dane mobilne** → eSIM.\n- **Google Pixel:** Ustawienia → Sieć i internet → Karty SIM → eSIM → włącz **Mobilną transmisję danych** (wyłącz na głównej karcie).\n- **Xiaomi / Redmi:** Ustawienia → Karty SIM i sieci komórkowe → **Dane mobilne / Domyślna karta SIM do danych** → eSIM.\n\nGłówna karta SIM może zostać wybrana do rozmów i SMS-ów.",
+        "answer": "Żeby internet szedł z eSIM pasaport.io, ustaw go jako linię danych mobilnych:\n\n- **iPhone:** Ustawienia → Sieć komórkowa → **Dane sieci komórkowej** → eSIM pasaport.io. **Wyłącz** **Pozwalaj przełączać dane komórkowe**.\n- **Samsung:** Ustawienia → Połączenia → Menedżer kart SIM → **Dane mobilne** → eSIM.\n- **Google Pixel:** Ustawienia → Sieć i internet → Karty SIM → eSIM → włącz **Mobilną transmisję danych** (wyłącz na głównej karcie).\n- **Xiaomi / Redmi:** Ustawienia → Karty SIM i sieci komórkowe → **Dane mobilne / Domyślna karta SIM do danych** → eSIM.\n\nGłówna karta SIM może zostać wybrana do rozmów i SMS-ów.",
         "keywords": [
           "linia danych",
           "dane mobilne na esim",
@@ -17926,7 +17926,7 @@
       {
         "id": "install-iphone",
         "question": "Jak zainstalować eSIM na iPhonie? (krok po kroku)",
-        "answer": "1. **Połącz się z Wi-Fi.**\n2. Na iPhonie otwórz Moje konto → Moje eSIM-y i stuknij **„Zainstaluj bezpośrednio na iPhonie”** (iOS 17.4 lub nowszy). Albo: Ustawienia → Sieć komórkowa → **Dodaj eSIM** → Użyj kodu QR.\n3. Nazwij linię, np. **passport.io Podróż**.\n4. Główną linię zostaw do rozmów; do **Danych sieci komórkowej** wybierz eSIM passport.io.\n5. Po przylocie: upewnij się, że linia jest włączona, i włącz **Roaming danych**.\n\n[Przejdź do mojego konta](account.html)",
+        "answer": "1. **Połącz się z Wi-Fi.**\n2. Na iPhonie otwórz Moje konto → Moje eSIM-y i stuknij **„Zainstaluj bezpośrednio na iPhonie”** (iOS 17.4 lub nowszy). Albo: Ustawienia → Sieć komórkowa → **Dodaj eSIM** → Użyj kodu QR.\n3. Nazwij linię, np. **pasaport.io Podróż**.\n4. Główną linię zostaw do rozmów; do **Danych sieci komórkowej** wybierz eSIM pasaport.io.\n5. Po przylocie: upewnij się, że linia jest włączona, i włącz **Roaming danych**.\n\n[Przejdź do mojego konta](account.html)",
         "keywords": [
           "instalacja na iphonie",
           "esim iphone",
@@ -17962,7 +17962,7 @@
       {
         "id": "hotspot-setup",
         "question": "Jak włączyć hotspot?",
-        "answer": "Hotspot udostępnia internet z Twojej **linii danych mobilnych** – najpierw upewnij się, że eSIM passport.io jest linią danych.\n\n- **iPhone:** Ustawienia → **Hotspot osobisty** → **Pozwalaj innym na łączenie**.\n- **Samsung:** Ustawienia → Połączenia → **Hotspot i tethering** → Mobile Hotspot.\n- **Google Pixel:** Ustawienia → Sieć i internet → **Hotspot i tethering** → Hotspot Wi-Fi.\n- **Xiaomi / Redmi:** Ustawienia → Połączenie i udostępnianie → **Przenośny hotspot**.\n\nHotspot zużywa dużo danych; czy Twój pakiet na to pozwala, sprawdzisz w szczegółach pakietu.",
+        "answer": "Hotspot udostępnia internet z Twojej **linii danych mobilnych** – najpierw upewnij się, że eSIM pasaport.io jest linią danych.\n\n- **iPhone:** Ustawienia → **Hotspot osobisty** → **Pozwalaj innym na łączenie**.\n- **Samsung:** Ustawienia → Połączenia → **Hotspot i tethering** → Mobile Hotspot.\n- **Google Pixel:** Ustawienia → Sieć i internet → **Hotspot i tethering** → Hotspot Wi-Fi.\n- **Xiaomi / Redmi:** Ustawienia → Połączenie i udostępnianie → **Przenośny hotspot**.\n\nHotspot zużywa dużo danych; czy Twój pakiet na to pozwala, sprawdzisz w szczegółach pakietu.",
         "keywords": [
           "włączyć hotspot",
           "skonfigurować hotspot",
@@ -18089,7 +18089,7 @@
       {
         "id": "networks-which",
         "question": "Z jakiej sieci będę korzystać?",
-        "answer": "W szczegółach pakietu dla każdego kraju podano, **z jakimi lokalnymi sieciami** możesz się połączyć. Telefon po przylocie sam wybiera najlepszą sieć; przy słabym zasięgu możesz wybrać ją ręcznie.\n\nUwaga: passport.io nie jest powiązany z tymi operatorami; eSIM korzystają z ich sieci.",
+        "answer": "W szczegółach pakietu dla każdego kraju podano, **z jakimi lokalnymi sieciami** możesz się połączyć. Telefon po przylocie sam wybiera najlepszą sieć; przy słabym zasięgu możesz wybrać ją ręcznie.\n\nUwaga: pasaport.io nie jest powiązany z tymi operatorami; eSIM korzystają z ich sieci.",
         "keywords": [
           "jaka sieć",
           "jaki operator",
@@ -18368,7 +18368,7 @@
     },
     "greeting": "こんにちは、Linaです！どんなことでお手伝いできますか？たとえば、お使いのスマホがeSIMに対応しているかなど、気軽に聞いてください。",
     "fallback": "その質問にはまだ確かな答えがありません。サポートスタッフが個別にお手伝いします – 通常2時間以内にご返信します。",
-    "contactText": "もちろんです！メッセージをお送りください – 2時間以内にご返信します。support@passport.io · 毎日8時〜22時",
+    "contactText": "もちろんです！メッセージをお送りください – 2時間以内にご返信します。support@pasaport.io · 毎日8時〜22時",
     "banners": [
       {
         "title": "私のスマホはeSIMに対応していますか？",
@@ -18480,7 +18480,7 @@
       {
         "id": "keep-number",
         "question": "いつもの電話番号はそのまま使えますか？",
-        "answer": "はい。eSIMは追加でインストールされます。メインのSIMはそのまま – SMSのためにオンにしておき、passport.ioのeSIMはモバイルデータだけに使えます。",
+        "answer": "はい。eSIMは追加でインストールされます。メインのSIMはそのまま – SMSのためにオンにしておき、pasaport.ioのeSIMはモバイルデータだけに使えます。",
         "keywords": [
           "番号はそのまま",
           "電話番号は変わる",
@@ -18588,7 +18588,7 @@
       {
         "id": "delivery",
         "question": "注文はいつ届きますか？",
-        "answer": "すぐにお届けします。お支払い直後に、eSIMのQRコードと設定情報がpassport.ioアカウントの**マイeSIM**に表示されます。",
+        "answer": "すぐにお届けします。お支払い直後に、eSIMのQRコードと設定情報がpasaport.ioアカウントの**マイeSIM**に表示されます。",
         "keywords": [
           "いつ届く",
           "届くまで",
@@ -18626,7 +18626,7 @@
       {
         "id": "no-internet",
         "question": "eSIMはつながっているのにインターネットが使えません – どうすればいいですか？",
-        "answer": "次の手順を試してください – ほとんどの問題は1〜2分で解決します：\n\n- **データローミングはオン？** eSIMの回線で **データローミング** をオンにする必要があります。\n- **モバイルデータにeSIMを選んでいる？** 設定 → モバイル通信 → passport.ioのeSIMを **モバイルデータ通信** の回線に選びます。\n- **機内モード** を15秒オンにしてからオフにします。\n- **スマホを再起動します。**\n- それでもだめなら、**5Gから4G/LTEに切り替え**、**ネットワークを手動で選択** します。\n- APNの欄が空なら、**APNを自動** に設定します。\n\n解決しない場合は、スクリーンショットを送ってください。サポートします。",
+        "answer": "次の手順を試してください – ほとんどの問題は1〜2分で解決します：\n\n- **データローミングはオン？** eSIMの回線で **データローミング** をオンにする必要があります。\n- **モバイルデータにeSIMを選んでいる？** 設定 → モバイル通信 → pasaport.ioのeSIMを **モバイルデータ通信** の回線に選びます。\n- **機内モード** を15秒オンにしてからオフにします。\n- **スマホを再起動します。**\n- それでもだめなら、**5Gから4G/LTEに切り替え**、**ネットワークを手動で選択** します。\n- APNの欄が空なら、**APNを自動** に設定します。\n\n解決しない場合は、スクリーンショットを送ってください。サポートします。",
         "keywords": [
           "インターネットが使えない",
           "ネットにつながらない",
@@ -18652,7 +18652,7 @@
       {
         "id": "code-invalid",
         "question": "「このコードはもう有効ではありません」というエラーが出ます",
-        "answer": "このエラーは通常、**eSIMがすでにインストールされている** ときに表示されます – QRコードは **1回** しか使えません。\n\n- 設定 → モバイル通信／SIM を確認：passport.ioのeSIMが一覧にあれば、インストールは完了しています – 回線をオンにするだけです。\n- 読み取りが途中で止まった場合：**VPNをオフ** にし、安定したWi-Fiにつなぎ、ソフトウェアを更新してからもう一度試してください。\n- 使っていない古いeSIMは削除できますが、**passport.ioのeSIMは絶対に削除しないでください**。\n\neSIMが一覧にない場合は、注文番号を添えてご連絡ください。確認します。",
+        "answer": "このエラーは通常、**eSIMがすでにインストールされている** ときに表示されます – QRコードは **1回** しか使えません。\n\n- 設定 → モバイル通信／SIM を確認：pasaport.ioのeSIMが一覧にあれば、インストールは完了しています – 回線をオンにするだけです。\n- 読み取りが途中で止まった場合：**VPNをオフ** にし、安定したWi-Fiにつなぎ、ソフトウェアを更新してからもう一度試してください。\n- 使っていない古いeSIMは削除できますが、**pasaport.ioのeSIMは絶対に削除しないでください**。\n\neSIMが一覧にない場合は、注文番号を添えてご連絡ください。確認します。",
         "keywords": [
           "コードが無効",
           "有効ではありません",
@@ -18757,7 +18757,7 @@
       {
         "id": "apn",
         "question": "APNとは何ですか？変更する必要はありますか？",
-        "answer": "APNは、インターネットに使う接続先をスマホに伝える設定です。passport.ioのeSIMでは、APNは **通常自動で設定されます**。\n\n- **iPhone：** 設定 → モバイル通信 → eSIM → **モバイルデータ通信ネットワーク**。\n- **Android：** 設定 → 接続 → モバイルネットワーク → **アクセスポイント名** → メニュー → **初期設定にリセット**。\n\n欄が空でインターネットが使えない場合は、ご連絡いただければ正しいAPNをお送りします。",
+        "answer": "APNは、インターネットに使う接続先をスマホに伝える設定です。pasaport.ioのeSIMでは、APNは **通常自動で設定されます**。\n\n- **iPhone：** 設定 → モバイル通信 → eSIM → **モバイルデータ通信ネットワーク**。\n- **Android：** 設定 → 接続 → モバイルネットワーク → **アクセスポイント名** → メニュー → **初期設定にリセット**。\n\n欄が空でインターネットが使えない場合は、ご連絡いただければ正しいAPNをお送りします。",
         "keywords": [
           "APN",
           "APN設定",
@@ -18781,7 +18781,7 @@
       {
         "id": "avoid-roaming-costs",
         "question": "いつものSIMでローミング料金がかからないようにするには？",
-        "answer": "- **モバイルデータ** にはpassport.ioのeSIMだけを選びます。\n- メイン回線の **データローミングをオフ** にします（iPhoneでは回線ごとに設定があります）。\n- iPhone：**モバイルデータ通信の切り替えを許可** を **オフ** に – そうしないと、eSIMの電波が弱いときにメイン回線に切り替わることがあります。\n- 通話やSMSのためにメイン回線はオンのままで構いません。その場合、携帯会社のローミング料金がかかることがあります。",
+        "answer": "- **モバイルデータ** にはpasaport.ioのeSIMだけを選びます。\n- メイン回線の **データローミングをオフ** にします（iPhoneでは回線ごとに設定があります）。\n- iPhone：**モバイルデータ通信の切り替えを許可** を **オフ** に – そうしないと、eSIMの電波が弱いときにメイン回線に切り替わることがあります。\n- 通話やSMSのためにメイン回線はオンのままで構いません。その場合、携帯会社のローミング料金がかかることがあります。",
         "keywords": [
           "ローミング料金",
           "ローミングを避けたい",
@@ -18887,7 +18887,7 @@
       {
         "id": "multiple-esims",
         "question": "スマホに複数のeSIMを入れられますか？",
-        "answer": "はい。ほとんどのスマホは **複数のeSIMプロファイルを保存** できますが、同時に **使えるのは通常1〜2回線** です（例：メイン回線＋passport.ioのeSIM）。設定で国ごとのeSIMを切り替えられます。",
+        "answer": "はい。ほとんどのスマホは **複数のeSIMプロファイルを保存** できますが、同時に **使えるのは通常1〜2回線** です（例：メイン回線＋pasaport.ioのeSIM）。設定で国ごとのeSIMを切り替えられます。",
         "keywords": [
           "複数のeSIM",
           "eSIMを2つ",
@@ -18940,7 +18940,7 @@
       {
         "id": "phone-number",
         "question": "eSIMで現地の電話番号はもらえますか？",
-        "answer": "いいえ、passport.ioのeSIMは **データ通信専用** で、現地の電話番号は付いていません。ご自身の番号はメイン回線のままで、WhatsApp、FaceTime、Telegramで通話できます。",
+        "answer": "いいえ、pasaport.ioのeSIMは **データ通信専用** で、現地の電話番号は付いていません。ご自身の番号はメイン回線のままで、WhatsApp、FaceTime、Telegramで通話できます。",
         "keywords": [
           "電話番号",
           "現地の番号",
@@ -19028,7 +19028,7 @@
       {
         "id": "esim-vs-roaming",
         "question": "eSIM、携帯会社のローミング、現地SIMのどれがいい？",
-        "answer": "- **携帯会社のローミング：** 便利ですが、とても高額なことが多いです。\n- **現地SIMカード：** 安いこともありますが、店を探し、パスポートで登録し、カードを差し替える必要があります。\n- **passport.ioのeSIM：** 出発前に2分で設定、着陸した瞬間からオンライン、いつもの番号もそのままで、料金は事前に確定 – 高額請求の心配なし。",
+        "answer": "- **携帯会社のローミング：** 便利ですが、とても高額なことが多いです。\n- **現地SIMカード：** 安いこともありますが、店を探し、パスポートで登録し、カードを差し替える必要があります。\n- **pasaport.ioのeSIM：** 出発前に2分で設定、着陸した瞬間からオンライン、いつもの番号もそのままで、料金は事前に確定 – 高額請求の心配なし。",
         "keywords": [
           "eSIMかローミングか",
           "eSIMとローミング",
@@ -19296,7 +19296,7 @@
       {
         "id": "data-roaming",
         "question": "データローミングとは？eSIMでオンにするには？",
-        "answer": "**データローミング** とは、スマホが自国の外で海外の通信網を使うことです。旅行用eSIMは海外で **ローミング** によって動くため、eSIMの回線ではデータローミングをオンにする必要があります。追加料金はかかりません。\n\n- **iPhone：** 設定 → モバイル通信 → passport.ioのeSIMをタップ → **データローミング** をオン。\n- **Samsung：** 設定 → 接続 → モバイルネットワーク → **データローミング** をオン。\n- **Google Pixel：** 設定 → ネットワークとインターネット → SIM → eSIMをタップ → **ローミング** をオン。\n- **Xiaomi / Redmi：** 設定 → SIMカードとモバイルネットワーク → eSIMをタップ → **データローミング** をオン。\n\nメインのSIMではデータローミングを **オフ** のままにしてください。",
+        "answer": "**データローミング** とは、スマホが自国の外で海外の通信網を使うことです。旅行用eSIMは海外で **ローミング** によって動くため、eSIMの回線ではデータローミングをオンにする必要があります。追加料金はかかりません。\n\n- **iPhone：** 設定 → モバイル通信 → pasaport.ioのeSIMをタップ → **データローミング** をオン。\n- **Samsung：** 設定 → 接続 → モバイルネットワーク → **データローミング** をオン。\n- **Google Pixel：** 設定 → ネットワークとインターネット → SIM → eSIMをタップ → **ローミング** をオン。\n- **Xiaomi / Redmi：** 設定 → SIMカードとモバイルネットワーク → eSIMをタップ → **データローミング** をオン。\n\nメインのSIMではデータローミングを **オフ** のままにしてください。",
         "keywords": [
           "データローミング",
           "ローミングをオン",
@@ -19311,7 +19311,7 @@
       {
         "id": "data-line",
         "question": "モバイルデータにeSIMを選ぶには？",
-        "answer": "passport.ioのeSIMでインターネットを使うには、モバイルデータの回線に設定します：\n\n- **iPhone：** 設定 → モバイル通信 → **モバイルデータ通信** → passport.ioのeSIM。**モバイルデータ通信の切り替えを許可** は **オフ**。\n- **Samsung：** 設定 → 接続 → SIMマネージャー → **モバイルデータ** → eSIM。\n- **Google Pixel：** 設定 → ネットワークとインターネット → SIM → eSIM → **モバイルデータ** をオン（メインのSIMではオフ）。\n- **Xiaomi / Redmi：** 設定 → SIMカードとモバイルネットワーク → **モバイルデータ／デフォルトのデータSIM** → eSIM。\n\n通話とSMSはメインのSIMのままで構いません。",
+        "answer": "pasaport.ioのeSIMでインターネットを使うには、モバイルデータの回線に設定します：\n\n- **iPhone：** 設定 → モバイル通信 → **モバイルデータ通信** → pasaport.ioのeSIM。**モバイルデータ通信の切り替えを許可** は **オフ**。\n- **Samsung：** 設定 → 接続 → SIMマネージャー → **モバイルデータ** → eSIM。\n- **Google Pixel：** 設定 → ネットワークとインターネット → SIM → eSIM → **モバイルデータ** をオン（メインのSIMではオフ）。\n- **Xiaomi / Redmi：** 設定 → SIMカードとモバイルネットワーク → **モバイルデータ／デフォルトのデータSIM** → eSIM。\n\n通話とSMSはメインのSIMのままで構いません。",
         "keywords": [
           "データ回線",
           "モバイルデータをeSIMに",
@@ -19353,7 +19353,7 @@
       {
         "id": "install-iphone",
         "question": "iPhoneにeSIMをインストールするには？（ステップごと）",
-        "answer": "1. **Wi-Fiにつなぎます。**\n2. iPhoneでマイアカウント → マイeSIMを開き、**「iPhoneに直接インストール」** をタップします（iOS 17.4以降）。または：設定 → モバイル通信 → **eSIMを追加** → QRコードを使用。\n3. 回線に名前を付けます。例：**passport.io 旅行**。\n4. 通話はメイン回線のまま、**モバイルデータ通信** にはpassport.ioのeSIMを選びます。\n5. 到着したら：回線がオンになっていることを確認し、**データローミング** をオンにします。\n\n[マイアカウントへ](account.html)",
+        "answer": "1. **Wi-Fiにつなぎます。**\n2. iPhoneでマイアカウント → マイeSIMを開き、**「iPhoneに直接インストール」** をタップします（iOS 17.4以降）。または：設定 → モバイル通信 → **eSIMを追加** → QRコードを使用。\n3. 回線に名前を付けます。例：**pasaport.io 旅行**。\n4. 通話はメイン回線のまま、**モバイルデータ通信** にはpasaport.ioのeSIMを選びます。\n5. 到着したら：回線がオンになっていることを確認し、**データローミング** をオンにします。\n\n[マイアカウントへ](account.html)",
         "keywords": [
           "iPhoneにインストール",
           "iPhone eSIM",
@@ -19390,7 +19390,7 @@
       {
         "id": "hotspot-setup",
         "question": "テザリング（ホットスポット）をオンにするには？",
-        "answer": "テザリングは **モバイルデータの回線** のインターネットを共有します – まずpassport.ioのeSIMがデータ回線になっているか確認してください。\n\n- **iPhone：** 設定 → **インターネット共有** → **ほかの人の接続を許可**。\n- **Samsung：** 設定 → 接続 → **テザリング** → モバイルホットスポット。\n- **Google Pixel：** 設定 → ネットワークとインターネット → **アクセスポイントとテザリング** → Wi-Fiアクセスポイント。\n- **Xiaomi / Redmi：** 設定 → 接続と共有 → **ポータブルホットスポット**。\n\nテザリングはデータを多く使います。プランで使えるかはプランの詳細をご覧ください。",
+        "answer": "テザリングは **モバイルデータの回線** のインターネットを共有します – まずpasaport.ioのeSIMがデータ回線になっているか確認してください。\n\n- **iPhone：** 設定 → **インターネット共有** → **ほかの人の接続を許可**。\n- **Samsung：** 設定 → 接続 → **テザリング** → モバイルホットスポット。\n- **Google Pixel：** 設定 → ネットワークとインターネット → **アクセスポイントとテザリング** → Wi-Fiアクセスポイント。\n- **Xiaomi / Redmi：** 設定 → 接続と共有 → **ポータブルホットスポット**。\n\nテザリングはデータを多く使います。プランで使えるかはプランの詳細をご覧ください。",
         "keywords": [
           "テザリングをオン",
           "ホットスポットの設定",
@@ -19516,7 +19516,7 @@
       {
         "id": "networks-which",
         "question": "どの通信会社のネットワークを使いますか？",
-        "answer": "プラン詳細に、国ごとに**接続できる現地ネットワーク**が記載されています。到着後、スマホが自動で最適なネットワークを選びます。電波が弱い場合は手動で選ぶこともできます。\n\n注：passport.ioはこれらの通信会社とは提携していません。eSIMは各社のネットワークを利用します。",
+        "answer": "プラン詳細に、国ごとに**接続できる現地ネットワーク**が記載されています。到着後、スマホが自動で最適なネットワークを選びます。電波が弱い場合は手動で選ぶこともできます。\n\n注：pasaport.ioはこれらの通信会社とは提携していません。eSIMは各社のネットワークを利用します。",
         "keywords": [
           "どのネットワーク",
           "どの通信会社",
@@ -19797,7 +19797,7 @@
     },
     "greeting": "안녕하세요, Lina예요! 무엇을 도와드릴까요? 예를 들어 휴대폰이 eSIM을 지원하는지 편하게 물어보세요.",
     "fallback": "그 질문에는 아직 확실한 답이 없어요. 고객 지원팀이 직접 기꺼이 도와드릴게요 – 보통 2시간 이내에 답변드려요.",
-    "contactText": "물론이죠! 메시지를 보내 주세요 – 2시간 이내에 답변드릴게요. support@passport.io · 매일 오전 8시~오후 10시",
+    "contactText": "물론이죠! 메시지를 보내 주세요 – 2시간 이내에 답변드릴게요. support@pasaport.io · 매일 오전 8시~오후 10시",
     "banners": [
       {
         "title": "내 휴대폰이 eSIM을 지원하나요?",
@@ -19911,7 +19911,7 @@
       {
         "id": "keep-number",
         "question": "기존 번호를 그대로 쓸 수 있나요?",
-        "answer": "네. eSIM은 추가로 설치돼요. 기본 SIM은 그대로 – 문자용으로 켜 두고 passport.io eSIM은 모바일 데이터에만 쓸 수 있어요.",
+        "answer": "네. eSIM은 추가로 설치돼요. 기본 SIM은 그대로 – 문자용으로 켜 두고 pasaport.io eSIM은 모바일 데이터에만 쓸 수 있어요.",
         "keywords": [
           "번호 그대로",
           "번호 바뀌나요",
@@ -20016,7 +20016,7 @@
       {
         "id": "delivery",
         "question": "주문은 언제 받나요?",
-        "answer": "바로 받아요. 결제 직후 eSIM QR 코드와 설치 정보가 passport.io 계정의 **내 eSIM**에 준비돼요.",
+        "answer": "바로 받아요. 결제 직후 eSIM QR 코드와 설치 정보가 pasaport.io 계정의 **내 eSIM**에 준비돼요.",
         "keywords": [
           "언제 받나요",
           "언제 오나요",
@@ -20059,7 +20059,7 @@
       {
         "id": "no-internet",
         "question": "eSIM은 연결됐는데 인터넷이 안 돼요 – 어떻게 하나요?",
-        "answer": "아래 순서대로 해 보세요 – 대부분 1~2분이면 해결돼요:\n\n- **데이터 로밍이 켜져 있나요?** eSIM 회선에서 **데이터 로밍**을 켜야 해요.\n- **모바일 데이터에 eSIM이 선택되어 있나요?** 설정 → 셀룰러/모바일 데이터 → passport.io eSIM을 **셀룰러 데이터** 회선으로 선택하세요.\n- **비행기 모드**를 15초간 켰다가 끄세요.\n- **휴대폰을 재시작하세요.**\n- 그래도 안 되면 **5G에서 4G/LTE로 바꾸고** **네트워크를 수동으로 선택**하세요.\n- APN 칸이 비어 있다면 **APN을 자동**으로 설정하세요.\n\n그래도 안 되면 스크린샷을 보내 주세요. 도와드릴게요.",
+        "answer": "아래 순서대로 해 보세요 – 대부분 1~2분이면 해결돼요:\n\n- **데이터 로밍이 켜져 있나요?** eSIM 회선에서 **데이터 로밍**을 켜야 해요.\n- **모바일 데이터에 eSIM이 선택되어 있나요?** 설정 → 셀룰러/모바일 데이터 → pasaport.io eSIM을 **셀룰러 데이터** 회선으로 선택하세요.\n- **비행기 모드**를 15초간 켰다가 끄세요.\n- **휴대폰을 재시작하세요.**\n- 그래도 안 되면 **5G에서 4G/LTE로 바꾸고** **네트워크를 수동으로 선택**하세요.\n- APN 칸이 비어 있다면 **APN을 자동**으로 설정하세요.\n\n그래도 안 되면 스크린샷을 보내 주세요. 도와드릴게요.",
         "keywords": [
           "인터넷이 안 돼요",
           "인터넷 안됨",
@@ -20090,7 +20090,7 @@
       {
         "id": "code-invalid",
         "question": "\"이 코드는 더 이상 유효하지 않습니다\" 오류가 떠요",
-        "answer": "이 오류는 보통 **eSIM이 이미 설치되어 있을 때** 떠요 – QR 코드는 **한 번만** 쓸 수 있어요.\n\n- 설정 → 셀룰러/SIM을 확인하세요: passport.io eSIM이 목록에 있다면 설치는 끝났어요 – 회선만 켜면 돼요.\n- 스캔이 중간에 끊겼다면: **VPN을 끄고**, 강한 Wi-Fi에 연결하고, 소프트웨어를 업데이트한 뒤 다시 해 보세요.\n- 쓰지 않는 오래된 eSIM은 지워도 되지만 **passport.io eSIM은 절대 지우지 마세요**.\n\neSIM이 목록에 없다면 주문 번호와 함께 연락 주세요. 확인해 드릴게요.",
+        "answer": "이 오류는 보통 **eSIM이 이미 설치되어 있을 때** 떠요 – QR 코드는 **한 번만** 쓸 수 있어요.\n\n- 설정 → 셀룰러/SIM을 확인하세요: pasaport.io eSIM이 목록에 있다면 설치는 끝났어요 – 회선만 켜면 돼요.\n- 스캔이 중간에 끊겼다면: **VPN을 끄고**, 강한 Wi-Fi에 연결하고, 소프트웨어를 업데이트한 뒤 다시 해 보세요.\n- 쓰지 않는 오래된 eSIM은 지워도 되지만 **pasaport.io eSIM은 절대 지우지 마세요**.\n\neSIM이 목록에 없다면 주문 번호와 함께 연락 주세요. 확인해 드릴게요.",
         "keywords": [
           "코드가 유효하지 않음",
           "유효하지 않은 코드",
@@ -20204,7 +20204,7 @@
       {
         "id": "apn",
         "question": "APN이 뭐고 바꿔야 하나요?",
-        "answer": "APN은 인터넷에 어떤 접속 지점을 쓸지 휴대폰에 알려 주는 설정이에요. passport.io eSIM은 APN이 **보통 자동으로 설정돼요**.\n\n- **iPhone:** 설정 → 셀룰러 → eSIM → **셀룰러 데이터 네트워크**.\n- **Android:** 설정 → 연결 → 모바일 네트워크 → **액세스 포인트 이름** → 메뉴 → **기본값으로 초기화**.\n\n칸이 비어 있고 인터넷이 안 되면 연락 주세요. 맞는 APN을 보내 드릴게요.",
+        "answer": "APN은 인터넷에 어떤 접속 지점을 쓸지 휴대폰에 알려 주는 설정이에요. pasaport.io eSIM은 APN이 **보통 자동으로 설정돼요**.\n\n- **iPhone:** 설정 → 셀룰러 → eSIM → **셀룰러 데이터 네트워크**.\n- **Android:** 설정 → 연결 → 모바일 네트워크 → **액세스 포인트 이름** → 메뉴 → **기본값으로 초기화**.\n\n칸이 비어 있고 인터넷이 안 되면 연락 주세요. 맞는 APN을 보내 드릴게요.",
         "keywords": [
           "APN",
           "APN 설정",
@@ -20229,7 +20229,7 @@
       {
         "id": "avoid-roaming-costs",
         "question": "기존 SIM에서 로밍 요금이 나오지 않게 하려면?",
-        "answer": "- **모바일 데이터**에는 passport.io eSIM만 선택하세요.\n- 기본 회선의 **데이터 로밍을 끄세요**(iPhone은 회선마다 설정이 따로 있어요).\n- iPhone: **셀룰러 데이터 전환 허용**을 **끄세요** – 안 그러면 eSIM 신호가 약할 때 기본 회선으로 넘어갈 수 있어요.\n- 통화/문자를 위해 기본 회선은 켜 둬도 돼요. 이 경우 통신사 로밍 요금이 적용될 수 있어요.",
+        "answer": "- **모바일 데이터**에는 pasaport.io eSIM만 선택하세요.\n- 기본 회선의 **데이터 로밍을 끄세요**(iPhone은 회선마다 설정이 따로 있어요).\n- iPhone: **셀룰러 데이터 전환 허용**을 **끄세요** – 안 그러면 eSIM 신호가 약할 때 기본 회선으로 넘어갈 수 있어요.\n- 통화/문자를 위해 기본 회선은 켜 둬도 돼요. 이 경우 통신사 로밍 요금이 적용될 수 있어요.",
         "keywords": [
           "로밍 요금",
           "로밍 피하기",
@@ -20336,7 +20336,7 @@
       {
         "id": "multiple-esims",
         "question": "휴대폰에 eSIM을 여러 개 넣을 수 있나요?",
-        "answer": "네. 대부분의 휴대폰은 **eSIM 프로필을 여러 개 저장**할 수 있지만, 동시에 **켜 둘 수 있는 회선은 보통 1~2개**예요(예: 기본 회선 + passport.io eSIM). 설정에서 나라별 eSIM을 전환할 수 있어요.",
+        "answer": "네. 대부분의 휴대폰은 **eSIM 프로필을 여러 개 저장**할 수 있지만, 동시에 **켜 둘 수 있는 회선은 보통 1~2개**예요(예: 기본 회선 + pasaport.io eSIM). 설정에서 나라별 eSIM을 전환할 수 있어요.",
         "keywords": [
           "eSIM 여러 개",
           "eSIM 두 개",
@@ -20390,7 +20390,7 @@
       {
         "id": "phone-number",
         "question": "eSIM으로 현지 전화번호를 받나요?",
-        "answer": "아니요, passport.io eSIM은 **데이터 전용**이라 현지 번호가 없어요. 내 번호는 기본 회선에 그대로 있고, WhatsApp, FaceTime, Telegram으로 통화할 수 있어요.",
+        "answer": "아니요, pasaport.io eSIM은 **데이터 전용**이라 현지 번호가 없어요. 내 번호는 기본 회선에 그대로 있고, WhatsApp, FaceTime, Telegram으로 통화할 수 있어요.",
         "keywords": [
           "전화번호",
           "현지 번호",
@@ -20484,7 +20484,7 @@
       {
         "id": "esim-vs-roaming",
         "question": "eSIM, 통신사 로밍, 현지 유심 중 무엇이 좋을까요?",
-        "answer": "- **통신사 로밍:** 편하지만 대개 매우 비싸요.\n- **현지 유심:** 저렴할 수 있지만 매장을 찾고, 여권으로 등록하고, 카드를 바꿔 끼워야 해요.\n- **passport.io eSIM:** 출발 전 2분 만에 설정, 착륙하자마자 온라인, 기존 번호도 그대로, 가격은 미리 확정 – 요금 폭탄 걱정이 없어요.",
+        "answer": "- **통신사 로밍:** 편하지만 대개 매우 비싸요.\n- **현지 유심:** 저렴할 수 있지만 매장을 찾고, 여권으로 등록하고, 카드를 바꿔 끼워야 해요.\n- **pasaport.io eSIM:** 출발 전 2분 만에 설정, 착륙하자마자 온라인, 기존 번호도 그대로, 가격은 미리 확정 – 요금 폭탄 걱정이 없어요.",
         "keywords": [
           "eSIM이냐 로밍이냐",
           "eSIM 로밍 비교",
@@ -20759,7 +20759,7 @@
       {
         "id": "data-roaming",
         "question": "데이터 로밍이 뭐예요? eSIM에서 어떻게 켜나요?",
-        "answer": "**데이터 로밍**은 휴대폰이 자국 밖에서 해외 통신망을 이용하는 것을 말해요. 여행용 eSIM은 해외에서 **로밍**으로 작동해요 – 그래서 eSIM 회선에서 데이터 로밍을 켜야 해요. 추가 비용은 없어요.\n\n- **iPhone:** 설정 → 셀룰러 → passport.io eSIM 탭 → **데이터 로밍** 켜기.\n- **Samsung:** 설정 → 연결 → 모바일 네트워크 → **데이터 로밍** 켜기.\n- **Google Pixel:** 설정 → 네트워크 및 인터넷 → SIM → eSIM 탭 → **로밍** 켜기.\n- **Xiaomi / Redmi:** 설정 → SIM 카드 및 모바일 네트워크 → eSIM 탭 → **데이터 로밍** 켜기.\n\n기본 SIM에서는 데이터 로밍을 **꺼 두세요**.",
+        "answer": "**데이터 로밍**은 휴대폰이 자국 밖에서 해외 통신망을 이용하는 것을 말해요. 여행용 eSIM은 해외에서 **로밍**으로 작동해요 – 그래서 eSIM 회선에서 데이터 로밍을 켜야 해요. 추가 비용은 없어요.\n\n- **iPhone:** 설정 → 셀룰러 → pasaport.io eSIM 탭 → **데이터 로밍** 켜기.\n- **Samsung:** 설정 → 연결 → 모바일 네트워크 → **데이터 로밍** 켜기.\n- **Google Pixel:** 설정 → 네트워크 및 인터넷 → SIM → eSIM 탭 → **로밍** 켜기.\n- **Xiaomi / Redmi:** 설정 → SIM 카드 및 모바일 네트워크 → eSIM 탭 → **데이터 로밍** 켜기.\n\n기본 SIM에서는 데이터 로밍을 **꺼 두세요**.",
         "keywords": [
           "데이터 로밍",
           "로밍 켜기",
@@ -20775,7 +20775,7 @@
       {
         "id": "data-line",
         "question": "모바일 데이터에 eSIM을 선택하려면?",
-        "answer": "passport.io eSIM으로 인터넷을 쓰려면 모바일 데이터 회선으로 설정하세요:\n\n- **iPhone:** 설정 → 셀룰러 → **셀룰러 데이터** → passport.io eSIM. **셀룰러 데이터 전환 허용**은 **끄세요**.\n- **Samsung:** 설정 → 연결 → SIM 관리자 → **모바일 데이터** → eSIM.\n- **Google Pixel:** 설정 → 네트워크 및 인터넷 → SIM → eSIM → **모바일 데이터** 켜기(기본 SIM은 끄기).\n- **Xiaomi / Redmi:** 설정 → SIM 카드 및 모바일 네트워크 → **모바일 데이터 / 기본 데이터 SIM** → eSIM.\n\n통화와 문자는 기본 SIM을 그대로 선택해 둬도 돼요.",
+        "answer": "pasaport.io eSIM으로 인터넷을 쓰려면 모바일 데이터 회선으로 설정하세요:\n\n- **iPhone:** 설정 → 셀룰러 → **셀룰러 데이터** → pasaport.io eSIM. **셀룰러 데이터 전환 허용**은 **끄세요**.\n- **Samsung:** 설정 → 연결 → SIM 관리자 → **모바일 데이터** → eSIM.\n- **Google Pixel:** 설정 → 네트워크 및 인터넷 → SIM → eSIM → **모바일 데이터** 켜기(기본 SIM은 끄기).\n- **Xiaomi / Redmi:** 설정 → SIM 카드 및 모바일 네트워크 → **모바일 데이터 / 기본 데이터 SIM** → eSIM.\n\n통화와 문자는 기본 SIM을 그대로 선택해 둬도 돼요.",
         "keywords": [
           "데이터 회선",
           "모바일 데이터 eSIM",
@@ -20821,7 +20821,7 @@
       {
         "id": "install-iphone",
         "question": "iPhone에 eSIM을 설치하려면? (단계별)",
-        "answer": "1. **Wi-Fi에 연결하세요.**\n2. iPhone에서 내 계정 → 내 eSIM을 열고 **\"iPhone에 바로 설치\"**를 누르세요(iOS 17.4 이상). 또는: 설정 → 셀룰러 → **eSIM 추가** → QR 코드 사용.\n3. 회선 이름을 정하세요. 예: **passport.io 여행**.\n4. 통화는 기본 회선을 쓰고, **셀룰러 데이터**에는 passport.io eSIM을 선택하세요.\n5. 도착하면: 회선이 켜져 있는지 확인하고 **데이터 로밍**을 켜세요.\n\n[내 계정으로 가기](account.html)",
+        "answer": "1. **Wi-Fi에 연결하세요.**\n2. iPhone에서 내 계정 → 내 eSIM을 열고 **\"iPhone에 바로 설치\"**를 누르세요(iOS 17.4 이상). 또는: 설정 → 셀룰러 → **eSIM 추가** → QR 코드 사용.\n3. 회선 이름을 정하세요. 예: **pasaport.io 여행**.\n4. 통화는 기본 회선을 쓰고, **셀룰러 데이터**에는 pasaport.io eSIM을 선택하세요.\n5. 도착하면: 회선이 켜져 있는지 확인하고 **데이터 로밍**을 켜세요.\n\n[내 계정으로 가기](account.html)",
         "keywords": [
           "아이폰 설치",
           "아이폰 eSIM",
@@ -20859,7 +20859,7 @@
       {
         "id": "hotspot-setup",
         "question": "핫스팟은 어떻게 켜나요?",
-        "answer": "핫스팟은 **모바일 데이터 회선**의 인터넷을 공유해요 – 먼저 passport.io eSIM이 데이터 회선인지 확인하세요.\n\n- **iPhone:** 설정 → **개인용 핫스팟** → **다른 사람의 연결 허용**.\n- **Samsung:** 설정 → 연결 → **모바일 핫스팟 및 테더링** → 모바일 핫스팟.\n- **Google Pixel:** 설정 → 네트워크 및 인터넷 → **핫스팟 및 테더링** → Wi-Fi 핫스팟.\n- **Xiaomi / Redmi:** 설정 → 연결 및 공유 → **휴대용 핫스팟**.\n\n핫스팟은 데이터를 많이 써요. 요금제에서 허용되는지는 요금제 세부 정보를 확인하세요.",
+        "answer": "핫스팟은 **모바일 데이터 회선**의 인터넷을 공유해요 – 먼저 pasaport.io eSIM이 데이터 회선인지 확인하세요.\n\n- **iPhone:** 설정 → **개인용 핫스팟** → **다른 사람의 연결 허용**.\n- **Samsung:** 설정 → 연결 → **모바일 핫스팟 및 테더링** → 모바일 핫스팟.\n- **Google Pixel:** 설정 → 네트워크 및 인터넷 → **핫스팟 및 테더링** → Wi-Fi 핫스팟.\n- **Xiaomi / Redmi:** 설정 → 연결 및 공유 → **휴대용 핫스팟**.\n\n핫스팟은 데이터를 많이 써요. 요금제에서 허용되는지는 요금제 세부 정보를 확인하세요.",
         "keywords": [
           "핫스팟 켜기",
           "핫스팟 설정",
@@ -20986,7 +20986,7 @@
       {
         "id": "networks-which",
         "question": "어떤 통신사 네트워크를 쓰나요?",
-        "answer": "요금제 상세에 나라별로 **연결 가능한 현지 네트워크**가 나와 있습니다. 도착하면 휴대폰이 자동으로 가장 좋은 네트워크를 선택하며, 신호가 약하면 직접 선택할 수도 있습니다.\n\n참고: passport.io는 이 통신사들과 제휴 관계가 아니며, eSIM은 해당 통신사의 네트워크를 사용합니다.",
+        "answer": "요금제 상세에 나라별로 **연결 가능한 현지 네트워크**가 나와 있습니다. 도착하면 휴대폰이 자동으로 가장 좋은 네트워크를 선택하며, 신호가 약하면 직접 선택할 수도 있습니다.\n\n참고: pasaport.io는 이 통신사들과 제휴 관계가 아니며, eSIM은 해당 통신사의 네트워크를 사용합니다.",
         "keywords": [
           "어떤 네트워크",
           "어떤 통신사",

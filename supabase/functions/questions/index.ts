@@ -1,5 +1,5 @@
 /* ==========================================================================
-   passport.io – Fragen an Lina und Kontaktanfragen
+   pasaport.io – Fragen an Lina und Kontaktanfragen
    --------------------------------------------------------------------------
    1. {question, page}            → Frage, die Lina nicht beantworten konnte (ohne Personendaten)
    2. {kind:"support", name, email, message, page, website}

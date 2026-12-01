@@ -1,5 +1,5 @@
 /* ==========================================================================
-   passport.io – Verwaltungspanel (Shop-Admin)
+   pasaport.io – Verwaltungspanel (Shop-Admin)
    --------------------------------------------------------------------------
    Zugriff nur für angemeldete Personen mit bestätigter E-Mail, die im Secret
    ADMIN_EMAILS stehen (kommagetrennt, z. B. "ali@firma.com,ayse@firma.com").

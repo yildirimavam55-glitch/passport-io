@@ -1,4 +1,4 @@
-# passport.io – Wächter für Lounge & Fast Track (alle 15 Minuten)
+# pasaport.io – Wächter für Lounge & Fast Track (alle 15 Minuten)
 # Erinnert den Partner, warnt das Team bei überschrittener Frist und markiert verpasste Buchungen.
 # Ruft nur die öffentliche, harmlose Funktion partner?tick=1 auf (tut nur etwas, wenn es fällig ist).
 name: Lounge-Wächter

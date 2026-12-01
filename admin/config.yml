@@ -1,5 +1,5 @@
 # ==========================================================================
-# passport.io – Felder für den Mağaza editörü im Panel (admin/panel-editor.js)
+# pasaport.io – Felder für den Mağaza editörü im Panel (admin/panel-editor.js)
 # Gespeichert wird über die Supabase-Funktion admin (nur ADMIN_EMAILS) → GitHub → automatische Veröffentlichung.
 # Der Block „backend“ stammt vom früheren Decap CMS und wird nicht mehr genutzt.
 # ==========================================================================

@@ -551,23 +551,23 @@ olá comprar esim para minha mãe? | gift
 comprar esim para outra pessoa obrigado | gift
 oi comprar esim para outra pessoa obrigado | gift
 uma dúvida comprar esim de presente por favor | gift
-a passport io é confiável | safe
-a passport io é seguro | safe
+a pasaport io é confiável | safe
+a pasaport io é seguro | safe
 o site é seguro | safe
 o site é confiável | safe
 isso é golpe | safe
 isso é golpe obrigado | safe
-olá a passport io é confiável obrigado | safe
-uma dúvida a passport io é seguro | safe
-oi a passport io é confiável? | safe
-a passport io é seguro por favor | safe
+olá a pasaport io é confiável obrigado | safe
+uma dúvida a pasaport io é seguro | safe
+oi a pasaport io é confiável? | safe
+a pasaport io é seguro por favor | safe
 olá o site é confiável por favor | safe
 o site é confiável? | safe
 oi o site é seguro | safe
 isso é golpe? | safe
-uma dúvida a passport io é confiável? | safe
+uma dúvida a pasaport io é confiável? | safe
 olá isso é golpe | safe
-a passport io é confiável por favor | safe
+a pasaport io é confiável por favor | safe
 uma dúvida o site é seguro obrigado | safe
 ver os preços em dólar | currency
 mudar a moeda | currency

@@ -552,19 +552,19 @@ lina esim hediye edebilir miyim | gift
 merhaba baskasi icin esim alabilir miyim? | gift
 ailem icin esim alabilir miyim lutfen | gift
 site güvenilir mi | safe
-passport io güvenilir mi | safe
-passport io güvenli mi | safe
+pasaport io güvenilir mi | safe
+pasaport io güvenli mi | safe
 dolandırıcılık mı | safe
 site güvenli mi | safe
 merhaba site guvenli mi | safe
-bir sorum var passport io güvenilir mi lütfen | safe
+bir sorum var pasaport io güvenilir mi lütfen | safe
 lina site güvenilir mi? | safe
 dolandırıcılık mı acaba | safe
-selam passport io guvenilir mi? | safe
-selam passport io güvenli mi? | safe
-merhaba passport io güvenilir mi | safe
-selam passport io güvenli mi | safe
-passport io güvenilir mi lütfen | safe
+selam pasaport io guvenilir mi? | safe
+selam pasaport io güvenli mi? | safe
+merhaba pasaport io güvenilir mi | safe
+selam pasaport io güvenli mi | safe
+pasaport io güvenilir mi lütfen | safe
 selam dolandiricilik mi | safe
 lina site guvenli mi | safe
 merhaba site guvenli mi? | safe

@@ -1,4 +1,4 @@
-# passport.io – Yayına hazırlık listesi
+# pasaport.io – Yayına hazırlık listesi
 
 Durum: 24.11.2026. Teknik altyapı hazır; aşağıdaki maddeler tamamlanmadan satışa başlanmamalı.
 Yönetim panelinde **Genel bakış → “Yayına hazır mı?”** listesi canlı durumu gösterir.
@@ -6,7 +6,7 @@ Yönetim panelinde **Genel bakış → “Yayına hazır mı?”** listesi canl�
 ## 1. Hukuk ve resmi işlemler (en kritik)
 
 - [ ] **BTK / eSIM satış yetkisi:** BTK, 2025'te Türkiye'de yetkisi olmayan yurt dışı eSIM
-      sağlayıcılarına (Airalo, Holafly, Nomad vb.) erişim engeli getirdi. passport.io'nun ve
+      sağlayıcılarına (Airalo, Holafly, Nomad vb.) erişim engeli getirdi. pasaport.io'nun ve
       eSIM sağlayıcısının Türkiye'den satış için hangi izne ihtiyaç duyduğunu **bir avukatla
       netleştir**. Gerekirse BTK yetkili bir sağlayıcıyla çalış. (Kaynak: haberler; resmi BTK
       metni bulunamadı.)
@@ -55,7 +55,7 @@ Yönetim panelinde **Genel bakış → “Yayına hazır mı?”** listesi canl�
 
 ## 5. Alan adı ve yayın
 
-- [ ] `passport.io` → GitHub Pages özel alan adı, “Enforce HTTPS” açık; repo değişkeni `SITE_URL`.
+- [ ] `pasaport.io` → GitHub Pages özel alan adı, “Enforce HTTPS” açık; repo değişkeni `SITE_URL`.
 - [ ] Google Search Console: `sitemap.xml` gönder.
 - [ ] Önizleme çubuğunu kapat (İçerik editörü → Ana sayfa & tasarım → Önizleme notu).
 - [ ] Örnek değerlendirmeleri Trustpilot widget'ı ile değiştir; Unsplash görsellerini kendi görsellerinle değiştir

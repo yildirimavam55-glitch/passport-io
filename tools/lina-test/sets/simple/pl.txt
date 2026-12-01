@@ -552,22 +552,22 @@ dzień dobry kupić esim na prezent dzięki | gift
 dzień dobry kupić esim dla mamy | gift
 pytanie kupić esim na prezent proszę | gift
 czy to oszustwo | safe
-czy passport io jest bezpieczna | safe
+czy pasaport io jest bezpieczna | safe
 czy strona jest wiarygodna | safe
-czy passport io jest wiarygodna | safe
+czy pasaport io jest wiarygodna | safe
 czy strona jest bezpieczna | safe
-czy passport io jest wiarygodna proszę | safe
-czy passport io jest bezpieczna? | safe
+czy pasaport io jest wiarygodna proszę | safe
+czy pasaport io jest bezpieczna? | safe
 czy strona jest bezpieczna dzięki | safe
-cześć czy passport io jest bezpieczna proszę | safe
-pytanie czy passport io jest bezpieczna? | safe
+cześć czy pasaport io jest bezpieczna proszę | safe
+pytanie czy pasaport io jest bezpieczna? | safe
 pytanie czy strona jest bezpieczna | safe
-czy passport io jest wiarygodna dzięki | safe
+czy pasaport io jest wiarygodna dzięki | safe
 pytanie czy to oszustwo dzięki | safe
 czy strona jest bezpieczna proszę | safe
-dzień dobry czy passport io jest bezpieczna | safe
+dzień dobry czy pasaport io jest bezpieczna | safe
 pytanie czy to oszustwo | safe
-dzień dobry czy passport io jest wiarygodna dzięki | safe
+dzień dobry czy pasaport io jest wiarygodna dzięki | safe
 pytanie czy strona jest wiarygodna | safe
 ceny w euro | currency
 zmienić walutę | currency

@@ -1,4 +1,4 @@
-# passport.io – Projektkontext (kurz)
+# pasaport.io – Projektkontext (kurz)
 
 Reise-Shop: eSIM (live), Lounge/Fast Track (noch ohne Anbieter), Vignette (später). Hauptsprache Türkisch; Seite in 13 Sprachen (tr,en,de,ar,ru,fr,es,it,pt[-BR],nl,pl,ja,ko), Sprache = Gerät. Fehlende Texte: erst Englisch, dann Türkisch. Design: dunkel + Neongrün; Standard = Dunkel-Modus (Wahl in localStorage `pp_theme`, Schalter „Darstellung“ im Menü, Desktop: Knopf in der Leiste). Inline-Theme-Skript ist per CSP-Hash erlaubt → bei Änderung Hash in allen 5 HTML-Seiten neu setzen. Nutzer schreibt TR/DE.
 
@@ -41,7 +41,7 @@ Reise-Shop: eSIM (live), Lounge/Fast Track (noch ohne Anbieter), Vignette (spät
 
 - Handy-Check (Modal): `devices` (eSIM-fähig, 217 Modelle bis iPhone 18 Pro/Galaxy S26/Pixel 11, Stand 11/2026) + `devicesNo` (bekannte Modelle ohne eSIM) in `content/assistant.json` (nur tr). Suche über Wortanfänge. Neue Modelle im Editor ergänzen.
 
-- **Netz-Laufband** (Startseite, Bereich `networks`, Panel → Ana sayfa düzeni): `prices` `?networks=1` → bekannte Netzbetreiber, die die Anbieter-API im jeweiligen Land wirklich liefert (Markenliste/Reihenfolge in `_shared/networks.ts`, max. 20). Nur Markennamen als Schriftzug (ohne Flaggen, ohne Logos – Markenrecht), Hinweis „nicht mit passport.io verbunden“. Unter 4 Treffern bleibt der Bereich verborgen.
+- **Netz-Laufband** (Startseite, Bereich `networks`, Panel → Ana sayfa düzeni): `prices` `?networks=1` → bekannte Netzbetreiber, die die Anbieter-API im jeweiligen Land wirklich liefert (Markenliste/Reihenfolge in `_shared/networks.ts`, max. 20). Nur Markennamen als Schriftzug (ohne Flaggen, ohne Logos – Markenrecht), Hinweis „nicht mit pasaport.io verbunden“. Unter 4 Treffern bleibt der Bereich verborgen.
 
 - **So funktioniert's + Vertrauen** (Bereich `howto`): 10-Sekunden-Animation „Was ist eine eSIM?“ (`esimAnim` in app.js, reines CSS, `--T: 10s` (anfangs 7 s – zu schnell), 4 Szenen à 2,5 s: Plastik-SIM fällt weg → SIM im Handy eingebaut → QR-Code laden → landen/online/Nummer bleibt; Texte `eaCap1–4`, `eaNum`, `eaData`, `eaAdded` in ui.json, 13 Sprachen; läuft nur sichtbar (`is-play`), ohne Bewegung = Endbild + alle Sätze), darunter grüner Knopf „Jetzt eSIM finden“ (`eaFind`, springt zur Suche; die 3 Schritte wurden entfernt, sie wiederholten nur die Animation – `howto.steps` bleibt im Inhalt, wird aber nicht mehr angezeigt). Desktop kompakter (12/2026): Startbild niedriger, Länderkarten 224×300, html `zoom: .9` (≥1025 px) – bei `100vw`-Rechnungen `/ .9` beachten. Davor: darunter Vertrauensblock (`trustBlock`, gewählt: Variante „c“ = Geld-zurück-Banner, `site.json howto.trustVariant`, Vorschau `?trust=a|b|c`), Knopf „Finde dein Paket“ springt zur Suche im Startbild und öffnet sie. Geld-zurück-Text nur aus `ui.moneyBack`.
 

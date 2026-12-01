@@ -1,5 +1,5 @@
 /* ==========================================================================
-   passport.io – Preisregel (gemeinsam für Preis-Funktion und Verwaltungspanel)
+   pasaport.io – Preisregel (gemeinsam für Preis-Funktion und Verwaltungspanel)
    --------------------------------------------------------------------------
    Grundlage ist immer der EINKAUFSPREIS aus der Anbieter-API (Grundregel: keine erfundenen Preise).
    1. Gibt es für dasselbe Produkt (gleiches Land/Region, gleiches Volumen, gleiche Laufzeit)

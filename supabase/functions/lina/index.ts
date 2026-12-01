@@ -1,5 +1,5 @@
 /* ==========================================================================
-   passport.io – Lina mit KI (optional)
+   pasaport.io – Lina mit KI (optional)
    --------------------------------------------------------------------------
    POST {question, lang, ids[]}  →  {answer, faq, handoff, lang}
    - Die Webseite schickt die Frage und als Hinweis die IDs der passendsten FAQs (Stichwortsuche im Browser).

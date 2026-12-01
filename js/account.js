@@ -1,5 +1,5 @@
 /* ==========================================================================
-   passport.io – Kundenkonto (nur auf account.html geladen)
+   pasaport.io – Kundenkonto (nur auf account.html geladen)
    Anmeldung: E-Mail + Passwort mit 6-stelligem Code, Google, Apple (Supabase Auth)
    Profil: gebuchte eSIMs mit QR-Code, Verbrauch, Restlaufzeit; Bestellungen; Einstellungen
    Wird von app.js mit window.PP_ACCOUNT(ctx) gestartet.
@@ -89,7 +89,7 @@ window.PP_ACCOUNT = function (ctx) {
     <div class="acct-or"><span>${esc(A("or"))}</span></div>`;
   const shell = (title, sub, body, foot = "") => `
     <div class="acct-card">
-      <a class="acct-logo" href="index.html" aria-label="passport.io"><svg class="logo__mark"><use href="#i-pass"/></svg></a>
+      <a class="acct-logo" href="index.html" aria-label="pasaport.io"><svg class="logo__mark"><use href="#i-pass"/></svg></a>
       <h1 class="acct-title">${esc(title)}</h1>
       ${sub ? `<p class="acct-sub">${sub}</p>` : ""}
       ${pendingBuy() ? `<p class="acct-note">${esc(A("buyLogin"))}</p>` : ""}
@@ -502,7 +502,7 @@ window.PP_ACCOUNT = function (ctx) {
     const rs2 = e.target.closest("[data-ref-share]");
     if (rs2) {
       const url = rs2.dataset.refShare;
-      if (navigator.share) { try { await navigator.share({ title: "passport.io", text: A("refShareText", { pct: state.account?.wallet?.program?.referral?.friendPct ?? 10 }), url }); return; } catch (_) { return; } }
+      if (navigator.share) { try { await navigator.share({ title: "pasaport.io", text: A("refShareText", { pct: state.account?.wallet?.program?.referral?.friendPct ?? 10 }), url }); return; } catch (_) { return; } }
       try { await navigator.clipboard.writeText(url); toast(A("refCopied")); } catch (_) {}
       return;
     }

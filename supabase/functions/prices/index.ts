@@ -1,5 +1,5 @@
 /* ==========================================================================
-   passport.io – Preis-Proxy (Supabase Edge Function)
+   pasaport.io – Preis-Proxy (Supabase Edge Function)
    --------------------------------------------------------------------------
    GRUNDREGEL: Alle Preise der Webseite kommen von hier – und hierher nur von
    den APIs der Anbieter (eSIM, Lounge, Fast Track, Vignette). Keine Ausnahme.
@@ -14,7 +14,7 @@
 
    Secrets: ESIMACCESS_ACCESS_CODE, ESIMGO_API_KEY (siehe _shared/esim-provider.ts), LOUNGE_API_URL, LOUNGE_API_KEY,
             FASTTRACK_API_URL, FASTTRACK_API_KEY, (später VIGNETTE_API_URL/KEY)
-            ALLOWED_ORIGINS (kommagetrennt, z. B. https://passport.io,https://<name>.github.io)
+            ALLOWED_ORIGINS (kommagetrennt, z. B. https://pasaport.io,https://<name>.github.io)
    SUPABASE_URL und SUPABASE_SERVICE_ROLE_KEY stellt Supabase automatisch bereit.
    ========================================================================== */
 

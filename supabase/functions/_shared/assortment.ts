@@ -1,5 +1,5 @@
 /* ==========================================================================
-   passport.io – Sortiment und logische Preisstaffel
+   pasaport.io – Sortiment und logische Preisstaffel
    --------------------------------------------------------------------------
    1. Festes Sortiment für jedes Land/jede Region:
       Standard: 1, 2, 3, 5, 10, 20, 50 GB – je Größe EIN Paket (bevorzugt 30 Tage,

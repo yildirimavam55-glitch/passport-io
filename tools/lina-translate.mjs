@@ -56,10 +56,10 @@ if (DRY && !EXPAND) process.exit(0);
 const KEY = process.env.ANTHROPIC_API_KEY;
 if (!KEY && !(EXPAND && DRY)) { console.log("::notice::ANTHROPIC_API_KEY fehlt – Übersetzung übersprungen. Lina zeigt so lange den türkischen Text."); process.exit(0); }
 
-const SYSTEM = `You translate FAQ entries for passport.io, a travel eSIM shop (also airport lounge & fast track). Customers are travellers, many from the Turkish-German community.
+const SYSTEM = `You translate FAQ entries for pasaport.io, a travel eSIM shop (also airport lounge & fast track). Customers are travellers, many from the Turkish-German community.
 Rules:
 - Keep the meaning exactly. Do not add promises, prices, times or features that are not in the source.
-- Keep Markdown (**bold**, lists, line breaks), links like [text](account.html) with the same URL, arrows "→", and the brand "passport.io" unchanged.
+- Keep Markdown (**bold**, lists, line breaks), links like [text](account.html) with the same URL, arrows "→", and the brand "pasaport.io" unchanged.
 - Translate menu names the way the site shows them in that language (e.g. "Hesabım → Benim eSIM'lerim" = "My account → My eSIMs" / "Mein Konto → Meine eSIMs").
 - Friendly, informal tone ("du" in German, "tu" in French, "tú" in Spanish, "ты" in Russian), short sentences.
 - "keywords": 10–15 short search phrases a customer would really type in that language (colloquial, lowercase, also without accents if people often type that way). Prefer 2–4 word phrases. Never single very generic words like "esim", "internet", "phone", "help", "not working".

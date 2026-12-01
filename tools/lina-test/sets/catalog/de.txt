@@ -6,7 +6,7 @@ muss ich meine sim karte rausnehmen | what-is-esim,keep-number
 ist esim günstiger als roaming | esim-vs-roaming
 lohnt sich eine esim | esim-vs-roaming
 ist eine esim sicher | safe
-ist passport.io seriös | safe
+ist pasaport.io seriös | safe
 ## Kompatibilität
 ist mein handy esim fähig | device-compatible
 hat das iphone 12 esim | device-compatible

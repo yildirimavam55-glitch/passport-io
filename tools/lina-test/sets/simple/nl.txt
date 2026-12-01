@@ -552,8 +552,8 @@ even een vraag esim kopen voor mijn moeder | gift
 even een vraag esim kopen voor mijn moeder bedankt | gift
 hallo esim kopen voor iemand anders alstublieft | gift
 de site is veilig | safe
-passport io is veilig | safe
-passport io is betrouwbaar | safe
+pasaport io is veilig | safe
+pasaport io is betrouwbaar | safe
 is dit oplichting | safe
 de site is betrouwbaar | safe
 is dit oplichting? | safe
@@ -561,14 +561,14 @@ even een vraag de site is betrouwbaar? | safe
 hoi de site is veilig? | safe
 de site is veilig alstublieft | safe
 hallo de site is betrouwbaar | safe
-hoi passport io is betrouwbaar? | safe
+hoi pasaport io is betrouwbaar? | safe
 hallo de site is veilig? | safe
 hoi de site is betrouwbaar? | safe
 even een vraag is dit oplichting | safe
-hallo passport io is veilig? | safe
+hallo pasaport io is veilig? | safe
 hoi de site is veilig | safe
-hallo passport io is betrouwbaar alstublieft | safe
-passport io is betrouwbaar bedankt | safe
+hallo pasaport io is betrouwbaar alstublieft | safe
+pasaport io is betrouwbaar bedankt | safe
 valuta wijzigen | currency
 prijzen in dollar zien | currency
 prijzen in euro zien | currency

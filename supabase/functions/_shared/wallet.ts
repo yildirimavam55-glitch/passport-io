@@ -1,5 +1,5 @@
 /* ==========================================================================
-   passport.io – Pasaport Para (Guthaben) und „Freunde werben“
+   pasaport.io – Pasaport Para (Guthaben) und „Freunde werben“
    --------------------------------------------------------------------------
    • Cashback: X % vom wirklich bezahlten Betrag (nach Rabatt, ohne eingelöstes Guthaben) als Pasaport Para.
      Standard 5 %, im Aktionszeitraum z. B. 10 %. Auch mit Rabattcode (Entscheidung 11/2026).

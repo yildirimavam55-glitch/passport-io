@@ -1,5 +1,5 @@
 /* ==========================================================================
-   passport.io – Kundenkonto
+   pasaport.io – Kundenkonto
    --------------------------------------------------------------------------
    Alle Anfragen außer coupon_check brauchen die Anmeldung (Authorization: Bearer <Sitzungs-Token>).
      GET                       → Profil, gebuchte eSIMs (mit aktuellem Verbrauch), Bestellungen

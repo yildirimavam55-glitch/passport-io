@@ -138,11 +138,11 @@ if (DRY) process.exit(0);
 const KEY = process.env.ANTHROPIC_API_KEY;
 if (!KEY) { console.log("::notice::ANTHROPIC_API_KEY fehlt – Übersetzung übersprungen. Fehlende Texte zeigt die Seite auf Englisch."); save(); process.exit(0); }
 
-const SYSTEM = `You translate website texts for passport.io, a travel eSIM shop (also airport lounge & fast track). Tone: friendly, short, clear, informal "you" where the language allows it (du/tu/tú/je/ty; Japanese and Korean: polite but natural).
+const SYSTEM = `You translate website texts for pasaport.io, a travel eSIM shop (also airport lounge & fast track). Tone: friendly, short, clear, informal "you" where the language allows it (du/tu/tú/je/ty; Japanese and Korean: polite but natural).
 Rules:
 - Translate from Turkish (source). An English reference is given when available – use it to understand the meaning.
 - Keep Markdown (**bold**, lists, links [text](url)), HTML tags, emojis, line breaks and placeholders like {p}, {n}, {email} exactly.
-- Keep brand and product names: passport.io, Lina, eSIM, Fast Track, Apple Pay, Google Pay, iPhone, Samsung, WhatsApp.
+- Keep brand and product names: pasaport.io, Lina, eSIM, Fast Track, Apple Pay, Google Pay, iPhone, Samsung, WhatsApp.
 - Prices, numbers and units stay as they are.
 - Answer ONLY with a JSON object: the same keys, value = translation.`;
 const placeholders = (s) => (s.match(/\{\w+\}/g) || []).sort().join(",");

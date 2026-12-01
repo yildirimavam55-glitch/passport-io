@@ -1,5 +1,5 @@
 /* ==========================================================================
-   passport.io – Partner-Portal (Lounge & Fast Track ohne Anbieter-API)
+   pasaport.io – Partner-Portal (Lounge & Fast Track ohne Anbieter-API)
    --------------------------------------------------------------------------
    Zugang nur über den geheimen Link aus der Partner-Nachricht (partner.html#t=<token>).
      GET  ?t=<token>                       → Buchungsdaten (ohne Kunden-E-Mail, ohne Preise)

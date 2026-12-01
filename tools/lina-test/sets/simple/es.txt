@@ -551,24 +551,24 @@ comprar una esim para otra persona? | gift
 una pregunta comprar una esim de regalo | gift
 hola comprar una esim para mi madre por favor | gift
 comprar una esim para mi madre por favor | gift
-passport io es segura | safe
-passport io es fiable | safe
+pasaport io es segura | safe
+pasaport io es fiable | safe
 es una estafa | safe
 la web es segura | safe
 la web es fiable | safe
-buenas passport io es fiable gracias | safe
-passport io es fiable por favor | safe
+buenas pasaport io es fiable gracias | safe
+pasaport io es fiable por favor | safe
 buenas la web es segura gracias | safe
 buenas la web es segura | safe
-hola passport io es fiable gracias | safe
-passport io es fiable gracias | safe
+hola pasaport io es fiable gracias | safe
+pasaport io es fiable gracias | safe
 la web es fiable gracias | safe
 la web es fiable? | safe
-hola passport io es segura por favor | safe
+hola pasaport io es segura por favor | safe
 una pregunta la web es fiable | safe
-buenas passport io es segura gracias | safe
+buenas pasaport io es segura gracias | safe
 la web es segura gracias | safe
-passport io es segura por favor | safe
+pasaport io es segura por favor | safe
 ver precios en euros | currency
 cambiar la moneda | currency
 ver precios en dólares | currency

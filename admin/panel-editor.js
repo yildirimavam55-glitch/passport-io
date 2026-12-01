@@ -1,5 +1,5 @@
 /* ==========================================================================
-   passport.io – Mağaza editörü (Shopify-artig)
+   pasaport.io – Mağaza editörü (Shopify-artig)
    --------------------------------------------------------------------------
    Links:  Abschnitte der Startseite (sortieren, ein-/ausblenden) + weitere Inhalte
    Mitte:  Live-Vorschau der echten Seite (Entwurf, noch nicht veröffentlicht)

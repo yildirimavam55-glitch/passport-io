@@ -1,4 +1,4 @@
-/* passport.io – Service Worker (Web-App)
+/* pasaport.io – Service Worker (Web-App)
    Grundsatz: nie alte Preise oder alte Seiten zeigen.
    - Seiten (HTML), Inhalte (content/*.json), unversionierte JS/CSS: zuerst Netz, ohne Netz aus dem Speicher.
    - Versionierte Dateien (?v=…), Schriften, Bilder, Flaggen, vendor: aus dem Speicher (ändern sich nie unter gleicher Adresse).

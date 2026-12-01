@@ -10,7 +10,7 @@ esim mi roaming mi daha ucuz | esim-vs-roaming
 neden turist simi yerine esim alayım | esim-vs-roaming
 esim güvenli mi | safe
 esim hacklenir mi | safe
-passport.io güvenilir mi | safe
+pasaport.io güvenilir mi | safe
 ## Uyumluluk
 telefonum esim destekliyor mu | device-compatible
 iphone 11 esim var mı | device-compatible

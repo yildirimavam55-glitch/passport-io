@@ -5,7 +5,7 @@
       "dark": "#0a0d0c"
     },
     "brand": {
-      "name": "passport",
+      "name": "pasaport",
       "suffix": ".io"
     },
     "announcement": {
@@ -293,7 +293,7 @@
             },
             {
               "label": "İletişim",
-              "url": "mailto:support@passport.io"
+              "url": "mailto:support@pasaport.io"
             }
           ]
         },
@@ -339,7 +339,7 @@
           "url": "page.html?p=distance-sales"
         }
       ],
-      "copyright": "© 2026 passport.io"
+      "copyright": "© 2026 pasaport.io"
     },
     "api": {
       "pricesUrl": "https://sbzwibctxezprpefwxzn.supabase.co/functions/v1/prices",
@@ -585,7 +585,7 @@
           "label": "Distance sales contract"
         }
       ],
-      "copyright": "© 2026 passport.io"
+      "copyright": "© 2026 pasaport.io"
     },
     "api": {
       "unavailableText": "Price coming soon",
@@ -827,7 +827,7 @@
           "label": "Fernabsatzvertrag"
         }
       ],
-      "copyright": "© 2026 passport.io"
+      "copyright": "© 2026 pasaport.io"
     },
     "api": {
       "unavailableText": "Preis folgt",
@@ -1069,7 +1069,7 @@
           "label": "عقد البيع عن بُعد"
         }
       ],
-      "copyright": "© 2026 passport.io"
+      "copyright": "© 2026 pasaport.io"
     },
     "api": {
       "unavailableText": "السعر قريبًا",
@@ -1311,7 +1311,7 @@
           "label": "Договор дистанционной продажи"
         }
       ],
-      "copyright": "© 2026 passport.io"
+      "copyright": "© 2026 pasaport.io"
     },
     "api": {
       "unavailableText": "Цена скоро",
@@ -1553,7 +1553,7 @@
           "label": "Contrat de vente à distance"
         }
       ],
-      "copyright": "© 2026 passport.io"
+      "copyright": "© 2026 pasaport.io"
     },
     "api": {
       "unavailableText": "Prix bientôt disponible",
@@ -1795,7 +1795,7 @@
           "label": "Contrato de venta a distancia"
         }
       ],
-      "copyright": "© 2026 passport.io"
+      "copyright": "© 2026 pasaport.io"
     },
     "api": {
       "unavailableText": "Precio próximamente",
@@ -2035,7 +2035,7 @@
           "label": "Contratto di vendita a distanza"
         }
       ],
-      "copyright": "© 2026 passport.io"
+      "copyright": "© 2026 pasaport.io"
     },
     "api": {
       "unavailableText": "Prezzo in arrivo",
@@ -2275,7 +2275,7 @@
           "label": "Contrato de venda a distância"
         }
       ],
-      "copyright": "© 2026 passport.io"
+      "copyright": "© 2026 pasaport.io"
     },
     "api": {
       "unavailableText": "Preço em breve",
@@ -2515,7 +2515,7 @@
           "label": "Overeenkomst op afstand"
         }
       ],
-      "copyright": "© 2026 passport.io"
+      "copyright": "© 2026 pasaport.io"
     },
     "api": {
       "unavailableText": "Prijs volgt binnenkort",
@@ -2755,7 +2755,7 @@
           "label": "Umowa zawarta na odległość"
         }
       ],
-      "copyright": "© 2026 passport.io"
+      "copyright": "© 2026 pasaport.io"
     },
     "api": {
       "unavailableText": "Cena wkrótce",
@@ -2995,7 +2995,7 @@
           "label": "通信販売契約"
         }
       ],
-      "copyright": "© 2026 passport.io"
+      "copyright": "© 2026 pasaport.io"
     },
     "api": {
       "unavailableText": "価格は近日公開",
@@ -3235,7 +3235,7 @@
           "label": "통신판매 계약"
         }
       ],
-      "copyright": "© 2026 passport.io"
+      "copyright": "© 2026 pasaport.io"
     },
     "api": {
       "unavailableText": "가격 곧 공개",

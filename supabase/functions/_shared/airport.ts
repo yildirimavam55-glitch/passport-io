@@ -1,5 +1,5 @@
 /* ==========================================================================
-   passport.io – Lounge & Fast Track über Partner (ohne Anbieter-API)
+   pasaport.io – Lounge & Fast Track über Partner (ohne Anbieter-API)
    --------------------------------------------------------------------------
    Preise: Einkauf aus der Partner-Preisliste (Tabelle airport_offers, im Panel gepflegt)
            × Aufschlag (markup_pct), nie unter Einkauf + min_margin_pct und min_price_eur, auf ,99.
@@ -127,7 +127,7 @@ export async function alertAdmin(db: any, subject: string, rows: [string, string
   const a = await loadAirportSettings(db);
   if (!a.notify_admin) return false;
   const to = (env("ADMIN_EMAILS") || env("ADMIN_MAIL")).split(",").map((s) => s.trim()).filter(Boolean);
-  return sendMail({ to, subject: `passport.io · ${subject}`, html: mailHtml(subject, "Lounge & Fast Track – bitte im Panel prüfen.", rows, { label: "Panel öffnen", url: `${siteUrl()}admin/panel.html#airport` }) });
+  return sendMail({ to, subject: `pasaport.io · ${subject}`, html: mailHtml(subject, "Lounge & Fast Track – bitte im Panel prüfen.", rows, { label: "Panel öffnen", url: `${siteUrl()}admin/panel.html#airport` }) });
 }
 
 /** Buchung an den Partner schicken (neu oder Erinnerung). Gibt Kanäle + WhatsApp-Link zum Antippen zurück. */
@@ -191,7 +191,7 @@ export async function deliver(db: any, id: string, who: string) {
   let lang = "en";
   if (b.user_id) { const { data: p } = await db.from("profiles").select("language").eq("id", b.user_id).maybeSingle(); lang = CUST[p?.language] ? p.language : "en"; }
   const c = CUST[lang];
-  const mailed = b.customer_email ? await sendMail({ to: b.customer_email, subject: `passport.io · ${c.sub}`, html: mailHtml(c.sub, c.intro, [["", `${b.title ?? ""} · ${b.airport} · ${b.travel_date}`]], { label: c.btn, url: accountLink() }) }) : false;
+  const mailed = b.customer_email ? await sendMail({ to: b.customer_email, subject: `pasaport.io · ${c.sub}`, html: mailHtml(c.sub, c.intro, [["", `${b.title ?? ""} · ${b.airport} · ${b.travel_date}`]], { label: c.btn, url: accountLink() }) }) : false;
   await addLog(db, id, [logItem(who, `Voucher zugestellt${mailed ? " (Mail an Kunden)" : " (im Kundenkonto sichtbar)"}`)], { status: "delivered", delivered_at: now });
   return { mailed };
 }

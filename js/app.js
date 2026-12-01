@@ -1,5 +1,5 @@
 /* ==========================================================================
-   passport.io – Seiten-Baukasten
+   pasaport.io – Seiten-Baukasten
    Lädt die Inhalte aus /content/*.json und baut daraus die Seite.
    Reihenfolge und Sichtbarkeit der Bereiche: content/site.json -> "sections".
    ========================================================================== */
@@ -1410,12 +1410,12 @@
   if (previewOn) document.body.insertAdjacentHTML("afterbegin", `<div class="preview-bar">${esc(SITE.preview.text)}${PRICES?.source === "mock" ? esc(t("previewMock")) : ""}</div>`);
 
   // Seitentitel, Beschreibung und Sprachversionen für Suchmaschinen (hreflang)
-  document.title = POST ? `${POST.title} | passport.io` : CONTENT_PAGE ? `${CONTENT_PAGE.title} | passport.io` : PAGE === "account" ? `${ACC?.title || "Account"} | passport.io` : t(PAGE === "install" ? "installMetaTitle" : PAGE === "blog" ? "blogMetaTitle" : "metaTitle");
+  document.title = POST ? `${POST.title} | pasaport.io` : CONTENT_PAGE ? `${CONTENT_PAGE.title} | pasaport.io` : PAGE === "account" ? `${ACC?.title || "Account"} | pasaport.io` : t(PAGE === "install" ? "installMetaTitle" : PAGE === "blog" ? "blogMetaTitle" : "metaTitle");
   document.querySelector('meta[name="description"]')?.setAttribute("content", POST ? (POST.excerpt || "") : PAGE === "blog" ? t("blogIntro") : t("metaDescription"));
   if (POST) {
     // Artikel-Angaben für Suchmaschinen (strukturierte Daten)
     const ld = { "@context": "https://schema.org", "@type": "Article", headline: POST.title, description: POST.excerpt, inLanguage: LANG, datePublished: POST.date, dateModified: POST.date,
-      image: [img(postImage(POST), 1400)], author: { "@type": "Organization", name: "passport.io" }, publisher: { "@type": "Organization", name: "passport.io" },
+      image: [img(postImage(POST), 1400)], author: { "@type": "Organization", name: "pasaport.io" }, publisher: { "@type": "Organization", name: "pasaport.io" },
       mainEntityOfPage: location.origin + location.pathname + `?p=${POST.id}&lang=${LANG}` };
     document.head.insertAdjacentHTML("beforeend", `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`);
   }
@@ -1450,7 +1450,7 @@
   const signedIn = (() => { try { return !!(sbRef && localStorage.getItem(`sb-${sbRef}-auth-token`)); } catch (_) { return false; } })();
   $("#nav").innerHTML = `
     <div class="nav__inner container">
-      <a href="index.html" class="logo" aria-label="passport.io – ${esc(t("home"))}"><svg class="logo__mark"><use href="#i-pass"/></svg>${brand}</a>
+      <a href="index.html" class="logo" aria-label="pasaport.io – ${esc(t("home"))}"><svg class="logo__mark"><use href="#i-pass"/></svg>${brand}</a>
       <nav class="nav__links" aria-label="${esc(t("mainNav"))}">
         ${(SITE.nav || []).filter((n) => !offLink(n.url)).map((n) => `<a href="${esc(href(n.url))}">${esc(n.label)}${n.badge ? ` <small>${esc(n.badge)}</small>` : ""}</a>`).join("")}
         <a href="account.html" class="nav__account">${esc(t(signedIn ? "myAccount" : "login"))}</a>

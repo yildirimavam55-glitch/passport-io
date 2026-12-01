@@ -1,4 +1,4 @@
-# passport.io – automatische Veröffentlichung
+# pasaport.io – automatische Veröffentlichung
 # Bei jeder Änderung auf "main":
 #   1. Webseite → GitHub Pages
 #   2. Supabase-Funktionen + Datenbank-Änderungen → Supabase
@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Nur die öffentlichen Dateien einpacken
         env:
-          # Eigene Domain später als Repository-Variable SITE_URL eintragen (z. B. https://passport.io/)
+          # Eigene Domain später als Repository-Variable SITE_URL eintragen (z. B. https://pasaport.io/)
           SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
         run: |
           mkdir _site
@@ -90,7 +90,7 @@ jobs:
       - run: supabase link --project-ref "$PROJECT_REF"
       - run: supabase db push --linked --yes
       - name: Erlaubte Webadressen für die Funktionen setzen (nicht geheim)
-        run: supabase secrets set --project-ref "$PROJECT_REF" ALLOWED_ORIGINS="https://${{ github.repository_owner }}.github.io,https://passport.io,https://www.passport.io,http://localhost:5173"
+        run: supabase secrets set --project-ref "$PROJECT_REF" ALLOWED_ORIGINS="https://${{ github.repository_owner }}.github.io,https://pasaport.io,https://www.pasaport.io,http://localhost:5173"
       - run: supabase functions deploy prices --no-verify-jwt --project-ref "$PROJECT_REF"
       - run: supabase functions deploy questions --no-verify-jwt --project-ref "$PROJECT_REF"
       # Lina mit KI: holt die FAQ-Texte von der Webseite; aktiv erst, wenn ANTHROPIC_API_KEY in Supabase eingetragen ist

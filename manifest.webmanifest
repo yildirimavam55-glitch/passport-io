@@ -1,6 +1,6 @@
 {
-  "name": "passport.io – eSIM für deine Reise",
-  "short_name": "passport.io",
+  "name": "pasaport.io – eSIM für deine Reise",
+  "short_name": "pasaport.io",
   "description": "Reise-eSIM in 190+ Ländern: Paket wählen, QR-Code scannen, online sein.",
   "id": "./",
   "start_url": "./?source=app",

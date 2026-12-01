@@ -100,7 +100,7 @@
                 },
                 {
                   "label": "Seyahat",
-                  "value": "passport.io",
+                  "value": "pasaport.io",
                   "selected": true
                 },
                 {
@@ -263,7 +263,7 @@
                 },
                 {
                   "label": "Seyahat eSIM",
-                  "value": "passport.io",
+                  "value": "pasaport.io",
                   "selected": true
                 }
               ]
@@ -378,7 +378,7 @@
             "screen": {
               "type": "list",
               "style": "android",
-              "title": "passport.io",
+              "title": "pasaport.io",
               "items": [
                 {
                   "label": "SIM'i kullan",
@@ -528,7 +528,7 @@
                 },
                 {
                   "label": "Travel",
-                  "value": "passport.io"
+                  "value": "pasaport.io"
                 },
                 {
                   "label": "Allow Cellular Data Switching"
@@ -662,7 +662,7 @@
                 },
                 {
                   "label": "Travel eSIM",
-                  "value": "passport.io"
+                  "value": "pasaport.io"
                 }
               ]
             }
@@ -758,7 +758,7 @@
             "title": "Mobile data and roaming",
             "text": "Under **SIMs**, open the new eSIM, switch on **Mobile data** and, at your destination, **Roaming**.",
             "screen": {
-              "title": "passport.io",
+              "title": "pasaport.io",
               "items": [
                 {
                   "label": "Use SIM"
@@ -901,7 +901,7 @@
                 },
                 {
                   "label": "Reise",
-                  "value": "passport.io"
+                  "value": "pasaport.io"
                 },
                 {
                   "label": "Wechseln der mobilen Daten zulassen"
@@ -1035,7 +1035,7 @@
                 },
                 {
                   "label": "Reise eSIM",
-                  "value": "passport.io"
+                  "value": "pasaport.io"
                 }
               ]
             }
@@ -1131,7 +1131,7 @@
             "title": "Mobile Daten und Roaming",
             "text": "Unter **SIMs** die neue eSIM öffnen, **Mobile Daten** und am Reiseziel **Roaming** einschalten.",
             "screen": {
-              "title": "passport.io",
+              "title": "pasaport.io",
               "items": [
                 {
                   "label": "SIM verwenden"
@@ -1274,7 +1274,7 @@
                 },
                 {
                   "label": "سفر",
-                  "value": "passport.io"
+                  "value": "pasaport.io"
                 },
                 {
                   "label": "السماح بتبديل البيانات الخلوية"
@@ -1408,7 +1408,7 @@
                 },
                 {
                   "label": "eSIM السفر",
-                  "value": "passport.io"
+                  "value": "pasaport.io"
                 }
               ]
             }
@@ -1504,7 +1504,7 @@
             "title": "البيانات والتجوال",
             "text": "ضمن **شرائح SIM** افتح الشريحة الجديدة، وفعّل **بيانات الجوّال**، وفي وجهتك **التجوال**.",
             "screen": {
-              "title": "passport.io",
+              "title": "pasaport.io",
               "items": [
                 {
                   "label": "استخدام شريحة SIM"
@@ -1647,7 +1647,7 @@
                 },
                 {
                   "label": "Поездка",
-                  "value": "passport.io"
+                  "value": "pasaport.io"
                 },
                 {
                   "label": "Разрешить переключение сотовых данных"
@@ -1781,7 +1781,7 @@
                 },
                 {
                   "label": "eSIM для поездки",
-                  "value": "passport.io"
+                  "value": "pasaport.io"
                 }
               ]
             }
@@ -1877,7 +1877,7 @@
             "title": "Мобильный интернет и роуминг",
             "text": "В разделе **SIM-карты** откройте новую eSIM, включите **Мобильный интернет**, а на месте – **Роуминг**.",
             "screen": {
-              "title": "passport.io",
+              "title": "pasaport.io",
               "items": [
                 {
                   "label": "Использовать SIM-карту"
@@ -2020,7 +2020,7 @@
                 },
                 {
                   "label": "Voyage",
-                  "value": "passport.io"
+                  "value": "pasaport.io"
                 },
                 {
                   "label": "Autoriser le basculement des données cellulaires"
@@ -2154,7 +2154,7 @@
                 },
                 {
                   "label": "eSIM Voyage",
-                  "value": "passport.io"
+                  "value": "pasaport.io"
                 }
               ]
             }
@@ -2250,7 +2250,7 @@
             "title": "Données mobiles et itinérance",
             "text": "Sous **SIM**, ouvrez la nouvelle eSIM, activez **Données mobiles** puis, à destination, **Itinérance**.",
             "screen": {
-              "title": "passport.io",
+              "title": "pasaport.io",
               "items": [
                 {
                   "label": "Utiliser la carte SIM"
@@ -2393,7 +2393,7 @@
                 },
                 {
                   "label": "Viaje",
-                  "value": "passport.io"
+                  "value": "pasaport.io"
                 },
                 {
                   "label": "Permitir cambiar datos móviles"
@@ -2527,7 +2527,7 @@
                 },
                 {
                   "label": "eSIM de viaje",
-                  "value": "passport.io"
+                  "value": "pasaport.io"
                 }
               ]
             }
@@ -2623,7 +2623,7 @@
             "title": "Datos móviles e itinerancia",
             "text": "En **SIMs**, abre la nueva eSIM, activa **Datos móviles** y, en destino, **Itinerancia**.",
             "screen": {
-              "title": "passport.io",
+              "title": "pasaport.io",
               "items": [
                 {
                   "label": "Usar SIM"
@@ -2979,7 +2979,7 @@
             "title": "Dati mobili e roaming",
             "text": "In **SIM** apri la nuova eSIM, attiva **Dati mobili** e, a destinazione, **Roaming**.",
             "screen": {
-              "title": "passport.io",
+              "title": "pasaport.io",
               "items": [
                 {
                   "label": "Usa SIM"
@@ -3334,7 +3334,7 @@
             "title": "Dados móveis e roaming",
             "text": "Em **SIMs**, abra o novo eSIM, ative **Dados móveis** e, no destino, **Roaming**.",
             "screen": {
-              "title": "passport.io",
+              "title": "pasaport.io",
               "items": [
                 {
                   "label": "Usar SIM"
@@ -3689,7 +3689,7 @@
             "title": "Mobiele data en roaming",
             "text": "Open onder **Simkaarten** de nieuwe eSIM, zet **Mobiele data** aan en, op je bestemming, **Roaming**.",
             "screen": {
-              "title": "passport.io",
+              "title": "pasaport.io",
               "items": [
                 {
                   "label": "Simkaart gebruiken"
@@ -4044,7 +4044,7 @@
             "title": "Dane mobilne i roaming",
             "text": "W **Kartach SIM** otwórz nowy eSIM, włącz **Mobilną transmisję danych**, a na miejscu – **Roaming**.",
             "screen": {
-              "title": "passport.io",
+              "title": "pasaport.io",
               "items": [
                 {
                   "label": "Używaj karty SIM"
@@ -4399,7 +4399,7 @@
             "title": "モバイルデータとローミング",
             "text": "**SIM** で新しいeSIMを開き、**モバイルデータ** をオンにし、現地では **ローミング** もオンにします。",
             "screen": {
-              "title": "passport.io",
+              "title": "pasaport.io",
               "items": [
                 {
                   "label": "SIMを使用"
@@ -4754,7 +4754,7 @@
             "title": "모바일 데이터와 로밍",
             "text": "**SIM**에서 새 eSIM을 열고 **모바일 데이터**를 켠 뒤, 여행지에서는 **로밍**도 켜세요.",
             "screen": {
-              "title": "passport.io",
+              "title": "pasaport.io",
               "items": [
                 {
                   "label": "SIM 사용"

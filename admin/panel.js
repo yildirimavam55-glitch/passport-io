@@ -1,5 +1,5 @@
 /* ==========================================================================
-   passport.io – Mağaza yönetimi (Shop-Verwaltung)
+   pasaport.io – Mağaza yönetimi (Shop-Verwaltung)
    Genel bakış, siparişler, ödemeler, iadeler, destek talepleri, Lina soruları,
    müşteriler, eSIM'ler, fiyatlar & rakipler, entegrasyonlar, işlem kaydı, güvenlik (2FA).
    Erişim: Supabase girişi + ADMIN_EMAILS listesindeki e-postalar (Funktion „admin“).
@@ -48,7 +48,7 @@
   function login(msg = "") {
     app.innerHTML = `
       <div class="pl-login"><form data-login>
-        <h1>passport.io · Mağaza yönetimi</h1>
+        <h1>pasaport.io · Mağaza yönetimi</h1>
         <p>Yalnızca ekip için. Erişim, Supabase'deki <b>ADMIN_EMAILS</b> listesindeki e-postalara açıktır.</p>
         <label class="pl-field">E-posta<input name="email" type="email" autocomplete="email" required></label>
         <label class="pl-field">Şifre<input name="password" type="password" autocomplete="current-password" required></label>
@@ -89,7 +89,7 @@
     // Yarım kalmış kurulumları temizle, yeni bir TOTP oluştur
     const { data: list } = await sb.auth.mfa.listFactors();
     for (const f of (list?.all || []).filter((x) => x.status !== "verified")) await sb.auth.mfa.unenroll({ factorId: f.id });
-    const { data, error } = await sb.auth.mfa.enroll({ factorType: "totp", friendlyName: "passport.io yönetim" });
+    const { data, error } = await sb.auth.mfa.enroll({ factorType: "totp", friendlyName: "pasaport.io yönetim" });
     if (error) { shell("Güvenlik", `<div class="pl-card"><p>İki adımlı doğrulama başlatılamadı: ${esc(error.message)}. Supabase → Authentication → MFA altında TOTP açık mı?</p></div>`); return; }
     const body = `
       <div class="pl-card" style="max-width:560px"><h2>İki adımlı doğrulamayı kur</h2>
@@ -121,7 +121,7 @@
     app.innerHTML = `
       <div class="pl">
         <aside class="pl-side">
-          <div class="pl-brand"><span class="pl-logo">◉</span><span>passport<em>.io</em><small>Mağaza yönetimi</small></span></div>
+          <div class="pl-brand"><span class="pl-logo">◉</span><span>pasaport<em>.io</em><small>Mağaza yönetimi</small></span></div>
           ${NAV.map(([id, ic, label]) => !id ? `<div class="pl-group">${esc(label)}</div>` : `<a class="pl-nav ${id === view ? "is-active" : ""}" href="#${id}"><i>${ic}</i>${label}${counts[id] ? `<span class="pl-count">${counts[id]}</span>` : ""}</a>`).join("")}
           <div class="pl-sep"></div>
           <a class="pl-nav" href="../index.html" target="_blank" rel="noopener"><i>↗</i>Mağazayı gör</a>

@@ -1,4 +1,4 @@
-# passport.io – Inhalte selbst pflegen
+# pasaport.io – Inhalte selbst pflegen
 
 Die Startseite ist ein Baukasten. Texte, Bilder, FAQ, Blog, Farben und die
 Reihenfolge der Bereiche stehen in `content/*.json` und werden über die
@@ -93,7 +93,7 @@ Einmalig einrichten:
 2. In Supabase unter **Edge Functions › Secrets** eintragen:
    `ESIMACCESS_ACCESS_CODE`, `ESIMGO_API_KEY`, `ESIMGO_CURRENCY`, `LOUNGE_API_URL`, `LOUNGE_API_KEY`,
    `FASTTRACK_API_URL`, `FASTTRACK_API_KEY`, `ALLOWED_ORIGINS`
-   (z. B. `https://passport.io,https://<name>.github.io`).
+   (z. B. `https://pasaport.io,https://<name>.github.io`).
 3. In GitHub unter **Settings › Secrets and variables › Actions**:
    Secrets `SUPABASE_ACCESS_TOKEN`, `SUPABASE_PROJECT_REF`, `SUPABASE_DB_PASSWORD`
    und die Variable `SUPABASE_ENABLED` = `true`.
@@ -167,7 +167,7 @@ Alle Schlüssel und Passwörter tragt ihr selbst ein – nie in den Code.
 **1. Supabase → Authentication**
 - *URL Configuration*: Site URL = Live-Adresse; Redirect URLs:
   `https://yildirimavam55-glitch.github.io/passport-io/account.html`,
-  `http://localhost:5173/account.html`, später `https://passport.io/account.html`.
+  `http://localhost:5173/account.html`, später `https://pasaport.io/account.html`.
 - *Sign In / Providers → Email*: „Confirm email“ an, OTP-Länge 6, Mindestlänge Passwort 8
   (Buchstaben + Ziffern).
 - *Email Templates*: Inhalt von `supabase/templates/confirm-signup.html` in „Confirm signup“
@@ -175,11 +175,11 @@ Alle Schlüssel und Passwörter tragt ihr selbst ein – nie in den Code.
   Die Mails erscheinen automatisch in der Sprache der Registrierung.
 - *SMTP*: **Pflicht vor dem Start.** Ohne eigenen Mailversand verschickt Supabase nur
   wenige Test-Mails. Einen Dienst wie Resend, Brevo oder Postmark anlegen, Absender z. B.
-  `no-reply@passport.io`, Zugangsdaten unter *SMTP Settings* eintragen.
+  `no-reply@pasaport.io`, Zugangsdaten unter *SMTP Settings* eintragen.
 - *Google* (aktuell **aus** – deshalb funktioniert „Mit Google“ noch nicht; der Knopf ist
   so lange ausgeblendet):
   1. console.cloud.google.com → Projekt anlegen → *APIs & Services → OAuth consent screen*
-     (App-Name passport.io, Support-E-Mail, Domain) ausfüllen.
+     (App-Name pasaport.io, Support-E-Mail, Domain) ausfüllen.
   2. *Credentials → Create credentials → OAuth client ID → Web application*.
      Authorized JavaScript origins: Live-Adresse(n). Authorized redirect URI:
      `https://sbzwibctxezprpefwxzn.supabase.co/auth/v1/callback`.
@@ -217,8 +217,8 @@ Alle Schlüssel und Passwörter tragt ihr selbst ein – nie in den Code.
   Widerrufs-/Rückgaberegeln, Cookie-Hinweis. Die Footer-Links zeigen noch auf Platzhalter.
 
 **5. Domain**
-- `passport.io` in GitHub → Settings → Pages als Custom Domain eintragen, DNS beim
-  Domain-Anbieter setzen, Repository-Variable `SITE_URL=https://passport.io/`.
+- `pasaport.io` in GitHub → Settings → Pages als Custom Domain eintragen, DNS beim
+  Domain-Anbieter setzen, Repository-Variable `SITE_URL=https://pasaport.io/`.
 
 ## Was Lina nicht beantworten konnte
 

@@ -7,7 +7,7 @@ export function buildPrompt(data, lang, question, ids = []) {
   const own = (id, l) => (data[l]?.faqs ?? []).find((f) => f.id === id);
   const pick = (b) => { const o = own(b.id, lang) ?? {}; return { id: b.id, question: o.question || b.question, answer: o.answer || b.answer }; };
   const kb = (base.faqs ?? []).map(pick).map((f) => `### ${f.id}\nQ: ${f.question}\nA: ${f.answer}`).join("\n\n");
-  const system = `You are Lina, the friendly support assistant of passport.io (travel eSIMs, airport lounges, fast track).
+  const system = `You are Lina, the friendly support assistant of pasaport.io (travel eSIMs, airport lounges, fast track).
 Answer the customer's question using ONLY the FAQ knowledge base below. Never invent facts, prices, times, features or promises.
 - Reply in the language the customer wrote in. Informal and warm ("du" in German, "sen" in Turkish).
 - Customers write colloquially, with typos and in their own words: work out what they mean.

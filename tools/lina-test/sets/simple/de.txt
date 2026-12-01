@@ -560,16 +560,16 @@ ist ihr sicher | safe
 ist ihr vertrauenswürdig | safe
 ist die seite vertrauenswürdig | safe
 ist die seite seriös | safe
-ist passport io sicher | safe
+ist pasaport io sicher | safe
 ist das abzocke | safe
-seid passport io sicher | safe
+seid pasaport io sicher | safe
 seid die seite seriös | safe
-seid passport io vertrauenswürdig | safe
-ist passport io vertrauenswürdig | safe
+seid pasaport io vertrauenswürdig | safe
+ist pasaport io vertrauenswürdig | safe
 ist die seite sicher | safe
 seid ihr sicher | safe
 seid ihr vertrauenswürdig | safe
-seid passport io seriös | safe
+seid pasaport io seriös | safe
 preise in lira anzeigen | currency
 kann ich die währung ändern | currency
 wie die währung wechseln | currency

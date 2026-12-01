@@ -553,22 +553,22 @@ ciao comprare una esim per mia madre | gift
 ciao comprare una esim per un'altra persona | gift
 è una truffa | safe
 il sito è affidabile | safe
-passport io è sicuro | safe
+pasaport io è sicuro | safe
 il sito è sicuro | safe
-passport io è affidabile | safe
+pasaport io è affidabile | safe
 salve il sito è sicuro per favore | safe
 il sito è sicuro per favore | safe
 il sito è sicuro grazie | safe
 è una truffa grazie | safe
-una domanda passport io è sicuro | safe
-salve passport io è affidabile per favore | safe
-ciao passport io è affidabile per favore | safe
-passport io è sicuro grazie | safe
+una domanda pasaport io è sicuro | safe
+salve pasaport io è affidabile per favore | safe
+ciao pasaport io è affidabile per favore | safe
+pasaport io è sicuro grazie | safe
 una domanda il sito è affidabile | safe
 il sito è affidabile? | safe
-una domanda passport io è sicuro grazie | safe
+una domanda pasaport io è sicuro grazie | safe
 salve il sito è affidabile per favore | safe
-una domanda passport io è affidabile per favore | safe
+una domanda pasaport io è affidabile per favore | safe
 cambiare la valuta | currency
 vedere i prezzi in dollari | currency
 vedere i prezzi in euro | currency
