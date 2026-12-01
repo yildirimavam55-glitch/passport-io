@@ -1827,7 +1827,7 @@
     const mark = (sel, cls = "reveal") => $$(sel).forEach((n) => { n.classList.add(cls); io.observe(n); });
     $$(".blog > .post").forEach((n, i) => n.style.setProperty("--d", `${Math.min(i, 4) * 0.08}s`));
     mark(".hero__content > *, .strip, #page .head-split, .how2__head, .eanim, .eanim__cta, .rail, .wmap, .airport-search, .reviews-bar, .marquee, .qband, .helpdesk, .faq__side, .faq__list, .blog > .post, .cta__inner, .footer__grid");
-    mark(".how2__track, .airport", "reveal-kids");
+    mark(".how2__track", "reveal-kids");
   }
 
   // Navigation liegt transparent über dem Hero, wenn er an erster Stelle steht
