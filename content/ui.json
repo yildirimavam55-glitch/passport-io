@@ -278,7 +278,8 @@
     "refCartHint": "Arkadaş indirimi: İlk siparişindeki %{pct} indirim ödeme adımında düşülür.",
     "walletUse": "Pasaport Para bakiyemi kullan",
     "walletEarn": "Bu siparişle yaklaşık {v} Pasaport Para kazanırsın (%{pct}).",
-    "walletEarnPromo": "Kampanya: Bu siparişle yaklaşık {v} Pasaport Para kazanırsın (%{pct})."
+    "walletEarnPromo": "Kampanya: Bu siparişle yaklaşık {v} Pasaport Para kazanırsın (%{pct}).",
+    "linaHelp": "Nasıl yardımcı olabilirim?"
   },
   "en": {
     "metaTitle": "passport.io – eSIM, lounge and Fast Track for your trip",
@@ -559,7 +560,8 @@
     "refCartHint": "Friend discount: {pct}% off your first order is deducted at checkout.",
     "walletUse": "Use my Pasaport Para balance",
     "walletEarn": "With this order you'll earn about {v} Pasaport Para ({pct}%).",
-    "walletEarnPromo": "Offer: with this order you'll earn about {v} Pasaport Para ({pct}%)."
+    "walletEarnPromo": "Offer: with this order you'll earn about {v} Pasaport Para ({pct}%).",
+    "linaHelp": "How can I help?"
   },
   "de": {
     "metaTitle": "passport.io – eSIM, Lounge & Fast Track für deine Reise",
@@ -840,7 +842,8 @@
     "refCartHint": "Freundesrabatt: {pct} % auf deine erste Bestellung werden an der Kasse abgezogen.",
     "walletUse": "Mein Pasaport-Para-Guthaben verwenden",
     "walletEarn": "Du sammelst mit dieser Bestellung ca. {v} Pasaport Para ({pct} %).",
-    "walletEarnPromo": "Aktion: Du sammelst mit dieser Bestellung ca. {v} Pasaport Para ({pct} %)."
+    "walletEarnPromo": "Aktion: Du sammelst mit dieser Bestellung ca. {v} Pasaport Para ({pct} %).",
+    "linaHelp": "Wie kann ich helfen?"
   },
   "ar": {
     "metaTitle": "passport.io – شريحة eSIM وصالات المطار والمسار السريع لرحلتك",
@@ -1121,7 +1124,8 @@
     "refCartHint": "خصم الصديق: يُخصم {pct}٪ من طلبك الأول عند الدفع.",
     "walletUse": "استخدام رصيد Pasaport Para",
     "walletEarn": "ستجمع بهذا الطلب نحو {v} Pasaport Para ({pct}٪).",
-    "walletEarnPromo": "عرض: ستجمع بهذا الطلب نحو {v} Pasaport Para ({pct}٪)."
+    "walletEarnPromo": "عرض: ستجمع بهذا الطلب نحو {v} Pasaport Para ({pct}٪).",
+    "linaHelp": "كيف أستطيع مساعدتك؟"
   },
   "ru": {
     "metaTitle": "passport.io – eSIM, бизнес-залы и Fast Track для вашей поездки",
@@ -1402,7 +1406,8 @@
     "refCartHint": "Скидка друга: {pct}% на первый заказ будет вычтена при оформлении.",
     "walletUse": "Использовать баланс Pasaport Para",
     "walletEarn": "За этот заказ вы получите около {v} Pasaport Para ({pct}%).",
-    "walletEarnPromo": "Акция: за этот заказ вы получите около {v} Pasaport Para ({pct}%)."
+    "walletEarnPromo": "Акция: за этот заказ вы получите около {v} Pasaport Para ({pct}%).",
+    "linaHelp": "Чем могу помочь?"
   },
   "fr": {
     "metaTitle": "passport.io – eSIM, salons et Fast Track pour votre voyage",
@@ -1683,7 +1688,8 @@
     "refCartHint": "Réduction filleul : {pct} % sur votre première commande, déduits au paiement.",
     "walletUse": "Utiliser mon solde Pasaport Para",
     "walletEarn": "Avec cette commande, vous cumulez environ {v} de Pasaport Para ({pct} %).",
-    "walletEarnPromo": "Offre : avec cette commande, vous cumulez environ {v} de Pasaport Para ({pct} %)."
+    "walletEarnPromo": "Offre : avec cette commande, vous cumulez environ {v} de Pasaport Para ({pct} %).",
+    "linaHelp": "Comment puis-je t'aider ?"
   },
   "es": {
     "metaTitle": "passport.io – eSIM, salas VIP y Fast Track para tu viaje",
@@ -1964,7 +1970,8 @@
     "refCartHint": "Descuento de amigo: el {pct} % de tu primer pedido se descuenta al pagar.",
     "walletUse": "Usar mi saldo de Pasaport Para",
     "walletEarn": "Con este pedido acumulas unos {v} de Pasaport Para ({pct} %).",
-    "walletEarnPromo": "Promoción: con este pedido acumulas unos {v} de Pasaport Para ({pct} %)."
+    "walletEarnPromo": "Promoción: con este pedido acumulas unos {v} de Pasaport Para ({pct} %).",
+    "linaHelp": "¿En qué te ayudo?"
   },
   "it": {
     "metaTitle": "passport.io – eSIM, lounge e Fast Track per il tuo viaggio",
@@ -2245,7 +2252,8 @@
     "refCartHint": "Sconto amico: il {pct}% sul primo ordine viene scalato al pagamento.",
     "walletUse": "Usa il mio saldo Pasaport Para",
     "walletEarn": "Con questo ordine accumuli circa {v} di Pasaport Para ({pct}%).",
-    "walletEarnPromo": "Promozione: con questo ordine accumuli circa {v} di Pasaport Para ({pct}%)."
+    "walletEarnPromo": "Promozione: con questo ordine accumuli circa {v} di Pasaport Para ({pct}%).",
+    "linaHelp": "Come posso aiutarti?"
   },
   "pt": {
     "metaTitle": "passport.io – eSIM, sala VIP e Fast Track para sua viagem",
@@ -2526,7 +2534,8 @@
     "refCartHint": "Desconto de amigo: {pct}% no primeiro pedido descontados no pagamento.",
     "walletUse": "Usar meu saldo Pasaport Para",
     "walletEarn": "Com este pedido você acumula cerca de {v} de Pasaport Para ({pct}%).",
-    "walletEarnPromo": "Promoção: com este pedido você acumula cerca de {v} de Pasaport Para ({pct}%)."
+    "walletEarnPromo": "Promoção: com este pedido você acumula cerca de {v} de Pasaport Para ({pct}%).",
+    "linaHelp": "Como posso ajudar?"
   },
   "nl": {
     "metaTitle": "passport.io – eSIM, lounge en Fast Track voor je reis",
@@ -2807,7 +2816,8 @@
     "refCartHint": "Vriendenkorting: {pct}% op je eerste bestelling wordt bij het afrekenen verrekend.",
     "walletUse": "Mijn Pasaport Para-tegoed gebruiken",
     "walletEarn": "Met deze bestelling spaar je ca. {v} Pasaport Para ({pct}%).",
-    "walletEarnPromo": "Actie: met deze bestelling spaar je ca. {v} Pasaport Para ({pct}%)."
+    "walletEarnPromo": "Actie: met deze bestelling spaar je ca. {v} Pasaport Para ({pct}%).",
+    "linaHelp": "Hoe kan ik helpen?"
   },
   "pl": {
     "metaTitle": "passport.io – eSIM, saloniki i Fast Track na Twoją podróż",
@@ -3088,7 +3098,8 @@
     "refCartHint": "Zniżka od znajomego: {pct}% na pierwsze zamówienie zostanie odjęte przy płatności.",
     "walletUse": "Użyj mojego salda Pasaport Para",
     "walletEarn": "Za to zamówienie zbierzesz ok. {v} Pasaport Para ({pct}%).",
-    "walletEarnPromo": "Promocja: za to zamówienie zbierzesz ok. {v} Pasaport Para ({pct}%)."
+    "walletEarnPromo": "Promocja: za to zamówienie zbierzesz ok. {v} Pasaport Para ({pct}%).",
+    "linaHelp": "W czym mogę pomóc?"
   },
   "ja": {
     "metaTitle": "passport.io – 旅行のためのeSIM、ラウンジ、ファストトラック",
@@ -3369,7 +3380,8 @@
     "refCartHint": "友だち割引：初回のご注文の{pct}%がお支払い時に差し引かれます。",
     "walletUse": "Pasaport Paraの残高を使う",
     "walletEarn": "このご注文で約{v}のPasaport Paraが貯まります（{pct}%）。",
-    "walletEarnPromo": "キャンペーン：このご注文で約{v}のPasaport Paraが貯まります（{pct}%）。"
+    "walletEarnPromo": "キャンペーン：このご注文で約{v}のPasaport Paraが貯まります（{pct}%）。",
+    "linaHelp": "何かお手伝いしましょうか？"
   },
   "ko": {
     "metaTitle": "passport.io – 여행을 위한 eSIM, 라운지, 패스트트랙",
@@ -3650,6 +3662,7 @@
     "refCartHint": "친구 할인: 첫 주문 {pct}%가 결제 시 차감돼요.",
     "walletUse": "Pasaport Para 잔액 사용",
     "walletEarn": "이번 주문으로 약 {v} Pasaport Para가 적립돼요({pct}%).",
-    "walletEarnPromo": "이벤트: 이번 주문으로 약 {v} Pasaport Para가 적립돼요({pct}%)."
+    "walletEarnPromo": "이벤트: 이번 주문으로 약 {v} Pasaport Para가 적립돼요({pct}%).",
+    "linaHelp": "무엇을 도와드릴까요?"
   }
 }
