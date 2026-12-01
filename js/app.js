@@ -1175,7 +1175,7 @@
           loadScript("vendor/js/qrcode.js"),
         ]);
         await loadScript(`js/account.js?v=${encodeURIComponent(document.querySelector('script[src*="app.js"]')?.src.split("v=")[1] || "1")}`);
-        window.PP_ACCOUNT({ root: $("#account-root", el), A, ACC, esc, icon, flag, LANG, LOCALE, LANGS, CUR, ESIM, toast, cfg });
+        window.PP_ACCOUNT({ root: $("#account-root", el), A, ACC, esc, icon, flag, LANG, LOCALE, LANGS, CUR, ESIM, toast, cfg, t, AI, BLOG, PERSONA, img });
       } catch (err) {
         console.error(err);
         $("#account-root", el).innerHTML = `<p class="acct-sub">${esc(A("errNetwork"))}</p>`;
@@ -1853,7 +1853,9 @@
 
   // Suchfelder & Geräte-Check verdrahten
   $$("[data-search]").forEach(wireSearch);
-  $$("[data-open-device-check]").forEach((b) => b.addEventListener("click", openDeviceCheck));
+  // Geräte-Check: auch für später gezeichnete Knöpfe (z. B. im Kundenkonto); ?device=1 öffnet ihn direkt
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-open-device-check]"); if (b && $("#device-modal")) { e.preventDefault(); openDeviceCheck(); } });
+  if (new URLSearchParams(location.search).get("device") === "1" && $("#device-modal")) setTimeout(openDeviceCheck, 400);
 
   /* ================================================================
      BAUSTEINE
@@ -2430,6 +2432,9 @@
     });
     $("#assistant-form", el).addEventListener("submit", (e) => { e.preventDefault(); const i = $("#assistant-input", el); const v = i.value.trim(); if (!v) return; i.value = ""; ask(v); });
     add(esc(AI.greeting));
+    // Frage aus einem Link (z. B. Kundenkonto): index.html?faq=<id>#assistant
+    { const fid = new URLSearchParams(location.search).get("faq"); const it = fid && HOME.byId[fid];
+      if (it) setTimeout(() => { $(".assistant", el).scrollIntoView({ block: "center" }); ask(it.question, it); }, 700); }
 
     /* FAQ – automatisch nach Häufigkeit sortiert */
     const CATS = [["all", t("catAll")], ["esim", t("catEsim")], ["probleme", t("catTrouble")], ["lounge", t("catLounge")], ["fasttrack", t("catFasttrack")], ["zahlung", t("catPayment")], ["allgemein", t("catGeneral")]]

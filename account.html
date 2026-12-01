@@ -51,6 +51,22 @@
   <header class="nav" id="nav"></header>
   <main id="page"></main>
   <footer class="footer" id="footer"></footer>
+  <!-- Geräte-Check -->
+  <div class="modal" id="device-modal" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="device-title">
+      <button class="modal__close icon-btn" type="button" data-close-modal aria-label="Close" data-i18n-aria="close"><svg><use href="#i-x"/></svg></button>
+      <h3 id="device-title" class="h3" data-i18n="deviceTitle"></h3>
+      <p class="modal__lead" data-i18n="deviceLead"></p>
+      <div class="search search--modal">
+        <svg class="search__icon"><use href="#i-search"/></svg>
+        <input type="text" class="search__input" id="device-input" data-i18n-placeholder="devicePlaceholder" data-i18n-aria="deviceModel" autocomplete="off" />
+      </div>
+      <div class="device-result" id="device-result" aria-live="polite"></div>
+      <div class="modal__tip" data-i18n-html="deviceTip"></div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" hidden></div>
 
   <script src="js/daily-quote.js"></script>

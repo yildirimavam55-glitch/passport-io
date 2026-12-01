@@ -2,6 +2,66 @@
   "tr": {
     "posts": [
       {
+        "id": "esim-activate",
+        "date": "2026-12-01",
+        "image": "https://images.unsplash.com/photo-1577717903315-1691ae25ab3f",
+        "cta": "esim",
+        "category": "Kurulum",
+        "title": "eSIM nasıl etkinleştirilir? iPhone ve Android için adım adım",
+        "excerpt": "QR kodu tara, hattı adlandır, varınca roamingi aç. eSIM'ini iPhone, Samsung, Pixel ve Xiaomi'de doğru kurmanın en kolay yolu.",
+        "readTime": "5 dk"
+      },
+      {
+        "id": "esim-compatible-phone",
+        "date": "2026-12-01",
+        "image": "https://images.unsplash.com/photo-1692029861107-991b13db6ad0",
+        "cta": "esim",
+        "category": "Cihaz kontrolü",
+        "title": "Telefonum eSIM destekliyor mu? 3 kolay kontrol",
+        "excerpt": "Modelini sitedeki cihaz kontrolüne yaz, *#06# ile EID'ye bak ve operatör kilidini kontrol et. Hangi telefonlar eSIM destekler, hangileri desteklemez?",
+        "readTime": "4 dk"
+      },
+      {
+        "id": "esim-countries",
+        "date": "2026-12-01",
+        "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa",
+        "cta": "esim",
+        "category": "Ülkeler",
+        "title": "eSIM hangi ülkelerde çalışır? Ülke, bölge ve global paketler",
+        "excerpt": "Seyahat eSIM'leri 190'dan fazla ülkede yerel partner ağlarıyla çalışır. Ülke paketi mi, bölge paketi mi, global mi – hangisi sana uygun?",
+        "readTime": "4 dk"
+      },
+      {
+        "id": "esim-settings",
+        "date": "2026-12-01",
+        "image": "https://images.unsplash.com/photo-1678667720699-5c0fc04ac166",
+        "cta": "esim",
+        "category": "Ayarlar",
+        "title": "eSIM ayarları: veri roamingi, veri hattı, ağ seçimi ve APN",
+        "excerpt": "eSIM kurulu ama internet yok mu? Neredeyse her zaman bu dört ayardan biri. Doğru ayarları iPhone ve Android için tek tek anlatıyoruz.",
+        "readTime": "5 dk"
+      },
+      {
+        "id": "esim-technical",
+        "date": "2026-12-01",
+        "image": "https://images.unsplash.com/photo-1529775768124-fb874e73ac7e",
+        "cta": "esim",
+        "category": "Teknik",
+        "title": "eSIM teknik olarak nasıl çalışır? eUICC, profil, ağlar ve hız sınırı",
+        "excerpt": "eUICC, SM-DP+, LPA kodu, roaming, kısıtlama (FUP) ve hotspot: seyahat eSIM'inin arkasındaki teknik ayrıntılar sade bir dille.",
+        "readTime": "5 dk"
+      },
+      {
+        "id": "what-is-esim",
+        "date": "2026-12-01",
+        "image": "https://images.unsplash.com/photo-1529775768124-fb874e73ac7e",
+        "cta": "esim",
+        "category": "eSIM Rehberi",
+        "title": "eSIM nedir? Plastik SIM olmadan internet – kısaca anlatım",
+        "excerpt": "eSIM telefonunun içine gömülü bir SIM'dir. Kart takmadan, QR kodla birkaç dakikada yurt dışında internete bağlanırsın. Nasıl çalışır, ne işe yarar?",
+        "readTime": "4 dk"
+      },
+      {
         "id": "esim-vs-roaming",
         "date": "2026-11-24",
         "image": "https://images.unsplash.com/photo-1678667720699-5c0fc04ac166",
@@ -100,6 +160,48 @@
   "en": {
     "posts": [
       {
+        "id": "esim-activate",
+        "category": "Setup",
+        "title": "How to activate an eSIM: step by step for iPhone and Android",
+        "excerpt": "Scan the QR code, name the line, turn on roaming at your destination. The easiest way to set up your eSIM on iPhone, Samsung, Pixel and Xiaomi.",
+        "readTime": "5 min"
+      },
+      {
+        "id": "esim-compatible-phone",
+        "category": "Device check",
+        "title": "Is my phone eSIM compatible? 3 easy checks",
+        "excerpt": "Type your model into the device check, look for the EID with *#06# and check for a carrier lock. Which phones support eSIM – and which do not.",
+        "readTime": "4 min"
+      },
+      {
+        "id": "esim-countries",
+        "category": "Countries",
+        "title": "Which countries does an eSIM work in? Country, regional and global plans",
+        "excerpt": "Travel eSIMs work in more than 190 countries through local partner networks. Country plan, regional plan or global – which suits your trip?",
+        "readTime": "4 min"
+      },
+      {
+        "id": "esim-settings",
+        "category": "Settings",
+        "title": "eSIM settings: data roaming, data line, network selection and APN",
+        "excerpt": "eSIM installed but no internet? It is almost always one of these four settings. We walk you through the right settings for iPhone and Android.",
+        "readTime": "5 min"
+      },
+      {
+        "id": "esim-technical",
+        "category": "Tech",
+        "title": "How does an eSIM work technically? eUICC, profiles, networks and speed limits",
+        "excerpt": "eUICC, SM-DP+, LPA code, roaming, speed limits (FUP) and hotspot: the technology behind your travel eSIM in plain words.",
+        "readTime": "5 min"
+      },
+      {
+        "id": "what-is-esim",
+        "category": "eSIM guide",
+        "title": "What is an eSIM? Mobile data without a plastic card – explained",
+        "excerpt": "An eSIM is a SIM built into your phone. No card, just a QR code – and you are online abroad in minutes. How it works and why it is useful.",
+        "readTime": "4 min"
+      },
+      {
         "id": "esim-vs-roaming",
         "category": "eSIM guide",
         "title": "Mobile data abroad: eSIM or roaming? The 2027 comparison",
@@ -173,6 +275,48 @@
   },
   "de": {
     "posts": [
+      {
+        "id": "esim-activate",
+        "category": "Installation",
+        "title": "eSIM aktivieren: Schritt für Schritt für iPhone und Android",
+        "excerpt": "QR-Code scannen, Leitung benennen, im Reiseland Roaming an. So richtest du deine eSIM auf iPhone, Samsung, Pixel und Xiaomi richtig ein.",
+        "readTime": "5 Min."
+      },
+      {
+        "id": "esim-compatible-phone",
+        "category": "Geräte-Check",
+        "title": "Ist mein Handy eSIM-fähig? 3 einfache Checks",
+        "excerpt": "Modell in den Geräte-Check eingeben, mit *#06# nach der EID schauen und den SIM-Lock prüfen. Welche Handys eSIM können – und welche nicht.",
+        "readTime": "4 Min."
+      },
+      {
+        "id": "esim-countries",
+        "category": "Länder",
+        "title": "In welchen Ländern funktioniert eine eSIM? Länder-, Regions- und Globalpakete",
+        "excerpt": "Reise-eSIMs funktionieren in über 190 Ländern über lokale Partnernetze. Länderpaket, Regionspaket oder global – was passt zu deiner Reise?",
+        "readTime": "4 Min."
+      },
+      {
+        "id": "esim-settings",
+        "category": "Einstellungen",
+        "title": "eSIM richtig einstellen: Datenroaming, Datenleitung, Netzwahl und APN",
+        "excerpt": "eSIM installiert, aber kein Internet? Fast immer liegt es an einer dieser vier Einstellungen. Wir zeigen die richtigen Einstellungen für iPhone und Android.",
+        "readTime": "5 Min."
+      },
+      {
+        "id": "esim-technical",
+        "category": "Technik",
+        "title": "Wie funktioniert eine eSIM technisch? eUICC, Profile, Netze und Drosselung",
+        "excerpt": "eUICC, SM-DP+, LPA-Code, Roaming, Drosselung (FUP) und Hotspot: die Technik hinter deiner Reise-eSIM in einfachen Worten.",
+        "readTime": "5 Min."
+      },
+      {
+        "id": "what-is-esim",
+        "category": "eSIM-Ratgeber",
+        "title": "Was ist eine eSIM? Internet ohne Plastikkarte – kurz erklärt",
+        "excerpt": "Die eSIM ist eine fest eingebaute SIM in deinem Handy. Ohne Karte, per QR-Code, in wenigen Minuten online im Ausland. So funktioniert sie und dafür ist sie gut.",
+        "readTime": "4 Min."
+      },
       {
         "id": "esim-vs-roaming",
         "category": "eSIM-Ratgeber",
@@ -248,6 +392,24 @@
   "ar": {
     "posts": [
       {
+        "id": "esim-activate"
+      },
+      {
+        "id": "esim-compatible-phone"
+      },
+      {
+        "id": "esim-countries"
+      },
+      {
+        "id": "esim-settings"
+      },
+      {
+        "id": "esim-technical"
+      },
+      {
+        "id": "what-is-esim"
+      },
+      {
         "id": "esim-vs-roaming",
         "category": "دليل eSIM",
         "title": "الإنترنت في الخارج: eSIM أم التجوال؟ مقارنة 2027",
@@ -321,6 +483,24 @@
   },
   "ru": {
     "posts": [
+      {
+        "id": "esim-activate"
+      },
+      {
+        "id": "esim-compatible-phone"
+      },
+      {
+        "id": "esim-countries"
+      },
+      {
+        "id": "esim-settings"
+      },
+      {
+        "id": "esim-technical"
+      },
+      {
+        "id": "what-is-esim"
+      },
       {
         "id": "esim-vs-roaming",
         "category": "Гид по eSIM",
@@ -396,6 +576,24 @@
   "fr": {
     "posts": [
       {
+        "id": "esim-activate"
+      },
+      {
+        "id": "esim-compatible-phone"
+      },
+      {
+        "id": "esim-countries"
+      },
+      {
+        "id": "esim-settings"
+      },
+      {
+        "id": "esim-technical"
+      },
+      {
+        "id": "what-is-esim"
+      },
+      {
         "id": "esim-vs-roaming",
         "category": "Guide eSIM",
         "title": "Internet à l'étranger : eSIM ou roaming ? Le comparatif 2027",
@@ -469,6 +667,24 @@
   },
   "es": {
     "posts": [
+      {
+        "id": "esim-activate"
+      },
+      {
+        "id": "esim-compatible-phone"
+      },
+      {
+        "id": "esim-countries"
+      },
+      {
+        "id": "esim-settings"
+      },
+      {
+        "id": "esim-technical"
+      },
+      {
+        "id": "what-is-esim"
+      },
       {
         "id": "esim-vs-roaming",
         "category": "Guía eSIM",
@@ -544,10 +760,28 @@
   "it": {
     "posts": [
       {
+        "id": "esim-activate"
+      },
+      {
+        "id": "esim-compatible-phone"
+      },
+      {
+        "id": "esim-countries"
+      },
+      {
+        "id": "esim-settings"
+      },
+      {
+        "id": "esim-technical"
+      },
+      {
+        "id": "what-is-esim"
+      },
+      {
         "id": "esim-vs-roaming",
+        "category": "Guida eSIM",
         "title": "Dati mobili all'estero: eSIM o roaming? Il confronto 2027",
         "excerpt": "Il pass roaming del tuo operatore o una eSIM da viaggio? Confrontiamo costi, configurazione e cosa succede al tuo numero WhatsApp – passo dopo passo.",
-        "category": "Guida eSIM",
         "readTime": "6 min"
       },
       {
@@ -576,9 +810,9 @@
       },
       {
         "id": "esim-setup-mistakes",
+        "category": "Guida eSIM",
         "title": "I 7 errori più comuni nella configurazione della eSIM (e come risolverli)",
         "excerpt": "Niente dati all'atterraggio? Di solito è una piccola impostazione. Evita questi 7 errori prima del viaggio e sarai online entro due minuti dall'arrivo.",
-        "category": "Guida eSIM",
         "readTime": "5 min"
       },
       {
@@ -609,6 +843,24 @@
   },
   "pt": {
     "posts": [
+      {
+        "id": "esim-activate"
+      },
+      {
+        "id": "esim-compatible-phone"
+      },
+      {
+        "id": "esim-countries"
+      },
+      {
+        "id": "esim-settings"
+      },
+      {
+        "id": "esim-technical"
+      },
+      {
+        "id": "what-is-esim"
+      },
       {
         "id": "esim-vs-roaming",
         "category": "Guia de eSIM",
@@ -676,6 +928,24 @@
   "nl": {
     "posts": [
       {
+        "id": "esim-activate"
+      },
+      {
+        "id": "esim-compatible-phone"
+      },
+      {
+        "id": "esim-countries"
+      },
+      {
+        "id": "esim-settings"
+      },
+      {
+        "id": "esim-technical"
+      },
+      {
+        "id": "what-is-esim"
+      },
+      {
         "id": "esim-vs-roaming",
         "category": "eSIM-gids",
         "title": "Mobiele data in het buitenland: eSIM of roaming? De vergelijking van 2027",
@@ -741,6 +1011,24 @@
   },
   "pl": {
     "posts": [
+      {
+        "id": "esim-activate"
+      },
+      {
+        "id": "esim-compatible-phone"
+      },
+      {
+        "id": "esim-countries"
+      },
+      {
+        "id": "esim-settings"
+      },
+      {
+        "id": "esim-technical"
+      },
+      {
+        "id": "what-is-esim"
+      },
       {
         "id": "esim-vs-roaming",
         "category": "Poradnik eSIM",
@@ -808,6 +1096,24 @@
   "ja": {
     "posts": [
       {
+        "id": "esim-activate"
+      },
+      {
+        "id": "esim-compatible-phone"
+      },
+      {
+        "id": "esim-countries"
+      },
+      {
+        "id": "esim-settings"
+      },
+      {
+        "id": "esim-technical"
+      },
+      {
+        "id": "what-is-esim"
+      },
+      {
         "id": "esim-vs-roaming",
         "category": "eSIMガイド",
         "title": "海外でのモバイルデータ：eSIMかローミングか？2027年版比較",
@@ -873,6 +1179,24 @@
   },
   "ko": {
     "posts": [
+      {
+        "id": "esim-activate"
+      },
+      {
+        "id": "esim-compatible-phone"
+      },
+      {
+        "id": "esim-countries"
+      },
+      {
+        "id": "esim-settings"
+      },
+      {
+        "id": "esim-technical"
+      },
+      {
+        "id": "what-is-esim"
+      },
       {
         "id": "esim-vs-roaming",
         "category": "eSIM 가이드",

@@ -7,6 +7,9 @@
 window.PP_ACCOUNT = function (ctx) {
   "use strict";
   const { root, A, esc, icon, flag, LANG, LOCALE, LANGS, CUR, ESIM, toast, cfg } = ctx;
+  const T = ctx.t || ((k) => k);
+  // Kopfzeile: „Anmelden“ ↔ „Mein Konto“ (nach Google/Apple-Anmeldung entsteht die Sitzung erst hier)
+  const navState = (inn) => document.querySelectorAll(".nav__login, .nav__account").forEach((n) => { n.textContent = T(inn ? "myAccount" : "login"); });
   // Tarifname aus der Bestellung in die Kundensprache: „2 GB/day · 7“ → „2 GB/Tag · 7 Tage“, „Unlimited“ → „Unbegrenzt“
   const planTitle = (t) => String(t).replace(/^([0-9.]+) GB[/]day/, (m, g) => A("perDay", { gb: g })).replace(/^Unlimited/, A("unlimited")).replace(/·\s*(\d+)$/, (m, n) => "· " + A("days", { n }));
   const $ = (s, el = root) => el.querySelector(s);
@@ -221,6 +224,44 @@ window.PP_ACCOUNT = function (ctx) {
       </div>`;
   }
 
+  /* ---------- Hilfe: Lina, Geräte-Check, Ratgeber ---------- */
+  const GUIDES = ["what-is-esim", "esim-activate", "esim-compatible-phone", "esim-countries", "esim-settings", "esim-technical"];
+  const LINA_Q = ["esim-not-working", "data-roaming", "when-activate"];
+  function helpView() {
+    const posts = (ctx.BLOG?.posts || []);
+    const guides = GUIDES.map((id) => posts.find((p) => p.id === id)).filter((p) => p && p.title);
+    const faqs = ctx.AI?.faqs || [];
+    const qs = LINA_Q.map((id) => faqs.find((f) => f.id === id)).filter(Boolean);
+    const lina = ctx.PERSONA?.name || "Lina";
+    return `
+      <div class="acct-help">
+        <section class="acct-lina">
+          <img class="acct-lina__av" src="img/lina-avatar.webp" alt="" width="56" height="56" loading="lazy">
+          <div class="acct-lina__bubble">
+            <p class="acct-lina__hi">${esc(A("helpLinaHi", { name: lina }))}</p>
+            <p>${esc(A("helpLinaText"))}</p>
+            ${qs.length ? `<div class="acct-lina__qs">${qs.map((f) => `<a href="index.html?faq=${encodeURIComponent(f.id)}#assistant">${esc(f.question)}</a>`).join("")}</div>` : ""}
+            <a class="btn btn--green btn--sm" href="index.html#assistant">${icon("chat")} ${esc(A("helpLinaBtn", { name: lina }))}</a>
+          </div>
+        </section>
+        <section class="acct-device">
+          <span class="acct-device__ic">${icon("phone")}</span>
+          <div><h3>${esc(A("helpDeviceTitle"))}</h3><p>${esc(A("helpDeviceText"))}</p></div>
+          <button type="button" class="btn btn--line btn--sm" data-open-device-check>${esc(A("helpDeviceBtn"))}</button>
+        </section>
+        ${guides.length ? `
+        <section class="acct-guides">
+          <div class="acct-guides__head"><h3>${esc(A("helpGuidesTitle"))}</h3><a class="link-arrow" href="blog.html">${esc(A("helpGuidesAll"))} ${icon("arrow")}</a></div>
+          <div class="acct-guides__grid">${guides.map((p) => `
+            <a class="acct-guide" href="blog.html?p=${encodeURIComponent(p.id)}">
+              <span class="acct-guide__meta">${esc(p.category || "")}${p.readTime ? ` · ${esc(p.readTime)}` : ""}</span>
+              <b>${esc(p.title)}</b>
+              ${icon("chev-r")}
+            </a>`).join("")}</div>
+        </section>` : ""}
+      </div>`;
+  }
+
   function profileView() {
     const a = state.account, p = a.profile || {}, name = (p.full_name || "").split(" ")[0];
     const W = a.wallet || null;
@@ -306,6 +347,7 @@ window.PP_ACCOUNT = function (ctx) {
         </header>
         <div class="faq__filters acct-tabs" role="tablist">${tabs.map(([id, l]) => `<button type="button" role="tab" data-tab="${id}" class="${state.tab === id ? "is-active" : ""}" aria-selected="${state.tab === id}">${esc(l)}${id === "esims" && a.esims.length ? ` <small>${a.esims.length}</small>` : ""}</button>`).join("")}</div>
         <div class="acct-body">${body}</div>
+        ${state.tab === "esims" || state.tab === "orders" ? helpView() : ""}
       </div>`;
   }
 
@@ -532,6 +574,7 @@ window.PP_ACCOUNT = function (ctx) {
 
   window.addEventListener("hashchange", () => { if (!state.account) render(); });
   sb.auth.onAuthStateChange((event, session) => {
+    navState(!!session);
     if (event === "PASSWORD_RECOVERY") { state.account = null; go("reset", {}); }        // Link aus der E-Mail statt Code
     else if (event === "SIGNED_IN" && session && !state.account && state.view !== "reset") loadAccount();
   });

@@ -189,7 +189,15 @@
     "refErrAlready": "Zaten bir davet kodu kullandın.",
     "couponReplaced": "Arkadaş indirimin daha yüksekti – indirim kodu kullanılmadı.",
     "walletUsedLine": "{v} Pasaport Para ile ödendi",
-    "refDiscountLine": "Arkadaş indirimi"
+    "refDiscountLine": "Arkadaş indirimi",
+    "helpLinaHi": "Merhaba, ben {name}",
+    "helpLinaText": "eSIM'in, kurulum veya ayarlarla ilgili bir sorun mu var? Bana sor – birkaç saniyede cevaplarım.",
+    "helpLinaBtn": "{name}'ya sor",
+    "helpDeviceTitle": "Telefonum eSIM destekliyor mu?",
+    "helpDeviceText": "Modelini yaz, birkaç saniyede öğren.",
+    "helpDeviceBtn": "Cihazı kontrol et",
+    "helpGuidesTitle": "eSIM rehberleri",
+    "helpGuidesAll": "Tüm yazılar"
   },
   "en": {
     "title": "My account",
@@ -381,7 +389,15 @@
     "refErrAlready": "You've already redeemed a referral code.",
     "couponReplaced": "Your friend discount was higher – the discount code wasn't used.",
     "walletUsedLine": "incl. {v} paid with Pasaport Para",
-    "refDiscountLine": "Friend discount"
+    "refDiscountLine": "Friend discount",
+    "helpLinaHi": "Hi, I'm {name}",
+    "helpLinaText": "Questions about your eSIM, setup or settings? Ask me – I answer in seconds.",
+    "helpLinaBtn": "Ask {name}",
+    "helpDeviceTitle": "Is my phone eSIM compatible?",
+    "helpDeviceText": "Type your model and find out in seconds.",
+    "helpDeviceBtn": "Check device",
+    "helpGuidesTitle": "eSIM guides",
+    "helpGuidesAll": "All articles"
   },
   "de": {
     "title": "Mein Konto",
@@ -573,7 +589,15 @@
     "refErrAlready": "Du hast bereits einen Empfehlungscode eingelöst.",
     "couponReplaced": "Dein Freundesrabatt war höher – der Rabattcode wurde nicht verwendet.",
     "walletUsedLine": "davon {v} mit Pasaport Para",
-    "refDiscountLine": "Freundesrabatt"
+    "refDiscountLine": "Freundesrabatt",
+    "helpLinaHi": "Hallo, ich bin {name}",
+    "helpLinaText": "Fragen zu deiner eSIM, zur Installation oder zu den Einstellungen? Frag mich – ich antworte in Sekunden.",
+    "helpLinaBtn": "{name} fragen",
+    "helpDeviceTitle": "Ist mein Handy eSIM-fähig?",
+    "helpDeviceText": "Modell eingeben und in Sekunden Bescheid wissen.",
+    "helpDeviceBtn": "Gerät prüfen",
+    "helpGuidesTitle": "eSIM-Ratgeber",
+    "helpGuidesAll": "Alle Artikel"
   },
   "ar": {
     "title": "حسابي",
@@ -765,7 +789,15 @@
     "refErrAlready": "لقد استخدمت رمز دعوة بالفعل.",
     "couponReplaced": "خصم الصديق كان أعلى – لم يُستخدم رمز الخصم.",
     "walletUsedLine": "منها {v} عبر Pasaport Para",
-    "refDiscountLine": "خصم الصديق"
+    "refDiscountLine": "خصم الصديق",
+    "helpLinaHi": "مرحبًا، أنا {name}",
+    "helpLinaText": "لديك سؤال عن شريحة eSIM أو التثبيت أو الإعدادات؟ اسألني – أجيب خلال ثوانٍ.",
+    "helpLinaBtn": "اسأل {name}",
+    "helpDeviceTitle": "هل هاتفي يدعم eSIM؟",
+    "helpDeviceText": "اكتب طراز هاتفك واعرف خلال ثوانٍ.",
+    "helpDeviceBtn": "افحص الجهاز",
+    "helpGuidesTitle": "أدلة eSIM",
+    "helpGuidesAll": "كل المقالات"
   },
   "ru": {
     "title": "Мой аккаунт",
@@ -957,7 +989,15 @@
     "refErrAlready": "Вы уже использовали код приглашения.",
     "couponReplaced": "Скидка друга была выше – промокод не применён.",
     "walletUsedLine": "из них {v} оплачено Pasaport Para",
-    "refDiscountLine": "Скидка друга"
+    "refDiscountLine": "Скидка друга",
+    "helpLinaHi": "Привет, я {name}",
+    "helpLinaText": "Вопросы об eSIM, установке или настройках? Спросите меня – отвечу за секунды.",
+    "helpLinaBtn": "Спросить {name}",
+    "helpDeviceTitle": "Мой телефон поддерживает eSIM?",
+    "helpDeviceText": "Введите модель и узнайте за секунды.",
+    "helpDeviceBtn": "Проверить устройство",
+    "helpGuidesTitle": "Гайды по eSIM",
+    "helpGuidesAll": "Все статьи"
   },
   "fr": {
     "title": "Mon compte",
@@ -1149,7 +1189,15 @@
     "refErrAlready": "Vous avez déjà utilisé un code de parrainage.",
     "couponReplaced": "Votre réduction filleul était plus élevée – le code promo n'a pas été utilisé.",
     "walletUsedLine": "dont {v} en Pasaport Para",
-    "refDiscountLine": "Réduction filleul"
+    "refDiscountLine": "Réduction filleul",
+    "helpLinaHi": "Bonjour, je suis {name}",
+    "helpLinaText": "Une question sur ton eSIM, l'installation ou les réglages ? Demande-moi – je réponds en quelques secondes.",
+    "helpLinaBtn": "Demander à {name}",
+    "helpDeviceTitle": "Mon téléphone est-il compatible eSIM ?",
+    "helpDeviceText": "Saisis ton modèle et sache-le en quelques secondes.",
+    "helpDeviceBtn": "Vérifier l'appareil",
+    "helpGuidesTitle": "Guides eSIM",
+    "helpGuidesAll": "Tous les articles"
   },
   "es": {
     "title": "Mi cuenta",
@@ -1341,7 +1389,15 @@
     "refErrAlready": "Ya has canjeado un código de invitación.",
     "couponReplaced": "Tu descuento de amigo era mayor – no se usó el código de descuento.",
     "walletUsedLine": "de ello {v} con Pasaport Para",
-    "refDiscountLine": "Descuento de amigo"
+    "refDiscountLine": "Descuento de amigo",
+    "helpLinaHi": "Hola, soy {name}",
+    "helpLinaText": "¿Dudas sobre tu eSIM, la instalación o los ajustes? Pregúntame: respondo en segundos.",
+    "helpLinaBtn": "Preguntar a {name}",
+    "helpDeviceTitle": "¿Mi móvil es compatible con eSIM?",
+    "helpDeviceText": "Escribe tu modelo y lo sabrás en segundos.",
+    "helpDeviceBtn": "Comprobar dispositivo",
+    "helpGuidesTitle": "Guías de eSIM",
+    "helpGuidesAll": "Todos los artículos"
   },
   "it": {
     "title": "Il mio account",
@@ -1533,7 +1589,15 @@
     "refErrAlready": "Hai già usato un codice invito.",
     "couponReplaced": "Lo sconto amico era più alto – il codice sconto non è stato usato.",
     "walletUsedLine": "di cui {v} con Pasaport Para",
-    "refDiscountLine": "Sconto amico"
+    "refDiscountLine": "Sconto amico",
+    "helpLinaHi": "Ciao, sono {name}",
+    "helpLinaText": "Domande sulla tua eSIM, sull'installazione o sulle impostazioni? Chiedimi: rispondo in pochi secondi.",
+    "helpLinaBtn": "Chiedi a {name}",
+    "helpDeviceTitle": "Il mio telefono è compatibile con eSIM?",
+    "helpDeviceText": "Scrivi il modello e lo scopri in pochi secondi.",
+    "helpDeviceBtn": "Verifica dispositivo",
+    "helpGuidesTitle": "Guide eSIM",
+    "helpGuidesAll": "Tutti gli articoli"
   },
   "pt": {
     "title": "Minha conta",
@@ -1725,7 +1789,15 @@
     "refErrAlready": "Você já usou um código de indicação.",
     "couponReplaced": "Seu desconto de amigo era maior – o cupom não foi usado.",
     "walletUsedLine": "dos quais {v} com Pasaport Para",
-    "refDiscountLine": "Desconto de amigo"
+    "refDiscountLine": "Desconto de amigo",
+    "helpLinaHi": "Oi, eu sou a {name}",
+    "helpLinaText": "Dúvidas sobre seu eSIM, a instalação ou as configurações? Pergunte para mim – respondo em segundos.",
+    "helpLinaBtn": "Perguntar para {name}",
+    "helpDeviceTitle": "Meu celular é compatível com eSIM?",
+    "helpDeviceText": "Digite o modelo e descubra em segundos.",
+    "helpDeviceBtn": "Verificar aparelho",
+    "helpGuidesTitle": "Guias de eSIM",
+    "helpGuidesAll": "Todos os artigos"
   },
   "nl": {
     "title": "Mijn account",
@@ -1917,7 +1989,15 @@
     "refErrAlready": "Je hebt al een verwijzingscode gebruikt.",
     "couponReplaced": "Je vriendenkorting was hoger – de kortingscode is niet gebruikt.",
     "walletUsedLine": "waarvan {v} met Pasaport Para",
-    "refDiscountLine": "Vriendenkorting"
+    "refDiscountLine": "Vriendenkorting",
+    "helpLinaHi": "Hoi, ik ben {name}",
+    "helpLinaText": "Vragen over je eSIM, de installatie of de instellingen? Vraag het mij – ik antwoord binnen seconden.",
+    "helpLinaBtn": "Vraag het {name}",
+    "helpDeviceTitle": "Is mijn telefoon geschikt voor eSIM?",
+    "helpDeviceText": "Typ je model en weet het binnen seconden.",
+    "helpDeviceBtn": "Toestel controleren",
+    "helpGuidesTitle": "eSIM-gidsen",
+    "helpGuidesAll": "Alle artikelen"
   },
   "pl": {
     "title": "Moje konto",
@@ -2109,7 +2189,15 @@
     "refErrAlready": "Już użyłeś kodu polecającego.",
     "couponReplaced": "Zniżka od znajomego była wyższa – kod rabatowy nie został użyty.",
     "walletUsedLine": "w tym {v} z Pasaport Para",
-    "refDiscountLine": "Zniżka od znajomego"
+    "refDiscountLine": "Zniżka od znajomego",
+    "helpLinaHi": "Cześć, jestem {name}",
+    "helpLinaText": "Pytania o eSIM, instalację lub ustawienia? Zapytaj mnie – odpowiem w kilka sekund.",
+    "helpLinaBtn": "Zapytaj {name}",
+    "helpDeviceTitle": "Czy mój telefon obsługuje eSIM?",
+    "helpDeviceText": "Wpisz model i sprawdź w kilka sekund.",
+    "helpDeviceBtn": "Sprawdź urządzenie",
+    "helpGuidesTitle": "Poradniki eSIM",
+    "helpGuidesAll": "Wszystkie artykuły"
   },
   "ja": {
     "title": "マイアカウント",
@@ -2301,7 +2389,15 @@
     "refErrAlready": "紹介コードはすでに使用済みです。",
     "couponReplaced": "友だち割引のほうがお得なため、割引コードは使われませんでした。",
     "walletUsedLine": "うち{v}をPasaport Paraで支払い",
-    "refDiscountLine": "友だち割引"
+    "refDiscountLine": "友だち割引",
+    "helpLinaHi": "こんにちは、{name}です",
+    "helpLinaText": "eSIM、インストール、設定についての質問はありますか？数秒でお答えします。",
+    "helpLinaBtn": "{name}に聞く",
+    "helpDeviceTitle": "私のスマホはeSIM対応？",
+    "helpDeviceText": "機種名を入力すれば数秒でわかります。",
+    "helpDeviceBtn": "端末をチェック",
+    "helpGuidesTitle": "eSIMガイド",
+    "helpGuidesAll": "すべての記事"
   },
   "ko": {
     "title": "내 계정",
@@ -2493,6 +2589,14 @@
     "refErrAlready": "이미 추천 코드를 사용했어요.",
     "couponReplaced": "친구 할인이 더 커서 할인 코드는 사용되지 않았어요.",
     "walletUsedLine": "그중 {v}는 Pasaport Para로 결제",
-    "refDiscountLine": "친구 할인"
+    "refDiscountLine": "친구 할인",
+    "helpLinaHi": "안녕하세요, {name}입니다",
+    "helpLinaText": "eSIM, 설치, 설정에 대해 궁금한 점이 있나요? 물어보세요 – 몇 초 만에 답해 드려요.",
+    "helpLinaBtn": "{name}에게 묻기",
+    "helpDeviceTitle": "내 휴대폰이 eSIM을 지원하나요?",
+    "helpDeviceText": "모델명을 입력하면 몇 초 만에 확인할 수 있어요.",
+    "helpDeviceBtn": "기기 확인",
+    "helpGuidesTitle": "eSIM 가이드",
+    "helpGuidesAll": "모든 글"
   }
 }
