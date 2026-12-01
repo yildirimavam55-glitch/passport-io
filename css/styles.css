@@ -1065,14 +1065,13 @@ a.strip__item:hover::after { opacity: 1; transform: none; }
   .hero__pay .pay-logo--applepay, .hero__pay .pay-logo--googlepay { height: 22px; }
   [dir="rtl"] .hero__pay { padding-left: 0; padding-right: 16px; }
   .strip { background: rgba(10,13,12,.75); }
-  /* Handy: 2 × 2 gleich große Felder statt seitlich abgeschnittener Leiste */
-  .strip__inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; }
-  .strip__item, .strip__item:nth-child(n+3), .strip__item:nth-child(2), .strip__item:last-child { border: 0; padding: 14px var(--gutter) 15px; gap: 2px; }
-  .strip__item:nth-child(even) { border-inline-start: 1px solid rgba(255,255,255,.1); }
-  .strip__item:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.1); }
+  .strip__inner { display: flex; overflow-x: auto; scrollbar-width: none; gap: 0; padding: 0 var(--gutter); }
+  .strip__inner::-webkit-scrollbar { display: none; }
+  .strip__item, .strip__item:nth-child(n+3), .strip__item:nth-child(2), .strip__item:last-child { flex: 1 0 auto; border: 0; border-inline-start: 1px solid rgba(255,255,255,.1); padding: 14px 16px 16px; gap: 0; }
+  .strip__item:first-child { border-inline-start: 0; padding-inline-start: 0; }
   .strip__text { display: none; }
   .strip__label { font-size: 15px; white-space: nowrap; }
-  .strip__price { margin-top: 0; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .strip__price { margin-top: 2px; font-size: 13px; white-space: nowrap; }
   a.strip__item::after { display: none; }
   .preview-bar { font-size: 12px; padding: 5px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
@@ -2277,8 +2276,6 @@ body { font-size: 16px; line-height: 1.6; }
 .hbanner { grid-template-columns: minmax(0, 720px); justify-content: center; }
 /* Blog: 3 Beiträge */
 .post--lead { grid-row: span 2; }
-/* Vertrauenszeile unter der Suche: alle Punkte sichtbar */
-.hero__facts li:nth-child(n+2) { display: inline-flex; }
 /* Fußzeile: Kontakt */
 .footer__contact { display: flex; align-items: center; gap: 8px; margin: 22px 0 0; font-size: 14px; color: inherit; opacity: .85; }
 .footer__contact svg { width: 18px; height: 18px; color: var(--green); }
@@ -2295,6 +2292,4 @@ body { font-size: 16px; line-height: 1.6; }
   p { line-height: 1.65; }
   .section, #howto.section, #airport.section, #blog.section { padding: 48px 0; }
   .section--tight, #trust.section { padding: 28px 0; }
-  .hero__facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; font-size: 13px; }
-  .hero__facts li { display: inline-flex; min-width: 0; }
 }

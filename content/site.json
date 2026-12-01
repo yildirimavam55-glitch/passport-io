@@ -92,14 +92,6 @@
         {
           "icon": "shield",
           "text": "30 gün para iade garantisi"
-        },
-        {
-          "icon": "chat",
-          "text": "7/24 destek"
-        },
-        {
-          "icon": "globe",
-          "text": "13 dilde"
         }
       ],
       "products": [
@@ -134,7 +126,10 @@
         }
       ],
       "paymentsLabel": "Ödeme seçenekleri",
-      "payments": []
+      "payments": [
+        "applepay",
+        "googlepay"
+      ]
     },
     "destinations": {
       "kicker": "",
@@ -381,12 +376,6 @@
         },
         {
           "text": "30-day money-back guarantee"
-        },
-        {
-          "text": "24/7 support"
-        },
-        {
-          "text": "13 languages"
         }
       ],
       "products": [
@@ -625,12 +614,6 @@
         },
         {
           "text": "30 Tage Geld-zurück"
-        },
-        {
-          "text": "Hilfe rund um die Uhr"
-        },
-        {
-          "text": "13 Sprachen"
         }
       ],
       "products": [
@@ -869,12 +852,6 @@
         },
         {
           "text": "ضمان استرداد خلال 30 يومًا"
-        },
-        {
-          "text": "دعم على مدار الساعة"
-        },
-        {
-          "text": "13 لغة"
         }
       ],
       "products": [
@@ -1113,12 +1090,6 @@
         },
         {
           "text": "Возврат денег в течение 30 дней"
-        },
-        {
-          "text": "Поддержка 24/7"
-        },
-        {
-          "text": "13 языков"
         }
       ],
       "products": [
@@ -1357,12 +1328,6 @@
         },
         {
           "text": "Satisfait ou remboursé 30 jours"
-        },
-        {
-          "text": "Assistance 24h/24"
-        },
-        {
-          "text": "13 langues"
         }
       ],
       "products": [
@@ -1601,12 +1566,6 @@
         },
         {
           "text": "Reembolso en 30 días"
-        },
-        {
-          "text": "Soporte 24/7"
-        },
-        {
-          "text": "13 idiomas"
         }
       ],
       "products": [
@@ -1845,12 +1804,6 @@
         },
         {
           "text": "Garanzia soddisfatti o rimborsati di 30 giorni"
-        },
-        {
-          "text": "Assistenza 24/7"
-        },
-        {
-          "text": "13 lingue"
         }
       ],
       "products": [
@@ -2087,12 +2040,6 @@
         },
         {
           "text": "Garantia de reembolso de 30 dias"
-        },
-        {
-          "text": "Suporte 24/7"
-        },
-        {
-          "text": "13 idiomas"
         }
       ],
       "products": [
@@ -2329,12 +2276,6 @@
         },
         {
           "text": "30 dagen geld-terug-garantie"
-        },
-        {
-          "text": "24/7 hulp"
-        },
-        {
-          "text": "13 talen"
         }
       ],
       "products": [
@@ -2571,12 +2512,6 @@
         },
         {
           "text": "30-dniowa gwarancja zwrotu pieniędzy"
-        },
-        {
-          "text": "Pomoc 24/7"
-        },
-        {
-          "text": "13 języków"
         }
       ],
       "products": [
@@ -2813,12 +2748,6 @@
         },
         {
           "text": "30日間返金保証"
-        },
-        {
-          "text": "24時間サポート"
-        },
-        {
-          "text": "13言語対応"
         }
       ],
       "products": [
@@ -3055,12 +2984,6 @@
         },
         {
           "text": "30일 환불 보장"
-        },
-        {
-          "text": "24시간 지원"
-        },
-        {
-          "text": "13개 언어"
         }
       ],
       "products": [
