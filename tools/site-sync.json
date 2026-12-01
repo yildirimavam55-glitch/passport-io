@@ -5587,6 +5587,48 @@
    "pl": "f2b60471c96a",
    "ja": "f2b60471c96a",
    "ko": "f2b60471c96a"
+  },
+  "appInstall": {
+   "en": "3d10dbf8ed3e",
+   "de": "3d10dbf8ed3e",
+   "ar": "3d10dbf8ed3e",
+   "ru": "3d10dbf8ed3e",
+   "fr": "3d10dbf8ed3e",
+   "es": "3d10dbf8ed3e",
+   "it": "3d10dbf8ed3e",
+   "pt": "3d10dbf8ed3e",
+   "nl": "3d10dbf8ed3e",
+   "pl": "3d10dbf8ed3e",
+   "ja": "3d10dbf8ed3e",
+   "ko": "3d10dbf8ed3e"
+  },
+  "appIos": {
+   "en": "b5e65561ffa2",
+   "de": "b5e65561ffa2",
+   "ar": "b5e65561ffa2",
+   "ru": "b5e65561ffa2",
+   "fr": "b5e65561ffa2",
+   "es": "b5e65561ffa2",
+   "it": "b5e65561ffa2",
+   "pt": "b5e65561ffa2",
+   "nl": "b5e65561ffa2",
+   "pl": "b5e65561ffa2",
+   "ja": "b5e65561ffa2",
+   "ko": "b5e65561ffa2"
+  },
+  "appOther": {
+   "en": "dc72eb48fd56",
+   "de": "dc72eb48fd56",
+   "ar": "dc72eb48fd56",
+   "ru": "dc72eb48fd56",
+   "fr": "dc72eb48fd56",
+   "es": "dc72eb48fd56",
+   "it": "dc72eb48fd56",
+   "pt": "dc72eb48fd56",
+   "nl": "dc72eb48fd56",
+   "pl": "dc72eb48fd56",
+   "ja": "dc72eb48fd56",
+   "ko": "dc72eb48fd56"
   }
  },
  "content/account.json": {
