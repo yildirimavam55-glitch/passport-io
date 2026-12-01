@@ -41,7 +41,7 @@ jobs:
           touch _site/.nojekyll
           # Versionsnummer anhängen, damit Besucher Änderungen sofort sehen
           V=$(echo "$GITHUB_SHA" | cut -c1-8)
-          sed -i "s#css/styles.css\"#css/styles.css?v=$V\"#; s#js/app.js\"#js/app.js?v=$V\"#" _site/index.html _site/install.html _site/blog.html _site/account.html _site/page.html
+          sed -i "s#css/styles.css\"#css/styles.css?v=$V\"#; s#js/app.js\"#js/app.js?v=$V\"#; s#js/daily-quote.js\"#js/daily-quote.js?v=$V\"#; s#js/account.js\"#js/account.js?v=$V\"#" _site/index.html _site/install.html _site/blog.html _site/account.html _site/page.html
           sed -i "s#js/partner.js\"#js/partner.js?v=$V\"#; s#css/partner.css\"#css/partner.css?v=$V\"#" _site/partner.html
           sed -i "s#panel.css\"#panel.css?v=$V\"#; s#panel.js\"#panel.js?v=$V\"#; s#panel-editor.js\"#panel-editor.js?v=$V\"#" _site/admin/panel.html
       - name: Öffentliche Supabase-Angaben für das Kundenkonto (nur der öffentliche Schlüssel)
