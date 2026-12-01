@@ -2152,3 +2152,7 @@ html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
 .app-hint .icon-btn { flex: none; color: #fff; }
 @keyframes appHint { from { opacity: 0; transform: translateY(16px); } }
 @media (min-width: 1025px) { .nav__app { width: auto; padding: 0; } }
+
+/* Startbild hat isolation: isolate → eigene Ebene. Damit die aufgeklappte Ländersuche nicht unter den
+   folgenden Bereichen (Länderkarten, Überschrift) liegt, kommt das ganze Startbild nach vorne. */
+.hero { z-index: 5; }
