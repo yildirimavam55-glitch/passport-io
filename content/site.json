@@ -45,10 +45,6 @@
         "enabled": true
       },
       {
-        "type": "trust",
-        "enabled": true
-      },
-      {
         "type": "packages",
         "enabled": true
       },

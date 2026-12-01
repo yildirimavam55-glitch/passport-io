@@ -746,6 +746,11 @@
           </div>
           ${esimAnim(c)}
           <div class="eanim__cta"><button class="btn btn--green" type="button" data-find-package>${icon("search")} ${esc(t("eaFind"))}</button></div>
+          ${trustBlock(new URLSearchParams(location.search).get("trust") || c.trustVariant || "a")}
+          <div class="how__actions how2__actions">
+            <button class="btn btn--line" type="button" data-open-device-check>${icon("phone")} ${esc(c.button)}</button>
+            ${c.guideLink ? `<a class="link-arrow" href="install.html">${esc(c.guideLink)} ${icon("arrow")}</a>` : ""}
+          </div>
         </div>
       </section>`,
     init(el) {
