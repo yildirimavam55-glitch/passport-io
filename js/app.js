@@ -1454,6 +1454,7 @@
       <nav class="nav__links" aria-label="${esc(t("mainNav"))}">
         ${(SITE.nav || []).filter((n) => !offLink(n.url)).map((n) => `<a href="${esc(href(n.url))}">${esc(n.label)}${n.badge ? ` <small>${esc(n.badge)}</small>` : ""}</a>`).join("")}
         <a href="account.html" class="nav__account">${esc(t(signedIn ? "myAccount" : "login"))}</a>
+        <button type="button" class="nav__app" data-app-install hidden>${icon("phone")}<span>${esc(t("appInstall"))}</span></button>
         <div class="nav__theme" role="group" aria-label="${esc(t("themeMode"))}"><span>${esc(t("themeMode"))}</span>
           <div class="nav__seg"><button type="button" data-theme-set="dark">${esc(t("themeDarkShort"))}</button><button type="button" data-theme-set="light">${esc(t("themeLightShort"))}</button></div>
         </div>
@@ -1737,6 +1738,35 @@
   themeBtn?.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
   $$("[data-theme-set]").forEach((b) => b.addEventListener("click", () => setTheme(b.dataset.themeSet)));
   syncTheme();
+  // Web-App: Service Worker + „App installieren“ (Android/Chrome: Systemdialog; iPhone: kurze Anleitung „Teilen → Zum Home-Bildschirm“)
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    const regSW = () => navigator.serviceWorker.register("sw.js").catch(() => {});
+    document.readyState === "complete" ? regSW() : addEventListener("load", regSW);
+  }
+  {
+    const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const appBtns = $$("[data-app-install]");
+    const showApp = (on) => appBtns.forEach((b) => { b.hidden = !on; });
+    let deferredInstall = null;
+    if (!standalone && isIOS) showApp(true);
+    addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstall = e; if (!standalone) showApp(true); });
+    addEventListener("appinstalled", () => { deferredInstall = null; showApp(false); });
+    const appHint = () => {
+      $(".app-hint")?.remove();
+      const h = document.createElement("div");
+      h.className = "app-hint"; h.setAttribute("role", "dialog"); h.setAttribute("aria-label", t("appInstall"));
+      // Texte aus ui.json (eigene Inhalte, enthalten <b>)
+      h.innerHTML = `<img src="img/app/icon-192.png" alt="" width="48" height="48"><div><b>${esc(t("appInstall"))}</b><p>${t(isIOS ? "appIos" : "appOther")}</p></div><button type="button" class="icon-btn" data-app-close aria-label="${esc(t("close"))}">${icon("x")}</button>`;
+      h.addEventListener("click", (e) => { if (e.target.closest("[data-app-close]")) h.remove(); });
+      document.body.append(h);
+    };
+    appBtns.forEach((b) => b.addEventListener("click", async () => {
+      $(".nav__burger[aria-expanded='true']")?.click();
+      if (deferredInstall) { deferredInstall.prompt(); try { await deferredInstall.userChoice; } catch (_) {} deferredInstall = null; showApp(false); return; }
+      appHint();
+    }));
+  }
   // Sprachumschalter
   const langBox = $(".lang"), langBtn = $(".nav__locale"), langMenu = $(".lang__menu");
   const setLangMenu = (open) => {
