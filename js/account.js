@@ -233,8 +233,20 @@ window.PP_ACCOUNT = function (ctx) {
     const faqs = ctx.AI?.faqs || [];
     const qs = LINA_Q.map((id) => faqs.find((f) => f.id === id)).filter(Boolean);
     const lina = ctx.PERSONA?.name || "Lina";
+    // Bild: Handy mit QR-Code und Haken (eigene Zeichnung, kein Fremdbild)
+    const art = `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="rgba(46,245,138,.10)"/>
+      <rect x="36" y="14" width="48" height="92" rx="10" fill="#0e1512" stroke="#2ef58a" stroke-width="2.5"/><rect x="52" y="19" width="16" height="4" rx="2" fill="#2ef58a" opacity=".5"/>
+      <g fill="#2ef58a"><rect x="45" y="36" width="12" height="12" rx="2"/><rect x="63" y="36" width="12" height="12" rx="2"/><rect x="45" y="54" width="12" height="12" rx="2"/>
+      <rect x="63" y="54" width="4" height="4"/><rect x="71" y="54" width="4" height="4"/><rect x="67" y="58" width="4" height="4"/><rect x="63" y="62" width="4" height="4"/><rect x="71" y="62" width="4" height="4"/></g>
+      <g fill="#0e1512"><rect x="48" y="39" width="6" height="6"/><rect x="66" y="39" width="6" height="6"/><rect x="48" y="57" width="6" height="6"/></g>
+      <rect x="45" y="76" width="30" height="4" rx="2" fill="#2ef58a" opacity=".35"/><rect x="45" y="84" width="20" height="4" rx="2" fill="#2ef58a" opacity=".2"/>
+      <circle cx="86" cy="86" r="15" fill="#2ef58a"/><path d="m79 86 5 5 9-10" fill="none" stroke="#0a0d0c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     return `
       <div class="acct-help">
+        <a class="acct-install" href="install.html">
+          <span class="acct-install__art">${art}</span>
+          <span class="acct-install__txt"><b>${esc(A("helpInstallTitle"))}</b><span>${esc(A("helpInstallText"))}</span><span class="acct-install__go">${esc(A("helpInstallBtn"))} ${icon("arrow")}</span></span>
+        </a>
         <section class="acct-lina">
           <div class="acct-lina__head">
             <img class="acct-lina__av" src="img/lina-avatar.webp" alt="" width="40" height="40" loading="lazy">
