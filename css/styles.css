@@ -2120,3 +2120,20 @@ html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
 .eanim__cta { display: flex; justify-content: center; margin-top: 20px; }
 .eanim__cta .btn { min-width: min(100%, 320px); justify-content: center; }
 @media (max-width: 760px) { .eanim__cta .btn { width: 100%; } }
+
+/* ---------- Tagespass: frei wählbare Tage (12/2026) ---------- */
+.plan-days { margin: 0 0 12px; padding: 14px; border-radius: 16px; background: var(--paper); border: 1px solid var(--line); }
+.plan-days[hidden] { display: none; }
+.plan-days__l { display: block; font-size: 13px; font-weight: 600; color: var(--ink-3); margin-bottom: 8px; }
+.plan-days__chips { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.plan-days__chips button { height: 38px; border-radius: 10px; border: 1px solid var(--line); background: transparent; font: inherit; font-weight: 700; color: var(--ink); cursor: pointer; }
+.plan-days__chips button.is-active { background: var(--green); border-color: var(--green); color: #0a0d0c; }
+.plan-days__step { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 12px; }
+.plan-days__step button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: transparent; font: inherit; font-size: 22px; line-height: 1; color: var(--ink); cursor: pointer; }
+.plan-days__step button:disabled { opacity: .35; cursor: default; }
+.plan-days__step output { min-width: 110px; text-align: center; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+.plan-days__sum { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; justify-content: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-3); }
+.plan-days__sum b { font-size: 20px; color: var(--ink); unicode-bidi: isolate; }
+.plan-days__na { color: #d9a400; font-weight: 600; text-align: center; }
+.plan-daily button.is-off { opacity: .4; text-decoration: line-through; cursor: not-allowed; }
+.plan-buy:disabled { opacity: .5; cursor: not-allowed; }

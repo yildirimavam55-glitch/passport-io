@@ -1493,7 +1493,13 @@
     if (type === "region") return ESIM.regional.find((r) => r.id === id)?.name || id;
     return ESIM.regional.find((r) => r.kind === "global")?.name || t("cartGlobal");
   };
-  const cartPlan = (e) => plansOf(e.item).find((p) => p.id === e.plan) || null;
+  const cartPlan = (e) => {
+    const list = plansOf(e.item), hit = list.find((p) => p.id === e.plan);
+    if (hit || typeof window.dailyQuote !== "function") return hit || null;
+    const m = /^ead:([^:]+):(\d{1,2})$/.exec(e.plan), a = m && list.find((p) => p.daily && String(p.id).split(":")[1] === m[1]);
+    const q = a ? window.dailyQuote(list, a.daily, Number(m[2])) : null;
+    return q && q.id === e.plan ? q : null;
+  };
   const cartBadge = () => { const b = $(".cart-btn__n"); if (b) { b.textContent = cart.length; b.hidden = !cart.length; } };
   const cartSave = () => { store.set(CART_KEY, cart); cartBadge(); };
   const BAG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>`;
@@ -1920,6 +1926,13 @@
     // Tagespässe: Auswahl „1 / 2 / 3 GB pro Tag“ im Reiter Unbegrenzt (Standard: 3 GB = wie Airalo, sonst das größte)
     const dailies = [...new Set(all.filter((p) => p.daily).map((p) => Number(p.daily)))].sort((a, b) => a - b);
     let dSel = dailies.includes(3) ? 3 : dailies[dailies.length - 1];
+    // Freie Tageswahl (1–30) statt fester Zeilen: Preis über dailyQuote (gleiche Rechnung wie auf dem Server)
+    const DQ = typeof window.dailyQuote === "function" ? window.dailyQuote : null;
+    const DAY_CHIPS = [3, 5, 7, 10, 15, 30];
+    const quoteOf = (g, d) => (DQ ? DQ(all, g, d) : all.find((p) => Number(p.daily) === g && p.days === d) || null);
+    let dDays = 7;
+    if (dailies.length && !quoteOf(dSel, dDays)) dDays = DAY_CHIPS.find((d) => quoteOf(dSel, d)) || 7;
+    const dayPick = !!(dailies.length && DQ);
     // Transparenz: was nach dem Tagesvolumen passiert (Tempo aus der Anbieter-API)
     const dailyNote = (g) => { const sp = speedTxt(all.find((p) => Number(p.daily) === g && p.fup)?.fup); const gb = String(g).replace(".", ","); return sp ? t("dailyNote", { gb, speed: sp }) : t("dailyNotePlain", { gb }); };
     const hasData = plans.some((p) => !p.unlimited), hasUnl = plans.some((p) => p.unlimited);
@@ -1946,8 +1959,18 @@
           ${dailies.length > 1 ? `<div class="plan-daily" data-dailybar role="group" aria-label="${esc(t("perDayPick"))}" ${plans[pre].unlimited || !hasData ? "" : "hidden"}><span>${esc(t("perDayPick"))}</span>${dailies.map((g) => `<button type="button" class="${g === dSel ? "is-active" : ""}" data-daily="${g}">${esc(t("perDay", { gb: String(g).replace(".", ",") }))}</button>`).join("")}</div>` : ""}
           ${dailies.length ? `<p class="plan-dnote" data-dnote ${plans[pre].unlimited || !hasData ? "" : "hidden"}>${icon("info")} <span>${esc(dailyNote(dSel))}</span></p>` : ""}
           ${tipPlan && hasUnl ? `<p class="plan-hint plan-dtip" ${plans[pre].unlimited ? "" : "hidden"}><span>${esc(t("dailyTip", { vol: vol(tipPlan), days: tipPlan.days, price: eur(tipPlan.price) }))}</span> <button type="button" class="plan-dtip__go" data-ptab="data">${esc(t("dailyTipGo"))}</button></p>` : ""}
+          ${dayPick ? `<div class="plan-days" data-daypick ${plans[pre].unlimited || !hasData ? "" : "hidden"}>
+            <span class="plan-days__l">${esc(t("dayPickLabel"))}</span>
+            <div class="plan-days__chips">${DAY_CHIPS.map((d) => `<button type="button" data-dpick="${d}">${d}</button>`).join("")}</div>
+            <div class="plan-days__step">
+              <button type="button" data-dstep="-1" aria-label="${esc(t("dayMinus"))}">−</button>
+              <output data-dval aria-live="polite"></output>
+              <button type="button" data-dstep="1" aria-label="${esc(t("dayPlus"))}">+</button>
+            </div>
+            <div class="plan-days__sum" data-dsum></div>
+          </div>` : ""}
           <div class="plan-list" role="radiogroup" aria-label="${esc(t("dataVolume"))}">
-          ${plans.map((p, i) => `
+          ${plans.map((p, i) => dayPick && p.daily ? "" : `
             <div class="plan-row" data-kind="${p.unlimited ? "unl" : "data"}" ${p.daily ? `data-dg="${p.daily}"` : ""} ${(hasData && hasUnl && !!p.unlimited !== !!plans[pre].unlimited) || (p.daily && dailies.length > 1 && Number(p.daily) !== dSel) ? "hidden" : ""}>
               <label class="plan ${i === pre ? "is-active" : ""} ${p.unlimited ? "plan--unl" : ""}">
                 <input type="radio" name="plan" value="${i}" ${i === pre ? "checked" : ""}>
@@ -1976,7 +1999,21 @@
       if (e.target.closest("[data-close-modal]")) return close();
       const info = e.target.closest("[data-info]");
       if (info) { e.preventDefault(); e.stopPropagation(); toggleDetails(info); return; }
+      const dp = e.target.closest("[data-dpick],[data-dstep]");
+      if (dp && dayPick) {
+        dDays = dp.dataset.dpick ? Number(dp.dataset.dpick) : Math.min(30, Math.max(1, dDays + Number(dp.dataset.dstep)));
+        syncDays();
+        return;
+      }
       const dg = e.target.closest("[data-daily]");
+      if (dg && dayPick) {
+        if (dg.classList.contains("is-off")) return;
+        dSel = Number(dg.dataset.daily);
+        $$("[data-daily]", modal).forEach((b) => b.classList.toggle("is-active", b === dg));
+        const dn = $("[data-dnote] span", modal); if (dn) dn.textContent = dailyNote(dSel);
+        syncDays();
+        return;
+      }
       if (dg) {
         dSel = Number(dg.dataset.daily);
         $$("[data-daily]", modal).forEach((b) => b.classList.toggle("is-active", b === dg));
@@ -2002,18 +2039,42 @@
       if (dnote) dnote.hidden = kind !== "unl";
       const hint = $(".plan-hint", modal);
       if (hint) hint.hidden = kind !== "unl";
+      const dpk = $("[data-daypick]", modal);
+      if (dpk) dpk.hidden = kind !== "unl";
+      unlTab = kind === "unl";
       renderInfo(kind);
+      if (dayPick && unlTab) { syncDays(); return; }
       const first = rows.find((l) => !l.hidden && plans[+$("input", l).value].popular) || rows.find((l) => !l.hidden);
       if (first) { const inp = $("input", first); inp.checked = true; inp.dispatchEvent(new Event("change", { bubbles: true })); }
     });
     modal.addEventListener("change", (e) => {
       if (e.target.name !== "plan") return;
       $$(".plan", modal).forEach((l) => l.classList.toggle("is-active", l.contains(e.target)));
+      const buy = $(".plan-buy", modal); if (buy) buy.disabled = false;
       $(".plan-buy span", modal).textContent = eur(plans[+e.target.value].price);
     });
+    // Tages-Wähler: Tage, Stufen-Verfügbarkeit, Preis und Kaufknopf abgleichen
+    let unlTab = !!(plans[pre]?.unlimited || !hasData);
+    function syncDays() {
+      const box = $("[data-daypick]", modal);
+      if (!box) return;
+      $$("[data-dpick]", box).forEach((b) => b.classList.toggle("is-active", Number(b.dataset.dpick) === dDays));
+      $("[data-dstep='-1']", box).disabled = dDays <= 1;
+      $("[data-dstep='1']", box).disabled = dDays >= 30;
+      $("[data-dval]", box).textContent = t("days", { n: dDays });
+      $$("[data-daily]", modal).forEach((b) => b.classList.toggle("is-off", !quoteOf(Number(b.dataset.daily), dDays)));
+      const q = quoteOf(dSel, dDays);
+      $("[data-dsum]", box).innerHTML = q
+        ? `<span>${esc(t("perDay", { gb: String(dSel).replace(".", ",") }))} · ${esc(t("days", { n: dDays }))}</span><b>${eur(q.price)}</b><small>${esc(t("pricePerDay", { p: eur(Math.round((q.price / dDays) * 100) / 100) }))}</small>`
+        : `<span class="plan-days__na">${esc(t("dayNA"))}</span>`;
+      const buy = $(".plan-buy", modal);
+      if (unlTab && buy) { buy.disabled = !q; $("span", buy).textContent = q ? eur(q.price) : "–"; }
+    }
+    const curPlan = () => (dayPick && unlTab ? quoteOf(dSel, dDays) : plans[+($("input[name=plan]:checked", modal)?.value ?? pre)]);
+    if (dayPick && unlTab) syncDays();
     // In den Warenkorb (Rabattcode und Kasse kommen dort)
     $(".plan-buy", modal)?.addEventListener("click", () => {
-      const plan = plans[+($("input[name=plan]:checked", modal)?.value ?? pre)];
+      const plan = curPlan();
       if (!plan) return;
       close();
       cartAdd({ item: KEY, plan: plan.id });

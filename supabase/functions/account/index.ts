@@ -14,6 +14,7 @@
    Zahlung: Solange kein Zahlungsanbieter angebunden ist (PAYMENT_PROVIDER leer),
    bleiben Bestellungen „pending“. Nur mit ALLOW_TEST_ORDERS=true wird eine Test-eSIM erzeugt.
    ========================================================================== */
+import { dailyQuote } from "../_shared/daily-quote.js";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { cors, env, json } from "../_shared/http.ts";
 import { fulfillOrder, refresh } from "../_shared/esim-provider.ts";
@@ -34,7 +35,14 @@ async function findPlan(item: string, planId: string, currency: string) {
   const [type, id] = item.split(":");
   const E = p.esim ?? {};
   const plans = type === "country" ? E.countries?.[id]?.plans : type === "region" ? E.regions?.[id]?.plans : type === "global" ? E.global?.plans : null;
-  const plan = (plans ?? []).find((x: { id: string }) => x.id === planId);
+  let plan = (plans ?? []).find((x: { id: string }) => x.id === planId);
+  // Tagespass mit frei gewählter Tageszahl (ead:<Paket>:<Tage>, 1–30): Preis serverseitig aus den Ankern nachrechnen
+  const m = /^ead:([^:]+):(\d{1,2})$/.exec(planId);
+  if (!plan && m && plans) {
+    const anchor = plans.find((x: any) => x.daily && String(x.id).split(":")[1] === m[1]);
+    const q = anchor ? dailyQuote(plans, anchor.daily, Number(m[2])) : null;
+    if (q && q.id === planId) plan = q;
+  }
   return plan ? { plan, currency: p.currency as string } : null;
 }
 
