@@ -2437,6 +2437,8 @@
       if (it) setTimeout(() => { $(".assistant", el).scrollIntoView({ block: "center" }); ask(it.question, it); }, 700); }
 
     /* FAQ – automatisch nach Häufigkeit sortiert */
+    const api = { ask, faq: (id) => { const it = HOME.byId[id]; if (it) ask(it.question, it); return !!it; } };
+    if (!$("#faq-filters", el)) return api; // Chat ohne FAQ-Liste (z. B. Fenster im Kundenkonto)
     const CATS = [["all", t("catAll")], ["esim", t("catEsim")], ["probleme", t("catTrouble")], ["lounge", t("catLounge")], ["fasttrack", t("catFasttrack")], ["zahlung", t("catPayment")], ["allgemein", t("catGeneral")]]
       .filter(([id]) => id === "all" || faqs.some((f) => f.category === id));
     const sorted = [...faqs].sort((a, b) => (b.views || 0) - (a.views || 0));
@@ -2468,7 +2470,43 @@
       q.setAttribute("aria-expanded", open); q.nextElementSibling.classList.toggle("is-open", open);
     });
     renderFaq();
+    return api;
   }
+
+  /* ---------- Lina als Chat-Fenster (Kundenkonto): window.PP_LINA.open(faqId?) ---------- */
+  let linaChat = null;
+  window.PP_LINA = {
+    open(faqId) {
+      if (!linaChat) {
+        const m = document.createElement("div");
+        m.className = "modal lina-chat"; m.hidden = true;
+        m.innerHTML = `
+          <div class="modal__backdrop" data-lina-close></div>
+          <div class="modal__panel lina-chat__panel" role="dialog" aria-modal="true" aria-label="${esc(PERSONA.name)}">
+            <div class="assistant">
+              <div class="assistant__head">
+                <img class="assistant__avatar" src="img/lina-avatar.webp" alt="" width="40" height="40">
+                <div><b>${esc(PERSONA.name)}</b><small><span class="dot"></span> ${esc(t("linaOnline"))}</small></div>
+                <button class="icon-btn lina-chat__x" type="button" data-lina-close aria-label="${esc(t("close"))}">${icon("x")}</button>
+              </div>
+              <div class="assistant__log" id="assistant-log" aria-live="polite"></div>
+              <form class="assistant__form" id="assistant-form" autocomplete="off">
+                <input type="text" id="assistant-input" placeholder="${esc(t("askPlaceholder"))}" aria-label="${esc(t("askLabel"))}" />
+                <button type="submit" class="assistant__send" aria-label="${esc(t("send"))}">${icon("send")}</button>
+              </form>
+            </div>
+          </div>`;
+        document.body.appendChild(m);
+        const close = () => { m.hidden = true; document.body.style.overflow = ""; };
+        m.addEventListener("click", (e) => { if (e.target.closest("[data-lina-close]")) close(); });
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !m.hidden) close(); });
+        linaChat = { m, api: initAssistant(m) };
+      }
+      linaChat.m.hidden = false; document.body.style.overflow = "hidden";
+      if (faqId) setTimeout(() => linaChat.api.faq(faqId), 250);
+      else setTimeout(() => $("#assistant-input", linaChat.m)?.focus(), 250);
+    },
+  };
 
   /* Analytics-Haken (GA4, Plausible …): unbeantwortete Fragen zeigen, was im Assistenten noch fehlt */
   function track(event, data) {

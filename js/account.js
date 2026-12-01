@@ -261,9 +261,9 @@ window.PP_ACCOUNT = function (ctx) {
           <div class="acct-lina__head">
             <img class="acct-lina__av" src="img/lina-avatar.webp" alt="" width="40" height="40" loading="lazy">
             <div class="acct-lina__txt"><p class="acct-lina__hi">${esc(A("helpLinaHi", { name: lina }))}</p><p>${esc(A("helpLinaText"))}</p></div>
-            <a class="acct-lina__btn" href="index.html#assistant" aria-label="${esc(A("helpLinaBtn", { name: lina }))}">${icon("chat")}<span>${esc(A("helpLinaBtn", { name: lina }))}</span></a>
+            <a class="acct-lina__btn" href="index.html#assistant" data-lina-open aria-label="${esc(A("helpLinaBtn", { name: lina }))}">${icon("chat")}<span>${esc(A("helpLinaBtn", { name: lina }))}</span></a>
           </div>
-          ${qs.length ? `<div class="acct-lina__qs">${qs.map((f) => `<a href="index.html?faq=${encodeURIComponent(f.id)}#assistant">${esc(f.question)}</a>`).join("")}</div>` : ""}
+          ${qs.length ? `<div class="acct-lina__qs">${qs.map((f) => `<a href="index.html?faq=${encodeURIComponent(f.id)}#assistant" data-lina-open="${esc(f.id)}">${esc(f.question)}</a>`).join("")}</div>` : ""}
         </section>
         ${guides.length ? `
         <section class="acct-guides">
@@ -588,6 +588,11 @@ window.PP_ACCOUNT = function (ctx) {
     } finally { busy(f, false); }
   });
 
+  // Lina direkt im Konto als Chat-Fenster öffnen (statt zur Startseite zu springen)
+  root.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-lina-open]");
+    if (b && window.PP_LINA) { e.preventDefault(); window.PP_LINA.open(b.dataset.linaOpen || ""); }
+  });
   window.addEventListener("hashchange", () => { if (!state.account) render(); });
   sb.auth.onAuthStateChange((event, session) => {
     navState(!!session);

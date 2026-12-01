@@ -2195,3 +2195,15 @@ html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
 /* Startbild hat isolation: isolate → eigene Ebene. Damit die aufgeklappte Ländersuche nicht unter den
    folgenden Bereichen (Länderkarten, Überschrift) liegt, kommt das ganze Startbild nach vorne. */
 .hero { z-index: 5; }
+
+/* Lina als Chat-Fenster (Kundenkonto) */
+.lina-chat__panel { width: min(480px, 100%); padding: 0; overflow: hidden; display: flex; }
+.lina-chat__panel .assistant { flex: 1; display: flex; flex-direction: column; max-height: min(680px, 86svh); margin: 0; border-radius: inherit; }
+.lina-chat__panel .assistant__log { flex: 1; height: auto; min-height: 260px; max-height: none; overflow-y: auto; }
+.lina-chat .assistant__head { position: relative; display: flex !important; padding: 12px 16px; }
+.lina-chat__x { margin-inline-start: auto; }
+@media (max-width: 560px) {
+  .lina-chat { align-items: end; padding: 0; }
+  .lina-chat__panel { width: 100%; border-radius: 22px 22px 0 0; }
+  .lina-chat__panel .assistant { max-height: 88svh; height: 88svh; }
+}
