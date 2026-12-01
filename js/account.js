@@ -236,13 +236,12 @@ window.PP_ACCOUNT = function (ctx) {
     return `
       <div class="acct-help">
         <section class="acct-lina">
-          <img class="acct-lina__av" src="img/lina-avatar.webp" alt="" width="56" height="56" loading="lazy">
-          <div class="acct-lina__bubble">
-            <p class="acct-lina__hi">${esc(A("helpLinaHi", { name: lina }))}</p>
-            <p>${esc(A("helpLinaText"))}</p>
-            ${qs.length ? `<div class="acct-lina__qs">${qs.map((f) => `<a href="index.html?faq=${encodeURIComponent(f.id)}#assistant">${esc(f.question)}</a>`).join("")}</div>` : ""}
-            <a class="btn btn--green btn--sm" href="index.html#assistant">${icon("chat")} ${esc(A("helpLinaBtn", { name: lina }))}</a>
+          <div class="acct-lina__head">
+            <img class="acct-lina__av" src="img/lina-avatar.webp" alt="" width="40" height="40" loading="lazy">
+            <div class="acct-lina__txt"><p class="acct-lina__hi">${esc(A("helpLinaHi", { name: lina }))}</p><p>${esc(A("helpLinaText"))}</p></div>
+            <a class="acct-lina__btn" href="index.html#assistant" aria-label="${esc(A("helpLinaBtn", { name: lina }))}">${icon("chat")}<span>${esc(A("helpLinaBtn", { name: lina }))}</span></a>
           </div>
+          ${qs.length ? `<div class="acct-lina__qs">${qs.map((f) => `<a href="index.html?faq=${encodeURIComponent(f.id)}#assistant">${esc(f.question)}</a>`).join("")}</div>` : ""}
         </section>
         <section class="acct-device">
           <span class="acct-device__ic">${icon("phone")}</span>
