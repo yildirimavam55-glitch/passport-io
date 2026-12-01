@@ -1938,7 +1938,8 @@
           <h3>${item.code ? `<img class="dest__flag" src="${flag(item.code)}" alt="">` : ""}${esc(item.name)}</h3>
         </div>
         <p class="modal__lead">${!item.code && coverText(KEY) ? esc(t("modalCountries", { n: coverText(KEY) })) : ""}${esc(t("modalLead"))}</p>
-        ${plans.length ? `${hasData && hasUnl ? `<div class="plan-tabs" role="tablist">
+        ${plans.length ? `<details class="plan-info" data-pinfo hidden></details>
+          ${hasData && hasUnl ? `<div class="plan-tabs" role="tablist">
             <button type="button" role="tab" class="plan-tab ${plans[pre].unlimited ? "" : "is-active"}" aria-selected="${!plans[pre].unlimited}" data-ptab="data">${esc(t("tabData"))}</button>
             <button type="button" role="tab" class="plan-tab ${plans[pre].unlimited ? "is-active" : ""}" aria-selected="${!!plans[pre].unlimited}" data-ptab="unl">${icon("wifi")} ${esc(t("tabUnlimited"))}</button>
           </div>` : ""}
@@ -1960,9 +1961,10 @@
               <div class="plan-det" id="pd-${i}" hidden></div>
             </div>`).join("")}
         </div>
-        <div class="plan-info" data-pinfo hidden></div>
-        <button class="btn btn--dark plan-buy" type="button" style="width:100%;margin-top:14px">${BAG} ${esc(t("addToCart"))} · <span>${eur(plans[pre].price)}</span></button>
-        <p class="plan-note">${icon("shield")} ${esc(t("moneyBack"))}</p>`
+        <div class="plan-foot">
+          <button class="btn btn--dark plan-buy" type="button" style="width:100%">${BAG} ${esc(t("addToCart"))} · <span>${eur(plans[pre].price)}</span></button>
+          <p class="plan-note">${icon("shield")} ${esc(t("moneyBack"))}</p>
+        </div>`
         : `<div class="device-result__none">${esc(SITE.api?.modalUnavailableText || t("modalUnavailable"))}</div>`}
       </div>`;
     document.body.appendChild(modal);
@@ -2066,7 +2068,9 @@
         if (locs.length && new Set(locs).size === 1) rows.push(`<div class="plan-det__cov"><dt>${esc(t("detCountries", { n: metas.find((m) => m.loc)?.loc.length }))}</dt><dd>${countryListHtml(metas.find((m) => m.loc).loc, 8)}</dd></div>`);
         else if (locs.length) rows.push(`<div><dt>${esc(t("factCountries"))}</dt><dd>${esc(t("covVaries"))}</dd></div>`);
       }
-      box.innerHTML = `<dl>${rows.join("")}</dl>`;
+      // Oben als aufklappbare Zeile: Netz + Drosselung, Pfeil öffnet die Details
+      const peek = [nets[0] ? nets[0] + (nets.length > 1 ? ` +${nets.length - 1}` : "") : "", top].filter(Boolean).join(" · ");
+      box.innerHTML = `<summary><span class="plan-info__t">${icon("wifi")} ${esc(t("detNetwork"))} & ${esc(t("infoLimit"))}</span><span class="plan-info__peek">${esc(peek)}</span>${icon("chev-r")}</summary><dl>${rows.join("")}</dl>`;
       box.hidden = false;
     };
     renderInfo(plans[pre]?.unlimited ? "unl" : "data");
