@@ -8403,6 +8403,48 @@
    "pl": "caf30583cfbb",
    "ja": "caf30583cfbb",
    "ko": "caf30583cfbb"
+  },
+  "helpInstallTitle": {
+   "en": "82770db3d27b",
+   "de": "82770db3d27b",
+   "ar": "82770db3d27b",
+   "ru": "82770db3d27b",
+   "fr": "82770db3d27b",
+   "es": "82770db3d27b",
+   "it": "82770db3d27b",
+   "pt": "82770db3d27b",
+   "nl": "82770db3d27b",
+   "pl": "82770db3d27b",
+   "ja": "82770db3d27b",
+   "ko": "82770db3d27b"
+  },
+  "helpInstallText": {
+   "en": "66cb866b95f6",
+   "de": "66cb866b95f6",
+   "ar": "66cb866b95f6",
+   "ru": "66cb866b95f6",
+   "fr": "66cb866b95f6",
+   "es": "66cb866b95f6",
+   "it": "66cb866b95f6",
+   "pt": "66cb866b95f6",
+   "nl": "66cb866b95f6",
+   "pl": "66cb866b95f6",
+   "ja": "66cb866b95f6",
+   "ko": "66cb866b95f6"
+  },
+  "helpInstallBtn": {
+   "en": "b2e45e460a12",
+   "de": "b2e45e460a12",
+   "ar": "b2e45e460a12",
+   "ru": "b2e45e460a12",
+   "fr": "b2e45e460a12",
+   "es": "b2e45e460a12",
+   "it": "b2e45e460a12",
+   "pt": "b2e45e460a12",
+   "nl": "b2e45e460a12",
+   "pl": "b2e45e460a12",
+   "ja": "b2e45e460a12",
+   "ko": "b2e45e460a12"
   }
  },
  "content/install.json": {
