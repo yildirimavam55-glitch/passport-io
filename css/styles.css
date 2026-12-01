@@ -1972,3 +1972,24 @@ html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
 .cart__wallet { display: flex; align-items: center; gap: 8px; margin: 10px 0 2px; font-weight: 600; font-size: 14px; cursor: pointer; }
 .cart__wallet svg { width: 16px; height: 16px; vertical-align: -3px; }
 .cart__earn { margin: 2px 0 10px; font-size: 13px; color: var(--ink-3); }
+
+/* ---------- Desktop kompakter (12/2026): kleineres Startbild, Überschriften, Abstände und Länderkarten ---------- */
+@media (min-width: 1025px) {
+  .hero { min-height: min(calc(70svh / .9), 700px); }
+  .hero__content { padding-top: 110px; padding-bottom: 48px; }
+  .hero__title { font-size: clamp(38px, 3.6vw, 52px); }
+  .hero__title > span { font-size: 19px; margin-top: 12px; }
+  .h2 { font-size: clamp(30px, 2.7vw, 40px); }
+  .section { padding: clamp(56px, 6vw, 88px) 0; }
+  #howto.section, #blog.section { padding: clamp(48px, 5vw, 72px) 0; }
+  /* html hat zoom .9 – 100vw ist dort nicht mitskaliert, daher /.9, damit die Karten bündig mit der Überschrift starten */
+  .rail { --dest-w: 224px; --dest-h: 300px; gap: 12px; padding-left: max(var(--gutter), calc((100vw / .9 - var(--container)) / 2 + var(--gutter))); padding-right: max(var(--gutter), calc((100vw / .9 - var(--container)) / 2 + var(--gutter))); }
+  .dest__body { left: 16px; right: 16px; bottom: 16px; }
+  .dest__name { font-size: 18px; gap: 7px; }
+  .dest__flag { width: 19px; height: 19px; }
+  .dest__price { font-size: 13px; }
+  .dest__plan { font-size: 13.5px; margin-top: 8px; }
+  .dest__plan:first-child { margin-top: 12px; padding-top: 10px; }
+  .dest__cta { margin-top: 10px; font-size: 13px; padding: 8px 14px; }
+  .dest__tag { top: 12px; left: 12px; font-size: 11px; padding: 3px 9px; }
+}
