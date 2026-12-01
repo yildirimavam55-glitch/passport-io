@@ -685,6 +685,43 @@
     if (i === 1) return phoneScreen({ type: "qr", caption: s.title });
     return phoneScreen({ type: "done", title: s.title, caption: c.imageCaption || "" });
   }
+  // 7-Sekunden-Animation „Was ist eine eSIM?“ (reines CSS, Schleife; Texte in allen Sprachen aus ui.json)
+  // 1 Plastik-SIM fällt weg → 2 SIM ist im Handy eingebaut → 3 Tarif per QR-Code laden → 4 landen, online, Nummer bleibt
+  function esimAnim(c) {
+    const caps = [1, 2, 3, 4].map((n) => t("eaCap" + n));
+    const qr = [[0,0],[0,1],[1,0],[2,2],[3,1],[3,3],[4,0],[4,4],[2,4],[1,3]].map(([x, y]) => `<rect x="${14 + x * 6}" y="${14 + y * 6}" width="5" height="5" rx="1"/>`).join("");
+    const finder = (x, y) => `<rect x="${x}" y="${y}" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><rect x="${x + 5}" y="${y + 5}" width="6" height="6" rx="1"/>`;
+    return `
+      <div class="eanim" data-eanim role="img" aria-label="${esc(c.title + ": " + caps.join(" "))}">
+        <div class="eanim__stage" aria-hidden="true">
+          <div class="ea-glow"></div>
+          <div class="ea-sim">
+            <svg viewBox="0 0 64 84"><path d="M8 2h34l20 20v54a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6Z" fill="#e9ecef"/><rect x="14" y="30" width="36" height="30" rx="5" fill="#d4a93c"/><path d="M14 45h36M32 30v30M23 30v8M41 52v8" stroke="#a9822a" stroke-width="2"/></svg>
+            <i class="ea-x"></i>
+          </div>
+          <div class="ea-qr">
+            <svg viewBox="0 0 56 56" fill="currentColor"><rect x="1" y="1" width="54" height="54" rx="8" fill="#fff"/>${finder(6, 6)}${finder(34, 6)}${finder(6, 34)}${qr}<rect x="36" y="36" width="6" height="6" rx="1"/><rect x="44" y="44" width="6" height="6" rx="1"/><rect x="44" y="34" width="5" height="5" rx="1"/></svg>
+            <i class="ea-scan"></i>
+          </div>
+          <svg class="ea-plane" viewBox="0 0 24 24"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5Z" fill="currentColor"/></svg>
+          <div class="ea-phone">
+            <span class="ea-island"></span>
+            <div class="ea-chip"><svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="6" fill="#d4a93c"/><path d="M6 20h28M20 6v28M13 6v8M27 26v8" stroke="#8f6d1f" stroke-width="2"/></svg><b>eSIM</b></div>
+            <div class="ea-dl"><i></i></div>
+            <div class="ea-ok"><span>${icon("check")}</span><b>${esc(t("eaAdded"))}</b></div>
+            <div class="ea-net">
+              <div class="ea-bars"><i></i><i></i><i></i><i></i><b>5G</b></div>
+              <div class="ea-line">${icon("phone")}<span>${esc(t("eaNum"))}</span>${icon("check")}</div>
+              <div class="ea-line">${icon("globe")}<span>${esc(t("eaData"))}</span>${icon("check")}</div>
+            </div>
+          </div>
+        </div>
+        <div class="eanim__text" aria-hidden="true">
+          <div class="eanim__caps">${caps.map((x, i) => `<p class="ea-cap" style="--i:${i}"><em>${i + 1}</em>${esc(x)}</p>`).join("")}</div>
+          <div class="eanim__bar">${caps.map((_, i) => `<i><b class="ea-seg${i + 1}"></b></i>`).join("")}</div>
+        </div>
+      </div>`;
+  }
   sections.howto = {
     render: (c = SITE.howto) => `
       <section class="section" id="howto">
@@ -694,18 +731,11 @@
             <h2 class="h2">${esc(c.title)}</h2>
             <p class="lead">${esc(c.text)}</p>
           </div>
-          <ol class="how2__track" data-steps tabindex="0">
+          ${esimAnim(c)}
+          <ol class="how3">
             ${(c.steps || []).map((s, i) => `
-              <li class="how2__card">
-                <div class="how2__visual">${stepScreen(i, s, c)}</div>
-                <div class="how2__body">
-                  <span class="how2__n">${String(i + 1).padStart(2, "0")}<i>/${String((c.steps || []).length).padStart(2, "0")}</i></span>
-                  <h3>${esc(s.title)}</h3>
-                  <p>${esc(s.text)}</p>
-                </div>
-              </li>`).join("")}
+              <li><span class="how3__n">${String(i + 1).padStart(2, "0")}</span><div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div></li>`).join("")}
           </ol>
-          <div class="how2__dots" aria-hidden="true">${(c.steps || []).map((_, i) => `<button type="button" tabindex="-1" class="${i ? "" : "is-active"}" data-dot="${i}"></button>`).join("")}</div>
           ${trustBlock(new URLSearchParams(location.search).get("trust") || c.trustVariant || "a")}
           <div class="how__actions how2__actions">
             <button class="btn btn--green" type="button" data-find-package>${icon("search")} ${esc(t("findPackage"))}</button>
@@ -723,6 +753,9 @@
         input.closest("form").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
         setTimeout(() => input.focus({ preventScroll: true }), calm ? 0 : 650);
       });
+      // Animation nur abspielen, solange sie sichtbar ist
+      const anim = $("[data-eanim]", el);
+      if (anim) new IntersectionObserver(([e]) => anim.classList.toggle("is-play", e.isIntersecting), { threshold: 0.35 }).observe(anim);
       // Wischkarten: Punkte zeigen, welcher Schritt gerade sichtbar ist
       const track = $("[data-steps]", el), dots = $$("[data-dot]", el);
       if (!track || !dots.length) return;
@@ -1761,7 +1794,7 @@
     }), { rootMargin: "0px 0px -8% 0px" });
     const mark = (sel, cls = "reveal") => $$(sel).forEach((n) => { n.classList.add(cls); io.observe(n); });
     $$(".blog > .post").forEach((n, i) => n.style.setProperty("--d", `${Math.min(i, 4) * 0.08}s`));
-    mark(".hero__content > *, .strip, #page .head-split, .how2__head, .rail, .wmap, .airport-search, .reviews-bar, .marquee, .qband, .helpdesk, .faq__side, .faq__list, .blog > .post, .cta__inner, .footer__grid");
+    mark(".hero__content > *, .strip, #page .head-split, .how2__head, .eanim, .how3, .rail, .wmap, .airport-search, .reviews-bar, .marquee, .qband, .helpdesk, .faq__side, .faq__list, .blog > .post, .cta__inner, .footer__grid");
     mark(".how2__track, .airport", "reveal-kids");
   }
 
