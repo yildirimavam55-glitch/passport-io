@@ -1840,31 +1840,6 @@
     mark("main section .h2, main section .lead, main section .kicker, #page .head-split, .how2__head, .eanim, .eanim__cta, .wmap, .airport-search, .reviews-bar, .marquee, .nets, .helpdesk, .hbanner__card, .faq__side, .faq__list, .blog > .post, .cta__inner, .newsletter, .footer__grid, .trust, .how__actions");
     mark(".rail, .trust__grid, .trust ul, .how2__track, .ap-grid", "reveal-kids");
   }
-  // Handy: Kaufleiste unten, sobald die Suche im Startbild aus dem Blick ist (nicht über Fußzeile/Bülten/Fenstern)
-  (() => {
-    const heroSearch = $(".hero .search");
-    if (!heroSearch || PAGE === "account") return;
-    const b = document.createElement("div");
-    b.className = "buybar";
-    b.innerHTML = `<button type="button" class="buybar__btn">${icon("search")}<span><b>${esc(t("eaFind"))}</b><small>${P("esim", t("priceFrom"))}</small></span>${icon("arrow")}</button>`;
-    document.body.appendChild(b);
-    let heroOn = true, endOn = false;
-    const sync = () => {
-      const on = !heroOn && !endOn && !document.querySelector(".modal:not([hidden]), .cart.is-open, .lina-chat.is-open, .nav.is-open, .search__results:not([hidden])");
-      b.classList.toggle("is-shown", on); document.body.classList.toggle("has-buybar", on);
-    };
-    new IntersectionObserver(([e]) => { heroOn = e.isIntersecting; sync(); }).observe(heroSearch);
-    const vis = new Set();
-    // auch ausblenden, solange ein gleicher Knopf („Jetzt eSIM finden“) oder eine andere Suche sichtbar ist
-    $$("#newsletter, #footer, [data-find-package], main .search:not(.hero .search)").forEach((n) => new IntersectionObserver(([e]) => { e.isIntersecting ? vis.add(n) : vis.delete(n); endOn = vis.size > 0; sync(); }).observe(n));
-    addEventListener("scroll", sync, { passive: true });
-    $(".buybar__btn", b).addEventListener("click", () => {
-      const input = $(".search__input", heroSearch);
-      heroSearch.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
-      setTimeout(() => input?.focus({ preventScroll: true }), calm ? 0 : 650);
-    });
-  })();
-
   // Navigation liegt transparent über dem Hero, wenn er an erster Stelle steht
   const nav = $("#nav");
   const heroFirst = active[0]?.type === "hero";
