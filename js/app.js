@@ -413,6 +413,7 @@
       <div class="trust trust--c">
         <div class="trust__hero"><span class="trust__seal">${icon("shield")}</span><div><p class="kicker">${esc(t("promKicker"))}</p><b class="trust__big">${esc(mT)}</b><p>${esc(t("moneyBack"))}</p></div></div>
         <ul class="trust__list">${[items[0], items[2], items[3]].map(([ic, ti, tx]) => `<li><span class="trust__ic">${icon(ic)}</span><div><b>${esc(ti)}</b><p>${esc(tx)}</p></div></li>`).join("")}</ul>
+        <a class="trust__para" href="account.html?tab=wallet" data-pp-trust hidden><span class="trust__coin" data-pp-tpct></span><span class="trust__paratx"><small>Pasaport Para</small><b data-pp-ttitle></b><span data-pp-ttext></span></span>${icon("arrow")}</a>
       </div>`;
     }
     return `
@@ -1569,7 +1570,15 @@
   };
   // Startseiten-Bereich Pasaport Para mit den Live-Sätzen füllen
   const fillPara = (d) => {
-    const sec = $("#pasaport-para"); if (!sec || !d?.enabled || !(d.pct > 0)) return;
+    if (!d?.enabled || !(d.pct > 0)) return;
+    // Abschluss im Vertrauensblock („Darauf kannst du dich verlassen“)
+    $$("[data-pp-trust]").forEach((a) => {
+      $("[data-pp-tpct]", a).textContent = `${d.pct} %`;
+      $("[data-pp-ttitle]", a).textContent = t(d.promo ? "ppTitlePromo" : "ppTitle", { pct: d.pct });
+      $("[data-pp-ttext]", a).textContent = t("ppP1", { days: d.validityDays || 365 });
+      a.hidden = false;
+    });
+    const sec = $("#pasaport-para"); if (!sec) return;
     $("[data-pp-pct]", sec).textContent = `${d.pct} %`;
     $("[data-pp-title]", sec).textContent = t(d.promo ? "ppTitlePromo" : "ppTitle", { pct: d.pct });
     $("[data-pp-text]", sec).textContent = t("ppText", { pct: d.pct });
@@ -1579,7 +1588,7 @@
     sec.hidden = false;
   };
   // erst nach dem Aufbau der Startseite (Bereiche werden später gerendert)
-  setTimeout(() => { if ($("#pasaport-para")) (PROGRAM ? Promise.resolve(PROGRAM) : loadProgram()).then(fillPara); }, 0);
+  setTimeout(() => { if ($("#pasaport-para, [data-pp-trust]")) (PROGRAM ? Promise.resolve(PROGRAM) : loadProgram()).then(fillPara); }, 0);
 
   // Einladungslink index.html?ref=CODE → Code merken (30 Tage), Begrüßung mit dem Freundesrabatt
   (() => {
