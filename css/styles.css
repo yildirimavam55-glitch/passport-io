@@ -2296,8 +2296,6 @@ body { font-size: 16px; line-height: 1.6; }
   .dest img, .dest__img { transition: transform .8s var(--ease-out); }
   .dest:hover img, .dest:hover .dest__img { transform: scale(1.05); }
 }
-.scrollbar { position: fixed; z-index: 200; top: 0; left: 0; right: 0; height: 3px; background: var(--green); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; box-shadow: 0 0 10px rgba(46,245,138,.6); }
-[dir="rtl"] .scrollbar { transform-origin: 100% 50%; }
 .buybar { display: none; }
 @media (max-width: 760px) {
   .buybar { display: block; position: fixed; z-index: 59; left: max(12px, env(safe-area-inset-left)); right: calc(max(16px, env(safe-area-inset-right)) + 68px); bottom: max(16px, env(safe-area-inset-bottom)); opacity: 0; transform: translateY(24px); pointer-events: none; transition: opacity .25s ease, transform .35s var(--ease-out); }

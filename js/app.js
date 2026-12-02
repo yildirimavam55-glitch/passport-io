@@ -1840,13 +1840,6 @@
     mark("main section .h2, main section .lead, main section .kicker, #page .head-split, .how2__head, .eanim, .eanim__cta, .wmap, .airport-search, .reviews-bar, .marquee, .nets, .helpdesk, .hbanner__card, .faq__side, .faq__list, .blog > .post, .cta__inner, .newsletter, .footer__grid, .trust, .how__actions");
     mark(".rail, .trust__grid, .trust ul, .how2__track, .ap-grid", "reveal-kids");
   }
-  // Dünne Fortschrittsleiste oben (zeigt, wie weit man auf der Seite ist)
-  if (PAGE !== "account") {
-    const bar = document.createElement("div"); bar.className = "scrollbar"; bar.setAttribute("aria-hidden", "true"); document.body.appendChild(bar);
-    let raf = 0;
-    const upd = () => { raf = 0; const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`; };
-    addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true }); upd();
-  }
   // Handy: Kaufleiste unten, sobald die Suche im Startbild aus dem Blick ist (nicht über Fußzeile/Bülten/Fenstern)
   (() => {
     const heroSearch = $(".hero .search");
