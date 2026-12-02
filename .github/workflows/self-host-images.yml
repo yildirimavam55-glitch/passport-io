@@ -1,0 +1,40 @@
+# Bilder auf der eigenen Seite: Unsplash-Links in den Inhalten herunterladen (WebP, 3 Größen) und umstellen.
+# Läuft bei Inhaltsänderungen (z. B. neues Bild im Panel) und von Hand.
+name: Bilder lokal speichern
+
+on:
+  push:
+    branches: [main]
+    paths: ["content/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: self-host-images
+  cancel-in-progress: false
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Bilder herunterladen und Links umstellen
+        run: node tools/self-host-images.mjs
+      - name: Speichern und Webseite neu veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain -- content img/photos)" ]; then echo "Keine neuen Bilder."; exit 0; fi
+          git config user.name "Webseite (Bilder)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content img/photos
+          git commit -m "Bilder: Unsplash-Bilder auf die eigene Seite geholt"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run deploy.yml --ref main

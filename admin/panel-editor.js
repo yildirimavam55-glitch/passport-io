@@ -129,7 +129,8 @@
     return `${f.label_singular || f.label || "Öğe"} ${i + 1}`;
   }
   const uploaded = {}; // frisch hochgeladene Bilder (bis zur Veröffentlichung lokal anzeigen)
-  const imgSrc = (v) => !v ? "" : uploaded[v] || (/^https?:|^data:/.test(v) ? v : "../" + String(v).replace(/^\//, ""));
+  // eigene Fotos (img/photos/<id>.webp) gibt es in 3 Breiten – Vorschau nimmt die kleinste
+  const imgSrc = (v) => !v ? "" : uploaded[v] || (/^https?:|^data:/.test(v) ? v : "../" + String(v).replace(/^\//, "").replace(/^(img\/photos\/.+)\.webp$/, "$1-600.webp"));
 
   /* ---------- Startseite: Abschnitte ---------- */
   const SECTION_LABELS = { hero: "Giriş görseli (hero)", destinations: "Popüler destinasyonlar", trust: "Güven (para iade, cihaz kontrolü)", packages: "Bölgesel & global paketler", wallet: "Pasaport Para (cashback)", howto: "eSIM nedir? (animasyon)", airport: "Lounge & Fast Track", reviews: "Değerlendirmeler", assistant: "Dijital asistan & SSS", blog: "Dergi / blog", newsletter: "Bülten" };

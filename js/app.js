@@ -146,7 +146,14 @@
     c.names = [...new Set([orig, c.name, ...ALT.map((d) => { try { return d.of(C); } catch (_) { return ""; } }), C === "TR" ? "Turkey" : ""].filter(Boolean).map(norm))];
   });
   /* Bild-URL in passender Größe (Unsplash) – eigene Uploads bleiben unverändert */
-  const img = (url, w = 800, h) => !url ? "" : url.includes("images.unsplash.com") ? `${url.split("?")[0]}?auto=format&fit=crop&q=75&w=${w}${h ? `&h=${h}` : ""}` : url;
+  // Bilder: eigene Fotos liegen als img/photos/<id>.webp in 3 Breiten (600/1200/2000) – passende wählen.
+  // Unsplash-Links (nur bis „Bilder lokal speichern“ sie umgestellt hat) weiter wie bisher.
+  const img = (url, w = 800, h) => {
+    if (!url) return "";
+    const m = /^img\/photos\/(.+)\.webp$/.exec(url);
+    if (m) { const need = w * Math.min(2, window.devicePixelRatio || 1); return `img/photos/${m[1]}-${need <= 600 ? 600 : need <= 1200 ? 1200 : 2000}.webp`; }
+    return url.includes("images.unsplash.com") ? `${url.split("?")[0]}?auto=format&fit=crop&q=75&w=${w}${h ? `&h=${h}` : ""}` : url;
+  };
   /* Mini-Markdown für Antworten: **fett**, [Link](url), "- " Aufzählung, Leerzeile = Absatz */
   const md = (s = "") => {
     if (/<[a-z][\s\S]*>/i.test(s)) return s; // bereits HTML
