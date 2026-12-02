@@ -1134,19 +1134,6 @@ a.strip__item:hover::after { opacity: 1; transform: none; }
   @keyframes sPar { to { translate: 0 18%; } }
   @keyframes sLoad { from { opacity: 0; transform: translate3d(0, 28px, 0); } }
 
-  .has-scrolly :is(#page .head-split, .how2__head, .faq__side, .cta__inner) {
-    animation: sHead linear both; animation-timeline: view(); animation-range: entry 0% cover 18%;
-  }
-  .has-scrolly :is(.rail, .wmap, .airport-search, .reviews-bar, .marquee, .banners, .helpdesk, .faq__list, .blog > .post, .footer__grid) {
-    animation: sRise linear both; animation-timeline: view(); animation-range: entry 0% cover 18%;
-  }
-  /* Karten nacheinander: gemeinsame Zeitleiste, versetzte Abschnitte */
-  .has-scrolly .how2__track { view-timeline: --steps block; }
-  .has-scrolly .how2__card { animation: sRise linear both; animation-timeline: --steps; animation-range: entry 0% cover 22%; }
-  /* Lounge-/Fast-Track-Karten bleiben beim Scrollen fest (kein Hereingleiten der Bilder) */
-  .has-scrolly .how2__card:nth-child(2) { animation-range: entry 5% cover 28%; }
-  .has-scrolly .how2__card:nth-child(3) { animation-range: entry 10% cover 34%; }
-
   /* Startbereich: Text erscheint beim Öffnen, beim Weiterscrollen gleitet er weg, das Foto bewegt sich langsamer (Tiefe) */
   .has-scrolly .hero__content > * { animation: sLoad .9s var(--ease-out) var(--d, 0s) both; }
   .has-scrolly .hero__content { animation: sOut linear both; animation-timeline: view(); animation-range: exit 0% exit 90%; }
@@ -2269,8 +2256,8 @@ body { font-size: 16px; line-height: 1.6; }
 .section--tight, #trust.section { padding: clamp(32px, 4vw, 56px) 0; }
 #trust .trust { margin-top: 0; }
 /* Hauptknopf: grün, Nebenknopf: Umriss (auch im Dunkelmodus) */
-.btn--dark, [data-theme="dark"] .btn--dark { background: var(--green); color: var(--dark); border-color: var(--green); }
-.btn--dark:hover, [data-theme="dark"] .btn--dark:hover { background: var(--green); filter: brightness(1.08); }
+:root .btn.btn--dark, :root[data-theme] .btn.btn--dark.btn--dark { background: var(--green); color: var(--dark); border-color: var(--green); }
+:root .btn.btn--dark:hover, :root[data-theme] .btn.btn--dark.btn--dark:hover { background: var(--green); filter: brightness(1.08); }
 .btn--dark:disabled { opacity: .5; filter: none; }
 /* Lina auf der Startseite: nur Chat-Karte, mittig */
 .hbanner { grid-template-columns: minmax(0, 720px); justify-content: center; }
@@ -2280,11 +2267,6 @@ body { font-size: 16px; line-height: 1.6; }
 .footer__contact { display: flex; align-items: center; gap: 8px; margin: 22px 0 0; font-size: 14px; color: inherit; opacity: .85; }
 .footer__contact svg { width: 18px; height: 18px; color: var(--green); }
 .footer__contact a { text-decoration: underline; text-underline-offset: 3px; }
-/* Überschriften schneller einblenden (Desktop wirkte blass) */
-@supports (animation-timeline: view()) {
-  .has-scrolly :is(#page .head-split, .how2__head, .faq__side, .cta__inner) { animation-range: entry 0% entry 60%; }
-  .has-scrolly :is(.rail, .wmap, .airport-search, .reviews-bar, .marquee, .banners, .helpdesk, .faq__list, .blog > .post, .footer__grid) { animation-range: entry 0% entry 70%; }
-}
 @media (max-width: 760px) {
   body { font-size: 16px; line-height: 1.65; }
   .lead { font-size: 16px; line-height: 1.6; }
@@ -2293,3 +2275,44 @@ body { font-size: 16px; line-height: 1.6; }
   .section, #howto.section, #airport.section, #blog.section { padding: 48px 0; }
   .section--tight, #trust.section { padding: 28px 0; }
 }
+
+
+/* ================================================================
+   Shop-Effekte 12/2026: gestaffeltes Einblenden, Fortschrittsleiste,
+   Kaufleiste (Handy), Vertrauen im Warenkorb
+   ================================================================ */
+.has-reveal .reveal { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity .7s var(--ease-out) var(--d, 0s), transform .8s var(--ease-out) var(--d, 0s); }
+.has-reveal .reveal.is-in { opacity: 1; transform: none; }
+.has-reveal .reveal-kids > * { opacity: 0; transform: translate3d(0, 28px, 0) scale(.98); transition: opacity .6s var(--ease-out), transform .75s var(--ease-out); }
+.has-reveal .reveal-kids.is-in > * { opacity: 1; transform: none; }
+.has-reveal .reveal-kids.is-in > :nth-child(1) { transition-delay: 0s; }
+.has-reveal .reveal-kids.is-in > :nth-child(2) { transition-delay: .07s; }
+.has-reveal .reveal-kids.is-in > :nth-child(3) { transition-delay: .14s; }
+.has-reveal .reveal-kids.is-in > :nth-child(4) { transition-delay: .21s; }
+.has-reveal .reveal-kids.is-in > :nth-child(5) { transition-delay: .28s; }
+.has-reveal .reveal-kids.is-in > :nth-child(n+6) { transition-delay: .32s; }
+/* Länderkarten: Bild zoomt sanft beim Überfahren */
+@media (hover: hover) {
+  .dest img, .dest__img { transition: transform .8s var(--ease-out); }
+  .dest:hover img, .dest:hover .dest__img { transform: scale(1.05); }
+}
+.scrollbar { position: fixed; z-index: 200; top: 0; left: 0; right: 0; height: 3px; background: var(--green); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; box-shadow: 0 0 10px rgba(46,245,138,.6); }
+[dir="rtl"] .scrollbar { transform-origin: 100% 50%; }
+.buybar { display: none; }
+@media (max-width: 760px) {
+  .buybar { display: block; position: fixed; z-index: 59; left: max(12px, env(safe-area-inset-left)); right: calc(max(16px, env(safe-area-inset-right)) + 68px); bottom: max(16px, env(safe-area-inset-bottom)); opacity: 0; transform: translateY(24px); pointer-events: none; transition: opacity .25s ease, transform .35s var(--ease-out); }
+  [dir="rtl"] .buybar { right: max(12px, env(safe-area-inset-right)); left: calc(max(16px, env(safe-area-inset-left)) + 68px); }
+  .buybar.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+  .buybar__btn { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 18px; border: 0; border-radius: 999px; background: var(--green); color: var(--dark); font: inherit; text-align: start; box-shadow: 0 14px 30px -12px rgba(10,40,26,.55); cursor: pointer; }
+  .buybar__btn > svg { width: 20px; height: 20px; flex: none; }
+  .buybar__btn > span { display: grid; flex: 1; min-width: 0; line-height: 1.2; }
+  .buybar__btn b { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .buybar__btn small { font-size: 12px; font-weight: 600; opacity: .75; white-space: nowrap; }
+  [dir="rtl"] .buybar__btn > svg:last-child { transform: scaleX(-1); }
+  body.has-buybar .lina-fab__tip { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .buybar { transition: opacity .2s ease; transform: none; } }
+.cart__trust { list-style: none; margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+.cart__trust li { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+.cart__trust svg { width: 18px; height: 18px; flex: none; color: var(--green-ink); }
+[data-theme="dark"] .cart__trust svg { color: var(--green); }

@@ -1582,7 +1582,11 @@
         ${PROGRAM?.enabled ? `<label class="cart__wallet"><input type="checkbox" data-use-wallet ${useWallet() ? "checked" : ""}> <span>${icon("wallet")} ${esc(t("walletUse"))}</span></label>
         <p class="cart__earn">${esc(t(PROGRAM.promo ? "walletEarnPromo" : "walletEarn", { pct: PROGRAM.pct, v: eur(Math.round(Math.max(0, sum - disc) * PROGRAM.pct) / 100, 1) }))}</p>` : ""}
         <button class="btn btn--dark cart__go" type="button" data-cart-checkout ${missing || !PRICES ? "disabled" : ""}>${esc(t("checkout"))}</button>
-        <p class="plan-note">${icon("shield")} ${esc(t("moneyBack"))}</p>
+        <ul class="cart__trust">
+          <li>${icon("shield")} ${esc(t("moneyBack"))}</li>
+          <li>${icon("qr")} ${esc(t("cartTrustQr"))}</li>
+          <li>${icon("lock")} ${esc(t("cartTrustSafe"))}</li>
+        </ul>
       </div>` : `
       <div class="cart__empty">${BAG}<p>${esc(t("cartEmpty"))}</p><a class="btn btn--dark" href="${esc(href("#esim"))}" data-cart-close>${esc(t("cartShop"))}</a></div>`}`;
   }
@@ -1822,19 +1826,51 @@
   // Inhalte beim Scrollen sanft einblenden (wie bei Apple/Samsung); bei „Bewegung reduzieren“ aus
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   $$(".hero__content > *").forEach((n, i) => n.style.setProperty("--d", `${0.15 + i * 0.12}s`));
-  if (!calm && window.CSS?.supports?.("animation-timeline: view()")) {
-    // Moderne Browser: Bewegung hängt direkt am Scrollen (läuft rückwärts beim Hochscrollen) – siehe styles.css „has-scrolly“
-    document.documentElement.classList.add("has-scrolly");
-  } else if ("IntersectionObserver" in window && !calm) {
+  // Startbild: Tiefenwirkung beim Wegscrollen (nur wo der Browser es direkt kann)
+  if (!calm && window.CSS?.supports?.("animation-timeline: view()")) document.documentElement.classList.add("has-scrolly");
+  // Inhalte erscheinen beim Hineinscrollen nacheinander (alle Browser, einmalig – wie große Shops)
+  if ("IntersectionObserver" in window && !calm) {
     document.documentElement.classList.add("has-reveal");
     const io = new IntersectionObserver((list) => list.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
-    }), { rootMargin: "0px 0px -8% 0px" });
-    const mark = (sel, cls = "reveal") => $$(sel).forEach((n) => { n.classList.add(cls); io.observe(n); });
-    $$(".blog > .post").forEach((n, i) => n.style.setProperty("--d", `${Math.min(i, 4) * 0.08}s`));
-    mark(".hero__content > *, .strip, #page .head-split, .how2__head, .eanim, .eanim__cta, .rail, .wmap, .airport-search, .reviews-bar, .marquee, .qband, .helpdesk, .faq__side, .faq__list, .blog > .post, .cta__inner, .footer__grid");
-    mark(".how2__track", "reveal-kids");
+    }), { rootMargin: "0px 0px -10% 0px", threshold: 0.08 });
+    const mark = (sel, cls = "reveal") => $$(sel).forEach((n) => { if (n.closest(".hero, .modal, .cart") || n.classList.contains("reveal")) return; n.classList.add(cls); io.observe(n); });
+    const stagger = (sel) => $$(sel).forEach((n, i) => n.style.setProperty("--d", `${Math.min(i, 5) * 0.07}s`));
+    stagger(".blog > .post"); stagger(".trust__item, .trust li");
+    mark("main section .h2, main section .lead, main section .kicker, #page .head-split, .how2__head, .eanim, .eanim__cta, .wmap, .airport-search, .reviews-bar, .marquee, .nets, .helpdesk, .hbanner__card, .faq__side, .faq__list, .blog > .post, .cta__inner, .newsletter, .footer__grid, .trust, .how__actions");
+    mark(".rail, .trust__grid, .trust ul, .how2__track, .ap-grid", "reveal-kids");
   }
+  // Dünne Fortschrittsleiste oben (zeigt, wie weit man auf der Seite ist)
+  if (PAGE !== "account") {
+    const bar = document.createElement("div"); bar.className = "scrollbar"; bar.setAttribute("aria-hidden", "true"); document.body.appendChild(bar);
+    let raf = 0;
+    const upd = () => { raf = 0; const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`; };
+    addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true }); upd();
+  }
+  // Handy: Kaufleiste unten, sobald die Suche im Startbild aus dem Blick ist (nicht über Fußzeile/Bülten/Fenstern)
+  (() => {
+    const heroSearch = $(".hero .search");
+    if (!heroSearch || PAGE === "account") return;
+    const b = document.createElement("div");
+    b.className = "buybar";
+    b.innerHTML = `<button type="button" class="buybar__btn">${icon("search")}<span><b>${esc(t("eaFind"))}</b><small>${P("esim", t("priceFrom"))}</small></span>${icon("arrow")}</button>`;
+    document.body.appendChild(b);
+    let heroOn = true, endOn = false;
+    const sync = () => {
+      const on = !heroOn && !endOn && !document.querySelector(".modal:not([hidden]), .cart.is-open, .lina-chat.is-open, .nav.is-open, .search__results:not([hidden])");
+      b.classList.toggle("is-shown", on); document.body.classList.toggle("has-buybar", on);
+    };
+    new IntersectionObserver(([e]) => { heroOn = e.isIntersecting; sync(); }).observe(heroSearch);
+    const vis = new Set();
+    // auch ausblenden, solange ein gleicher Knopf („Jetzt eSIM finden“) oder eine andere Suche sichtbar ist
+    $$("#newsletter, #footer, [data-find-package], main .search:not(.hero .search)").forEach((n) => new IntersectionObserver(([e]) => { e.isIntersecting ? vis.add(n) : vis.delete(n); endOn = vis.size > 0; sync(); }).observe(n));
+    addEventListener("scroll", sync, { passive: true });
+    $(".buybar__btn", b).addEventListener("click", () => {
+      const input = $(".search__input", heroSearch);
+      heroSearch.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+      setTimeout(() => input?.focus({ preventScroll: true }), calm ? 0 : 650);
+    });
+  })();
 
   // Navigation liegt transparent über dem Hero, wenn er an erster Stelle steht
   const nav = $("#nav");
@@ -1897,7 +1933,14 @@
     };
     const find = (q) => {
       const nq = norm(q);
-      if (!nq) return popular().slice(0, 6).map((c) => ({ ...c, kind: t("popular") }));
+      if (!nq) {
+        let seen = [];
+        try { seen = JSON.parse(localStorage.getItem("pp_recent") || "[]"); } catch (_) {}
+        const rec = seen.map((id) => (id.startsWith("c:") ? ESIM.countries.find((c) => c.code === id.slice(2)) : ESIM.regional.find((r) => r.id === id.slice(2)))).filter(Boolean)
+          .map((x) => ({ ...x, kind: t("recentSeen") }));
+        const pop = popular().filter((c) => !rec.some((r) => r.code && r.code === c.code)).map((c) => ({ ...c, kind: t("popular") }));
+        return [...rec, ...pop].slice(0, 6);
+      }
       return index.map((it) => ({ it, s: score(it, nq) }))
         .filter((x) => x.s).sort((a, b) => b.s - a.s || a.it.name.localeCompare(b.it.name, LOCALE)).slice(0, 8).map((x) => x.it);
     };
@@ -1955,6 +1998,8 @@
   function openPlans(item) {
     if (!item) return;
     const KEY = item.code ? "country:" + item.code : item.id === "global" ? "global" : "region:" + item.id;
+    // „Zuletzt angesehen“ (nur in diesem Browser, max. 4) – erscheint zuerst in der Suche
+    try { const id = item.code ? "c:" + item.code : "r:" + item.id; localStorage.setItem("pp_recent", JSON.stringify([id, ...JSON.parse(localStorage.getItem("pp_recent") || "[]").filter((x) => x !== id)].slice(0, 4))); } catch (_) {}
     // Pakete und Preise ausschließlich aus der Preis-Schnittstelle
     // Datenpakete zuerst (nach Preis), dann Unlimited (nach Laufzeit); Reiter nur, wenn es beides gibt
     const all = plansOf(KEY);

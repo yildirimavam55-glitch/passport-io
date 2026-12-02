@@ -279,7 +279,10 @@
     "walletUse": "Pasaport Para bakiyemi kullan",
     "walletEarn": "Bu siparişle yaklaşık {v} Pasaport Para kazanırsın (%{pct}).",
     "walletEarnPromo": "Kampanya: Bu siparişle yaklaşık {v} Pasaport Para kazanırsın (%{pct}).",
-    "linaHelp": "Nasıl yardımcı olabilirim?"
+    "linaHelp": "Nasıl yardımcı olabilirim?",
+    "recentSeen": "Son baktıkların",
+    "cartTrustQr": "QR kodun ödemeden hemen sonra hesabında",
+    "cartTrustSafe": "Şifreli, güvenli bağlantı (SSL)"
   },
   "en": {
     "metaTitle": "pasaport.io – eSIM, lounge and Fast Track for your trip",
@@ -561,7 +564,10 @@
     "walletUse": "Use my Pasaport Para balance",
     "walletEarn": "With this order you'll earn about {v} Pasaport Para ({pct}%).",
     "walletEarnPromo": "Offer: with this order you'll earn about {v} Pasaport Para ({pct}%).",
-    "linaHelp": "How can I help?"
+    "linaHelp": "How can I help?",
+    "recentSeen": "Recently viewed",
+    "cartTrustQr": "Your QR code is in your account right after payment",
+    "cartTrustSafe": "Encrypted, secure connection (SSL)"
   },
   "de": {
     "metaTitle": "pasaport.io – eSIM, Lounge & Fast Track für deine Reise",
@@ -843,7 +849,10 @@
     "walletUse": "Mein Pasaport-Para-Guthaben verwenden",
     "walletEarn": "Du sammelst mit dieser Bestellung ca. {v} Pasaport Para ({pct} %).",
     "walletEarnPromo": "Aktion: Du sammelst mit dieser Bestellung ca. {v} Pasaport Para ({pct} %).",
-    "linaHelp": "Wie kann ich helfen?"
+    "linaHelp": "Wie kann ich helfen?",
+    "recentSeen": "Zuletzt angesehen",
+    "cartTrustQr": "QR-Code direkt nach der Zahlung in deinem Konto",
+    "cartTrustSafe": "Verschlüsselte, sichere Verbindung (SSL)"
   },
   "ar": {
     "metaTitle": "pasaport.io – شريحة eSIM وصالات المطار والمسار السريع لرحلتك",
@@ -1125,7 +1134,10 @@
     "walletUse": "استخدام رصيد Pasaport Para",
     "walletEarn": "ستجمع بهذا الطلب نحو {v} Pasaport Para ({pct}٪).",
     "walletEarnPromo": "عرض: ستجمع بهذا الطلب نحو {v} Pasaport Para ({pct}٪).",
-    "linaHelp": "كيف أستطيع مساعدتك؟"
+    "linaHelp": "كيف أستطيع مساعدتك؟",
+    "recentSeen": "شاهدتها مؤخرًا",
+    "cartTrustQr": "رمز QR في حسابك فور الدفع",
+    "cartTrustSafe": "اتصال آمن ومشفّر (SSL)"
   },
   "ru": {
     "metaTitle": "pasaport.io – eSIM, бизнес-залы и Fast Track для вашей поездки",
@@ -1407,7 +1419,10 @@
     "walletUse": "Использовать баланс Pasaport Para",
     "walletEarn": "За этот заказ вы получите около {v} Pasaport Para ({pct}%).",
     "walletEarnPromo": "Акция: за этот заказ вы получите около {v} Pasaport Para ({pct}%).",
-    "linaHelp": "Чем могу помочь?"
+    "linaHelp": "Чем могу помочь?",
+    "recentSeen": "Вы недавно смотрели",
+    "cartTrustQr": "QR-код в личном кабинете сразу после оплаты",
+    "cartTrustSafe": "Защищённое зашифрованное соединение (SSL)"
   },
   "fr": {
     "metaTitle": "pasaport.io – eSIM, salons et Fast Track pour votre voyage",
@@ -1689,7 +1704,10 @@
     "walletUse": "Utiliser mon solde Pasaport Para",
     "walletEarn": "Avec cette commande, vous cumulez environ {v} de Pasaport Para ({pct} %).",
     "walletEarnPromo": "Offre : avec cette commande, vous cumulez environ {v} de Pasaport Para ({pct} %).",
-    "linaHelp": "Comment puis-je t'aider ?"
+    "linaHelp": "Comment puis-je t'aider ?",
+    "recentSeen": "Consultés récemment",
+    "cartTrustQr": "Votre QR code est dans votre compte juste après le paiement",
+    "cartTrustSafe": "Connexion chiffrée et sécurisée (SSL)"
   },
   "es": {
     "metaTitle": "pasaport.io – eSIM, salas VIP y Fast Track para tu viaje",
@@ -1971,7 +1989,10 @@
     "walletUse": "Usar mi saldo de Pasaport Para",
     "walletEarn": "Con este pedido acumulas unos {v} de Pasaport Para ({pct} %).",
     "walletEarnPromo": "Promoción: con este pedido acumulas unos {v} de Pasaport Para ({pct} %).",
-    "linaHelp": "¿En qué te ayudo?"
+    "linaHelp": "¿En qué te ayudo?",
+    "recentSeen": "Vistos recientemente",
+    "cartTrustQr": "Tu código QR está en tu cuenta justo después del pago",
+    "cartTrustSafe": "Conexión cifrada y segura (SSL)"
   },
   "it": {
     "metaTitle": "pasaport.io – eSIM, lounge e Fast Track per il tuo viaggio",
@@ -2253,7 +2274,10 @@
     "walletUse": "Usa il mio saldo Pasaport Para",
     "walletEarn": "Con questo ordine accumuli circa {v} di Pasaport Para ({pct}%).",
     "walletEarnPromo": "Promozione: con questo ordine accumuli circa {v} di Pasaport Para ({pct}%).",
-    "linaHelp": "Come posso aiutarti?"
+    "linaHelp": "Come posso aiutarti?",
+    "recentSeen": "Visti di recente",
+    "cartTrustQr": "Il codice QR è nel tuo account subito dopo il pagamento",
+    "cartTrustSafe": "Connessione crittografata e sicura (SSL)"
   },
   "pt": {
     "metaTitle": "pasaport.io – eSIM, sala VIP e Fast Track para sua viagem",
@@ -2535,7 +2559,10 @@
     "walletUse": "Usar meu saldo Pasaport Para",
     "walletEarn": "Com este pedido você acumula cerca de {v} de Pasaport Para ({pct}%).",
     "walletEarnPromo": "Promoção: com este pedido você acumula cerca de {v} de Pasaport Para ({pct}%).",
-    "linaHelp": "Como posso ajudar?"
+    "linaHelp": "Como posso ajudar?",
+    "recentSeen": "Vistos recentemente",
+    "cartTrustQr": "Seu QR code fica na sua conta logo após o pagamento",
+    "cartTrustSafe": "Conexão criptografada e segura (SSL)"
   },
   "nl": {
     "metaTitle": "pasaport.io – eSIM, lounge en Fast Track voor je reis",
@@ -2817,7 +2844,10 @@
     "walletUse": "Mijn Pasaport Para-tegoed gebruiken",
     "walletEarn": "Met deze bestelling spaar je ca. {v} Pasaport Para ({pct}%).",
     "walletEarnPromo": "Actie: met deze bestelling spaar je ca. {v} Pasaport Para ({pct}%).",
-    "linaHelp": "Hoe kan ik helpen?"
+    "linaHelp": "Hoe kan ik helpen?",
+    "recentSeen": "Onlangs bekeken",
+    "cartTrustQr": "Je QR-code staat direct na betaling in je account",
+    "cartTrustSafe": "Versleutelde, veilige verbinding (SSL)"
   },
   "pl": {
     "metaTitle": "pasaport.io – eSIM, saloniki i Fast Track na Twoją podróż",
@@ -3099,7 +3129,10 @@
     "walletUse": "Użyj mojego salda Pasaport Para",
     "walletEarn": "Za to zamówienie zbierzesz ok. {v} Pasaport Para ({pct}%).",
     "walletEarnPromo": "Promocja: za to zamówienie zbierzesz ok. {v} Pasaport Para ({pct}%).",
-    "linaHelp": "W czym mogę pomóc?"
+    "linaHelp": "W czym mogę pomóc?",
+    "recentSeen": "Ostatnio oglądane",
+    "cartTrustQr": "Kod QR jest na Twoim koncie zaraz po płatności",
+    "cartTrustSafe": "Szyfrowane, bezpieczne połączenie (SSL)"
   },
   "ja": {
     "metaTitle": "pasaport.io – 旅行のためのeSIM、ラウンジ、ファストトラック",
@@ -3381,7 +3414,10 @@
     "walletUse": "Pasaport Paraの残高を使う",
     "walletEarn": "このご注文で約{v}のPasaport Paraが貯まります（{pct}%）。",
     "walletEarnPromo": "キャンペーン：このご注文で約{v}のPasaport Paraが貯まります（{pct}%）。",
-    "linaHelp": "何かお手伝いしましょうか？"
+    "linaHelp": "何かお手伝いしましょうか？",
+    "recentSeen": "最近見た行き先",
+    "cartTrustQr": "お支払い後すぐにQRコードがアカウントに表示されます",
+    "cartTrustSafe": "暗号化された安全な通信（SSL）"
   },
   "ko": {
     "metaTitle": "pasaport.io – 여행을 위한 eSIM, 라운지, 패스트트랙",
@@ -3663,6 +3699,9 @@
     "walletUse": "Pasaport Para 잔액 사용",
     "walletEarn": "이번 주문으로 약 {v} Pasaport Para가 적립돼요({pct}%).",
     "walletEarnPromo": "이벤트: 이번 주문으로 약 {v} Pasaport Para가 적립돼요({pct}%).",
-    "linaHelp": "무엇을 도와드릴까요?"
+    "linaHelp": "무엇을 도와드릴까요?",
+    "recentSeen": "최근 본 여행지",
+    "cartTrustQr": "결제 직후 QR 코드가 내 계정에 표시됩니다",
+    "cartTrustSafe": "암호화된 안전한 연결 (SSL)"
   }
 }
