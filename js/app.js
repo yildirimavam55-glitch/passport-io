@@ -1016,7 +1016,7 @@
           <div class="hbanner">
             <div class="hbanner__card">
               <div class="hbanner__head">
-                <span class="hbanner__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4.5" height="7" rx="2"/><rect x="17" y="13" width="4.5" height="7" rx="2"/><path d="M19 20c0 1.5-2 2.5-5 2.5"/></svg></span>
+                <span class="hbanner__ic hbanner__ic--lina"><img src="img/lina-avatar.webp" alt="" width="46" height="46"></span>
                 <h2 class="hbanner__title">${esc(c.title)}</h2>
                 <p class="hbanner__badge"><span class="dot"></span> ${esc(t("hbBadge", { name: PERSONA.name }))}</p>
               </div>
@@ -1806,11 +1806,10 @@
     const w = document.createElement("div");
     w.className = "lina-fab";
     w.innerHTML = `${tipOff ? "" : `<div class="lina-fab__tip"><button type="button" class="lina-fab__say" data-fab-open>${esc(t("linaHelp"))}</button><button type="button" class="lina-fab__x" data-fab-x aria-label="${esc(t("close"))}">${icon("x")}</button></div>`}
-      <button type="button" class="lina-fab__btn" data-fab-open aria-label="${esc(t("linaBubble"))}"><img src="img/lina-avatar.webp" alt="" width="56" height="56"><i class="lina-fab__dot"></i></button>`;
+      <button type="button" class="lina-fab__btn" data-fab-open aria-label="${esc(t("linaBubble"))}">${icon("chat")}<img src="img/lina-avatar.webp" alt="" width="56" height="56"><i class="lina-fab__dot"></i></button>`;
     document.body.appendChild(w);
-    let helpVisible = false;
-    const sync = () => w.classList.toggle("is-shown", (inAccount || (window.scrollY > window.innerHeight * 0.8 && !helpVisible)) && !document.querySelector(".modal:not([hidden]), .cart.is-open"));
-    if (help) new IntersectionObserver(([e]) => { helpVisible = e.isIntersecting; sync(); }, { threshold: 0.15 }).observe(help);
+    // immer sichtbar (ganze Seite), nur nicht über offenen Fenstern/Warenkorb/Menü
+    const sync = () => w.classList.toggle("is-shown", !document.querySelector(".modal:not([hidden]), .cart.is-open, .nav.is-open"));
     addEventListener("scroll", sync, { passive: true }); sync();
     if (inAccount) setTimeout(sync, 1500);
     w.addEventListener("click", (e) => {

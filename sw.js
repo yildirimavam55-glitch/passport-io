@@ -5,7 +5,7 @@
    - Fremde Adressen (Supabase = Preise/Konto, Unsplash) werden NICHT angefasst.
    Ohne Netz und ohne gespeicherte Seite: offline.html. */
 const VERSION = "pp-v1";
-const CORE = ["./", "index.html", "offline.html", "manifest.webmanifest", "img/app/icon-192.png"];
+const CORE = ["./", "index.html", "offline.html", "manifest.webmanifest", "img/app/icon-192.png", "img/lina-avatar.webp"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
