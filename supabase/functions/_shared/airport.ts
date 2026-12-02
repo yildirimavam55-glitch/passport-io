@@ -105,13 +105,14 @@ export function partnerMessage(b: any, lang: string, link: string, reminder = fa
   const L = T[lang] ?? T.tr, P = PRODUCT[lang] ?? PRODUCT.tr;
   const when = `${b.travel_date}${b.travel_time ? " " + b.travel_time : ""}`;
   const rows: [string, string][] = [
+    [lang === "de" ? "Auftragsnummer" : lang === "en" ? "Order no." : "Sipariş no", orderNo(b)],
     [L.product, `${P[b.product] ?? b.product} · ${b.title ?? ""}`], [L.airport, b.airport], [L.date, when], [L.flight, b.flight || "–"],
     [L.persons, String(b.persons)], [L.names, (b.names ?? []).join(", ") || "–"], [L.due, fmtDue(b.due_at, lang)],
   ];
   if (b.customer_note) rows.push([L.note, b.customer_note]);
   const head = `${b.test ? `[${L.test}] ` : ""}${reminder ? L.remSub : L.newSub}`;
-  const summary = `${head}: ${P[b.product] ?? b.product} ${b.airport}, ${when}, ${b.persons} ${L.persons}${b.flight ? ", " + b.flight : ""}`;
-  const subject = `${head} · ${P[b.product] ?? b.product} ${b.airport} · ${when} · #${String(b.id).slice(0, 8)}`;
+  const summary = `${head} ${orderNo(b)}: ${P[b.product] ?? b.product} ${b.airport}, ${when}, ${b.persons} ${L.persons}${b.flight ? ", " + b.flight : ""}`;
+  const subject = `${head} · ${P[b.product] ?? b.product} ${b.airport} · ${when} · ${orderNo(b)}`;
   const text = `${summary}\n${L.due}: ${fmtDue(b.due_at, lang)}\n\n${reminder ? L.remIntro : L.intro}\n${link}`;
   return { subject, summary, text, html: mailHtml(head, reminder ? L.remIntro : L.intro, rows, { label: L.open, url: link }, L.foot) };
 }
@@ -120,7 +121,9 @@ export const logItem = (who: string, what: string) => ({ at: new Date().toISOStr
 /** Flugzeit (Abflug bzw. Ankunft) als Zeitstempel – Ortszeit unbekannt → TR-Zeit als Näherung */
 export const flightTs = (b: any) => new Date(`${b.travel_date}T${b.travel_time || "23:59"}:00+03:00`).getTime();
 /** Frist = Flugzeit − cutoff_hours (Panel → Ayarlar, Standard 3 h) */
-export const dueTs = (b: any, a: AirportSettings) => flightTs(b) - a.cutoff_hours * 3600e3;
+export const dueTs = (b: any, a: AirportSettings) => (b.due_manual && b.due_at ? new Date(b.due_at).getTime() : flightTs(b) - a.cutoff_hours * 3600e3);
+/** Auftragsnummer, die Kunde, Partner und Panel gleich sehen: PP- + 8 Zeichen der Bestellung */
+export const orderNo = (b: any) => "PP-" + String(b.order_id || b.id || "").replace(/-/g, "").slice(0, 8).toUpperCase();
 async function addLog(db: any, id: string, entries: any[], patch: Record<string, unknown> = {}) {
   const { data } = await db.from("airport_bookings").select("log").eq("id", id).single();
   const log = [...(data?.log ?? []), ...entries].slice(-100);
@@ -157,7 +160,7 @@ export async function dispatch(db: any, id: string, who = "system", reminder = f
   ]);
   const pushed = await pushToPartner(db, partnerId, {
     title: reminder ? "Hatırlatma: rezervasyon bekliyor" : "Yeni rezervasyon",
-    body: `${b.product === "lounge" ? "Lounge" : "Fast Track"} · ${b.airport} · ${b.travel_date} ${b.travel_time ?? ""} · ${b.persons} kişi`,
+    body: `${orderNo(b)} · ${b.product === "lounge" ? "Lounge" : "Fast Track"} · ${b.airport} · ${b.travel_date} ${b.travel_time ?? ""} · ${b.persons} kişi`,
     url: partner.user_id ? "partner.html" : link, tag: `bk-${String(b.id).slice(0, 8)}`,
   }).catch(() => 0);
   const channels = [pushed && "push", mailed && "e-mail", whatsapped && "whatsapp"].filter(Boolean) as string[];
@@ -273,7 +276,7 @@ export async function tick(db: any) {
     }
     // 2b) Noch höchstens 1 Stunde bis zur Frist → dringender Push an den Partner, Team informieren
     if (due - now <= 3600e3 && !b.urgent_at && b.partner_id) {
-      await pushToPartner(db, b.partner_id, { title: "⚠️ Son 1 saat: QR kodu yükle", body: `${b.airport} · ${b.travel_date} ${b.travel_time ?? ""} · ${b.persons} kişi – teslim süresi doluyor`, url: "partner.html", tag: `bk-${String(b.id).slice(0, 8)}`, urgent: true }).catch(() => 0);
+      await pushToPartner(db, b.partner_id, { title: "⚠️ Son 1 saat: QR kodu yükle", body: `${orderNo(b)} · ${b.airport} · ${b.travel_date} ${b.travel_time ?? ""} · ${b.persons} kişi – teslim süresi doluyor`, url: "partner.html", tag: `bk-${String(b.id).slice(0, 8)}`, urgent: true }).catch(() => 0);
       if (!b.test) await alertAdmin(db, "Noch 1 Stunde: Voucher fehlt", [["Buchung", `#${String(b.id).slice(0, 8)}`], ["Flughafen", b.airport], ["Flug", `${b.travel_date} ${b.travel_time ?? ""}`]]);
       await addLog(db, b.id, [logItem("wächter", "Frist in < 1 h – Partner dringend erinnert")], { urgent_at: new Date().toISOString() });
       done.alerted++;

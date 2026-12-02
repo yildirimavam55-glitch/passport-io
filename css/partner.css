@@ -67,3 +67,10 @@ details summary { cursor: pointer; color: var(--muted); }
 .pp-pill.warn, .pp-pill.bad, .pp-pill.ok { white-space: nowrap; }
 .pp-qr { display: block; padding: 0 8px 8px; font-size: 11px; font-style: normal; color: var(--muted); line-height: 1.35; }
 .pp-qr.ok { color: var(--green); } .pp-qr.bad { color: var(--red); font-weight: 600; }
+
+.pp-ord { margin: 0 0 4px; color: var(--muted); font-size: 14px; } .pp-ord b { color: var(--green); font-size: 18px; letter-spacing: .02em; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.pp-for { margin: 0 0 10px; font-size: 13px; }
+.pp-item__no { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; color: var(--green); letter-spacing: .02em; }
+.pp-search { width: 100%; min-height: 48px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; padding: 0 18px; }
+.pp-search:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+.pp-tabs[hidden] { display: none; }

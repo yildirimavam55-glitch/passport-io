@@ -200,7 +200,8 @@
     "helpGuidesAll": "Tüm yazılar",
     "helpInstallTitle": "eSIM'ini 2 dakikada kur",
     "helpInstallText": "QR kodu tara, hattı seç, varınca veri roamingini aç – telefonuna göre adım adım ekran görüntüleriyle.",
-    "helpInstallBtn": "Kurulum rehberini aç"
+    "helpInstallBtn": "Kurulum rehberini aç",
+    "orderNo": "Sipariş no"
   },
   "en": {
     "title": "My account",
@@ -403,7 +404,8 @@
     "helpGuidesAll": "All articles",
     "helpInstallTitle": "Install your eSIM in 2 minutes",
     "helpInstallText": "Scan the QR code, choose the line, turn on data roaming when you land – step by step with screenshots for your phone.",
-    "helpInstallBtn": "Open the installation guide"
+    "helpInstallBtn": "Open the installation guide",
+    "orderNo": "Order no."
   },
   "de": {
     "title": "Mein Konto",
@@ -606,7 +608,8 @@
     "helpGuidesAll": "Alle Artikel",
     "helpInstallTitle": "So installierst du deine eSIM in 2 Minuten",
     "helpInstallText": "QR-Code scannen, Leitung wählen, im Reiseland Datenroaming an – Schritt für Schritt mit Bildern für dein Handy.",
-    "helpInstallBtn": "Zur Installationsanleitung"
+    "helpInstallBtn": "Zur Installationsanleitung",
+    "orderNo": "Bestellnr."
   },
   "ar": {
     "title": "حسابي",
@@ -809,7 +812,8 @@
     "helpGuidesAll": "كل المقالات",
     "helpInstallTitle": "ثبّت شريحة eSIM خلال دقيقتين",
     "helpInstallText": "امسح رمز QR، اختر الخط، وفعّل تجوال البيانات عند الوصول – خطوة بخطوة مع صور لهاتفك.",
-    "helpInstallBtn": "افتح دليل التثبيت"
+    "helpInstallBtn": "افتح دليل التثبيت",
+    "orderNo": "رقم الطلب"
   },
   "ru": {
     "title": "Мой аккаунт",
@@ -1012,7 +1016,8 @@
     "helpGuidesAll": "Все статьи",
     "helpInstallTitle": "Установите eSIM за 2 минуты",
     "helpInstallText": "Отсканируйте QR-код, выберите линию, по прилёте включите роуминг данных – пошагово со скриншотами для вашего телефона.",
-    "helpInstallBtn": "Открыть инструкцию по установке"
+    "helpInstallBtn": "Открыть инструкцию по установке",
+    "orderNo": "Номер заказа"
   },
   "fr": {
     "title": "Mon compte",
@@ -1215,7 +1220,8 @@
     "helpGuidesAll": "Tous les articles",
     "helpInstallTitle": "Installe ton eSIM en 2 minutes",
     "helpInstallText": "Scanne le QR code, choisis la ligne, active l'itinérance à l'arrivée – étape par étape avec des captures pour ton téléphone.",
-    "helpInstallBtn": "Ouvrir le guide d'installation"
+    "helpInstallBtn": "Ouvrir le guide d'installation",
+    "orderNo": "N° de commande"
   },
   "es": {
     "title": "Mi cuenta",
@@ -1418,7 +1424,8 @@
     "helpGuidesAll": "Todos los artículos",
     "helpInstallTitle": "Instala tu eSIM en 2 minutos",
     "helpInstallText": "Escanea el código QR, elige la línea y activa la itinerancia al llegar: paso a paso con capturas para tu móvil.",
-    "helpInstallBtn": "Abrir la guía de instalación"
+    "helpInstallBtn": "Abrir la guía de instalación",
+    "orderNo": "N.º de pedido"
   },
   "it": {
     "title": "Il mio account",
@@ -1621,7 +1628,8 @@
     "helpGuidesAll": "Tutti gli articoli",
     "helpInstallTitle": "Installa la tua eSIM in 2 minuti",
     "helpInstallText": "Scansiona il codice QR, scegli la linea, attiva il roaming all'arrivo: passo dopo passo con immagini per il tuo telefono.",
-    "helpInstallBtn": "Apri la guida all'installazione"
+    "helpInstallBtn": "Apri la guida all'installazione",
+    "orderNo": "N. ordine"
   },
   "pt": {
     "title": "Minha conta",
@@ -1824,7 +1832,8 @@
     "helpGuidesAll": "Todos os artigos",
     "helpInstallTitle": "Instale seu eSIM em 2 minutos",
     "helpInstallText": "Escaneie o QR code, escolha a linha e ative o roaming ao chegar – passo a passo com imagens para o seu celular.",
-    "helpInstallBtn": "Abrir o guia de instalação"
+    "helpInstallBtn": "Abrir o guia de instalação",
+    "orderNo": "Nº do pedido"
   },
   "nl": {
     "title": "Mijn account",
@@ -2027,7 +2036,8 @@
     "helpGuidesAll": "Alle artikelen",
     "helpInstallTitle": "Installeer je eSIM in 2 minuten",
     "helpInstallText": "Scan de QR-code, kies de lijn, zet bij aankomst dataroaming aan – stap voor stap met schermafbeeldingen voor jouw telefoon.",
-    "helpInstallBtn": "Naar de installatiehandleiding"
+    "helpInstallBtn": "Naar de installatiehandleiding",
+    "orderNo": "Bestelnr."
   },
   "pl": {
     "title": "Moje konto",
@@ -2230,7 +2240,8 @@
     "helpGuidesAll": "Wszystkie artykuły",
     "helpInstallTitle": "Zainstaluj eSIM w 2 minuty",
     "helpInstallText": "Zeskanuj kod QR, wybierz linię, po przylocie włącz roaming danych – krok po kroku z obrazkami dla Twojego telefonu.",
-    "helpInstallBtn": "Otwórz instrukcję instalacji"
+    "helpInstallBtn": "Otwórz instrukcję instalacji",
+    "orderNo": "Nr zamówienia"
   },
   "ja": {
     "title": "マイアカウント",
@@ -2433,7 +2444,8 @@
     "helpGuidesAll": "すべての記事",
     "helpInstallTitle": "eSIMは2分でインストールできます",
     "helpInstallText": "QRコードを読み取り、回線を選び、到着したらデータローミングをオン。お使いのスマホに合わせた画面付きで一つずつ案内します。",
-    "helpInstallBtn": "インストールガイドを開く"
+    "helpInstallBtn": "インストールガイドを開く",
+    "orderNo": "注文番号"
   },
   "ko": {
     "title": "내 계정",
@@ -2636,6 +2648,7 @@
     "helpGuidesAll": "모든 글",
     "helpInstallTitle": "2분 만에 eSIM 설치하기",
     "helpInstallText": "QR 코드를 스캔하고 회선을 고른 뒤 도착하면 데이터 로밍을 켜세요. 내 휴대폰에 맞는 화면과 함께 단계별로 안내해요.",
-    "helpInstallBtn": "설치 가이드 열기"
+    "helpInstallBtn": "설치 가이드 열기",
+    "orderNo": "주문 번호"
   }
 }

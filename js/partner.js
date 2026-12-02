@@ -16,7 +16,7 @@
   const authType = hash.get("type") || new URLSearchParams(location.search).get("type") || ""; // invite | recovery
   const L = {
     notFound: "Bu bağlantı geçersiz veya süresi dolmuş. Lütfen pasaport.io ekibine yaz.", noSetup: "Portal henüz bağlı değil.",
-    booking: "Rezervasyon", lounge: "Lounge", fasttrack: "Fast Track", airport: "Havalimanı", terminal: "Terminal", date: "Uçuş tarihi", time: "Uçuş saati", flight: "Uçuş", persons: "Kişi", names: "İsimler", phone: "Telefon", note: "Müşteri notu", due: "Teslim",
+    booking: "Rezervasyon", orderNo: "Sipariş no", uploadFor: (n) => `Bu dosya ${n} numaralı siparişe eklenir.`, search: "Sipariş no ile ara (ör. PP-3F9A1C2B)", noMatch: "Bu numarayla rezervasyon bulunamadı.", lounge: "Lounge", fasttrack: "Fast Track", airport: "Havalimanı", terminal: "Terminal", date: "Uçuş tarihi", time: "Uçuş saati", flight: "Uçuş", persons: "Kişi", names: "İsimler", phone: "Telefon", note: "Müşteri notu", due: "Teslim",
     test: "TEST – bu bir deneme rezervasyonu, lütfen satın alma.",
     st: { new: "Yeni", sent: "Yeni", accepted: "Kabul edildi", delivered: "Teslim edildi", declined: "Reddedildi", failed: "Kaçırıldı", cancelled: "İptal" },
     accept: "Kabul ediyorum, ilgileniyorum", upload: "Voucher / QR kodunu yükle", uploadHint: "Fotoğraf, ekran görüntüsü veya PDF · en fazla 8 MB", uploading: "Yükleniyor …", checking: "QR kod kontrol ediliyor …",
@@ -81,7 +81,7 @@
       ${opts.back ? `<button class="pp-link" data-back>${esc(L.back)}</button>` : ""}
       ${b.test ? `<div class="pp-test">${esc(L.test)}</div>` : ""}
       <section class="pp-card">
-        <p class="pp-muted">${esc(L.booking)} #${esc(b.id)}</p>
+        <p class="pp-ord">${esc(L.orderNo)} <b>${esc(b.order_no || "#" + b.id)}</b></p>
         <h1 class="pp-h">${esc(L[b.product] || b.product)} · ${esc(b.title || "")}</h1>
         <span class="pp-pill ${cls(b.status)}">${esc(L.st[b.status] || b.status)}</span>${cd ? ` <span class="pp-pill ${cd.c}">${esc(L.due)}: ${esc(fmtDue(b.due_at))} · ${esc(cd.t)}</span>` : ""}
         <dl class="pp-rows">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}
@@ -96,6 +96,7 @@
         : !open ? `<section class="pp-card"><p>${esc(L.closed)}</p></section>` : `
       ${b.status === "sent" || b.status === "new" ? `<button class="pp-btn" data-accept ${st.busy ? "disabled" : ""}>${esc(L.accept)}</button>` : ""}
       <section class="pp-card">
+        <p class="pp-muted pp-for">${esc(L.uploadFor(b.order_no || "#" + b.id))}</p>
         <label class="pp-drop" data-drop>
           <input type="file" accept="image/png,image/jpeg,image/webp,application/pdf" multiple data-file />
           <b>＋ ${esc(st.busy && st.mode === "up" ? (st.checking ? L.checking : L.uploading) : L.upload)}</b>
@@ -223,6 +224,7 @@
   function listCard(b) {
     const cd = isOpen(b) && b.due_at ? countdown(b.due_at) : null;
     return `<button class="pp-item" data-open="${esc(b.bid)}">
+      <span class="pp-item__no">${esc(b.order_no || "")}</span>
       <span class="pp-item__top"><b>${esc(L[b.product] || b.product)} · ${esc(b.airport)}</b><span class="pp-pill ${cls(b.status)}">${esc(L.st[b.status] || b.status)}</span></span>
       <span class="pp-item__mid">${esc(fmtDate(b.travel_date))}${b.travel_time ? ` · ${esc(b.travel_time)}` : ""}${b.flight ? ` · ${esc(b.flight)}` : ""} · ${esc(b.persons)} kişi</span>
       ${cd ? `<span class="pp-item__due ${cd.c}">${esc(L.due)} ${esc(fmtDue(b.due_at))} · ${esc(cd.t)}</span>` : ""}
@@ -255,7 +257,8 @@
     }
     const all = V.me.bookings || [];
     const groups = { open: all.filter(isOpen).sort((a, b) => new Date(a.due_at) - new Date(b.due_at)), done: all.filter((b) => b.status === "delivered").reverse(), missed: all.filter((b) => ["failed", "declined", "cancelled"].includes(b.status)).reverse() };
-    const list = groups[V.tab];
+    const q = (V.q || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^PP/, "");
+    const list = q ? all.filter((b) => String(b.order_no || "").replace(/[^A-Z0-9]/g, "").replace(/^PP/, "").includes(q)) : groups[V.tab];
     const ps = V.push || (V.push = await pushState());
     app.innerHTML = `
       <section class="pp-card pp-hello"><h1 class="pp-h">${esc(L.hello)}, ${esc(V.me.partner.name)}</h1><p class="pp-muted">${esc(L.deadlineInfo(V.me.cutoff))}</p></section>
@@ -266,8 +269,9 @@
           : ps === "denied" ? `<p class="pp-err">${esc(L.pushDenied)}</p>` : `<button class="pp-btn pp-btn--green pp-btn--sm" data-pushon>${esc(L.pushOn)}</button>`}
         ${V.info ? `<p class="pp-ok">${esc(V.info)}</p>` : ""}
       </section>
-      <div class="pp-tabs" role="tablist">${[["open", L.tabOpen], ["done", L.tabDone], ["missed", L.tabMissed]].map(([k, l]) => `<button role="tab" aria-selected="${V.tab === k}" class="${V.tab === k ? "is-on" : ""}" data-tab="${k}">${esc(l)} <small>${groups[k].length}</small></button>`).join("")}</div>
-      <div class="pp-list">${list.length ? list.map(listCard).join("") : `<p class="pp-muted pp-empty">${esc({ open: L.emptyOpen, done: L.emptyDone, missed: L.emptyMissed }[V.tab])}</p>`}</div>`;
+      <input class="pp-search" type="search" data-search placeholder="${esc(L.search)}" value="${esc(V.q || "")}" autocomplete="off" inputmode="text" autocapitalize="characters">
+      <div class="pp-tabs" role="tablist" ${q ? "hidden" : ""}>${[["open", L.tabOpen], ["done", L.tabDone], ["missed", L.tabMissed]].map(([k, l]) => `<button role="tab" aria-selected="${V.tab === k}" class="${V.tab === k ? "is-on" : ""}" data-tab="${k}">${esc(l)} <small>${groups[k].length}</small></button>`).join("")}</div>
+      <div class="pp-list">${list.length ? list.map(listCard).join("") : `<p class="pp-muted pp-empty">${esc(q ? L.noMatch : { open: L.emptyOpen, done: L.emptyDone, missed: L.emptyMissed }[V.tab])}</p>`}</div>`;
   }
 
   const w = wireBooking(V, (body) => authed(body), { get id() { return V.detail; } }, render);
@@ -288,6 +292,18 @@
   });
   top.addEventListener("click", async (e) => { if (e.target.closest("[data-logout]")) { await sb.auth.signOut(); V.session = null; V.me = null; V.detail = null; render(); } });
   app.addEventListener("change", (e) => { if (V.detail) w.change(e); });
+  // Suche nach Auftragsnummer: genau ein Treffer → direkt öffnen
+  app.addEventListener("input", (e) => {
+    if (!e.target.matches("[data-search]")) return;
+    V.q = e.target.value; const pos = e.target.selectionStart;
+    render().then(() => {
+      const inp = app.querySelector("[data-search]"); if (inp) { inp.focus(); try { inp.setSelectionRange(pos, pos); } catch (_) {} }
+      const items = app.querySelectorAll(".pp-item");
+      const norm = (x) => String(x || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^PP/, "");
+      const exact = (V.me?.bookings || []).find((b) => norm(b.order_no) === norm(V.q));
+      if (exact && items.length === 1) { V.detail = exact.bid; V.q = ""; render(); }
+    });
+  });
   dragWire(() => w);
   app.addEventListener("submit", async (e) => {
     e.preventDefault();

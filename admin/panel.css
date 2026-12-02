@@ -288,3 +288,7 @@ details summary { color: var(--ink2); }
 .pl-airfile img { width: 100%; height: 100%; object-fit: contain; }
 .pl-airlog { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 6px; font-size: 13px; max-height: 220px; overflow: auto; }
 .pl-airlast { border-color: var(--green); margin-bottom: 16px; }
+
+/* Lounge: Teslim süresi je Buchung änderbar */
+.pl-due { display: grid; gap: 4px; margin-top: 6px; }
+.pl-due input[type="datetime-local"] { font: inherit; font-size: 13px; padding: 4px 6px; border-radius: 8px; border: 1px solid var(--line, #2a3530); background: transparent; color: inherit; max-width: 190px; }

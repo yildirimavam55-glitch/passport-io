@@ -15,7 +15,7 @@ import MOCK from "../_shared/mock.json" with { type: "json" };
 import { cleanWallet, loadWallet, onOrderPaid, onOrderRefunded } from "../_shared/wallet.ts";
 import { accessOn, cancel, esimAccessDaily, esimGoAllTiers, fulfillOrder, goOn, providerConfigured } from "../_shared/esim-provider.ts";
 import { cleanPopup, loadPopup, publicPopup } from "../_shared/popup.ts";
-import { AIRPORT_DEFAULTS, cleanAirportSettings, deliver, dispatch, dispatchForOrder, loadAirportSettings, logItem, offerList, partnerMessage, portalLink, removeFile, signedFiles, siteUrl, storeFile } from "../_shared/airport.ts";
+import { AIRPORT_DEFAULTS, cleanAirportSettings, deliver, dispatch, dispatchForOrder, loadAirportSettings, logItem, offerList, orderNo, dueTs, partnerMessage, portalLink, removeFile, signedFiles, siteUrl, storeFile } from "../_shared/airport.ts";
 import { mailOn } from "../_shared/mail.ts";
 import { whatsappOn, waLink, waNumber } from "../_shared/whatsapp.ts";
 
@@ -339,8 +339,9 @@ Deno.serve(async (req) => {
         const priced = Object.fromEntries(list.offers.map((o: any) => [o.id, o.price_eur]));
         const ord = Object.fromEntries((orders ?? []).map((o: any) => [o.id, o]));
         const pname = Object.fromEntries((partners ?? []).map((p: any) => [p.id, p.name]));
+        const aSet = await loadAirportSettings(db);
         const rows = await Promise.all((bookings ?? []).map(async (x: any) => ({
-          ...x, token: undefined, has_link: !!x.token, partner_name: pname[x.partner_id] ?? null, order: ord[x.order_id] ?? null,
+          ...x, token: undefined, has_link: !!x.token, partner_name: pname[x.partner_id] ?? null, order: ord[x.order_id] ?? null, order_no: orderNo(x), due_at: new Date(dueTs(x, aSet)).toISOString(),
           files: (await signedFiles(db, x.files, 3600)).map((f: any, i: number) => ({ ...f, path: x.files[i].path })),
         })));
         return json({
@@ -402,6 +403,21 @@ Deno.serve(async (req) => {
         await db.from("airport_partners").update({ user_id: userId, invited_at: new Date().toISOString() }).eq("id", id);
         await audit("airport_partner_invite", id, { email: p.email, how });
         return json({ ok: true, how }, 200, headers);
+      }
+      // Frist einer Buchung von Hand ändern (leer = wieder automatisch: Flugzeit − Teslim süresi)
+      if (b.action === "airport_due") {
+        const { data: bk } = await db.from("airport_bookings").select("id, status, log").eq("id", id).maybeSingle();
+        if (!bk) return fail("not_found");
+        const due = b.due ? new Date(String(b.due)) : null;
+        if (due && Number.isNaN(due.getTime())) return fail("invalid");
+        const patch: any = { due_manual: !!due, urgent_at: null, alerted_at: null, updated_at: new Date().toISOString() };
+        if (due) patch.due_at = due.toISOString();
+        // Verpasste Buchung mit neuer Frist in der Zukunft wieder öffnen
+        if (bk.status === "failed" && due && due.getTime() > Date.now()) patch.status = "sent";
+        patch.log = [...(bk.log ?? []), logItem("panel", due ? `Frist geändert: ${patch.due_at}` : "Frist wieder automatisch")].slice(-100);
+        const { error } = await db.from("airport_bookings").update(patch).eq("id", id); if (error) throw error;
+        await audit("airport_due", id, { due: patch.due_at ?? null });
+        return json({ ok: true }, 200, headers);
       }
       if (b.action === "airport_partner_unlink") {
         await db.from("airport_partners").update({ user_id: null, invited_at: null }).eq("id", id);

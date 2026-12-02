@@ -20,6 +20,9 @@ create table if not exists public.partner_push (
 alter table public.partner_push enable row level security;
 create index if not exists partner_push_partner_idx on public.partner_push (partner_id);
 
+-- Frist von Hand im Panel geändert (sonst Flugzeit − Teslim süresi)
+alter table public.airport_bookings add column if not exists due_manual boolean not null default false;
+
 -- „Frist läuft bald ab“-Hinweis nur einmal je Buchung
 alter table public.airport_bookings add column if not exists urgent_at timestamptz;
 create index if not exists airport_bookings_partner_idx on public.airport_bookings (partner_id, travel_date desc);

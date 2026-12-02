@@ -18,7 +18,7 @@
 // deno-lint-ignore-file no-explicit-any
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { cors, env, json } from "../_shared/http.ts";
-import { alertAdmin, deliver, dueTs, loadAirportSettings, logItem, removeFile, signedFiles, storeFile, tick } from "../_shared/airport.ts";
+import { alertAdmin, deliver, dueTs, loadAirportSettings, logItem, orderNo, removeFile, signedFiles, storeFile, tick } from "../_shared/airport.ts";
 import { pushOn, pushToPartner, vapidPublic } from "../_shared/push.ts";
 
 const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"));
@@ -62,7 +62,7 @@ async function view(b: any) {
   const { data: offer } = b.offer_id ? await db.from("airport_offers").select("airport_name, terminal, details").eq("id", b.offer_id).maybeSingle() : { data: null };
   const { data: partner } = b.partner_id ? await db.from("airport_partners").select("name, language").eq("id", b.partner_id).maybeSingle() : { data: null };
   return {
-    id: String(b.id).slice(0, 8), bid: b.id, product: b.product, airport: b.airport, airport_name: offer?.airport_name ?? null, terminal: offer?.terminal ?? null,
+    id: String(b.id).slice(0, 8), bid: b.id, order_no: orderNo(b), product: b.product, airport: b.airport, airport_name: offer?.airport_name ?? null, terminal: offer?.terminal ?? null,
     title: b.title, details: offer?.details ?? null, travel_date: b.travel_date, travel_time: b.travel_time, flight: b.flight, persons: b.persons,
     names: b.names, phone: b.customer_phone, note: b.customer_note, status: b.status, due_at: b.due_at, test: b.test,
     partner_note: b.partner_note, partner: partner?.name ?? null, language: partner?.language ?? "tr",

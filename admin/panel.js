@@ -943,8 +943,10 @@
     const openN = d.bookings.filter((b) => ["new", "sent", "accepted", "declined"].includes(b.status) && !b.test).length;
     const late = (b) => b.due_at && ["sent", "accepted"].includes(b.status) && new Date(b.due_at) < Date.now();
     const files = (b) => (b.files || []).map((f) => `<a class="pl-airfile" href="${esc(f.url)}" target="_blank" rel="noopener" title="${esc(f.name)}">${f.type === "application/pdf" ? "PDF" : `<img src="${esc(f.url)}" alt="">`}</a>${b.status !== "delivered" ? `<button class="pl-btn pl-btn--sm pl-btn--line" data-afrm="${esc(b.id)}" data-path="${esc(f.path)}" title="Kaldır">×</button>` : ""}`).join("");
+    // ISO → Wert für <input type="datetime-local"> in Ortszeit des Browsers
+    const localDT = (iso) => { const d = new Date(iso); if (Number.isNaN(d.getTime())) return ""; const p = (n) => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; };
     const bookingRow = (b) => `<tr>
-      <td>${esc(date(b.created_at))}${b.test ? ' <span class="pl-badge warn">Test</span>' : ""}<br><span class="pl-note mono">#${esc(String(b.id).slice(0, 8))}</span></td>
+      <td><b class="mono">${esc(b.order_no || "#" + String(b.id).slice(0, 8))}</b>${b.test ? ' <span class="pl-badge warn">Test</span>' : ""}<br><span class="pl-note">${esc(date(b.created_at))}</span></td>
       <td><b>${esc(b.travel_date)}</b> ${esc(b.travel_time || "")}<br><span class="pl-note">${esc(b.flight || "uçuş no yok")}</span></td>
       <td><b>${esc(PROD[b.product] || b.product)} · ${esc(b.airport)}</b><br><span class="pl-note">${esc(b.title || "")}</span></td>
       <td>${b.persons} kişi<br><span class="pl-note">${esc((b.names || []).join(", "))}</span>${b.customer_note ? `<br><span class="pl-note">“${esc(b.customer_note)}”</span>` : ""}</td>
@@ -952,7 +954,9 @@
       <td><select data-apartner="${esc(b.id)}" ${b.status === "delivered" ? "disabled" : ""}><option value="">– otomatik –</option>${d.partners.map((p) => `<option value="${esc(p.id)}" ${p.id === b.partner_id ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select>
         ${b.cost ? `<br><span class="pl-note">Alış: ${esc(money(b.cost, b.cost_currency))}</span>` : ""}</td>
       <td><span class="pl-badge ${airCls(b.status)}">${esc(AIR_ST[b.status] || b.status)}</span>${late(b) ? '<br><span class="pl-badge bad">Süre aşıldı</span>' : ""}
-        ${b.due_at && ["sent", "accepted"].includes(b.status) ? `<br><span class="pl-note">Teslim: ${esc(date(b.due_at))}</span>` : ""}${b.reminders ? `<br><span class="pl-note">${b.reminders}× hatırlatıldı</span>` : ""}
+        ${b.due_at && !["delivered", "cancelled"].includes(b.status) ? `<div class="pl-due"><span class="pl-note">Teslim ${b.due_manual ? "(elle)" : "(otomatik)"}</span>
+          <input type="datetime-local" data-adue="${esc(b.id)}" value="${esc(localDT(b.due_at))}" aria-label="Teslim süresi">
+          <span class="pl-actions"><button type="button" class="pl-btn pl-btn--sm" data-aduesave="${esc(b.id)}">Kaydet</button>${b.due_manual ? `<button type="button" class="pl-btn pl-btn--sm pl-btn--line" data-adueauto="${esc(b.id)}">Otomatik</button>` : ""}</span></div>` : ""}${b.reminders ? `<br><span class="pl-note">${b.reminders}× hatırlatıldı</span>` : ""}
         ${b.partner_note ? `<br><span class="pl-note">Partner: ${esc(b.partner_note)}</span>` : ""}</td>
       <td><div class="pl-airfiles">${files(b)}</div>
         <div class="pl-actions" style="flex-wrap:wrap">
@@ -1135,6 +1139,10 @@
     if (ape) { const d = await api("GET", "?view=airport"); sessionStorage.setItem("pl_air_ep", JSON.stringify(d.partners.find((p) => p.id === ape.dataset.apedit) || null)); return airport(); }
     if (e.target.closest("[data-apclear]")) { sessionStorage.removeItem("pl_air_ep"); return airport(); }
     const apd = e.target.closest("[data-apdel]");
+    const ds = e.target.closest("[data-aduesave]");
+    if (ds) { const v = document.querySelector(`[data-adue="${CSS.escape(ds.dataset.aduesave)}"]`)?.value; if (!v) return toast("Tarih/saat seç."); await api("POST", "", { action: "airport_due", id: ds.dataset.aduesave, due: new Date(v).toISOString() }).then(() => toast("Teslim süresi kaydedildi."), () => toast("Kaydedilemedi.")); return airport(); }
+    const da = e.target.closest("[data-adueauto]");
+    if (da) { await api("POST", "", { action: "airport_due", id: da.dataset.adueauto, due: "" }).then(() => toast("Teslim süresi yine otomatik (uçuş − Ayarlar)."), () => toast("Olmadı.")); return airport(); }
     const inv = e.target.closest("[data-apinv]");
     if (inv) { inv.disabled = true; await api("POST", "", { action: "airport_partner_invite", id: inv.dataset.apinv }).then((r) => toast(r.how === "linked" ? "Bu e-posta zaten kayıtlı – hesap bağlandı, şifre belirleme e-postası gönderildi." : "Davet gönderildi."), (err) => toast(err.message === "no_email" ? "Partnerin e-postası yok." : "Davet gönderilemedi: " + err.message)); return airport(); }
     const unl = e.target.closest("[data-apunl]");
