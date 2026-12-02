@@ -4,7 +4,7 @@
       {
         "id": "esim-activate",
         "date": "2026-12-01",
-        "image": "https://images.unsplash.com/photo-1577717903315-1691ae25ab3f",
+        "image": "img/photos/photo-1577717903315-1691ae25ab3f.webp",
         "cta": "esim",
         "category": "Kurulum",
         "title": "eSIM nasıl etkinleştirilir? iPhone ve Android için adım adım",
@@ -14,7 +14,7 @@
       {
         "id": "esim-compatible-phone",
         "date": "2026-12-01",
-        "image": "https://images.unsplash.com/photo-1692029861107-991b13db6ad0",
+        "image": "img/photos/photo-1692029861107-991b13db6ad0.webp",
         "cta": "esim",
         "category": "Cihaz kontrolü",
         "title": "Telefonum eSIM destekliyor mu? 3 kolay kontrol",
@@ -24,7 +24,7 @@
       {
         "id": "esim-countries",
         "date": "2026-12-01",
-        "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa",
+        "image": "img/photos/photo-1451187580459-43490279c0fa.webp",
         "cta": "esim",
         "category": "Ülkeler",
         "title": "eSIM hangi ülkelerde çalışır? Ülke, bölge ve global paketler",
@@ -34,7 +34,7 @@
       {
         "id": "esim-settings",
         "date": "2026-12-01",
-        "image": "https://images.unsplash.com/photo-1678667720699-5c0fc04ac166",
+        "image": "img/photos/photo-1678667720699-5c0fc04ac166.webp",
         "cta": "esim",
         "category": "Ayarlar",
         "title": "eSIM ayarları: veri roamingi, veri hattı, ağ seçimi ve APN",
@@ -44,7 +44,7 @@
       {
         "id": "esim-technical",
         "date": "2026-12-01",
-        "image": "https://images.unsplash.com/photo-1529775768124-fb874e73ac7e",
+        "image": "img/photos/photo-1529775768124-fb874e73ac7e.webp",
         "cta": "esim",
         "category": "Teknik",
         "title": "eSIM teknik olarak nasıl çalışır? eUICC, profil, ağlar ve hız sınırı",
@@ -54,7 +54,7 @@
       {
         "id": "what-is-esim",
         "date": "2026-12-01",
-        "image": "https://images.unsplash.com/photo-1529775768124-fb874e73ac7e",
+        "image": "img/photos/photo-1529775768124-fb874e73ac7e.webp",
         "cta": "esim",
         "category": "eSIM Rehberi",
         "title": "eSIM nedir? Plastik SIM olmadan internet – kısaca anlatım",
@@ -64,7 +64,7 @@
       {
         "id": "esim-vs-roaming",
         "date": "2026-11-24",
-        "image": "https://images.unsplash.com/photo-1678667720699-5c0fc04ac166",
+        "image": "img/photos/photo-1678667720699-5c0fc04ac166.webp",
         "cta": "esim",
         "category": "eSIM Rehberi",
         "title": "Yurt dışında internet: eSIM mi, roaming mi? 2027 karşılaştırması",
@@ -92,7 +92,7 @@
       {
         "id": "airport-lounge-guide",
         "date": "2026-11-18",
-        "image": "https://images.unsplash.com/photo-1786175087740-cd110411221d",
+        "image": "img/photos/photo-1786175087740-cd110411221d.webp",
         "cta": "airport",
         "category": "Havalimanı",
         "title": "Havalimanı lounge rehberi: Business bileti olmadan nasıl girilir?",
@@ -111,7 +111,7 @@
       {
         "id": "esim-setup-mistakes",
         "date": "2026-11-14",
-        "image": "https://images.unsplash.com/photo-1529775768124-fb874e73ac7e",
+        "image": "img/photos/photo-1529775768124-fb874e73ac7e.webp",
         "cta": "esim",
         "category": "eSIM Rehberi",
         "title": "eSIM kurulumunda en sık yapılan 7 hata (ve çözümleri)",
@@ -130,7 +130,7 @@
       {
         "id": "fast-track-guide",
         "date": "2026-11-10",
-        "image": "https://images.unsplash.com/photo-1517400508447-f8dd518b86db",
+        "image": "img/photos/photo-1517400508447-f8dd518b86db.webp",
         "cta": "airport",
         "category": "Havalimanı",
         "title": "Fast Track nedir? Havalimanında hızlı geçiş ne zaman gerçekten değer?",

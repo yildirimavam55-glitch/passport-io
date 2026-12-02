@@ -85,7 +85,7 @@
       "kicker": "eSIM · Lounge · Fast Track",
       "title": "190 ülkede mobil internet.",
       "subtitle": "En uygun fiyat {fiyat:esim}, iki dakikada aktif.",
-      "image": "https://images.unsplash.com/photo-1692029861107-991b13db6ad0",
+      "image": "img/photos/photo-1692029861107-991b13db6ad0.webp",
       "searchPlaceholder": "Nereye seyahat ediyorsun?",
       "searchButton": "eSIM bul",
       "facts": [
@@ -148,7 +148,7 @@
       "globalKicker": "Global",
       "globalTitle": "120 ülke için tek eSIM.",
       "globalText": "Sık seyahat edenler, dünya turu yapanlar ve rotasını önceden belirlemek istemeyenler için.",
-      "globalImage": "https://images.unsplash.com/photo-1451187580459-43490279c0fa",
+      "globalImage": "img/photos/photo-1451187580459-43490279c0fa.webp",
       "globalName": "Global",
       "globalNote": "120+ ülke"
     },
@@ -156,7 +156,7 @@
       "kicker": "",
       "title": "eSIM nedir?",
       "text": "eSIM, akıllı telefonuna yerleşik dijital bir SIM karttır. Plastik kart takmak yerine tarifeni QR kodla yüklersin. Normal numaran da aktif kalır.",
-      "image": "https://images.unsplash.com/photo-1529775768124-fb874e73ac7e",
+      "image": "img/photos/photo-1529775768124-fb874e73ac7e.webp",
       "imageCaption": "Bağlı · 5G",
       "steps": [
         {
@@ -184,7 +184,7 @@
         {
           "title": "Lounge erişimi",
           "text": "Uçuş öncesi sessizlik, Wi-Fi, ikramlar ve içecekler. Havalimanı aramasında uygun lounge'ları görürsün.",
-          "image": "https://images.unsplash.com/photo-1759038086545-a905cb519ae8",
+          "image": "img/photos/photo-1759038086545-a905cb519ae8.webp",
           "ticks": [
             "Voucher teslim edilene kadar iade",
             "Voucher QR kod olarak hesabında"
@@ -195,7 +195,7 @@
         {
           "title": "Fast Track",
           "text": "Güvenlik kontrolünde sana özel şerit – tatil başlangıcında ve aktarmalarda ideal.",
-          "image": "https://images.unsplash.com/photo-1767710096520-9246565a9d31",
+          "image": "img/photos/photo-1767710096520-9246565a9d31.webp",
           "ticks": [
             "Uygun havalimanlarını aramada görürsün",
             "Voucher QR kod olarak hesabında"
@@ -236,7 +236,7 @@
       "note": "Asistanımız çoğu soruyu anında yanıtlar – 7/24. Yanıtlayamazsa ekibimiz devreye girer.",
       "faqTitle": "Sıkça sorulan sorular",
       "faqText": "Müşterilerimizin en çok sorduklarına göre sıralandı.",
-      "image": "https://images.unsplash.com/photo-1577717903315-1691ae25ab3f"
+      "image": "img/photos/photo-1577717903315-1691ae25ab3f.webp"
     },
     "blog": {
       "kicker": "",
