@@ -87,7 +87,7 @@ export async function offerList(db: any, currency = "EUR", opts: { ids?: string[
 
 /* ---------- Zustellung ---------- */
 export const newToken = () => { const b = new Uint8Array(24); crypto.getRandomValues(b); return btoa(String.fromCharCode(...b)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
-export const siteUrl = () => (env("SITE_URL") || "https://yildirimavam55-glitch.github.io/passport-io/").replace(/\/?$/, "/");
+export const siteUrl = () => (env("SITE_URL") || "https://pasaport.io/").replace(/\/?$/, "/");
 export const portalLink = (token: string) => `${siteUrl()}partner.html#t=${token}`;
 export const accountLink = () => `${siteUrl()}account.html`;
 

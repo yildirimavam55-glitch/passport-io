@@ -3,7 +3,7 @@
 Reise-Shop: eSIM (live), Lounge/Fast Track (noch ohne Anbieter), Vignette (später). Hauptsprache Türkisch; Seite in 13 Sprachen (tr,en,de,ar,ru,fr,es,it,pt[-BR],nl,pl,ja,ko), Sprache = Gerät. Fehlende Texte: erst Englisch, dann Türkisch. Design: dunkel + Neongrün; Standard = Dunkel-Modus (Wahl in localStorage `pp_theme`, Schalter „Darstellung“ im Menü, Desktop: Knopf in der Leiste). Inline-Theme-Skript ist per CSP-Hash erlaubt → bei Änderung Hash in allen 5 HTML-Seiten neu setzen. Nutzer schreibt TR/DE.
 
 ## Links
-- Live: https://yildirimavam55-glitch.github.io/passport-io/ · Panel: …/admin/panel.html · Konto: …/account.html
+- Live: https://pasaport.io/ (seit 12/2026, GitHub Pages Custom Domain; DNS bei Cloudflare: 4× A 185.199.108–111.153, www CNAME yildirimavam55-glitch.github.io, graue Wolke; vorher Vercel) · alt: https://yildirimavam55-glitch.github.io/passport-io/ (leitet um) · Panel: …/admin/panel.html · Konto: …/account.html
 - Repo: yildirimavam55-glitch/passport-io (main → GitHub Actions deployt Seite + Supabase)
 - Supabase-Projekt: sbzwibctxezprpefwxzn
 

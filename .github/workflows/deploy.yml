@@ -31,13 +31,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Nur die öffentlichen Dateien einpacken
         env:
-          # Eigene Domain später als Repository-Variable SITE_URL eintragen (z. B. https://pasaport.io/)
-          SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
+          # Eigene Domain pasaport.io (Repository-Variable SITE_URL überschreibt das)
+          SITE_URL: ${{ vars.SITE_URL || 'https://pasaport.io/' }}
         run: |
           mkdir _site
           # Blog-Übersicht aus content/posts erzeugen, dazu sitemap.xml und robots.txt
           node tools/build-blog.js _site "${SITE_URL}"
-          cp -r index.html install.html blog.html account.html page.html partner.html 404.html offline.html sw.js manifest.webmanifest manifest-partner.webmanifest css js content img admin api fonts vendor _site/
+          cp -r index.html install.html blog.html account.html page.html partner.html 404.html offline.html sw.js manifest.webmanifest manifest-partner.webmanifest CNAME css js content img admin api fonts vendor _site/
           touch _site/.nojekyll
           # Versionsnummer anhängen, damit Besucher Änderungen sofort sehen
           V=$(echo "$GITHUB_SHA" | cut -c1-8)
@@ -95,7 +95,7 @@ jobs:
       - run: supabase functions deploy questions --no-verify-jwt --project-ref "$PROJECT_REF"
       # Lina mit KI: holt die FAQ-Texte von der Webseite; aktiv erst, wenn ANTHROPIC_API_KEY in Supabase eingetragen ist
       - name: Adresse der Webseite für Lina (nicht geheim)
-        run: supabase secrets set --project-ref "$PROJECT_REF" SITE_URL="${{ vars.SITE_URL || format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}"
+        run: supabase secrets set --project-ref "$PROJECT_REF" SITE_URL="${{ vars.SITE_URL || 'https://pasaport.io/' }}"
       - run: supabase functions deploy lina --no-verify-jwt --project-ref "$PROJECT_REF"
       # Konto: prüft die Anmeldung selbst (Token im Authorization-Header)
       - run: supabase functions deploy account --no-verify-jwt --project-ref "$PROJECT_REF"
