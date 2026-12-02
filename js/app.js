@@ -1449,6 +1449,13 @@
   // Angemeldet? (Supabase legt die Sitzung unter sb-<projekt>-auth-token ab – ohne die Bibliothek zu laden)
   const sbRef = (() => { try { return new URL(SITE.api?.pricesUrl || "").hostname.split(".")[0]; } catch (_) { return ""; } })();
   const signedIn = (() => { try { return !!(sbRef && localStorage.getItem(`sb-${sbRef}-auth-token`)); } catch (_) { return false; } })();
+  // Sprache/Währung als Liste (Leiste, Menü und Fußzeile nutzen dieselben Einträge)
+  const langItems = () => LANGS.languages.map((l) => `<li><a href="${esc(prefUrl("lang", l.code))}" hreflang="${esc(l.code)}" lang="${esc(l.code)}" aria-current="${l.code === LANG}"><span class="lang__item">${langFlag(l)}<span dir="${esc(l.dir || "ltr")}">${esc(l.name)}</span></span> <small>${esc(l.code.toUpperCase())}</small></a></li>`).join("");
+  const curItems = () => (LANGS.currencies || []).map((c) => `<li><a href="${esc(prefUrl("cur", c.code))}" aria-current="${c.code === SHOWN_CUR}"><span class="lang__item"><b class="coin">${esc(coin(c.code))}</b>${esc(curName(c))}</span> <small>${esc(c.code)}</small></a></li>`).join("");
+  const curNow = (LANGS.currencies || []).find((c) => c.code === SHOWN_CUR);
+  const prefRows = (cls) => `
+    <details class="${cls}"><summary><span>${esc(t("language"))}</span><span class="pref__val">${langFlag(LANG_META)}<span>${esc(LANG_META.name)}</span>${icon("chev-r")}</span></summary><ul class="pref__list">${langItems()}</ul></details>
+    <details class="${cls}"><summary><span>${esc(t("currency"))}</span><span class="pref__val"><b class="coin coin--sm">${esc(coin(SHOWN_CUR))}</b><span>${esc(curNow ? curName(curNow) : SHOWN_CUR)}</span>${icon("chev-r")}</span></summary><ul class="pref__list">${curItems()}</ul></details>`;
   $("#nav").innerHTML = `
     <div class="nav__inner container">
       <a href="index.html" class="logo" aria-label="pasaport.io – ${esc(t("home"))}"><svg class="logo__mark"><use href="#i-pass"/></svg>${brand}</a>
@@ -1459,6 +1466,7 @@
         <div class="nav__theme" role="group" aria-label="${esc(t("themeMode"))}"><span>${esc(t("themeMode"))}</span>
           <div class="nav__seg"><button type="button" data-theme-set="dark">${esc(t("themeDarkShort"))}</button><button type="button" data-theme-set="light">${esc(t("themeLightShort"))}</button></div>
         </div>
+        ${prefRows("pref pref--menu")}
       </nav>
       <div class="nav__actions">
         <button class="theme-btn" type="button" data-theme-toggle aria-label="${esc(t(document.documentElement.dataset.theme === "dark" ? "themeLight" : "themeDark"))}">
@@ -1470,11 +1478,11 @@
           <div class="lang__menu" hidden>
             <div class="lang__group">
               <p class="lang__title">${esc(t("language"))}</p>
-              <ul>${LANGS.languages.map((l) => `<li><a href="${esc(prefUrl("lang", l.code))}" hreflang="${esc(l.code)}" lang="${esc(l.code)}" aria-current="${l.code === LANG}"><span class="lang__item">${langFlag(l)}<span dir="${esc(l.dir || "ltr")}">${esc(l.name)}</span></span> <small>${esc(l.code.toUpperCase())}</small></a></li>`).join("")}</ul>
+              <ul>${langItems()}</ul>
             </div>
             <div class="lang__group">
               <p class="lang__title">${esc(t("currency"))}</p>
-              <ul>${(LANGS.currencies || []).map((c) => `<li><a href="${esc(prefUrl("cur", c.code))}" aria-current="${c.code === SHOWN_CUR}"><span class="lang__item"><b class="coin">${esc(coin(c.code))}</b>${esc(curName(c))}</span> <small>${esc(c.code)}</small></a></li>`).join("")}</ul>
+              <ul>${curItems()}</ul>
             </div>
           </div>
         </div>
@@ -1811,6 +1819,8 @@
     // immer sichtbar (ganze Seite), nur nicht über offenen Fenstern/Warenkorb/Menü
     const sync = () => w.classList.toggle("is-shown", !document.querySelector(".modal:not([hidden]), .cart.is-open, .nav.is-open"));
     addEventListener("scroll", sync, { passive: true }); sync();
+    // Menü auf/zu, Fenster, Warenkorb: sofort nachziehen
+    new MutationObserver(sync).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["class", "hidden"] });
     if (inAccount) setTimeout(sync, 1500);
     w.addEventListener("click", (e) => {
       if (e.target.closest("[data-fab-x]")) { w.querySelector(".lina-fab__tip")?.remove(); try { localStorage.setItem("pp_lina_tip", String(Date.now())); } catch (_) {} return; }
@@ -1858,6 +1868,7 @@
       </div>
       ${(F.payments || []).length ? `<div class="footer__pay" role="group" aria-label="${esc(t("payMethods"))}">${F.payments.map(payLogo).join("")}</div>` : ""}
       ${AI.contactEmail ? `<p class="footer__contact">${icon("mail")} <a href="mailto:${esc(AI.contactEmail)}">${esc(AI.contactEmail)}</a></p>` : ""}
+      <div class="footer__prefs">${prefRows("pref pref--foot")}</div>
       <div class="footer__bottom"><span>${esc(F.copyright)}</span><nav>${(F.legal || []).map((l) => `<a href="${esc(href(l.url))}">${esc(l.label)}</a>`).join("")}</nav></div>
     </div>`;
 
