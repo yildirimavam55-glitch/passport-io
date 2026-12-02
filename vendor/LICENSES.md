@@ -6,6 +6,7 @@ Werden von hier geladen statt von einem CDN, damit beim Seitenaufruf keine Daten
 | --- | --- | --- |
 | js/supabase.js, js/591.supabase.js | @supabase/supabase-js 2.45.4 | MIT |
 | js/qrcode.js | qrcode-generator 1.4.4 | MIT |
+| js/jsQR.js | jsqr 1.4.0 (QR-Erkennung im Partner-Portal) | Apache-2.0 |
 | js/d3-array.min.js | d3-array 3.2.4 | ISC |
 | js/d3-geo.min.js | d3-geo 3.1.1 | ISC |
 | js/topojson-client.min.js | topojson-client 3.1.0 | ISC |

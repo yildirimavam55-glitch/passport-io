@@ -13,13 +13,14 @@ import { env } from "./http.ts";
 import { loadSettings } from "./pricing.ts";
 import { mailHtml, mailOn, sendMail } from "./mail.ts";
 import { sendWhatsApp, waLink, whatsappOn } from "./whatsapp.ts";
+import { pushToPartner } from "./push.ts";
 
 export type AirportSettings = {
   markup_pct: number;      // Aufschlag auf den Einkauf in %
   sla_hours: number;       // so viele Stunden hat der Partner zum Liefern
   reminder_hours: number;  // Erinnerung, wenn so lange keine Reaktion
   max_reminders: number;
-  cutoff_hours: number;    // so kurz vor Abflug gilt eine offene Buchung als verpasst
+  cutoff_hours: number;    // Frist: Voucher spätestens so viele Stunden vor der Flugzeit (sonst „verpasst“)
   auto_send: boolean;      // bezahlte Buchungen automatisch an den Partner schicken
   send_test: boolean;      // auch Testbestellungen automatisch schicken
   notify_admin: boolean;   // Team (ADMIN_MAIL) bei Problemen per Mail warnen
@@ -86,7 +87,7 @@ export async function offerList(db: any, currency = "EUR", opts: { ids?: string[
 
 /* ---------- Zustellung ---------- */
 export const newToken = () => { const b = new Uint8Array(24); crypto.getRandomValues(b); return btoa(String.fromCharCode(...b)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
-const siteUrl = () => (env("SITE_URL") || "https://yildirimavam55-glitch.github.io/passport-io/").replace(/\/?$/, "/");
+export const siteUrl = () => (env("SITE_URL") || "https://yildirimavam55-glitch.github.io/passport-io/").replace(/\/?$/, "/");
 export const portalLink = (token: string) => `${siteUrl()}partner.html#t=${token}`;
 export const accountLink = () => `${siteUrl()}account.html`;
 
@@ -116,6 +117,10 @@ export function partnerMessage(b: any, lang: string, link: string, reminder = fa
 }
 
 export const logItem = (who: string, what: string) => ({ at: new Date().toISOString(), who, what });
+/** Flugzeit (Abflug bzw. Ankunft) als Zeitstempel – Ortszeit unbekannt → TR-Zeit als Näherung */
+export const flightTs = (b: any) => new Date(`${b.travel_date}T${b.travel_time || "23:59"}:00+03:00`).getTime();
+/** Frist = Flugzeit − cutoff_hours (Panel → Ayarlar, Standard 3 h) */
+export const dueTs = (b: any, a: AirportSettings) => flightTs(b) - a.cutoff_hours * 3600e3;
 async function addLog(db: any, id: string, entries: any[], patch: Record<string, unknown> = {}) {
   const { data } = await db.from("airport_bookings").select("log").eq("id", id).single();
   const log = [...(data?.log ?? []), ...entries].slice(-100);
@@ -143,14 +148,19 @@ export async function dispatch(db: any, id: string, who = "system", reminder = f
   const { data: partner } = await db.from("airport_partners").select("*").eq("id", partnerId).single();
   const token = b.token || newToken();
   const now = new Date();
-  const due = !reminder || !b.due_at ? new Date(now.getTime() + a.sla_hours * 3600e3).toISOString() : b.due_at;
+  const due = new Date(dueTs(b, a)).toISOString();
   const link = portalLink(token);
   const msg = partnerMessage({ ...b, due_at: due }, partner.language || "tr", link, reminder);
   const [mailed, whatsapped] = await Promise.all([
     partner.email ? sendMail({ to: partner.email, subject: msg.subject, html: msg.html, text: msg.text }) : false,
     partner.whatsapp ? sendWhatsApp(partner.whatsapp, msg.summary, link) : false,
   ]);
-  const channels = [mailed && "e-mail", whatsapped && "whatsapp"].filter(Boolean) as string[];
+  const pushed = await pushToPartner(db, partnerId, {
+    title: reminder ? "Hatırlatma: rezervasyon bekliyor" : "Yeni rezervasyon",
+    body: `${b.product === "lounge" ? "Lounge" : "Fast Track"} · ${b.airport} · ${b.travel_date} ${b.travel_time ?? ""} · ${b.persons} kişi`,
+    url: partner.user_id ? "partner.html" : link, tag: `bk-${String(b.id).slice(0, 8)}`,
+  }).catch(() => 0);
+  const channels = [pushed && "push", mailed && "e-mail", whatsapped && "whatsapp"].filter(Boolean) as string[];
   const patch: Record<string, unknown> = { token, partner_id: partnerId };
   if (reminder) Object.assign(patch, { reminded_at: now.toISOString(), reminders: (b.reminders ?? 0) + 1 });
   else Object.assign(patch, { status: b.status === "accepted" ? "accepted" : "sent", sent_at: now.toISOString(), due_at: due, alerted_at: null, reminded_at: null, reminders: 0 });
@@ -171,7 +181,7 @@ export async function dispatchForOrder(db: any, orderId: string, who = "system")
 export async function signedFiles(db: any, files: any[], seconds = 7 * 86400) {
   return Promise.all((files ?? []).map(async (f) => {
     const { data } = await db.storage.from("vouchers").createSignedUrl(f.path, seconds);
-    return { name: f.name, type: f.type, size: f.size, url: data?.signedUrl ?? null };
+    return { name: f.name, type: f.type, size: f.size, qr: f.qr ?? null, url: data?.signedUrl ?? null };
   }));
 }
 
@@ -207,7 +217,7 @@ function sniff(b: Uint8Array, type: string) {
   return false;
 }
 const TYPES: Record<string, string> = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "application/pdf": "pdf" };
-export async function storeFile(db: any, id: string, bytes: Uint8Array, type: string, name: string, who: string) {
+export async function storeFile(db: any, id: string, bytes: Uint8Array, type: string, name: string, who: string, qr: boolean | null = null) {
   if (!TYPES[type] || !sniff(bytes, type)) throw new Error("type");
   if (bytes.length > 8 * 1024 * 1024) throw new Error("too_big");
   const { data: b } = await db.from("airport_bookings").select("files, status").eq("id", id).single();
@@ -217,8 +227,8 @@ export async function storeFile(db: any, id: string, bytes: Uint8Array, type: st
   const path = `${id}/${Date.now()}-${safe.replace(/\.[a-z0-9]+$/i, "")}.${TYPES[type]}`;
   const { error } = await db.storage.from("vouchers").upload(path, bytes, { contentType: type, upsert: false });
   if (error) throw error;
-  const files = [...(b.files ?? []), { path, name: safe, type, size: bytes.length, at: new Date().toISOString(), by: who }];
-  await addLog(db, id, [logItem(who, `Datei hochgeladen: ${safe}`)], { files });
+  const files = [...(b.files ?? []), { path, name: safe, type, size: bytes.length, at: new Date().toISOString(), by: who, qr }];
+  await addLog(db, id, [logItem(who, `Datei hochgeladen: ${safe}${qr === true ? " (QR erkannt)" : qr === false ? " (kein QR erkannt!)" : ""}`)], { files });
   return files;
 }
 
@@ -246,9 +256,9 @@ export async function tick(db: any) {
     done.cleaned++;
   }
   for (const b of list ?? []) {
-    const dep = new Date(`${b.travel_date}T${b.travel_time || "23:59"}:00+03:00`).getTime(); // Ortszeit unbekannt → TR-Zeit als Näherung
-    // 1) Zu knapp vor Abflug und noch nicht geliefert → verpasst
-    if (dep - now < a.cutoff_hours * 3600e3) {
+    const due = dueTs(b, a);
+    // 1) Frist (Flugzeit − cutoff_hours) vorbei und noch nicht geliefert → verpasst
+    if (now >= due) {
       await addLog(db, b.id, [logItem("wächter", "Nicht rechtzeitig geliefert – als verpasst markiert. Erstattung prüfen.")], { status: "failed" });
       if (!b.test) await alertAdmin(db, "Buchung verpasst – Erstattung prüfen", [["Buchung", `#${String(b.id).slice(0, 8)}`], ["Flughafen", b.airport], ["Abflug", `${b.travel_date} ${b.travel_time ?? ""}`], ["Kunde", b.customer_email ?? "–"]]);
       done.failed++; continue;
@@ -260,6 +270,13 @@ export async function tick(db: any) {
         if (o?.status === "paid") { await alertAdmin(db, "Bezahlte Buchung noch nicht verschickt", [["Buchung", `#${String(b.id).slice(0, 8)}`], ["Flughafen", b.airport]]); await addLog(db, b.id, [logItem("wächter", "Team gewarnt: bezahlt, aber nicht verschickt")], { alerted_at: new Date().toISOString() }); done.alerted++; }
       }
       continue;
+    }
+    // 2b) Noch höchstens 1 Stunde bis zur Frist → dringender Push an den Partner, Team informieren
+    if (due - now <= 3600e3 && !b.urgent_at && b.partner_id) {
+      await pushToPartner(db, b.partner_id, { title: "⚠️ Son 1 saat: QR kodu yükle", body: `${b.airport} · ${b.travel_date} ${b.travel_time ?? ""} · ${b.persons} kişi – teslim süresi doluyor`, url: "partner.html", tag: `bk-${String(b.id).slice(0, 8)}`, urgent: true }).catch(() => 0);
+      if (!b.test) await alertAdmin(db, "Noch 1 Stunde: Voucher fehlt", [["Buchung", `#${String(b.id).slice(0, 8)}`], ["Flughafen", b.airport], ["Flug", `${b.travel_date} ${b.travel_time ?? ""}`]]);
+      await addLog(db, b.id, [logItem("wächter", "Frist in < 1 h – Partner dringend erinnert")], { urgent_at: new Date().toISOString() });
+      done.alerted++;
     }
     // 3) Keine Reaktion → Erinnerung an den Partner
     const last = new Date(b.reminded_at || b.sent_at || b.created_at).getTime();

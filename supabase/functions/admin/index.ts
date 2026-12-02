@@ -15,7 +15,7 @@ import MOCK from "../_shared/mock.json" with { type: "json" };
 import { cleanWallet, loadWallet, onOrderPaid, onOrderRefunded } from "../_shared/wallet.ts";
 import { accessOn, cancel, esimAccessDaily, esimGoAllTiers, fulfillOrder, goOn, providerConfigured } from "../_shared/esim-provider.ts";
 import { cleanPopup, loadPopup, publicPopup } from "../_shared/popup.ts";
-import { AIRPORT_DEFAULTS, cleanAirportSettings, deliver, dispatch, dispatchForOrder, loadAirportSettings, logItem, offerList, partnerMessage, portalLink, removeFile, signedFiles, storeFile } from "../_shared/airport.ts";
+import { AIRPORT_DEFAULTS, cleanAirportSettings, deliver, dispatch, dispatchForOrder, loadAirportSettings, logItem, offerList, partnerMessage, portalLink, removeFile, signedFiles, siteUrl, storeFile } from "../_shared/airport.ts";
 import { mailOn } from "../_shared/mail.ts";
 import { whatsappOn, waLink, waNumber } from "../_shared/whatsapp.ts";
 
@@ -379,6 +379,34 @@ Deno.serve(async (req) => {
         const { error } = await q; if (error) throw error;
         await audit("airport_partner_save", id || row.name, { email: row.email, whatsapp: row.whatsapp });
         return json({ ok: true }, 200, headers);
+      }
+      // Partner-Login: Einladung per E-Mail (Supabase Auth) – Partner legt sein Passwort selbst fest
+      if (b.action === "airport_partner_invite") {
+        const { data: p } = await db.from("airport_partners").select("*").eq("id", id).maybeSingle();
+        if (!p?.email) return fail("no_email");
+        const redirectTo = `${siteUrl()}partner.html`;
+        let userId: string | null = null, how = "invited";
+        const inv = await db.auth.admin.inviteUserByEmail(p.email, { redirectTo, data: { role: "partner" } });
+        if (inv.error) {
+          // E-Mail schon registriert → vorhandenes Konto verknüpfen, Partner nutzt „Şifremi unuttum“
+          for (let page = 1; page <= 10 && !userId; page++) {
+            const { data: l } = await db.auth.admin.listUsers({ page, perPage: 200 });
+            const u = (l?.users ?? []).find((x: any) => (x.email ?? "").toLowerCase() === p.email.toLowerCase());
+            if (u) userId = u.id;
+            if ((l?.users ?? []).length < 200) break;
+          }
+          if (!userId) return fail("invite_failed");
+          how = "linked";
+          await db.auth.resetPasswordForEmail(p.email, { redirectTo });
+        } else userId = inv.data.user?.id ?? null;
+        await db.from("airport_partners").update({ user_id: userId, invited_at: new Date().toISOString() }).eq("id", id);
+        await audit("airport_partner_invite", id, { email: p.email, how });
+        return json({ ok: true, how }, 200, headers);
+      }
+      if (b.action === "airport_partner_unlink") {
+        await db.from("airport_partners").update({ user_id: null, invited_at: null }).eq("id", id);
+        await db.from("partner_push").delete().eq("partner_id", id);
+        await audit("airport_partner_unlink", id); return json({ ok: true }, 200, headers);
       }
       if (b.action === "airport_partner_delete") {
         const { error } = await db.from("airport_partners").delete().eq("id", id); if (error) throw error;

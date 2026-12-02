@@ -1,47 +1,89 @@
 /* ==========================================================================
-   pasaport.io – Partner-Portal (Lounge & Fast Track)
-   Der Partner öffnet den Link aus der Nachricht (partner.html#t=<token>), sieht die Buchung,
-   lädt den QR-Code/Voucher hoch und tippt auf „Tamamlandı“. Server: Funktion „partner“.
+   pasaport.io – Partner-Portal (Lounge & Fast Track) · Sprache: Türkisch
+   a) Login (Einladung aus dem Panel): eigene Rezervasyonlar (Açık / Tamamlanan / Kaçırılan),
+      QR/Voucher hochladen, „Tamamlandı“, Push-Bildirimleri aufs Handy (Web Push, als App installiert)
+   b) Geheimer Link aus der Nachricht (partner.html#t=<token>): genau eine Buchung, ohne Login
+   Frist: QR spätestens X Stunden vor der Flugzeit (Panel → Ayarlar, Standard 3).
+   Server: Funktion „partner“.
    ========================================================================== */
 (async () => {
   "use strict";
   const app = document.getElementById("app");
+  const top = document.querySelector(".pp-top");
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const token = new URLSearchParams(location.hash.slice(1)).get("t") || "";
-  const TX = {
-    tr: { notFound: "Bu bağlantı geçersiz veya süresi dolmuş. Lütfen pasaport.io ekibine yaz.", noSetup: "Portal henüz bağlı değil.", booking: "Rezervasyon", lounge: "Lounge", fasttrack: "Fast Track", airport: "Havalimanı", terminal: "Terminal", date: "Uçuş tarihi", time: "Kalkış", flight: "Uçuş", persons: "Kişi", names: "İsimler", phone: "Telefon", note: "Müşteri notu", due: "Teslim", test: "TEST – bu bir deneme rezervasyonu, lütfen satın alma.", st: { new: "Yeni", sent: "Yeni", accepted: "Kabul edildi", delivered: "Teslim edildi", declined: "Reddedildi", failed: "Süresi geçti", cancelled: "İptal" }, accept: "Kabul ediyorum, ilgileniyorum", upload: "Voucher / QR kodunu yükle", uploadHint: "Fotoğraf, ekran görüntüsü veya PDF · en fazla 8 MB", uploading: "Yükleniyor …", done: "Tamamlandı – müşteriye gönder", doneNote: "Not (isteğe bağlı, müşteriye gitmez)", decline: "Bu rezervasyonu yapamıyorum", reason: "Neden? (ör. lounge dolu, tarih uygun değil)", sendDecline: "Reddet ve ekibe bildir", thanks: "Teşekkürler! Voucher müşteriye iletildi.", declined: "Ekibe bildirildi. Teşekkürler.", closed: "Bu rezervasyon kapandı.", needFile: "Önce en az bir dosya yükle.", errType: "Yalnızca PNG, JPG, WEBP veya PDF.", errBig: "Dosya çok büyük (en fazla 8 MB).", errMany: "En fazla 10 dosya.", err: "Bir hata oldu. Tekrar dene.", remove: "Kaldır", files: "Yüklenen dosyalar" },
-    de: { notFound: "Dieser Link ist ungültig oder abgelaufen. Bitte schreib dem pasaport.io-Team.", noSetup: "Portal noch nicht verbunden.", booking: "Buchung", lounge: "Lounge", fasttrack: "Fast Track", airport: "Flughafen", terminal: "Terminal", date: "Flugdatum", time: "Abflug", flight: "Flug", persons: "Personen", names: "Namen", phone: "Telefon", note: "Hinweis des Kunden", due: "Lieferung bis", test: "TEST – das ist eine Probebuchung, bitte nichts kaufen.", st: { new: "Neu", sent: "Neu", accepted: "Angenommen", delivered: "Zugestellt", declined: "Abgelehnt", failed: "Abgelaufen", cancelled: "Storniert" }, accept: "Annehmen, ich kümmere mich", upload: "Voucher / QR-Code hochladen", uploadHint: "Foto, Screenshot oder PDF · max. 8 MB", uploading: "Wird hochgeladen …", done: "Erledigt – an den Kunden senden", doneNote: "Notiz (optional, geht nicht an den Kunden)", decline: "Diese Buchung kann ich nicht übernehmen", reason: "Warum? (z. B. Lounge voll, Datum passt nicht)", sendDecline: "Ablehnen und Team informieren", thanks: "Danke! Der Voucher ist beim Kunden.", declined: "Das Team ist informiert. Danke.", closed: "Diese Buchung ist abgeschlossen.", needFile: "Bitte zuerst mindestens eine Datei hochladen.", errType: "Nur PNG, JPG, WEBP oder PDF.", errBig: "Datei zu groß (max. 8 MB).", errMany: "Höchstens 10 Dateien.", err: "Etwas ist schiefgelaufen. Bitte nochmal versuchen.", remove: "Entfernen", files: "Hochgeladene Dateien" },
-    en: { notFound: "This link is invalid or has expired. Please contact the pasaport.io team.", noSetup: "Portal not connected yet.", booking: "Booking", lounge: "Lounge", fasttrack: "Fast Track", airport: "Airport", terminal: "Terminal", date: "Flight date", time: "Departure", flight: "Flight", persons: "Persons", names: "Names", phone: "Phone", note: "Customer note", due: "Deliver by", test: "TEST – this is a trial booking, please do not buy anything.", st: { new: "New", sent: "New", accepted: "Accepted", delivered: "Delivered", declined: "Declined", failed: "Expired", cancelled: "Cancelled" }, accept: "Accept, I'll handle it", upload: "Upload voucher / QR code", uploadHint: "Photo, screenshot or PDF · max. 8 MB", uploading: "Uploading …", done: "Done – send to customer", doneNote: "Note (optional, not sent to the customer)", decline: "I can't take this booking", reason: "Why? (e.g. lounge full, date not possible)", sendDecline: "Decline and notify the team", thanks: "Thank you! The voucher has been sent to the customer.", declined: "The team has been notified. Thank you.", closed: "This booking is closed.", needFile: "Please upload at least one file first.", errType: "Only PNG, JPG, WEBP or PDF.", errBig: "File too large (max. 8 MB).", errMany: "Max. 10 files.", err: "Something went wrong. Please try again.", remove: "Remove", files: "Uploaded files" },
+  const hash = new URLSearchParams(location.hash.slice(1));
+  const token = hash.get("t") || "";
+  const authType = hash.get("type") || new URLSearchParams(location.search).get("type") || ""; // invite | recovery
+  const L = {
+    notFound: "Bu bağlantı geçersiz veya süresi dolmuş. Lütfen pasaport.io ekibine yaz.", noSetup: "Portal henüz bağlı değil.",
+    booking: "Rezervasyon", lounge: "Lounge", fasttrack: "Fast Track", airport: "Havalimanı", terminal: "Terminal", date: "Uçuş tarihi", time: "Uçuş saati", flight: "Uçuş", persons: "Kişi", names: "İsimler", phone: "Telefon", note: "Müşteri notu", due: "Teslim",
+    test: "TEST – bu bir deneme rezervasyonu, lütfen satın alma.",
+    st: { new: "Yeni", sent: "Yeni", accepted: "Kabul edildi", delivered: "Teslim edildi", declined: "Reddedildi", failed: "Kaçırıldı", cancelled: "İptal" },
+    accept: "Kabul ediyorum, ilgileniyorum", upload: "Voucher / QR kodunu yükle", uploadHint: "Fotoğraf, ekran görüntüsü veya PDF · en fazla 8 MB", uploading: "Yükleniyor …", checking: "QR kod kontrol ediliyor …",
+    done: "Tamamlandı – müşteriye gönder", doneNote: "Not (isteğe bağlı, müşteriye gitmez)", decline: "Bu rezervasyonu yapamıyorum", reason: "Neden? (ör. lounge dolu, tarih uygun değil)", sendDecline: "Reddet ve ekibe bildir",
+    thanks: "Teşekkürler! Voucher müşteriye iletildi.", declined: "Ekibe bildirildi. Teşekkürler.", closed: "Bu rezervasyon kapandı.", needFile: "Önce en az bir dosya yükle.",
+    errType: "Yalnızca PNG, JPG, WEBP veya PDF.", errBig: "Dosya çok büyük (en fazla 8 MB).", errMany: "En fazla 10 dosya.", err: "Bir hata oldu. Tekrar dene.", remove: "Kaldır", files: "Yüklenen dosyalar",
+    qrOk: "QR kod bulundu ✓", qrNo: "Bu görselde QR kod bulunamadı – doğru dosya mı? Gerekirse kaldırıp yenisini yükle.", qrPdf: "PDF – QR kodu lütfen kendin kontrol et.",
+    // Login
+    loginTitle: "Partner girişi", loginText: "pasaport.io'nun sana gönderdiği davetteki e-posta ile giriş yap.", email: "E-posta", password: "Şifre", login: "Giriş yap", forgot: "Şifremi unuttum",
+    forgotSent: "Şifre belirleme bağlantısı e-postana gönderildi.", loginErr: "E-posta veya şifre hatalı.", setTitle: "Şifreni belirle", setText: "En az 8 karakter.", setBtn: "Kaydet ve devam et", setOk: "Şifre kaydedildi.",
+    logout: "Çıkış", notPartner: "Bu hesap partner olarak tanımlı değil. Lütfen pasaport.io ekibine yaz.", hello: "Merhaba",
+    tabOpen: "Açık", tabDone: "Tamamlanan", tabMissed: "Kaçırılan", emptyOpen: "Şu an bekleyen rezervasyon yok 🎉", emptyDone: "Henüz tamamlanan yok.", emptyMissed: "Kaçırılan yok.",
+    left: "kaldı", over: "Süre doldu", back: "← Tüm rezervasyonlar", deadlineInfo: (h) => `QR kodunu uçuştan en geç ${h} saat önce yükle.`,
+    pushTitle: "Anlık bildirimler", pushText: "Yeni rezervasyon ve hatırlatmalar telefonuna gelsin.", pushOn: "Bildirimleri aç", pushActive: "Bildirimler açık ✓", pushTest: "Test bildirimi gönder", pushTestOk: "Test bildirimi gönderildi.",
+    pushDenied: "Bildirimlere izin verilmedi. Telefon ayarlarından tarayıcı/uygulama için bildirimleri aç.", pushNo: "Bu tarayıcı bildirimleri desteklemiyor.", pushOff: "Bildirim sistemi henüz kurulmadı.",
+    iosHint: "iPhone'da bildirim için: Safari'de <b>Paylaş</b> (□↑) → <b>Ana Ekrana Ekle</b>, sonra uygulamayı ana ekrandan aç ve burada „Bildirimleri aç“a dokun.",
   };
-  let L = TX[(navigator.language || "tr").slice(0, 2)] || TX.tr;
 
   let cfg = null;
   try { cfg = await fetch("content/auth.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)); } catch (_) {}
   if (!cfg?.url) { app.innerHTML = `<div class="pp-card"><p class="pp-muted">${esc(L.noSetup)}</p></div>`; return; }
   const fn = `${cfg.url}/functions/v1/partner`;
-  if (!/^[A-Za-z0-9_-]{24,64}$/.test(token)) { app.innerHTML = `<div class="pp-card"><p>${esc(L.notFound)}</p></div>`; return; }
 
-  let B = null, busy = false, msg = "", mode = "";
-  const call = async (body) => {
-    const r = await fetch(fn, { method: "POST", headers: body instanceof FormData ? {} : { "Content-Type": "application/json" }, body: body instanceof FormData ? body : JSON.stringify({ t: token, ...body }) });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(d.error || "server");
-    return d;
+  /* ---------- gemeinsame Helfer ---------- */
+  const fmtDue = (d) => { try { return new Intl.DateTimeFormat("tr-TR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date(d)); } catch (_) { return d; } };
+  const fmtDate = (d) => { try { return new Intl.DateTimeFormat("tr-TR", { weekday: "short", day: "numeric", month: "long" }).format(new Date(d + "T12:00:00")); } catch (_) { return d; } };
+  const cls = (s) => (s === "delivered" || s === "accepted" ? "ok" : s === "sent" || s === "new" ? "warn" : "bad");
+  const isOpen = (b) => !["delivered", "cancelled", "failed", "declined"].includes(b.status);
+  const countdown = (iso) => {
+    const ms = new Date(iso).getTime() - Date.now();
+    if (ms <= 0) return { t: L.over, c: "bad" };
+    const h = Math.floor(ms / 36e5), m = Math.floor((ms % 36e5) / 6e4), d = Math.floor(h / 24);
+    return { t: `${d ? `${d} g ${h % 24} sa` : h ? `${h} sa ${m} dk` : `${m} dk`} ${L.left}`, c: ms < 36e5 ? "bad" : ms < 6 * 36e5 ? "warn" : "" };
   };
   const errText = (e) => ({ type: L.errType, too_big: L.errBig, too_many: L.errMany, no_file: L.needFile, closed: L.closed, not_found: L.notFound })[e.message] || L.err;
-  const fmtDue = (d) => { try { return new Intl.DateTimeFormat(navigator.language || "tr-TR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date(d)); } catch (_) { return d; } };
-  const fmtDate = (d) => { try { return new Intl.DateTimeFormat(navigator.language || "tr-TR", { weekday: "short", day: "numeric", month: "long", year: "numeric" }).format(new Date(d + "T12:00:00")); } catch (_) { return d; } };
-  const cls = (s) => (s === "delivered" || s === "accepted" ? "ok" : s === "sent" || s === "new" ? "warn" : "bad");
 
-  function render() {
-    const b = B, open = !["delivered", "cancelled", "failed", "declined"].includes(b.status);
+  // QR-Prüfung im Browser: BarcodeDetector (Android/Chrome) oder jsQR (selbst gehostet)
+  let jsqrP = null;
+  const loadJsQR = () => (jsqrP ||= new Promise((res) => { const s = document.createElement("script"); s.src = "vendor/js/jsQR.js"; s.onload = () => res(window.jsQR); s.onerror = () => res(null); document.head.appendChild(s); }));
+  async function hasQR(file) {
+    if (!/^image\//.test(file.type)) return null;
+    try {
+      const bmp = await createImageBitmap(file);
+      if ("BarcodeDetector" in window) {
+        try { const found = await new window.BarcodeDetector().detect(bmp); if (found.length) return true; } catch (_) {}
+      }
+      const jsQR = await loadJsQR(); if (!jsQR) return null;
+      const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+      const c = document.createElement("canvas"); c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+      const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(bmp, 0, 0, c.width, c.height);
+      const d = x.getImageData(0, 0, c.width, c.height);
+      return !!jsQR(d.data, c.width, c.height, { inversionAttempts: "attemptBoth" });
+    } catch (_) { return null; }
+  }
+
+  /* ---------- Buchungs-Ansicht (für Link und Login gleich) ---------- */
+  function bookingHtml(b, st, opts = {}) {
+    const open = isOpen(b);
     const rows = [[L.airport, `${b.airport}${b.airport_name ? " · " + b.airport_name : ""}`], b.terminal && [L.terminal, b.terminal], [L.date, fmtDate(b.travel_date)], b.travel_time && [L.time, b.travel_time], b.flight && [L.flight, b.flight], [L.persons, b.persons]].filter(Boolean);
-    app.innerHTML = `
+    const cd = open && b.due_at ? countdown(b.due_at) : null;
+    return `
+      ${opts.back ? `<button class="pp-link" data-back>${esc(L.back)}</button>` : ""}
       ${b.test ? `<div class="pp-test">${esc(L.test)}</div>` : ""}
       <section class="pp-card">
         <p class="pp-muted">${esc(L.booking)} #${esc(b.id)}</p>
         <h1 class="pp-h">${esc(L[b.product] || b.product)} · ${esc(b.title || "")}</h1>
-        <span class="pp-pill ${cls(b.status)}">${esc(L.st[b.status] || b.status)}</span>${open && b.due_at ? ` <span class="pp-pill">${esc(L.due)}: ${esc(fmtDue(b.due_at))}</span>` : ""}
+        <span class="pp-pill ${cls(b.status)}">${esc(L.st[b.status] || b.status)}</span>${cd ? ` <span class="pp-pill ${cd.c}">${esc(L.due)}: ${esc(fmtDue(b.due_at))} · ${esc(cd.t)}</span>` : ""}
         <dl class="pp-rows">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}
           <dt>${esc(L.names)}</dt><dd><ol class="pp-names">${(b.names || []).map((n) => `<li>${esc(n)}</li>`).join("")}</ol></dd>
           ${b.phone ? `<dt>${esc(L.phone)}</dt><dd>${esc(b.phone)}</dd>` : ""}
@@ -52,64 +94,228 @@
       ${b.status === "delivered" ? `<section class="pp-card pp-done"><div class="pp-big">✓</div><h2 class="pp-h">${esc(L.thanks)}</h2></section>`
         : b.status === "declined" ? `<section class="pp-card pp-done"><h2 class="pp-h">${esc(L.declined)}</h2></section>`
         : !open ? `<section class="pp-card"><p>${esc(L.closed)}</p></section>` : `
-      ${b.status === "sent" || b.status === "new" ? `<button class="pp-btn" data-accept ${busy ? "disabled" : ""}>${esc(L.accept)}</button>` : ""}
+      ${b.status === "sent" || b.status === "new" ? `<button class="pp-btn" data-accept ${st.busy ? "disabled" : ""}>${esc(L.accept)}</button>` : ""}
       <section class="pp-card">
         <label class="pp-drop" data-drop>
           <input type="file" accept="image/png,image/jpeg,image/webp,application/pdf" multiple data-file />
-          <b>＋ ${esc(busy && mode === "up" ? L.uploading : L.upload)}</b>
+          <b>＋ ${esc(st.busy && st.mode === "up" ? (st.checking ? L.checking : L.uploading) : L.upload)}</b>
           <span class="pp-muted">${esc(L.uploadHint)}</span>
         </label>
         ${(b.files || []).length ? `<p class="pp-muted" style="margin-top:12px">${esc(L.files)}</p><div class="pp-files">${b.files.map((f) => `
           <div class="pp-file">${f.type === "application/pdf" ? `<a class="pp-pdf" href="${esc(f.url)}" target="_blank" rel="noopener">PDF</a>` : `<a href="${esc(f.url)}" target="_blank" rel="noopener"><img src="${esc(f.url)}" alt=""></a>`}<span>${esc(f.name)}</span>
+          <em class="pp-qr ${f.qr === true ? "ok" : f.qr === false ? "bad" : ""}">${esc(f.qr === true ? L.qrOk : f.qr === false ? L.qrNo : f.type === "application/pdf" ? L.qrPdf : "")}</em>
           <button type="button" aria-label="${esc(L.remove)}" data-remove="${esc(f.path)}">×</button></div>`).join("")}</div>` : ""}
         <div class="pp-actions">
           <textarea data-note placeholder="${esc(L.doneNote)}" maxlength="1000"></textarea>
-          <button class="pp-btn pp-btn--green" data-done ${busy || !(b.files || []).length ? "disabled" : ""}>${esc(L.done)}</button>
+          <button class="pp-btn pp-btn--green" data-done ${st.busy || !(b.files || []).length ? "disabled" : ""}>${esc(L.done)}</button>
         </div>
-        ${msg ? `<p class="pp-err">${esc(msg)}</p>` : ""}
+        ${st.msg ? `<p class="pp-err">${esc(st.msg)}</p>` : ""}
       </section>
       <details class="pp-card"><summary>${esc(L.decline)}</summary>
         <div class="pp-actions"><textarea data-reason placeholder="${esc(L.reason)}" maxlength="500"></textarea><button class="pp-btn pp-btn--ghost" data-decline>${esc(L.sendDecline)}</button></div>
       </details>`}`;
   }
 
-  async function run(fnc, m = "") {
-    if (busy) return; busy = true; mode = m; msg = ""; render();
-    try { const d = await fnc(); if (d?.booking) B = d.booking; }
-    catch (e) { msg = errText(e); }
-    busy = false; mode = ""; render();
+  /** Klicks/Uploads einer Buchungs-Ansicht verdrahten. call(body) schickt an den Server, key = {t} oder {id} */
+  function wireBooking(state, call, key, rerender) {
+    async function run(fnc, m = "") {
+      if (state.busy) return; state.busy = true; state.mode = m; state.msg = ""; rerender();
+      try { const d = await fnc(); if (d?.booking) state.onBooking(d.booking); }
+      catch (e) { state.msg = errText(e); }
+      state.busy = false; state.mode = ""; state.checking = false; rerender();
+    }
+    async function upload(files) {
+      await run(async () => {
+        let last = null;
+        for (const f of [...files].slice(0, 10)) {
+          if (!/^(image\/(png|jpeg|webp)|application\/pdf)$/.test(f.type)) throw new Error("type");
+          if (f.size > 8 * 1024 * 1024) throw new Error("too_big");
+          state.checking = true; rerender();
+          const qr = await hasQR(f);
+          state.checking = false; rerender();
+          const fd = new FormData(); Object.entries(key).forEach(([k, v]) => fd.append(k, v)); fd.append("file", f, f.name);
+          if (qr !== null) fd.append("qr", qr ? "1" : "0");
+          last = await call(fd);
+        }
+        return last;
+      }, "up");
+    }
+    return {
+      click(e) {
+        if (e.target.closest("[data-accept]")) return run(() => call({ ...key, action: "accept" }));
+        const rm = e.target.closest("[data-remove]");
+        if (rm) { e.preventDefault(); return run(() => call({ ...key, action: "remove", path: rm.dataset.remove })); }
+        if (e.target.closest("[data-done]")) { const note = app.querySelector("[data-note]")?.value || ""; return run(() => call({ ...key, action: "done", note })); }
+        if (e.target.closest("[data-decline]")) { const reason = app.querySelector("[data-reason]")?.value || ""; return run(() => call({ ...key, action: "decline", reason })); }
+      },
+      change(e) { if (e.target.matches("[data-file]") && e.target.files.length) upload(e.target.files); },
+      drop(e) { if (e.dataTransfer.files.length) upload(e.dataTransfer.files); },
+    };
   }
-  async function upload(files) {
-    await run(async () => {
-      let last = null;
-      for (const f of [...files].slice(0, 10)) {
-        if (!/^(image\/(png|jpeg|webp)|application\/pdf)$/.test(f.type)) throw new Error("type");
-        if (f.size > 8 * 1024 * 1024) throw new Error("too_big");
-        const fd = new FormData(); fd.append("t", token); fd.append("file", f, f.name);
-        last = await call(fd);
-      }
-      return last;
-    }, "up");
+  const dragWire = (handlers) => {
+    app.addEventListener("dragover", (e) => { const d = e.target.closest("[data-drop]"); if (d) { e.preventDefault(); d.classList.add("is-over"); } });
+    app.addEventListener("dragleave", (e) => e.target.closest("[data-drop]")?.classList.remove("is-over"));
+    app.addEventListener("drop", (e) => { const d = e.target.closest("[data-drop]"); if (d) { e.preventDefault(); d.classList.remove("is-over"); handlers().drop(e); } });
+  };
+
+  /* ==================== a) Geheimer Link ==================== */
+  if (token) {
+    if (!/^[A-Za-z0-9_-]{24,64}$/.test(token)) { app.innerHTML = `<div class="pp-card"><p>${esc(L.notFound)}</p></div>`; return; }
+    const st = { busy: false, mode: "", msg: "", B: null, onBooking: (b) => (st.B = b) };
+    const call = async (body) => {
+      const r = await fetch(fn, { method: "POST", headers: body instanceof FormData ? {} : { "Content-Type": "application/json" }, body: body instanceof FormData ? body : JSON.stringify(body) });
+      const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || "server"); return d;
+    };
+    const render = () => { app.innerHTML = bookingHtml(st.B, st); };
+    const w = wireBooking(st, call, { t: token }, render);
+    app.addEventListener("click", (e) => w.click(e));
+    app.addEventListener("change", (e) => w.change(e));
+    dragWire(() => w);
+    try {
+      const r = await fetch(`${fn}?t=${encodeURIComponent(token)}`); if (!r.ok) throw new Error();
+      st.B = (await r.json()).booking; render();
+    } catch (_) { app.innerHTML = `<div class="pp-card"><p>${esc(L.notFound)}</p></div>`; }
+    return;
   }
 
-  app.addEventListener("click", (e) => {
-    if (e.target.closest("[data-accept]")) return run(() => call({ action: "accept" }));
-    const rm = e.target.closest("[data-remove]");
-    if (rm) { e.preventDefault(); return run(() => call({ action: "remove", path: rm.dataset.remove })); }
-    if (e.target.closest("[data-done]")) { const note = app.querySelector("[data-note]")?.value || ""; return run(() => call({ action: "done", note })); }
-    if (e.target.closest("[data-decline]")) { const reason = app.querySelector("[data-reason]")?.value || ""; return run(() => call({ action: "decline", reason })); }
-  });
-  app.addEventListener("change", (e) => { if (e.target.matches("[data-file]") && e.target.files.length) upload(e.target.files); });
-  app.addEventListener("dragover", (e) => { const d = e.target.closest("[data-drop]"); if (d) { e.preventDefault(); d.classList.add("is-over"); } });
-  app.addEventListener("dragleave", (e) => e.target.closest("[data-drop]")?.classList.remove("is-over"));
-  app.addEventListener("drop", (e) => { const d = e.target.closest("[data-drop]"); if (d) { e.preventDefault(); d.classList.remove("is-over"); if (e.dataTransfer.files.length) upload(e.dataTransfer.files); } });
+  /* ==================== b) Login + eigene Übersicht ==================== */
+  if (!cfg.anonKey) { app.innerHTML = `<div class="pp-card"><p class="pp-muted">${esc(L.noSetup)}</p></div>`; return; }
+  await new Promise((res) => { const s = document.createElement("script"); s.src = "vendor/js/supabase.js"; s.onload = res; s.onerror = res; document.head.appendChild(s); });
+  if (!window.supabase) { app.innerHTML = `<div class="pp-card"><p class="pp-muted">${esc(L.noSetup)}</p></div>`; return; }
+  const sb = window.supabase.createClient(cfg.url, cfg.anonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: "pp-partner-auth" } });
+  const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent);
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const V = { session: null, me: null, tab: "open", detail: null, busy: false, mode: "", msg: "", checking: false, info: "", needPassword: authType === "invite" || authType === "recovery" };
+  V.onBooking = (b) => { const i = (V.me?.bookings || []).findIndex((x) => x.bid === b.bid); if (i >= 0) V.me.bookings[i] = { ...V.me.bookings[i], ...b, due_at: V.me.bookings[i].due_at }; };
 
-  try {
-    const r = await fetch(`${fn}?t=${encodeURIComponent(token)}`);
-    if (!r.ok) throw new Error();
-    B = (await r.json()).booking;
-    L = TX[B.language] || L;
-    document.documentElement.lang = B.language || "tr";
+  const authed = async (body, method = "POST", qs = "") => {
+    const { data } = await sb.auth.getSession();
+    const tok = data.session?.access_token;
+    const r = await fetch(fn + qs, { method, headers: { Authorization: `Bearer ${tok}`, apikey: cfg.anonKey, ...(body && !(body instanceof FormData) ? { "Content-Type": "application/json" } : {}) }, body: body ? (body instanceof FormData ? body : JSON.stringify(body)) : undefined });
+    const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || "server"); return d;
+  };
+  const loadMe = async () => { try { V.me = await authed(null, "GET", "?me=1"); V.err = ""; } catch (e) { V.me = null; V.err = e.message; } };
+
+  function topBar() {
+    top.innerHTML = `<span class="pp-logo">pasaport<em>.io</em></span>${V.session ? `<span class="pp-topr"><span class="pp-tag">Partner</span><button class="pp-link" data-logout>${esc(L.logout)}</button></span>` : `<span class="pp-tag">Partner</span>`}`;
+  }
+
+  async function pushState() {
+    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return "unsupported";
+    if (Notification.permission === "denied") return "denied";
+    try { const reg = await navigator.serviceWorker.getRegistration(); const sub = await reg?.pushManager.getSubscription(); return sub ? "on" : "off"; } catch (_) { return "off"; }
+  }
+  const b64ToBytes = (s) => { const t = s.replace(/-/g, "+").replace(/_/g, "/"); const raw = atob(t + "===".slice((t.length + 3) % 4)); return Uint8Array.from(raw, (c) => c.charCodeAt(0)); };
+  async function enablePush() {
+    if (!V.me?.push?.on || !V.me.push.key) { V.info = L.pushOff; return render(); }
+    try {
+      const perm = await Notification.requestPermission();
+      if (perm !== "granted") { V.info = L.pushDenied; return render(); }
+      const reg = await navigator.serviceWorker.register("sw.js");
+      await navigator.serviceWorker.ready;
+      const sub = (await reg.pushManager.getSubscription()) || (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(V.me.push.key) }));
+      await authed({ action: "push_sub", sub: sub.toJSON() });
+      V.info = L.pushActive; V.push = "on";
+    } catch (_) { V.info = L.err; }
     render();
-  } catch (_) { app.innerHTML = `<div class="pp-card"><p>${esc(L.notFound)}</p></div>`; }
+  }
+
+  function listCard(b) {
+    const cd = isOpen(b) && b.due_at ? countdown(b.due_at) : null;
+    return `<button class="pp-item" data-open="${esc(b.bid)}">
+      <span class="pp-item__top"><b>${esc(L[b.product] || b.product)} · ${esc(b.airport)}</b><span class="pp-pill ${cls(b.status)}">${esc(L.st[b.status] || b.status)}</span></span>
+      <span class="pp-item__mid">${esc(fmtDate(b.travel_date))}${b.travel_time ? ` · ${esc(b.travel_time)}` : ""}${b.flight ? ` · ${esc(b.flight)}` : ""} · ${esc(b.persons)} kişi</span>
+      ${cd ? `<span class="pp-item__due ${cd.c}">${esc(L.due)} ${esc(fmtDue(b.due_at))} · ${esc(cd.t)}</span>` : ""}
+      ${b.test ? `<span class="pp-item__test">TEST</span>` : ""}
+    </button>`;
+  }
+
+  async function render() {
+    topBar();
+    if (V.needPassword && V.session) {
+      app.innerHTML = `<form class="pp-card pp-form" data-setpw><h1 class="pp-h">${esc(L.setTitle)}</h1><p class="pp-muted">${esc(L.setText)}</p>
+        <label>${esc(L.password)}<input type="password" name="pw" minlength="8" autocomplete="new-password" required></label>
+        <button class="pp-btn pp-btn--green" ${V.busy ? "disabled" : ""}>${esc(L.setBtn)}</button>${V.msg ? `<p class="pp-err">${esc(V.msg)}</p>` : ""}</form>`;
+      return;
+    }
+    if (!V.session) {
+      app.innerHTML = `<form class="pp-card pp-form" data-login><h1 class="pp-h">${esc(L.loginTitle)}</h1><p class="pp-muted">${esc(L.loginText)}</p>
+        <label>${esc(L.email)}<input type="email" name="email" autocomplete="username" required></label>
+        <label>${esc(L.password)}<input type="password" name="pw" autocomplete="current-password" required></label>
+        <button class="pp-btn pp-btn--green" ${V.busy ? "disabled" : ""}>${esc(L.login)}</button>
+        <button type="button" class="pp-link" data-forgot>${esc(L.forgot)}</button>
+        ${V.msg ? `<p class="pp-err">${esc(V.msg)}</p>` : ""}${V.info ? `<p class="pp-ok">${esc(V.info)}</p>` : ""}</form>`;
+      return;
+    }
+    if (!V.me) { app.innerHTML = `<div class="pp-card"><p>${esc(V.err === "no_partner" ? L.notPartner : L.err)}</p></div>`; return; }
+    if (V.detail) {
+      const b = V.me.bookings.find((x) => x.bid === V.detail);
+      if (b) { app.innerHTML = bookingHtml(b, V, { back: true }); return; }
+      V.detail = null;
+    }
+    const all = V.me.bookings || [];
+    const groups = { open: all.filter(isOpen).sort((a, b) => new Date(a.due_at) - new Date(b.due_at)), done: all.filter((b) => b.status === "delivered").reverse(), missed: all.filter((b) => ["failed", "declined", "cancelled"].includes(b.status)).reverse() };
+    const list = groups[V.tab];
+    const ps = V.push || (V.push = await pushState());
+    app.innerHTML = `
+      <section class="pp-card pp-hello"><h1 class="pp-h">${esc(L.hello)}, ${esc(V.me.partner.name)}</h1><p class="pp-muted">${esc(L.deadlineInfo(V.me.cutoff))}</p></section>
+      <section class="pp-card pp-push">
+        <div><b>🔔 ${esc(L.pushTitle)}</b><p class="pp-muted">${esc(ps === "on" ? L.pushActive : L.pushText)}</p></div>
+        ${ps === "on" ? `<button class="pp-btn pp-btn--ghost pp-btn--sm" data-pushtest>${esc(L.pushTest)}</button>`
+          : ps === "unsupported" ? (isIOS && !standalone ? `<p class="pp-hint">${L.iosHint}</p>` : `<p class="pp-muted">${esc(L.pushNo)}</p>`)
+          : ps === "denied" ? `<p class="pp-err">${esc(L.pushDenied)}</p>` : `<button class="pp-btn pp-btn--green pp-btn--sm" data-pushon>${esc(L.pushOn)}</button>`}
+        ${V.info ? `<p class="pp-ok">${esc(V.info)}</p>` : ""}
+      </section>
+      <div class="pp-tabs" role="tablist">${[["open", L.tabOpen], ["done", L.tabDone], ["missed", L.tabMissed]].map(([k, l]) => `<button role="tab" aria-selected="${V.tab === k}" class="${V.tab === k ? "is-on" : ""}" data-tab="${k}">${esc(l)} <small>${groups[k].length}</small></button>`).join("")}</div>
+      <div class="pp-list">${list.length ? list.map(listCard).join("") : `<p class="pp-muted pp-empty">${esc({ open: L.emptyOpen, done: L.emptyDone, missed: L.emptyMissed }[V.tab])}</p>`}</div>`;
+  }
+
+  const w = wireBooking(V, (body) => authed(body), { get id() { return V.detail; } }, render);
+  // key mit Getter wird bei FormData/Objekt-Spread ausgewertet → aktuelle Buchung
+  app.addEventListener("click", async (e) => {
+    const o = e.target.closest("[data-open]"); if (o) { V.detail = o.dataset.open; V.msg = ""; scrollTo(0, 0); return render(); }
+    if (e.target.closest("[data-back]")) { V.detail = null; await loadMe(); return render(); }
+    const tb = e.target.closest("[data-tab]"); if (tb) { V.tab = tb.dataset.tab; return render(); }
+    if (e.target.closest("[data-pushon]")) return enablePush();
+    if (e.target.closest("[data-pushtest]")) { try { await authed({ action: "push_test" }); V.info = L.pushTestOk; } catch (_) { V.info = L.err; } return render(); }
+    if (e.target.closest("[data-forgot]")) {
+      const email = app.querySelector("[name=email]")?.value.trim();
+      if (!email) { V.msg = L.email + "?"; return render(); }
+      await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+      V.msg = ""; V.info = L.forgotSent; return render();
+    }
+    if (V.detail) return w.click(e);
+  });
+  top.addEventListener("click", async (e) => { if (e.target.closest("[data-logout]")) { await sb.auth.signOut(); V.session = null; V.me = null; V.detail = null; render(); } });
+  app.addEventListener("change", (e) => { if (V.detail) w.change(e); });
+  dragWire(() => w);
+  app.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = e.target;
+    if (f.matches("[data-login]")) {
+      V.busy = true; V.msg = ""; V.info = ""; render();
+      const { data, error } = await sb.auth.signInWithPassword({ email: f.email.value.trim(), password: f.pw.value });
+      V.busy = false;
+      if (error) { V.msg = L.loginErr; return render(); }
+      V.session = data.session; await loadMe(); return render();
+    }
+    if (f.matches("[data-setpw]")) {
+      const pw = f.pw.value; if (pw.length < 8) { V.msg = L.setText; return render(); }
+      V.busy = true; render();
+      const { error } = await sb.auth.updateUser({ password: pw });
+      V.busy = false;
+      if (error) { V.msg = L.err; return render(); }
+      V.needPassword = false; V.info = L.setOk; history.replaceState(null, "", location.pathname);
+      await loadMe(); return render();
+    }
+  });
+
+  const { data } = await sb.auth.getSession();
+  V.session = data.session;
+  sb.auth.onAuthStateChange((ev, s) => { V.session = s; if (ev === "PASSWORD_RECOVERY") { V.needPassword = true; render(); } });
+  if (V.session) await loadMe();
+  render();
+  // Übersicht frisch halten (Countdown + neue Buchungen), nicht während einer Aktion
+  setInterval(async () => { if (V.session && !V.busy && !V.detail) { await loadMe(); render(); } else if (V.detail && !V.busy) render(); }, 60e3);
+  document.addEventListener("visibilitychange", async () => { if (!document.hidden && V.session && !V.busy) { await loadMe(); render(); } });
 })();

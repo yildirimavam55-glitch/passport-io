@@ -37,3 +37,33 @@ textarea:focus, .pp-btn:focus-visible { outline: 2px solid var(--green); outline
 .pp-done { text-align: center; } .pp-done .pp-big { font-size: 44px; line-height: 1; }
 .pp-err { color: var(--red); font-weight: 600; margin: 8px 0 0; }
 details summary { cursor: pointer; color: var(--muted); }
+
+/* Login + Übersicht (12/2026) */
+.pp-topr { display: inline-flex; align-items: center; gap: 10px; }
+.pp-link { background: none; border: 0; padding: 6px 0; color: var(--green); font: inherit; font-weight: 600; cursor: pointer; text-align: left; }
+.pp-form { display: grid; gap: 12px; }
+.pp-form label { display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
+.pp-form input { min-height: 50px; border-radius: 12px; border: 1px solid var(--line); background: #0e1311; color: var(--text); font: inherit; padding: 0 14px; }
+.pp-form input:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+.pp-ok { color: var(--green); font-weight: 600; margin: 4px 0 0; }
+.pp-hint { margin: 8px 0 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+.pp-hint b { color: var(--text); }
+.pp-push { display: grid; gap: 10px; }
+.pp-push p { margin: 2px 0 0; }
+.pp-btn--sm { min-height: 44px; }
+.pp-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+.pp-tabs button { min-height: 42px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; }
+.pp-tabs button.is-on { background: var(--green); color: var(--green-ink); }
+.pp-tabs small { opacity: .75; font-weight: 600; }
+.pp-list { display: grid; gap: 10px; }
+.pp-empty { text-align: center; padding: 24px 0; }
+.pp-item { position: relative; display: grid; gap: 6px; width: 100%; text-align: left; padding: 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; cursor: pointer; }
+.pp-item:active { transform: scale(.99); }
+.pp-item__top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.pp-item__mid { color: var(--muted); font-size: 14px; }
+.pp-item__due { font-size: 14px; font-weight: 700; color: var(--green); }
+.pp-item__due.warn { color: var(--amber); } .pp-item__due.bad { color: var(--red); }
+.pp-item__test { position: absolute; top: -8px; right: 12px; background: var(--amber); color: #201600; font-size: 11px; font-weight: 800; border-radius: 6px; padding: 2px 6px; }
+.pp-pill.warn, .pp-pill.bad, .pp-pill.ok { white-space: nowrap; }
+.pp-qr { display: block; padding: 0 8px 8px; font-size: 11px; font-style: normal; color: var(--muted); line-height: 1.35; }
+.pp-qr.ok { color: var(--green); } .pp-qr.bad { color: var(--red); font-weight: 600; }

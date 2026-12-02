@@ -1,0 +1,44 @@
+# Push-Benachrichtigungen (Partner-Portal): VAPID-Schlüsselpaar erzeugen und direkt in Supabase speichern.
+# Der Schlüssel erscheint nirgends (nicht im Log, nicht im Repo). Läuft nur von Hand und nur,
+# wenn noch keine Schlüssel gesetzt sind (neu erzeugen nur mit „force“ – dann müssen Partner Bildirimleri neu aktivieren).
+name: Push-Schlüssel anlegen
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Vorhandene Schlüssel ersetzen (alle Geräte müssen sich neu anmelden)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  keys:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+    steps:
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.122.1
+      - name: Schlüssel erzeugen und speichern
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          set -e
+          if supabase secrets list --project-ref "$PROJECT_REF" | grep -q "VAPID_PRIVATE_KEY" && [ "$FORCE" != "true" ]; then
+            echo "Push-Schlüssel sind schon gesetzt – nichts zu tun."; exit 0
+          fi
+          node -e '
+            const c = require("crypto");
+            const { publicKey, privateKey } = c.generateKeyPairSync("ec", { namedCurve: "prime256v1" });
+            const pub = publicKey.export({ format: "jwk" }), prv = privateKey.export({ format: "jwk" });
+            const raw = Buffer.concat([Buffer.from([4]), Buffer.from(pub.x, "base64url"), Buffer.from(pub.y, "base64url")]).toString("base64url");
+            require("fs").writeFileSync(process.env.RUNNER_TEMP + "/vapid.env", `VAPID_PUBLIC_KEY=${raw}\nVAPID_PRIVATE_KEY=${prv.d}\nVAPID_SUBJECT=mailto:support@pasaport.io\n`, { mode: 0o600 });
+          '
+          supabase secrets set --project-ref "$PROJECT_REF" --env-file "$RUNNER_TEMP/vapid.env" > /dev/null
+          rm -f "$RUNNER_TEMP/vapid.env"
+          echo "Push-Schlüssel gespeichert (VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT)."

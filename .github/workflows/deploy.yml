@@ -37,7 +37,7 @@ jobs:
           mkdir _site
           # Blog-Übersicht aus content/posts erzeugen, dazu sitemap.xml und robots.txt
           node tools/build-blog.js _site "${SITE_URL}"
-          cp -r index.html install.html blog.html account.html page.html partner.html 404.html offline.html sw.js manifest.webmanifest css js content img admin api fonts vendor _site/
+          cp -r index.html install.html blog.html account.html page.html partner.html 404.html offline.html sw.js manifest.webmanifest manifest-partner.webmanifest css js content img admin api fonts vendor _site/
           touch _site/.nojekyll
           # Versionsnummer anhängen, damit Besucher Änderungen sofort sehen
           V=$(echo "$GITHUB_SHA" | cut -c1-8)

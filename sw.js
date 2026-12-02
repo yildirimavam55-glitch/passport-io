@@ -30,3 +30,21 @@ self.addEventListener("fetch", (e) => {
   if (versioned || /\/(fonts|vendor|img)\//.test(p) || /\.(woff2?|png|jpe?g|webp|svg)$/.test(p)) return e.respondWith(cacheFirst(req));
   e.respondWith(networkFirst(req)); // content/*.json, blog.json, unversionierte JS/CSS
 });
+
+/* Push-Benachrichtigungen (Partner-Portal: neue Rezervasyon, Hatırlatma, Son 1 saat) */
+self.addEventListener("push", (e) => {
+  let m = {};
+  try { m = e.data ? e.data.json() : {}; } catch (_) { m = { body: e.data ? e.data.text() : "" }; }
+  e.waitUntil(self.registration.showNotification(m.title || "pasaport.io Partner", {
+    body: m.body || "", tag: m.tag || undefined, renotify: !!m.tag, requireInteraction: !!m.urgent,
+    icon: "img/app/icon-192.png", badge: "img/app/icon-192.png", data: { url: m.url || "partner.html" },
+  }));
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const url = new URL(e.notification.data?.url || "partner.html", self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
+    const w = list.find((c) => c.url.includes("partner.html"));
+    return w ? w.navigate(url).then((c) => (c || w).focus()) : self.clients.openWindow(url);
+  }));
+});

@@ -1019,17 +1019,19 @@
           <label class="pl-switch" style="align-self:center"><input type="checkbox" name="active" ${editP?.active === false ? "" : "checked"}> Aktif</label>
           <div class="pl-actions"><button class="pl-btn pl-btn--green" type="submit">${editP ? "Kaydet" : "Ekle"}</button>${editP ? `<button type="button" class="pl-btn pl-btn--line" data-apclear>Vazgeç</button>` : ""}</div>
         </form></div>
-      <div class="pl-card">${table(["Ad", "E-posta", "WhatsApp", "Dil", "Durum", ""], d.partners.map((p) => `<tr><td><b>${esc(p.name)}</b>${p.notes ? `<br><span class="pl-note">${esc(p.notes)}</span>` : ""}</td><td>${esc(p.email || "–")}</td><td>${p.whatsapp ? `<a href="https://wa.me/${esc(p.whatsapp)}" target="_blank" rel="noopener">+${esc(p.whatsapp)}</a>` : "–"}</td><td>${esc(p.language.toUpperCase())}</td><td>${p.active ? '<span class="pl-badge ok">Aktif</span>' : '<span class="pl-badge">Kapalı</span>'}</td>
-        <td class="pl-actions"><button class="pl-btn pl-btn--sm" data-apedit="${esc(p.id)}">Düzenle</button><button class="pl-btn pl-btn--sm pl-btn--red" data-apdel="${esc(p.id)}">Sil</button></td></tr>`), "Henüz partner yok.")}</div>`;
+      <p class="pl-help"><b>Partner portalı (giriş + bildirim):</b> „Giriş daveti“ ile partnere e-posta gider, kendi şifresini belirler. <code>partner.html</code> adresinde yalnızca kendi rezervasyonlarını görür, QR/voucher yükler ve telefonuna anlık bildirim alır. Teslim süresi: uçuştan ${esc(String(S.cutoff_hours))} saat önce (Ayarlar).</p>
+      <div class="pl-card">${table(["Ad", "E-posta", "WhatsApp", "Dil", "Durum", "Portal girişi", ""], d.partners.map((p) => `<tr><td><b>${esc(p.name)}</b>${p.notes ? `<br><span class="pl-note">${esc(p.notes)}</span>` : ""}</td><td>${esc(p.email || "–")}</td><td>${p.whatsapp ? `<a href="https://wa.me/${esc(p.whatsapp)}" target="_blank" rel="noopener">+${esc(p.whatsapp)}</a>` : "–"}</td><td>${esc(p.language.toUpperCase())}</td><td>${p.active ? '<span class="pl-badge ok">Aktif</span>' : '<span class="pl-badge">Kapalı</span>'}</td>
+        <td>${p.user_id ? `<span class="pl-badge ok">Bağlı</span><br><span class="pl-note">davet: ${esc(p.invited_at ? new Date(p.invited_at).toLocaleDateString("tr-TR") : "–")}</span>` : p.email ? '<span class="pl-badge">Yok</span>' : '<span class="pl-note">önce e-posta ekle</span>'}</td>
+        <td class="pl-actions">${p.email ? `<button class="pl-btn pl-btn--sm pl-btn--green" data-apinv="${esc(p.id)}">${p.user_id ? "Daveti tekrar gönder" : "Giriş daveti gönder"}</button>` : ""}${p.user_id ? `<button class="pl-btn pl-btn--sm pl-btn--line" data-apunl="${esc(p.id)}">Girişi kaldır</button>` : ""}<button class="pl-btn pl-btn--sm" data-apedit="${esc(p.id)}">Düzenle</button><button class="pl-btn pl-btn--sm pl-btn--red" data-apdel="${esc(p.id)}">Sil</button></td></tr>`), "Henüz partner yok.")}</div>`;
     if (tab === "settings") body = `
       <div class="pl-two"><div class="pl-card"><h2>Kurallar</h2>
         <form class="pl-form" data-aset style="grid-template-columns:repeat(2,minmax(0,1fr))">
           <label class="pl-switch" style="grid-column:span 2"><input type="checkbox" name="enabled" ${S.enabled ? "checked" : ""}> Sitede Lounge/Fast Track rezervasyonu aç</label>
           <label class="pl-field">Kâr payı (%)<input name="markup_pct" type="number" min="0" max="500" step="1" value="${S.markup_pct}"></label>
-          <label class="pl-field">Partner teslim süresi (saat)<input name="sla_hours" type="number" min="1" max="168" step="0.5" value="${S.sla_hours}"></label>
+          <input type="hidden" name="sla_hours" value="${S.sla_hours}">
           <label class="pl-field">Hatırlatma sonrası (saat)<input name="reminder_hours" type="number" min="0.5" max="48" step="0.5" value="${S.reminder_hours}"></label>
           <label class="pl-field">En fazla hatırlatma<input name="max_reminders" type="number" min="0" max="5" value="${S.max_reminders}"></label>
-          <label class="pl-field">Kalkıştan kaç saat önce “kaçırıldı”<input name="cutoff_hours" type="number" min="0" max="48" step="0.5" value="${S.cutoff_hours}"></label>
+          <label class="pl-field">Teslim süresi: QR uçuştan en geç kaç saat önce (sonra “kaçırıldı”)<input name="cutoff_hours" type="number" min="0" max="48" step="0.5" value="${S.cutoff_hours}"></label>
           <span></span>
           <label class="pl-switch" style="grid-column:span 2"><input type="checkbox" name="auto_send" ${S.auto_send ? "checked" : ""}> Ödenen rezervasyonu otomatik partnere gönder</label>
           <label class="pl-switch" style="grid-column:span 2"><input type="checkbox" name="send_test" ${S.send_test ? "checked" : ""}> Test siparişlerini de partnere gönder</label>
@@ -1133,6 +1135,10 @@
     if (ape) { const d = await api("GET", "?view=airport"); sessionStorage.setItem("pl_air_ep", JSON.stringify(d.partners.find((p) => p.id === ape.dataset.apedit) || null)); return airport(); }
     if (e.target.closest("[data-apclear]")) { sessionStorage.removeItem("pl_air_ep"); return airport(); }
     const apd = e.target.closest("[data-apdel]");
+    const inv = e.target.closest("[data-apinv]");
+    if (inv) { inv.disabled = true; await api("POST", "", { action: "airport_partner_invite", id: inv.dataset.apinv }).then((r) => toast(r.how === "linked" ? "Bu e-posta zaten kayıtlı – hesap bağlandı, şifre belirleme e-postası gönderildi." : "Davet gönderildi."), (err) => toast(err.message === "no_email" ? "Partnerin e-postası yok." : "Davet gönderilemedi: " + err.message)); return airport(); }
+    const unl = e.target.closest("[data-apunl]");
+    if (unl) { if (!sure(unl, "Portal girişi kaldırılsın mı?")) return; await api("POST", "", { action: "airport_partner_unlink", id: unl.dataset.apunl }).then(() => toast("Giriş kaldırıldı."), () => toast("Olmadı.")); return airport(); }
     if (apd) { if (!sure(apd, "Sil?")) return; await api("POST", "", { action: "airport_partner_delete", id: apd.dataset.apdel }).then(() => toast("Silindi."), () => toast("Silinemedi.")); return airport(); }
   });
   app.addEventListener("change", async (e) => {
