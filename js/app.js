@@ -2138,8 +2138,11 @@
       $("[data-dval]", box).textContent = t("days", { n: dDays });
       $$("[data-daily]", modal).forEach((b) => b.classList.toggle("is-off", !quoteOf(Number(b.dataset.daily), dDays)));
       const q = quoteOf(dSel, dDays);
+      // Ergebnis als große, ausgewählte Karte (Stil wie bei großen Anbietern)
       $("[data-dsum]", box).innerHTML = q
-        ? `<span>${esc(t("perDay", { gb: String(dSel).replace(".", ",") }))} · ${esc(t("days", { n: dDays }))}</span><b>${eur(q.price)}</b><small>${esc(t("pricePerDay", { p: eur(Math.round((q.price / dDays) * 100) / 100) }))}</small>`
+        ? `<div class="unl-card__top"><b>${icon("wifi")} ${esc(t("tabUnlimited"))}</b><span class="unl-card__price">${eur(q.price)}</span></div>
+           <p class="unl-card__note">${esc(dailyShort(dSel))}</p>
+           <div class="unl-card__meta"><span>${esc(t("perDay", { gb: String(dSel).replace(".", ",") }))} · ${esc(t("days", { n: dDays }))}</span><span>${esc(t("pricePerDay", { p: eur(Math.round((q.price / dDays) * 100) / 100) }))}</span></div>`
         : `<span class="plan-days__na">${esc(t("dayNA"))}</span>`;
       const buy = $(".plan-buy", modal);
       if (unlTab && buy) { buy.disabled = !q; $("span", buy).textContent = q ? eur(q.price) : "–"; }

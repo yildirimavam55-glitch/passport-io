@@ -2429,3 +2429,26 @@ body { font-size: 16px; line-height: 1.6; }
 [data-theme="light"] .pref--foot, [data-theme="light"] .footer__prefs .pref + .pref { border-color: var(--line) !important; }
 [data-theme="light"] .pref--foot summary > span:first-child { color: var(--ink-2); }
 [data-theme="light"] .footer__grid > .fcol { border-color: var(--line); }
+
+
+/* Unbegrenzt (12/2026): ruhiger Aufbau – Stufe, Tage, dann eine große ausgewählte Karte */
+.modal__panel--plans:has([data-daypick]) [data-dnote] { display: none; }
+.plan-daily > span, .plan-days__l { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.plan-daily { gap: 8px; margin-bottom: 18px; }
+.plan-daily button { height: 46px; border-radius: 14px; font-size: 15px; }
+.plan-days { padding: 0; background: none; border: 0; margin-bottom: 16px; }
+.plan-days__chips { gap: 8px; }
+.plan-days__chips button { height: 44px; border-radius: 12px; font-size: 15px; }
+.plan-days__step { margin-top: 12px; justify-content: space-between; padding: 6px; border: 1px solid var(--line); border-radius: 999px; }
+.plan-days__step button { width: 40px; height: 40px; }
+.plan-days__step output { font-size: 18px; font-weight: 700; }
+.plan-days__sum { display: block; margin-top: 16px; padding: 18px 18px 16px; border: 2px solid var(--green); border-radius: 20px; background: var(--paper); text-align: start; box-shadow: 0 10px 30px -18px rgba(46,245,138,.55); }
+[data-theme="dark"] .plan-days__sum { background: #15201b; }
+.unl-card__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.unl-card__top b { display: inline-flex; align-items: center; gap: 8px; font-size: 20px; letter-spacing: -.01em; color: var(--ink); }
+.unl-card__top b svg { width: 20px; height: 20px; color: var(--green-ink, var(--green)); }
+[data-theme="dark"] .unl-card__top b svg { color: var(--green); }
+.unl-card__price { font-size: 26px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); unicode-bidi: isolate; }
+.unl-card__note { margin: 8px 0 10px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.unl-card__meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
+.plan-days__sum .plan-days__na { display: block; text-align: center; }
