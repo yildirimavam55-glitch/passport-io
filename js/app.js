@@ -1865,14 +1865,21 @@
   $("#footer").innerHTML = `
     <div class="container">
       <div class="footer__grid">
-        <div class="footer__brand"><a href="index.html" class="logo"><svg class="logo__mark"><use href="#i-pass"/></svg>${brand}</a><p>${esc(F.tagline)}</p></div>
-        ${(F.columns || []).map((col) => `<div><h4>${esc(col.title)}</h4>${(col.links || []).map((l) => `<a href="${esc(href(l.url))}">${esc(l.label)}</a>`).join("")}</div>`).join("")}
+        <div class="footer__brand"><a href="index.html" class="logo"><svg class="logo__mark"><use href="#i-pass"/></svg>${brand}</a><p>${esc(F.tagline)}</p>
+          ${AI.contactEmail ? `<p class="footer__contact">${icon("mail")} <a href="mailto:${esc(AI.contactEmail)}">${esc(AI.contactEmail)}</a></p>` : ""}</div>
+        ${(F.columns || []).map((col, i) => `<div class="fcol"><h4><button type="button" class="fcol__btn" aria-expanded="false" aria-controls="fcol-${i}" data-fcol>${esc(col.title)}${icon("chev-r")}</button></h4><div class="fcol__links" id="fcol-${i}">${(col.links || []).map((l) => `<a href="${esc(href(l.url))}">${esc(l.label)}</a>`).join("")}</div></div>`).join("")}
       </div>
       ${(F.payments || []).length ? `<div class="footer__pay" role="group" aria-label="${esc(t("payMethods"))}">${F.payments.map(payLogo).join("")}</div>` : ""}
-      ${AI.contactEmail ? `<p class="footer__contact">${icon("mail")} <a href="mailto:${esc(AI.contactEmail)}">${esc(AI.contactEmail)}</a></p>` : ""}
       <div class="footer__prefs">${prefRows("pref pref--foot")}</div>
-      <div class="footer__bottom"><span>${esc(F.copyright)}</span><nav>${(F.legal || []).map((l) => `<a href="${esc(href(l.url))}">${esc(l.label)}</a>`).join("")}</nav></div>
+      <div class="footer__bottom"><nav>${(F.legal || []).map((l) => `<a href="${esc(href(l.url))}">${esc(l.label)}</a>`).join("")}</nav><span>${esc(F.copyright)}</span></div>
     </div>`;
+
+  // Fußzeile auf dem Handy: Spalten auf-/zuklappen
+  $("#footer").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-fcol]"); if (!b) return;
+    const on = b.getAttribute("aria-expanded") !== "true";
+    b.setAttribute("aria-expanded", String(on)); b.closest(".fcol").classList.toggle("is-open", on);
+  });
 
   // Suchfelder & Geräte-Check verdrahten
   $$("[data-search]").forEach(wireSearch);
