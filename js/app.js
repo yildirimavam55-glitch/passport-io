@@ -1817,6 +1817,8 @@
       <button type="button" class="lina-fab__btn" data-fab-open aria-label="${esc(t("linaBubble"))}">${icon("chat")}<img src="img/lina-avatar.webp" alt="" width="56" height="56"><i class="lina-fab__dot"></i></button>`;
     document.body.appendChild(w);
     // immer sichtbar (ganze Seite), nur nicht über offenen Fenstern/Warenkorb/Menü
+    let helpOn = false;
+    if (help) new IntersectionObserver(([e]) => { helpOn = e.isIntersecting; }, { threshold: 0.35 }).observe(help);
     const sync = () => w.classList.toggle("is-shown", !document.querySelector(".modal:not([hidden]), .cart.is-open, .nav.is-open"));
     addEventListener("scroll", sync, { passive: true }); sync();
     // Menü auf/zu, Fenster, Warenkorb: sofort nachziehen
@@ -1826,9 +1828,9 @@
       if (e.target.closest("[data-fab-x]")) { w.querySelector(".lina-fab__tip")?.remove(); try { localStorage.setItem("pp_lina_tip", String(Date.now())); } catch (_) {} return; }
       if (!e.target.closest("[data-fab-open]")) return;
       w.querySelector(".lina-fab__tip")?.remove();
-      if (inAccount && window.PP_LINA) return window.PP_LINA.toggle();
-      help.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-      setTimeout(() => $("#assistant-input")?.focus({ preventScroll: true }), 600);
+      // Im Hilfe-Bereich: dort ins Eingabefeld; sonst Chat-Fenster in der Ecke
+      if (!inAccount && helpOn) { $("#assistant #assistant-input")?.focus(); return; }
+      if (window.PP_LINA) return window.PP_LINA.toggle();
     });
   })();
 
@@ -2466,7 +2468,7 @@
     $("#assistant-form", el).addEventListener("submit", (e) => { e.preventDefault(); const i = $("#assistant-input", el); const v = i.value.trim(); if (!v) return; i.value = ""; ask(v); });
     add(esc(AI.greeting));
     // Frage aus einem Link (z. B. Kundenkonto): index.html?faq=<id>#assistant
-    { const fid = new URLSearchParams(location.search).get("faq"); const it = fid && HOME.byId[fid];
+    { const fid = !el.classList?.contains("lina-chat") && new URLSearchParams(location.search).get("faq"); const it = fid && HOME.byId[fid];
       if (it) setTimeout(() => { $(".assistant", el).scrollIntoView({ block: "center" }); ask(it.question, it); }, 700); }
 
     /* FAQ – automatisch nach Häufigkeit sortiert */
@@ -2506,7 +2508,7 @@
     return api;
   }
 
-  /* ---------- Lina als Chat-Fenster (Kundenkonto): window.PP_LINA.open(faqId?) ---------- */
+  /* ---------- Lina als Chat-Fenster in der Ecke (Konto + Startseite): window.PP_LINA.open(faqId?) ---------- */
   let linaChat = null;
   window.PP_LINA = {
     open(faqId) {
@@ -2516,12 +2518,17 @@
         m.innerHTML = `
           <div class="lina-chat__panel" role="dialog" aria-label="${esc(PERSONA.name)}">
             <div class="assistant">
-              <div class="assistant__head">
-                <img class="assistant__avatar" src="img/lina-avatar.webp" alt="" width="40" height="40">
-                <div><b>${esc(PERSONA.name)}</b><small><span class="dot"></span> ${esc(t("linaOnline"))}</small></div>
+              <div class="assistant__head lina-chat__top">
+                <img class="lina-chat__wave" src="img/lina-wave.webp" alt="" width="900" height="861" decoding="async">
+                <span class="lina-chat__av"><img src="img/lina-avatar.webp" alt="" width="52" height="52"><i></i></span>
+                <div class="lina-chat__who"><b>${esc(PERSONA.name)}</b><small><span class="dot"></span> ${esc(t("linaOnline"))}</small></div>
                 <button class="icon-btn lina-chat__x" type="button" data-lina-close aria-label="${esc(t("close"))}">${icon("x")}</button>
               </div>
               <div class="assistant__log" id="assistant-log" aria-live="polite"></div>
+              <div class="lina-chat__quick" data-quick>
+                <p>${esc(t("linaQuick"))}</p>
+                <div>${["which-package", "esim-not-working", "when-activate", "how-to-buy"].map((id) => (AI.faqs || []).find((f) => f.id === id)).filter(Boolean).map((f) => `<button type="button" data-quick-faq="${esc(f.id)}">${esc(f.question)}</button>`).join("")}</div>
+              </div>
               <form class="assistant__form" id="assistant-form" autocomplete="off">
                 <input type="text" id="assistant-input" placeholder="${esc(t("askPlaceholder"))}" aria-label="${esc(t("askLabel"))}" />
                 <button type="submit" class="assistant__send" aria-label="${esc(t("send"))}">${icon("send")}</button>
@@ -2530,12 +2537,18 @@
           </div>`;
         document.body.appendChild(m);
         const close = () => { m.hidden = true; document.body.classList.remove("lina-open"); };
-        m.addEventListener("click", (e) => { if (e.target.closest("[data-lina-close]")) close(); });
+        m.addEventListener("click", (e) => {
+          if (e.target.closest("[data-lina-close]")) return close();
+          const q = e.target.closest("[data-quick-faq]");
+          if (q) { $("[data-quick]", m)?.remove(); linaChat.api.faq(q.dataset.quickFaq); }
+        });
+        // Schnellfragen verschwinden, sobald selbst gefragt wird
+        m.addEventListener("submit", () => $("[data-quick]", m)?.remove(), true);
         document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !m.hidden) close(); });
         linaChat = { m, close, api: initAssistant(m) };
       }
       linaChat.m.hidden = false; document.body.classList.add("lina-open");
-      if (faqId) setTimeout(() => linaChat.api.faq(faqId), 250);
+      if (faqId) { $("[data-quick]", linaChat.m)?.remove(); setTimeout(() => linaChat.api.faq(faqId), 250); }
       else if (matchMedia("(min-width: 761px)").matches) setTimeout(() => $("#assistant-input", linaChat.m)?.focus(), 250);
     },
     toggle() { if (linaChat && !linaChat.m.hidden) linaChat.close(); else this.open(); },
