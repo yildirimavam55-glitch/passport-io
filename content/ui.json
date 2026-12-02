@@ -283,7 +283,15 @@
     "recentSeen": "Son baktıkların",
     "cartTrustQr": "QR kodun ödemeden hemen sonra hesabında",
     "cartTrustSafe": "Şifreli, güvenli bağlantı (SSL)",
-    "linaQuick": "Sık sorulanlar"
+    "linaQuick": "Sık sorulanlar",
+    "planEarn": "+ yaklaşık {v} Pasaport Para geri (%{pct})",
+    "ppTitle": "Her siparişte %{pct} geri",
+    "ppTitlePromo": "Kampanya: her siparişte %{pct} geri",
+    "ppText": "Ödediğin tutarın %{pct}'i Pasaport Para olarak hesabına geri gelir – bir sonraki yolculuğunda kullan.",
+    "ppP1": "Sonraki siparişte %100'e kadar kullanılabilir, {days} gün geçerli",
+    "ppP2": "Otomatik – kod yok, ekstra adım yok",
+    "ppP3": "Arkadaşını davet et: o %{fp} indirim, sen {re} kazanırsın",
+    "ppCta": "Pasaport Para'ma git"
   },
   "en": {
     "metaTitle": "pasaport.io – eSIM, lounge and Fast Track for your trip",
@@ -569,7 +577,15 @@
     "recentSeen": "Recently viewed",
     "cartTrustQr": "Your QR code is in your account right after payment",
     "cartTrustSafe": "Encrypted, secure connection (SSL)",
-    "linaQuick": "Popular questions"
+    "linaQuick": "Popular questions",
+    "planEarn": "+ about {v} back as Pasaport Para ({pct} %)",
+    "ppTitle": "{pct} % back on every order",
+    "ppTitlePromo": "Offer: {pct} % back on every order",
+    "ppText": "{pct} % of what you pay comes back to your account as Pasaport Para – use it on your next trip.",
+    "ppP1": "Use up to 100 % on your next order, valid for {days} days",
+    "ppP2": "Automatic – no code, no extra steps",
+    "ppP3": "Invite a friend: they get {fp} % off, you get {re}",
+    "ppCta": "Go to my Pasaport Para"
   },
   "de": {
     "metaTitle": "pasaport.io – eSIM, Lounge & Fast Track für deine Reise",
@@ -855,7 +871,15 @@
     "recentSeen": "Zuletzt angesehen",
     "cartTrustQr": "QR-Code direkt nach der Zahlung in deinem Konto",
     "cartTrustSafe": "Verschlüsselte, sichere Verbindung (SSL)",
-    "linaQuick": "Häufige Fragen"
+    "linaQuick": "Häufige Fragen",
+    "planEarn": "+ ca. {v} Pasaport Para zurück ({pct} %)",
+    "ppTitle": "{pct} % zurück bei jeder Bestellung",
+    "ppTitlePromo": "Aktion: {pct} % zurück bei jeder Bestellung",
+    "ppText": "{pct} % deines Kaufpreises kommen als Pasaport Para auf dein Konto zurück – für deine nächste Reise.",
+    "ppP1": "Bei der nächsten Bestellung bis 100 % einlösbar, {days} Tage gültig",
+    "ppP2": "Automatisch – ohne Code, ohne Extra-Schritt",
+    "ppP3": "Freunde einladen: dein Freund bekommt {fp} %, du {re}",
+    "ppCta": "Zu meinem Pasaport Para"
   },
   "ar": {
     "metaTitle": "pasaport.io – شريحة eSIM وصالات المطار والمسار السريع لرحلتك",
@@ -1141,7 +1165,15 @@
     "recentSeen": "شاهدتها مؤخرًا",
     "cartTrustQr": "رمز QR في حسابك فور الدفع",
     "cartTrustSafe": "اتصال آمن ومشفّر (SSL)",
-    "linaQuick": "أسئلة شائعة"
+    "linaQuick": "أسئلة شائعة",
+    "planEarn": "+ حوالي {v} تعود كرصيد Pasaport Para ({pct}٪)",
+    "ppTitle": "استرجع {pct}٪ مع كل طلب",
+    "ppTitlePromo": "عرض: استرجع {pct}٪ مع كل طلب",
+    "ppText": "يعود {pct}٪ مما تدفعه إلى حسابك كرصيد Pasaport Para – استخدمه في رحلتك القادمة.",
+    "ppP1": "يمكن استخدامه حتى 100٪ في طلبك القادم، صالح لمدة {days} يومًا",
+    "ppP2": "تلقائي – بلا رمز ولا خطوات إضافية",
+    "ppP3": "ادعُ صديقًا: يحصل على خصم {fp}٪ وتحصل أنت على {re}",
+    "ppCta": "إلى رصيد Pasaport Para"
   },
   "ru": {
     "metaTitle": "pasaport.io – eSIM, бизнес-залы и Fast Track для вашей поездки",
@@ -1427,7 +1459,15 @@
     "recentSeen": "Вы недавно смотрели",
     "cartTrustQr": "QR-код в личном кабинете сразу после оплаты",
     "cartTrustSafe": "Защищённое зашифрованное соединение (SSL)",
-    "linaQuick": "Частые вопросы"
+    "linaQuick": "Частые вопросы",
+    "planEarn": "+ около {v} вернётся как Pasaport Para ({pct} %)",
+    "ppTitle": "{pct} % назад с каждого заказа",
+    "ppTitlePromo": "Акция: {pct} % назад с каждого заказа",
+    "ppText": "{pct} % от суммы покупки возвращаются на ваш счёт как Pasaport Para – для следующей поездки.",
+    "ppP1": "Можно оплатить до 100 % следующего заказа, действует {days} дней",
+    "ppP2": "Автоматически – без кода и лишних шагов",
+    "ppP3": "Пригласите друга: ему скидка {fp} %, вам {re}",
+    "ppCta": "К моим Pasaport Para"
   },
   "fr": {
     "metaTitle": "pasaport.io – eSIM, salons et Fast Track pour votre voyage",
@@ -1713,7 +1753,15 @@
     "recentSeen": "Consultés récemment",
     "cartTrustQr": "Votre QR code est dans votre compte juste après le paiement",
     "cartTrustSafe": "Connexion chiffrée et sécurisée (SSL)",
-    "linaQuick": "Questions fréquentes"
+    "linaQuick": "Questions fréquentes",
+    "planEarn": "+ env. {v} remboursés en Pasaport Para ({pct} %)",
+    "ppTitle": "{pct} % remboursés sur chaque commande",
+    "ppTitlePromo": "Offre : {pct} % remboursés sur chaque commande",
+    "ppText": "{pct} % du montant payé reviennent sur votre compte en Pasaport Para – pour votre prochain voyage.",
+    "ppP1": "Utilisable jusqu'à 100 % sur la prochaine commande, valable {days} jours",
+    "ppP2": "Automatique – sans code, sans étape en plus",
+    "ppP3": "Parrainez un ami : il obtient {fp} %, vous {re}",
+    "ppCta": "Voir mes Pasaport Para"
   },
   "es": {
     "metaTitle": "pasaport.io – eSIM, salas VIP y Fast Track para tu viaje",
@@ -1999,7 +2047,15 @@
     "recentSeen": "Vistos recientemente",
     "cartTrustQr": "Tu código QR está en tu cuenta justo después del pago",
     "cartTrustSafe": "Conexión cifrada y segura (SSL)",
-    "linaQuick": "Preguntas frecuentes"
+    "linaQuick": "Preguntas frecuentes",
+    "planEarn": "+ aprox. {v} de vuelta en Pasaport Para ({pct} %)",
+    "ppTitle": "{pct} % de vuelta en cada pedido",
+    "ppTitlePromo": "Oferta: {pct} % de vuelta en cada pedido",
+    "ppText": "El {pct} % de lo que pagas vuelve a tu cuenta como Pasaport Para, para tu próximo viaje.",
+    "ppP1": "Canjeable hasta el 100 % en tu próximo pedido, válido {days} días",
+    "ppP2": "Automático: sin código ni pasos extra",
+    "ppP3": "Invita a un amigo: él obtiene un {fp} % y tú {re}",
+    "ppCta": "Ir a mi Pasaport Para"
   },
   "it": {
     "metaTitle": "pasaport.io – eSIM, lounge e Fast Track per il tuo viaggio",
@@ -2285,7 +2341,15 @@
     "recentSeen": "Visti di recente",
     "cartTrustQr": "Il codice QR è nel tuo account subito dopo il pagamento",
     "cartTrustSafe": "Connessione crittografata e sicura (SSL)",
-    "linaQuick": "Domande frequenti"
+    "linaQuick": "Domande frequenti",
+    "planEarn": "+ circa {v} di ritorno in Pasaport Para ({pct} %)",
+    "ppTitle": "{pct} % indietro su ogni ordine",
+    "ppTitlePromo": "Offerta: {pct} % indietro su ogni ordine",
+    "ppText": "Il {pct} % di quanto paghi torna sul tuo account come Pasaport Para, per il prossimo viaggio.",
+    "ppP1": "Utilizzabile fino al 100 % sul prossimo ordine, valido {days} giorni",
+    "ppP2": "Automatico: nessun codice, nessun passaggio in più",
+    "ppP3": "Invita un amico: lui ottiene il {fp} %, tu {re}",
+    "ppCta": "Vai ai miei Pasaport Para"
   },
   "pt": {
     "metaTitle": "pasaport.io – eSIM, sala VIP e Fast Track para sua viagem",
@@ -2571,7 +2635,15 @@
     "recentSeen": "Vistos recentemente",
     "cartTrustQr": "Seu QR code fica na sua conta logo após o pagamento",
     "cartTrustSafe": "Conexão criptografada e segura (SSL)",
-    "linaQuick": "Perguntas frequentes"
+    "linaQuick": "Perguntas frequentes",
+    "planEarn": "+ cerca de {v} de volta em Pasaport Para ({pct} %)",
+    "ppTitle": "{pct} % de volta em cada pedido",
+    "ppTitlePromo": "Oferta: {pct} % de volta em cada pedido",
+    "ppText": "{pct} % do valor pago volta para sua conta como Pasaport Para – para a próxima viagem.",
+    "ppP1": "Use até 100 % no próximo pedido, válido por {days} dias",
+    "ppP2": "Automático – sem código, sem etapas extras",
+    "ppP3": "Convide um amigo: ele ganha {fp} % e você {re}",
+    "ppCta": "Ir para meu Pasaport Para"
   },
   "nl": {
     "metaTitle": "pasaport.io – eSIM, lounge en Fast Track voor je reis",
@@ -2857,7 +2929,15 @@
     "recentSeen": "Onlangs bekeken",
     "cartTrustQr": "Je QR-code staat direct na betaling in je account",
     "cartTrustSafe": "Versleutelde, veilige verbinding (SSL)",
-    "linaQuick": "Veelgestelde vragen"
+    "linaQuick": "Veelgestelde vragen",
+    "planEarn": "+ ca. {v} terug als Pasaport Para ({pct} %)",
+    "ppTitle": "{pct} % terug bij elke bestelling",
+    "ppTitlePromo": "Actie: {pct} % terug bij elke bestelling",
+    "ppText": "{pct} % van wat je betaalt komt als Pasaport Para terug op je account – voor je volgende reis.",
+    "ppP1": "Tot 100 % te gebruiken bij je volgende bestelling, {days} dagen geldig",
+    "ppP2": "Automatisch – geen code, geen extra stap",
+    "ppP3": "Nodig een vriend uit: hij krijgt {fp} %, jij {re}",
+    "ppCta": "Naar mijn Pasaport Para"
   },
   "pl": {
     "metaTitle": "pasaport.io – eSIM, saloniki i Fast Track na Twoją podróż",
@@ -3143,7 +3223,15 @@
     "recentSeen": "Ostatnio oglądane",
     "cartTrustQr": "Kod QR jest na Twoim koncie zaraz po płatności",
     "cartTrustSafe": "Szyfrowane, bezpieczne połączenie (SSL)",
-    "linaQuick": "Częste pytania"
+    "linaQuick": "Częste pytania",
+    "planEarn": "+ ok. {v} wraca jako Pasaport Para ({pct} %)",
+    "ppTitle": "{pct} % zwrotu przy każdym zamówieniu",
+    "ppTitlePromo": "Promocja: {pct} % zwrotu przy każdym zamówieniu",
+    "ppText": "{pct} % zapłaconej kwoty wraca na Twoje konto jako Pasaport Para – na kolejną podróż.",
+    "ppP1": "Do 100 % przy następnym zamówieniu, ważne {days} dni",
+    "ppP2": "Automatycznie – bez kodu i dodatkowych kroków",
+    "ppP3": "Zaproś znajomego: on dostaje {fp} %, Ty {re}",
+    "ppCta": "Do moich Pasaport Para"
   },
   "ja": {
     "metaTitle": "pasaport.io – 旅行のためのeSIM、ラウンジ、ファストトラック",
@@ -3429,7 +3517,15 @@
     "recentSeen": "最近見た行き先",
     "cartTrustQr": "お支払い後すぐにQRコードがアカウントに表示されます",
     "cartTrustSafe": "暗号化された安全な通信（SSL）",
-    "linaQuick": "よくある質問"
+    "linaQuick": "よくある質問",
+    "planEarn": "+ 約{v}をPasaport Paraで還元（{pct}%）",
+    "ppTitle": "毎回のご注文で{pct}%還元",
+    "ppTitlePromo": "キャンペーン：毎回のご注文で{pct}%還元",
+    "ppText": "お支払い額の{pct}%がPasaport Paraとしてアカウントに戻り、次の旅行で使えます。",
+    "ppP1": "次回のご注文で最大100%利用可能、有効期限{days}日",
+    "ppP2": "自動付与 – コード入力も手続きも不要",
+    "ppP3": "友達を招待：友達は{fp}%オフ、あなたは{re}",
+    "ppCta": "Pasaport Paraを見る"
   },
   "ko": {
     "metaTitle": "pasaport.io – 여행을 위한 eSIM, 라운지, 패스트트랙",
@@ -3715,6 +3811,14 @@
     "recentSeen": "최근 본 여행지",
     "cartTrustQr": "결제 직후 QR 코드가 내 계정에 표시됩니다",
     "cartTrustSafe": "암호화된 안전한 연결 (SSL)",
-    "linaQuick": "자주 묻는 질문"
+    "linaQuick": "자주 묻는 질문",
+    "planEarn": "+ 약 {v}를 Pasaport Para로 적립 ({pct}%)",
+    "ppTitle": "모든 주문에 {pct}% 적립",
+    "ppTitlePromo": "이벤트: 모든 주문에 {pct}% 적립",
+    "ppText": "결제 금액의 {pct}%가 Pasaport Para로 계정에 적립되어 다음 여행에 사용할 수 있어요.",
+    "ppP1": "다음 주문에서 최대 100% 사용 가능, {days}일간 유효",
+    "ppP2": "자동 적립 – 코드도 추가 단계도 없어요",
+    "ppP3": "친구 초대: 친구는 {fp}% 할인, 나는 {re}",
+    "ppCta": "내 Pasaport Para 보기"
   }
 }

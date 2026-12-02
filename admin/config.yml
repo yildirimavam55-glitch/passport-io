@@ -105,6 +105,7 @@ collections:
                   - { label: "Popüler destinasyonlar", value: destinations }
                   - { label: "Güven (para iade, cihaz kontrolü)", value: trust }
                   - { label: "Bölgesel & global paketler", value: packages }
+                  - { label: "Pasaport Para (cashback)", value: wallet }
                   - { label: "eSIM nedir?", value: howto }
                   - { label: "Lounge & Fast Track", value: airport }
                   - { label: "Değerlendirmeler", value: reviews }

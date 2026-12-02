@@ -132,7 +132,7 @@
   const imgSrc = (v) => !v ? "" : uploaded[v] || (/^https?:|^data:/.test(v) ? v : "../" + String(v).replace(/^\//, ""));
 
   /* ---------- Startseite: Abschnitte ---------- */
-  const SECTION_LABELS = { hero: "Giriş görseli (hero)", destinations: "Popüler destinasyonlar", trust: "Güven (para iade, cihaz kontrolü)", packages: "Bölgesel & global paketler", howto: "eSIM nedir? (animasyon)", airport: "Lounge & Fast Track", reviews: "Değerlendirmeler", assistant: "Dijital asistan & SSS", blog: "Dergi / blog", newsletter: "Bülten" };
+  const SECTION_LABELS = { hero: "Giriş görseli (hero)", destinations: "Popüler destinasyonlar", trust: "Güven (para iade, cihaz kontrolü)", packages: "Bölgesel & global paketler", wallet: "Pasaport Para (cashback)", howto: "eSIM nedir? (animasyon)", airport: "Lounge & Fast Track", reviews: "Değerlendirmeler", assistant: "Dijital asistan & SSS", blog: "Dergi / blog", newsletter: "Bülten" };
   const GENERAL = [["theme", "Marka renkleri"], ["brand", "Marka"], ["announcement", "Duyuru çubuğu"], ["nav", "Menü"], ["footer", "Alt bilgi"], ["preview", "Önizleme notu"], ["api", "Fiyat arayüzü"]];
   const siteField = (name) => state.file.fields.find((f) => f.name === name);
 

@@ -100,7 +100,7 @@ window.PP_ACCOUNT = function (ctx) {
   const say = (text, ok) => { const m = $(".acct-msg"); if (m) { m.textContent = text || ""; m.classList.toggle("is-ok", !!ok); } };
   const busy = (form, on) => { const b = $("button[type=submit]", form); if (b) { b.disabled = on; b.classList.toggle("is-busy", on); } };
   const go = (view, data) => { state.data = data || {}; location.hash = view; render(); };
-  const state = { view: "", data: {}, account: null, tab: "esims" };
+  const state = { view: "", data: {}, account: null, tab: ["esims", "orders", "wallet", "profile"].includes(new URLSearchParams(location.search).get("tab")) ? new URLSearchParams(location.search).get("tab") : "esims" };
 
   /* ---------- Ansichten: Anmeldung ---------- */
   const views = {

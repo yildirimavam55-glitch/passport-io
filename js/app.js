@@ -735,6 +735,28 @@
         </div>
       </section>`,
   };
+  // Pasaport Para (Cashback + Freunde werben) – Sätze live aus program_info, ausgeblendet wenn aus
+  sections.wallet = {
+    render: () => `
+      <section class="section section--tight" id="pasaport-para" hidden>
+        <div class="container">
+          <div class="ppara">
+            <div class="ppara__coin" aria-hidden="true">${icon("wallet")}<b data-pp-pct></b></div>
+            <div class="ppara__body">
+              <p class="kicker">Pasaport Para</p>
+              <h2 class="h2 ppara__title" data-pp-title></h2>
+              <p class="ppara__text" data-pp-text></p>
+              <ul class="ppara__pts">
+                <li>${icon("check")} <span data-pp-p1></span></li>
+                <li>${icon("check")} <span data-pp-p2></span></li>
+                <li data-pp-ref hidden>${icon("check")} <span data-pp-p3></span></li>
+              </ul>
+              <a class="btn btn--green ppara__cta" href="account.html?tab=wallet">${esc(t("ppCta"))} ${icon("arrow")}</a>
+            </div>
+          </div>
+        </div>
+      </section>`,
+  };
   sections.howto = {
     render: (c = SITE.howto) => `
       <section class="section" id="howto">
@@ -1545,6 +1567,20 @@
       return d;
     } catch (_) { return null; }
   };
+  // Startseiten-Bereich Pasaport Para mit den Live-Sätzen füllen
+  const fillPara = (d) => {
+    const sec = $("#pasaport-para"); if (!sec || !d?.enabled || !(d.pct > 0)) return;
+    $("[data-pp-pct]", sec).textContent = `${d.pct} %`;
+    $("[data-pp-title]", sec).textContent = t(d.promo ? "ppTitlePromo" : "ppTitle", { pct: d.pct });
+    $("[data-pp-text]", sec).textContent = t("ppText", { pct: d.pct });
+    $("[data-pp-p1]", sec).textContent = t("ppP1", { days: d.validityDays || 365 });
+    $("[data-pp-p2]", sec).textContent = t("ppP2");
+    if (d.referral) { $("[data-pp-p3]", sec).textContent = t("ppP3", { fp: d.referral.friendPct, re: eur(d.referral.referrerEur, 1) }); $("[data-pp-ref]", sec).hidden = false; }
+    sec.hidden = false;
+  };
+  // erst nach dem Aufbau der Startseite (Bereiche werden später gerendert)
+  setTimeout(() => { if ($("#pasaport-para")) (PROGRAM ? Promise.resolve(PROGRAM) : loadProgram()).then(fillPara); }, 0);
+
   // Einladungslink index.html?ref=CODE → Code merken (30 Tage), Begrüßung mit dem Freundesrabatt
   (() => {
     const code = (new URLSearchParams(location.search).get("ref") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 16);
@@ -1588,7 +1624,7 @@
         </dl>
         ${refCode() && PROGRAM?.referral ? `<p class="cart__msg cart__msg--ok">${icon("check")} ${esc(t("refCartHint", { pct: PROGRAM.referral.friendPct }))}</p>` : ""}
         ${PROGRAM?.enabled ? `<label class="cart__wallet"><input type="checkbox" data-use-wallet ${useWallet() ? "checked" : ""}> <span>${icon("wallet")} ${esc(t("walletUse"))}</span></label>
-        <p class="cart__earn">${esc(t(PROGRAM.promo ? "walletEarnPromo" : "walletEarn", { pct: PROGRAM.pct, v: eur(Math.round(Math.max(0, sum - disc) * PROGRAM.pct) / 100, 1) }))}</p>` : ""}
+        <p class="cart__earn">${icon("wallet")} <span>${esc(t(PROGRAM.promo ? "walletEarnPromo" : "walletEarn", { pct: PROGRAM.pct, v: eur(Math.round(Math.max(0, sum - disc) * PROGRAM.pct) / 100, 1) }))}</span></p>` : ""}
         <button class="btn btn--dark cart__go" type="button" data-cart-checkout ${missing || !PRICES ? "disabled" : ""}>${esc(t("checkout"))}</button>
         <ul class="cart__trust">
           <li>${icon("shield")} ${esc(t("moneyBack"))}</li>
@@ -2060,6 +2096,7 @@
         </div>
         <div class="plan-foot">
           <button class="btn btn--dark plan-buy" type="button" style="width:100%">${BAG} ${esc(t("addToCart"))} · <span>${eur(plans[pre].price)}</span></button>
+          <p class="plan-earn" data-earn hidden></p>
           <p class="plan-note">${icon("shield")} ${esc(t("moneyBack"))}</p>
         </div>`
         : `<div class="device-result__none">${esc(SITE.api?.modalUnavailableText || t("modalUnavailable"))}</div>`}
@@ -2148,6 +2185,17 @@
       if (unlTab && buy) { buy.disabled = !q; $("span", buy).textContent = q ? eur(q.price) : "–"; }
     }
     const curPlan = () => (dayPick && unlTab ? quoteOf(dSel, dDays) : plans[+($("input[name=plan]:checked", modal)?.value ?? pre)]);
+    // Pasaport Para: „+ ca. X € zurück“ für den gewählten Tarif (Satz aus program_info, nichts fest im Code)
+    const syncEarn = () => {
+      const el = $("[data-earn]", modal); const p = curPlan();
+      if (!el) return;
+      if (!PROGRAM?.enabled || !p || !(PROGRAM.pct > 0)) { el.hidden = true; return; }
+      el.innerHTML = `${icon("wallet")} ${esc(t("planEarn", { v: eur(Math.round(p.price * PROGRAM.pct) / 100, 1), pct: PROGRAM.pct }))}`;
+      el.hidden = false;
+    };
+    modal.addEventListener("click", () => setTimeout(syncEarn, 0));
+    modal.addEventListener("change", () => setTimeout(syncEarn, 0));
+    if (PROGRAM) syncEarn(); else loadProgram().then(syncEarn);
     if (dayPick && unlTab) syncDays();
     // In den Warenkorb (Rabattcode und Kasse kommen dort)
     $(".plan-buy", modal)?.addEventListener("click", () => {
