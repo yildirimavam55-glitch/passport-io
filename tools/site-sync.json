@@ -5657,6 +5657,48 @@
    "pl": "494b68437790",
    "ja": "494b68437790",
    "ko": "494b68437790"
+  },
+  "recentSeen": {
+   "en": "f14d0d337a1f",
+   "de": "f14d0d337a1f",
+   "ar": "f14d0d337a1f",
+   "ru": "f14d0d337a1f",
+   "fr": "f14d0d337a1f",
+   "es": "f14d0d337a1f",
+   "it": "f14d0d337a1f",
+   "pt": "f14d0d337a1f",
+   "nl": "f14d0d337a1f",
+   "pl": "f14d0d337a1f",
+   "ja": "f14d0d337a1f",
+   "ko": "f14d0d337a1f"
+  },
+  "cartTrustQr": {
+   "en": "f2cdba2e5ba2",
+   "de": "f2cdba2e5ba2",
+   "ar": "f2cdba2e5ba2",
+   "ru": "f2cdba2e5ba2",
+   "fr": "f2cdba2e5ba2",
+   "es": "f2cdba2e5ba2",
+   "it": "f2cdba2e5ba2",
+   "pt": "f2cdba2e5ba2",
+   "nl": "f2cdba2e5ba2",
+   "pl": "f2cdba2e5ba2",
+   "ja": "f2cdba2e5ba2",
+   "ko": "f2cdba2e5ba2"
+  },
+  "cartTrustSafe": {
+   "en": "60ca32d7f937",
+   "de": "60ca32d7f937",
+   "ar": "60ca32d7f937",
+   "ru": "60ca32d7f937",
+   "fr": "60ca32d7f937",
+   "es": "60ca32d7f937",
+   "it": "60ca32d7f937",
+   "pt": "60ca32d7f937",
+   "nl": "60ca32d7f937",
+   "pl": "60ca32d7f937",
+   "ja": "60ca32d7f937",
+   "ko": "60ca32d7f937"
   }
  },
  "content/account.json": {
