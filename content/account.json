@@ -211,7 +211,9 @@
     "topupNote": "Aynı eSIM'e eklenir – yeni QR kod gerekmez. Sadık müşteri fiyatı: %{pct} daha ucuz.",
     "topupNone": "Bu eSIM için şu an yükleme paketi yok.",
     "topupNoPay": "Online ödeme yakında aktif olacak – yükleme şu an satın alınamıyor.",
-    "topupLoading": "Paketler yükleniyor…"
+    "topupLoading": "Paketler yükleniyor…",
+    "errDisposable": "Bu e-posta adresi kabul edilmiyor (geçici e-posta). Lütfen kendi adresini kullan.",
+    "errCaptcha": "Lütfen robot olmadığını doğrula."
   },
   "en": {
     "title": "My account",
@@ -425,7 +427,9 @@
     "topupNote": "Added to the same eSIM – no new QR code needed. Loyalty price: {pct}% cheaper.",
     "topupNone": "No top-up packages are available for this eSIM right now.",
     "topupNoPay": "Online payment is coming soon – top-ups can't be bought yet.",
-    "topupLoading": "Loading packages…"
+    "topupLoading": "Loading packages…",
+    "errDisposable": "This email address isn't accepted (disposable email). Please use your own address.",
+    "errCaptcha": "Please confirm you're not a robot."
   },
   "de": {
     "title": "Mein Konto",
@@ -639,7 +643,9 @@
     "topupNote": "Wird auf dieselbe eSIM geladen – kein neuer QR-Code nötig. Treuepreis: {pct} % günstiger.",
     "topupNone": "Für diese eSIM gibt es gerade keine Nachlade-Pakete.",
     "topupNoPay": "Online-Zahlung kommt in Kürze – Nachladen ist noch nicht möglich.",
-    "topupLoading": "Pakete werden geladen…"
+    "topupLoading": "Pakete werden geladen…",
+    "errDisposable": "Diese E-Mail-Adresse wird nicht akzeptiert (Wegwerf-Adresse). Bitte nutze deine eigene Adresse.",
+    "errCaptcha": "Bitte bestätige, dass du kein Roboter bist."
   },
   "ar": {
     "title": "حسابي",
@@ -853,7 +859,9 @@
     "topupNote": "تُضاف إلى نفس الشريحة – لا حاجة لرمز QR جديد. سعر الولاء: أرخص بنسبة {pct}٪.",
     "topupNone": "لا توجد باقات شحن لهذه الشريحة حاليًا.",
     "topupNoPay": "الدفع الإلكتروني متاح قريبًا – لا يمكن شراء الشحن بعد.",
-    "topupLoading": "جارٍ تحميل الباقات…"
+    "topupLoading": "جارٍ تحميل الباقات…",
+    "errDisposable": "لا يُقبل عنوان البريد هذا (بريد مؤقت). يرجى استخدام عنوانك الخاص.",
+    "errCaptcha": "يرجى تأكيد أنك لست روبوتًا."
   },
   "ru": {
     "title": "Мой аккаунт",
@@ -1067,7 +1075,9 @@
     "topupNote": "Добавляется на ту же eSIM – новый QR-код не нужен. Цена для постоянных клиентов: на {pct}% дешевле.",
     "topupNone": "Для этой eSIM сейчас нет пакетов пополнения.",
     "topupNoPay": "Онлайн-оплата скоро появится – пополнение пока недоступно.",
-    "topupLoading": "Загружаем пакеты…"
+    "topupLoading": "Загружаем пакеты…",
+    "errDisposable": "Этот адрес не принимается (одноразовая почта). Укажите свой настоящий адрес.",
+    "errCaptcha": "Подтвердите, что вы не робот."
   },
   "fr": {
     "title": "Mon compte",
@@ -1281,7 +1291,9 @@
     "topupNote": "Ajouté à la même eSIM – pas besoin de nouveau QR code. Prix fidélité : {pct} % moins cher.",
     "topupNone": "Aucune recharge disponible pour cette eSIM pour le moment.",
     "topupNoPay": "Le paiement en ligne arrive bientôt – les recharges ne sont pas encore disponibles.",
-    "topupLoading": "Chargement des forfaits…"
+    "topupLoading": "Chargement des forfaits…",
+    "errDisposable": "Cette adresse n'est pas acceptée (e-mail jetable). Utilise ta propre adresse.",
+    "errCaptcha": "Confirme que tu n'es pas un robot."
   },
   "es": {
     "title": "Mi cuenta",
@@ -1495,7 +1507,9 @@
     "topupNote": "Se añade a la misma eSIM, sin nuevo código QR. Precio de fidelidad: {pct} % más barato.",
     "topupNone": "Ahora mismo no hay recargas para esta eSIM.",
     "topupNoPay": "El pago online llegará pronto; aún no se pueden comprar recargas.",
-    "topupLoading": "Cargando paquetes…"
+    "topupLoading": "Cargando paquetes…",
+    "errDisposable": "Esta dirección no se acepta (correo temporal). Usa tu propia dirección.",
+    "errCaptcha": "Confirma que no eres un robot."
   },
   "it": {
     "title": "Il mio account",
@@ -1709,7 +1723,9 @@
     "topupNote": "Si aggiunge alla stessa eSIM, senza nuovo codice QR. Prezzo fedeltà: {pct}% in meno.",
     "topupNone": "Al momento non ci sono ricariche per questa eSIM.",
     "topupNoPay": "Il pagamento online arriverà a breve: le ricariche non sono ancora acquistabili.",
-    "topupLoading": "Caricamento pacchetti…"
+    "topupLoading": "Caricamento pacchetti…",
+    "errDisposable": "Questo indirizzo non è accettato (email usa e getta). Usa il tuo indirizzo.",
+    "errCaptcha": "Conferma di non essere un robot."
   },
   "pt": {
     "title": "Minha conta",
@@ -1923,7 +1939,9 @@
     "topupNote": "É adicionado ao mesmo eSIM, sem novo QR code. Preço de fidelidade: {pct}% mais barato.",
     "topupNone": "No momento não há recargas para este eSIM.",
     "topupNoPay": "O pagamento online chega em breve – ainda não é possível comprar recargas.",
-    "topupLoading": "Carregando pacotes…"
+    "topupLoading": "Carregando pacotes…",
+    "errDisposable": "Este e-mail não é aceito (e-mail temporário). Use seu próprio endereço.",
+    "errCaptcha": "Confirme que você não é um robô."
   },
   "nl": {
     "title": "Mijn account",
@@ -2137,7 +2155,9 @@
     "topupNote": "Wordt aan dezelfde eSIM toegevoegd – geen nieuwe QR-code nodig. Loyaliteitsprijs: {pct}% goedkoper.",
     "topupNone": "Voor deze eSIM zijn er nu geen opwaardeerpakketten.",
     "topupNoPay": "Online betalen komt binnenkort – opwaarderen kan nog niet.",
-    "topupLoading": "Pakketten laden…"
+    "topupLoading": "Pakketten laden…",
+    "errDisposable": "Dit e-mailadres wordt niet geaccepteerd (wegwerpadres). Gebruik je eigen adres.",
+    "errCaptcha": "Bevestig dat je geen robot bent."
   },
   "pl": {
     "title": "Moje konto",
@@ -2351,7 +2371,9 @@
     "topupNote": "Dodawane do tej samej eSIM – bez nowego kodu QR. Cena dla stałych klientów: {pct}% taniej.",
     "topupNone": "Dla tej eSIM nie ma teraz pakietów doładowania.",
     "topupNoPay": "Płatność online już wkrótce – doładowania nie są jeszcze dostępne.",
-    "topupLoading": "Ładowanie pakietów…"
+    "topupLoading": "Ładowanie pakietów…",
+    "errDisposable": "Ten adres nie jest akceptowany (adres tymczasowy). Użyj własnego adresu.",
+    "errCaptcha": "Potwierdź, że nie jesteś robotem."
   },
   "ja": {
     "title": "マイアカウント",
@@ -2565,7 +2587,9 @@
     "topupNote": "同じeSIMに追加され、新しいQRコードは不要です。リピーター価格：{pct}%お得。",
     "topupNone": "このeSIMで利用できるチャージプランは現在ありません。",
     "topupNoPay": "オンライン決済はまもなく開始します。現在チャージは購入できません。",
-    "topupLoading": "プランを読み込み中…"
+    "topupLoading": "プランを読み込み中…",
+    "errDisposable": "このメールアドレスは使用できません（使い捨てメール）。ご自身のアドレスをご利用ください。",
+    "errCaptcha": "ロボットではないことを確認してください。"
   },
   "ko": {
     "title": "내 계정",
@@ -2779,6 +2803,8 @@
     "topupNote": "같은 eSIM에 추가되며 새 QR 코드가 필요 없습니다. 재구매 고객가: {pct}% 할인.",
     "topupNone": "현재 이 eSIM에 사용할 수 있는 충전 상품이 없습니다.",
     "topupNoPay": "온라인 결제가 곧 시작됩니다. 아직 충전을 구매할 수 없습니다.",
-    "topupLoading": "상품 불러오는 중…"
+    "topupLoading": "상품 불러오는 중…",
+    "errDisposable": "이 이메일 주소는 사용할 수 없습니다(일회용 이메일). 본인 주소를 사용해 주세요.",
+    "errCaptcha": "로봇이 아님을 확인해 주세요."
   }
 }

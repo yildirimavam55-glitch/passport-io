@@ -83,6 +83,8 @@ window.PP_ACCOUNT = function (ctx) {
   const errText = (e) => {
     const m = String(e?.message || e || "").toLowerCase();
     if (/invalid login|invalid credentials/.test(m)) return A("errInvalid");
+    if (/disposable_email/.test(m)) return A("errDisposable");
+    if (/captcha/.test(m)) return A("errCaptcha");
     if (/already registered|already exists|user_already_exists/.test(m)) return A("errExists");
     if (/password/.test(m) && /(weak|short|least|characters)/.test(m)) return A("errWeak");
     if (/token|otp|expired|invalid code/.test(m)) return A("errCode");
@@ -110,6 +112,34 @@ window.PP_ACCOUNT = function (ctx) {
       ${enabled.apple ? `<button type="button" class="acct-oauth acct-oauth--apple" data-oauth="apple"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.7c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-3.9ZM14 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4Z"/></svg>${esc(A("apple"))}</button>` : ""}
     </div>
     <div class="acct-or"><span>${esc(A("or"))}</span></div>`;
+  /* ---------- Bot-Schutz: Lockfeld + Mindestzeit + optional Cloudflare Turnstile ---------- */
+  // Lockfeld „website“ ist für Menschen unsichtbar; Bots füllen es aus. Turnstile nur, wenn auth.json einen Schlüssel hat
+  // (GitHub-Variable TURNSTILE_SITE_KEY + in Supabase Auth → Bot and Abuse Protection eingeschaltet).
+  const TS_KEY = cfg?.turnstile || "";
+  const guard = () => `<input class="acct-hp" name="pp_hpf" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">${TS_KEY ? `<div class="acct-captcha"></div>` : ""}`;
+  let tsLoad = null;
+  const tsReady = () => (tsLoad ||= new Promise((res, rej) => {
+    if (window.turnstile) return res();
+    const sc = document.createElement("script");
+    sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; sc.async = true;
+    sc.onload = () => res(); sc.onerror = () => { tsLoad = null; rej(new Error("captcha")); };
+    document.head.appendChild(sc);
+  }));
+  async function captchaMount() {
+    const box = TS_KEY && root.querySelector(".acct-captcha");
+    if (!box || box.dataset.w) return;
+    try { await tsReady(); box.dataset.w = window.turnstile.render(box, { sitekey: TS_KEY, language: LANG, theme: document.documentElement.dataset.theme === "light" ? "light" : "dark", size: "flexible" }); } catch (_) {}
+  }
+  const captcha = () => {
+    if (!TS_KEY) return undefined;
+    const box = root.querySelector(".acct-captcha");
+    const t = box?.dataset.w && window.turnstile ? window.turnstile.getResponse(box.dataset.w) : "";
+    if (!t) throw userErr(A("errCaptcha"));
+    return t;
+  };
+  const captchaReset = () => { const box = root.querySelector(".acct-captcha"); if (box?.dataset.w) try { window.turnstile.reset(box.dataset.w); } catch (_) {} };
+  const isBot = (f, kind) => (f.pp_hpf && f.pp_hpf.value) || (kind !== "login" && Date.now() - (state.shownAt || 0) < 1500); // Login: gespeicherte Passwörter sind schnell
+
   const shell = (title, sub, body, foot = "") => `
     <div class="acct-card">
       <a class="acct-logo" href="index.html" aria-label="pasaport.io"><svg class="logo__mark"><use href="#i-pass"/></svg></a>
@@ -132,6 +162,7 @@ window.PP_ACCOUNT = function (ctx) {
         ${field("email", "email", A("email"), 'autocomplete="email" inputmode="email"')}
         ${pwField("password", A("password"), "current-password")}
         <a class="acct-link acct-forgot" href="#forgot">${esc(A("forgot"))}</a>
+        ${guard()}
         <button class="btn btn--green acct-submit" type="submit">${esc(A("login"))}</button>
       </form>`, `${esc(A("noAccount"))} <a class="acct-link" href="#register">${esc(A("register"))}</a>`),
 
@@ -143,6 +174,7 @@ window.PP_ACCOUNT = function (ctx) {
         <p class="acct-hint">${esc(A("passwordHint"))}</p>
         <label class="acct-check"><input type="checkbox" name="terms"> <span>${esc(A("termsAccept"))}</span></label>
         <label class="acct-check"><input type="checkbox" name="marketing"> <span>${esc(A("marketing"))}</span></label>
+        ${guard()}
         <button class="btn btn--green acct-submit" type="submit">${esc(A("register"))}</button>
       </form>`, `${esc(A("haveAccount"))} <a class="acct-link" href="#login">${esc(A("login"))}</a>`),
 
@@ -152,12 +184,14 @@ window.PP_ACCOUNT = function (ctx) {
           <input name="code" class="acct-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="8" required></label>
         <button class="btn btn--green acct-submit" type="submit">${esc(A("verify"))}</button>
       </form>
+      ${TS_KEY ? `<div class="acct-captcha"></div>` : ""}
       <button type="button" class="acct-link acct-resend" data-resend="signup">${esc(A("resend"))}</button>`,
       `<a class="acct-link" href="#login">${esc(A("back"))}</a>`),
 
     forgot: () => shell(A("forgotTitle"), esc(A("forgotSub")), `
       <form data-form="forgot" novalidate>
         ${field("email", "email", A("email"), 'autocomplete="email" inputmode="email"')}
+        ${guard()}
         <button class="btn btn--green acct-submit" type="submit">${esc(A("sendCode"))}</button>
       </form>`, `<a class="acct-link" href="#login">${esc(A("back"))}</a>`),
 
@@ -168,6 +202,7 @@ window.PP_ACCOUNT = function (ctx) {
         <p class="acct-hint">${esc(A("passwordHint"))}</p>
         <button class="btn btn--green acct-submit" type="submit">${esc(A("savePassword"))}</button>
       </form>
+      ${state.data.email && TS_KEY ? `<div class="acct-captcha"></div>` : ""}
       ${state.data.email ? `<button type="button" class="acct-link acct-resend" data-resend="recovery">${esc(A("resend"))}</button>` : ""}`,
       `<a class="acct-link" href="#login">${esc(A("back"))}</a>`),
   };
@@ -566,7 +601,9 @@ window.PP_ACCOUNT = function (ctx) {
     if (state.account) { root.innerHTML = profileView(); return; }
     state.view = views[v] ? v : "login";
     root.innerHTML = views[state.view]();
-    $("input:not([type=checkbox])")?.focus({ preventScroll: true });
+    state.shownAt = Date.now();
+    captchaMount();
+    $("input:not([type=checkbox],.acct-hp)")?.focus({ preventScroll: true });
   }
 
   root.addEventListener("click", async (e) => {
@@ -582,7 +619,9 @@ window.PP_ACCOUNT = function (ctx) {
     if (rs) {
       if (rs.disabled) return;
       const email = state.data.email;
-      const { error } = rs.dataset.resend === "signup" ? await sb.auth.resend({ type: "signup", email }) : await sb.auth.resetPasswordForEmail(email, { redirectTo: here + "#reset" });
+      let captchaToken; try { captchaToken = captcha(); } catch (err) { say(err.message); return; }
+      const { error } = rs.dataset.resend === "signup" ? await sb.auth.resend({ type: "signup", email, options: { captchaToken } }) : await sb.auth.resetPasswordForEmail(email, { redirectTo: here + "#reset", captchaToken });
+      captchaReset();
       say(error ? errText(error) : A("resent"), !error);
       rs.disabled = true; let s = 60;
       const tick = setInterval(() => { s--; rs.textContent = s > 0 ? A("resendIn", { s }) : A("resend"); if (s <= 0) { clearInterval(tick); rs.disabled = false; } }, 1000);
@@ -613,8 +652,13 @@ window.PP_ACCOUNT = function (ctx) {
     const email = String(d.email || "").trim().toLowerCase();
     busy(f, true);
     try {
+      if (["login", "register", "forgot"].includes(kind) && isBot(f, kind)) {
+        // Bot: so tun, als hätte es geklappt – keine Anfrage an Supabase
+        if (kind === "login") throw new Error("invalid login");
+        return go(kind === "register" ? "verify" : "reset", { email });
+      }
       if (kind === "login") {
-        const { error } = await sb.auth.signInWithPassword({ email, password: d.password });
+        const { error } = await sb.auth.signInWithPassword({ email, password: d.password, options: { captchaToken: captcha() } });
         if (error) {
           if (/not confirmed/i.test(error.message)) { await sb.auth.resend({ type: "signup", email }); go("verify", { email }); say(A("errNotConfirmed")); return; }
           throw error;
@@ -623,7 +667,7 @@ window.PP_ACCOUNT = function (ctx) {
       } else if (kind === "register") {
         if (!f.terms.checked) throw userErr(A("errTerms"));
         if (!strong(d.password)) throw userErr(A("errWeak"));
-        const { data, error } = await sb.auth.signUp({ email, password: d.password, options: { emailRedirectTo: here, data: { full_name: String(d.name || "").trim(), language: LANG, marketing: !!f.marketing.checked } } });
+        const { data, error } = await sb.auth.signUp({ email, password: d.password, options: { captchaToken: captcha(), emailRedirectTo: here, data: { full_name: String(d.name || "").trim(), language: LANG, marketing: !!f.marketing.checked } } });
         if (error) throw error;
         if (data.session) return loadAccount();                       // E-Mail-Bestätigung ausgeschaltet
         if (data.user && !data.user.identities?.length) throw new Error("already registered");
@@ -633,7 +677,7 @@ window.PP_ACCOUNT = function (ctx) {
         if (error) throw error;
         await loadAccount();
       } else if (kind === "forgot") {
-        const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: here + "#reset" });
+        const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: here + "#reset", captchaToken: captcha() });
         if (error) throw error;
         go("reset", { email });
       } else if (kind === "reset") {
@@ -678,6 +722,7 @@ window.PP_ACCOUNT = function (ctx) {
       const known = !!err.user;
       const apiMsg = { too_late: "errTooLate", esim_used: "errEsimUsed", already_requested: "errAlready", rate_limited: "errRate", invalid: "errGeneric" }[err.message];
       (["profile", "password", "delete", "refund", "support", "refclaim"].includes(kind) ? msg : say)(known ? err.message : apiMsg ? A(apiMsg) : errText(err));
+      if (["login", "register", "forgot"].includes(kind)) captchaReset(); // Turnstile-Token gilt nur einmal
     } finally { busy(f, false); }
   });
 

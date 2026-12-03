@@ -180,6 +180,8 @@ Deno.serve(async (req) => {
       // Nur neue Konten (≤ 30 Tage, noch keine bezahlte Bestellung), nicht der eigene Code, nur einmal
       const ws = await loadWallet(db);
       if (!ws.referral_enabled) return json({ error: "disabled" }, 409, headers);
+      // Wegwerf-Adressen können nicht geworben werden (Schutz gegen Selbst-Einladungen)
+      if (await db.rpc("email_blocked", { p_email: user.email }).then((r: any) => r.data === true, () => false)) return json({ error: "not_new" }, 409, headers);
       const c = String(body.code ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 16);
       const { data: rc } = c ? await db.from("referral_codes").select("user_id, code").eq("code", c).maybeSingle() : { data: null };
       if (!rc) return json({ error: "invalid" }, 400, headers);

@@ -2562,3 +2562,8 @@ body { font-size: 16px; line-height: 1.6; }
 /* Dunkelgrün nur auf hellem Grund (helle Kopfleiste, Fußzeile, Konto) – über dem Startbild bleibt es neongrün/weiß */
 :is([data-theme="light"] .nav:not(.nav--over), [data-theme="light"] .nav--over.is-scrolled, [data-theme="light"] .nav.is-open, [data-theme="light"] .footer, [data-theme="light"] .acct-logo) { --logo-tile: #0b5c4b; --logo-ink: #ffffff; --logo-io: #0b5c4b; }
 :is([data-theme="light"] .nav:not(.nav--over), [data-theme="light"] .nav--over.is-scrolled, [data-theme="light"] .nav.is-open, [data-theme="light"] .footer) .logo span { color: #0b5c4b; }
+
+/* Bot-Schutz im Konto: Lockfeld unsichtbar, Turnstile-Feld */
+.acct-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.acct-captcha { min-height: 65px; margin: 4px 0 12px; }
+.acct-captcha:empty { display: none; }
