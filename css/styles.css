@@ -2502,3 +2502,44 @@ body { font-size: 16px; line-height: 1.6; }
 
 .order__no { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-3); }
 .order__no b { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .02em; color: var(--ink-2); }
+
+/* Hilfe-Bereich Desktop (12/2026): links Lina mit Sprechblase + vorbereitete Fragen, rechts der Chat */
+.hb-side { display: none; }
+@media (min-width: 901px) {
+  .hbanner { grid-template-columns: minmax(0, 1120px); }
+  .hbanner__card { display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); grid-template-areas: "head chat" "side chat" "links links"; grid-template-rows: auto 1fr auto; gap: 0 clamp(20px, 2.6vw, 36px); padding: clamp(20px, 2.2vw, 28px); }
+  .hbanner__head { grid-area: head; }
+  .hbanner__card .assistant { grid-area: chat; min-height: 0; }
+  .hbanner__card .assistant__log { min-height: 260px; max-height: 440px; }
+  .hbanner__links { grid-area: links; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; margin-top: 14px; padding-top: 6px; border-top: 1px solid var(--line); }
+  .hbanner__links li, .hbanner__links li + li, .hbanner__links li:nth-last-child(-n+2) { border: 0; }
+  .hb-side { grid-area: side; align-self: start; display: flex; flex-direction: column; min-width: 0; }
+  .hb-side__lina { position: relative; display: grid; grid-template-columns: 44% 1fr; align-items: end; min-height: 210px; padding: 14px 14px 0 0; margin-bottom: 14px; border-radius: 22px; overflow: hidden; background: radial-gradient(90% 90% at 10% 100%, rgba(46,245,138,.24), transparent 62%), linear-gradient(135deg, #dfece6, #f4f8f6 60%, #e5efea); border: 1px solid var(--line); }
+  .hb-side__img { align-self: end; width: 118%; max-width: none; margin-left: -10%; height: auto; filter: drop-shadow(0 14px 22px rgba(10,40,26,.25)); }
+  .hb-side__bubble { position: relative; align-self: center; margin-bottom: 14px; padding: 14px 15px; border-radius: 20px; background: #fff; color: #18201c; font-size: 13.5px; line-height: 1.45; box-shadow: 0 14px 34px -20px rgba(10,40,26,.4); }
+  .hb-side__bubble::before { content: ""; position: absolute; left: -10px; bottom: 22px; width: 20px; height: 20px; background: #fff; clip-path: polygon(100% 0, 0 70%, 100% 100%); }
+  .hb-side__bubble b { display: block; margin-bottom: 3px; font-size: 18px; font-weight: 800; letter-spacing: -.02em; }
+  .hb-side__label { margin: 0 0 8px; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+  .hb-side__quick { display: grid; gap: 8px; }
+  .hb-side__quick button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 14px; font: inherit; font-size: 14.5px; font-weight: 600; line-height: 1.3; text-align: start; color: inherit; background: var(--paper-2, rgba(0,0,0,.03)); border: 1px solid var(--line); border-radius: 14px; cursor: pointer; transition: border-color .16s ease, background .16s ease, transform .16s var(--ease-out); }
+  .hb-side__quick button span { flex: 1; }
+  .hb-side__quick button svg { width: 16px; height: 16px; flex: none; opacity: .5; }
+  .hb-side__quick button:active { transform: scale(.98); }
+  [data-theme="dark"] .hb-side__lina { background: radial-gradient(90% 90% at 10% 100%, rgba(46,245,138,.22), transparent 62%), linear-gradient(135deg, #15261e, #0f1814 60%, #14241c); }
+  [data-theme="dark"] .hb-side__quick button { background: rgba(255,255,255,.03); }
+  [dir="rtl"] .hb-side__lina { padding: 14px 0 0 14px; }
+  [dir="rtl"] .hb-side__img { margin-left: 0; margin-right: -10%; transform: scaleX(-1); }
+  [dir="rtl"] .hb-side__bubble::before { left: auto; right: -10px; transform: scaleX(-1); }
+  [dir="rtl"] .hb-side__quick button svg { transform: scaleX(-1); }
+}
+@media (min-width: 1100px) { .hbanner__links { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  .hb-side__quick button:hover { border-color: rgba(46,245,138,.55); background: rgba(46,245,138,.08); }
+}
+
+/* Paketfenster auch auf Tablet/Desktop: nur EIN Scrollbereich (das Fenster), Warenkorb-Leiste klebt unten */
+@media (min-width: 641px) {
+  .plan-list { max-height: none; overflow: visible; padding: 2px; }
+  .plan-foot { position: sticky; bottom: 0; z-index: 3; margin: 14px -2px 0; padding: 12px 2px 4px; background: #fff; box-shadow: 0 -14px 16px 0 #fff; }
+  [data-theme="dark"] .plan-foot { background: var(--surface); box-shadow: 0 -14px 16px 0 var(--surface); }
+}

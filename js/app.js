@@ -1050,6 +1050,14 @@
                 <h2 class="hbanner__title">${esc(c.title)}</h2>
                 <p class="hbanner__badge"><span class="dot"></span> ${esc(t("hbBadge", { name: PERSONA.name }))}</p>
               </div>
+              <div class="hb-side">
+                <div class="hb-side__lina">
+                  <img class="hb-side__img" src="img/lina-wave.webp" alt="${esc(PERSONA.name)}" width="900" height="861" loading="lazy" decoding="async">
+                  <div class="hb-side__bubble"><b>${esc(t("hbHello"))}</b><p>${esc(t("hbIntro", { name: PERSONA.name }))}</p></div>
+                </div>
+                <p class="hb-side__label">${esc(t("linaQuick"))}</p>
+                <div class="hb-side__quick">${["which-package", "esim-not-working", "when-activate", "how-to-buy"].map((id) => (AI.faqs || []).find((f) => f.id === id)).filter(Boolean).map((f) => `<button type="button" data-quick-faq="${esc(f.id)}"><span>${esc(f.question)}</span>${icon("chev-r")}</button>`).join("")}</div>
+              </div>
               <div class="assistant">
                 <div class="assistant__head">
                   <img class="assistant__avatar" src="${img(PERSONA.image, 120, 120)}" alt="">
@@ -1079,7 +1087,15 @@
           </div>
         </div>
       </section>`,
-    init: initAssistant,
+    init: (el) => {
+      const api = initAssistant(el);
+      // Vorbereitete Fragen links (Desktop) beantworten im Chat rechts
+      el.addEventListener("click", (e) => {
+        const q = e.target.closest("[data-quick-faq]");
+        if (q && api) { api.faq(q.dataset.quickFaq); if (matchMedia("(max-width: 900px)").matches) $("#assistant-log", el)?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+      });
+      return api;
+    },
   };
 
   /* ---------- BLOG ---------- */
