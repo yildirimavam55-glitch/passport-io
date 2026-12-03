@@ -39,7 +39,37 @@
     if (base && typeof base === "object") { const out = { ...base }; for (const k of Object.keys(over)) out[k] = merge(base[k], over[k]); return out; }
     return over;
   }
-  let RAW_AI, RAW_UI, RAW_SYN = {}, SITE, ESIM, AI, BLOG, REVIEWS, INSTALL, UI, LANGS, LANG, LOCALE, CUR, RTL = false, PRICES = null, POST = null, ACC = null, AUTH = null, CONTENT_PAGE = null;
+  let PRICES_P = null, PRICES_LATE = null, RAW_AI, RAW_UI, RAW_SYN = {}, SITE, ESIM, AI, BLOG, REVIEWS, INSTALL, UI, LANGS, LANG, LOCALE, CUR, RTL = false, PRICES = null, POST = null, ACC = null, AUTH = null, CONTENT_PAGE = null;
+  /* Preise: zuletzt geladene Liste (je Währung, bis 15 min) sofort zeigen und im Hintergrund auffrischen;
+     sonst auf die Schnittstelle warten (max. 8 s), bei Ausfall höchstens 2 h alte Liste statt „Preis folgt“. */
+  const PRICE_FRESH = 15 * 60e3, PRICE_FALLBACK = 2 * 3600e3;
+  const priceCache = (cur, data) => {
+    try {
+      if (data) { localStorage.setItem("pp_prices_" + cur, JSON.stringify({ t: Date.now(), data })); return null; }
+      return JSON.parse(localStorage.getItem("pp_prices_" + cur) || "null");
+    } catch (_) { return null; }
+  };
+  function fetchPrices(apiUrl) {
+    const cur = CUR, cached = priceCache(cur);
+    const net = (async () => {
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 8000);
+      try {
+        const u = new URL(apiUrl || "api/prices.json", location.href);
+        u.searchParams.set("currency", cur);
+        const r = await fetch(u, { cache: "no-cache", signal: ctl.signal });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const data = await r.json();
+        if (!data || !data.esim) throw new Error("Ungültige Antwort");
+        if (data.source !== "mock") priceCache(cur, data);
+        return data;
+      } finally { clearTimeout(timer); }
+    })();
+    if (cached?.data?.esim && Date.now() - cached.t < PRICE_FRESH) { PRICES_LATE = net.catch(() => null); return Promise.resolve(cached.data); }
+    return net.catch((err) => {
+      console.warn("Preise nicht verfügbar:", err.message);
+      return cached?.data?.esim && Date.now() - cached.t < PRICE_FALLBACK ? cached.data : null;
+    });
+  }
   const POST_ID = PAGE === "blog" ? (new URLSearchParams(location.search).get("p") || "").replace(/[^a-z0-9-]/gi, "") : "";
   try {
     LANGS = await getJSON("content/languages.json");
@@ -80,8 +110,11 @@
     // Fehlende Texte: erst Englisch, dann Standardsprache (neue Sprachen zeigen so nie Türkisch statt Englisch)
     const loc = (d) => d && merge(LANG === LANGS.default ? d[LANGS.default] : merge(d[LANGS.default], d.en), d[LANG]);
     const synP = getJSON("content/lina-synonyms.json").catch(() => ({})); // Umgangssprache → einheitliche Begriffe (Lina)
+    const siteP = getJSON("content/site.json");
+    // Preise sofort anfragen, sobald die Adresse bekannt ist – parallel zu den übrigen Inhalten
+    siteP.then((s) => { PRICES_P = fetchPrices(loc(s)?.api?.pricesUrl); }).catch(() => {});
     const raw = await Promise.all([
-      ...["site", "esim", "assistant", "blog", "reviews", "ui"].map((n) => getJSON(`content/${n}.json`)),
+      siteP, ...["esim", "assistant", "blog", "reviews", "ui"].map((n) => getJSON(`content/${n}.json`)),
       PAGE === "install" ? getJSON("content/install.json") : null,
       POST_ID ? getJSON(`content/posts/${POST_ID}.json`).catch(() => null) : null, // Artikel (fehlt er → Übersicht)
     ]);
@@ -179,24 +212,8 @@
      live: Supabase-Funktion supabase/functions/prices, die die Anbieter-APIs abfragt).
      ================================================================ */
   const NA = SITE.api?.unavailableText || t("priceNA");
-  async function loadPrices() {
-    const ctl = new AbortController();
-    const timeout = setTimeout(() => ctl.abort(), 6000);
-    try {
-      // Gewünschte Währung mitschicken – umgerechnet wird nur auf dem Server (offizieller EZB-Kurs)
-      const u = new URL(SITE.api?.pricesUrl || "api/prices.json", location.href);
-      u.searchParams.set("currency", CUR);
-      const r = await fetch(u, { cache: "no-cache", signal: ctl.signal });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      const data = await r.json();
-      if (!data || !data.esim) throw new Error("Ungültige Antwort");
-      PRICES = data;
-    } catch (err) {
-      console.warn("Preise nicht verfügbar:", err.message);
-      PRICES = null;
-    } finally { clearTimeout(timeout); }
-  }
-  await loadPrices();
+  // Preise (schon während der Inhalte angefragt, siehe fetchPrices)
+  PRICES = await (PRICES_P || fetchPrices(SITE.api?.pricesUrl));
 
   const minPrice = (plans) => (plans && plans.length ? Math.min(...plans.map((p) => p.price)) : null);
   /* Pakete zu einem Schlüssel: "country:tr", "region:eu", "global" */
@@ -310,12 +327,14 @@
       else s.textContent = withPrice(s.dataset.tpl, v);
     });
   }
+  // Zuerst gezeigte, gespeicherte Preise: frische Liste nachtragen, sobald sie da ist
+  PRICES_LATE?.then((d) => { if (d?.esim && JSON.stringify(d.esim) !== JSON.stringify(PRICES?.esim)) { PRICES = d; refreshPrices(); } });
   if (!PRICES) {
     // Im Hintergrund erneut versuchen und Preise nachtragen
     let tries = 0;
     const retry = setInterval(async () => {
       tries++;
-      await loadPrices();
+      PRICES = await fetchPrices(SITE.api?.pricesUrl);
       if (PRICES) { clearInterval(retry); refreshPrices(); }
       else if (tries >= 5) clearInterval(retry);
     }, 8000);

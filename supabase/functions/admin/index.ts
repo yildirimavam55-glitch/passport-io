@@ -356,6 +356,13 @@ Deno.serve(async (req) => {
 
     if (req.method !== "POST") return json({ error: "method" }, 405, headers);
     const b = await req.json().catch(() => ({}));
+    // Preisregel/Wettbewerb/Lounge-Preise geändert → fertige Preislisten der Seite neu rechnen lassen (prices „pub1:*“)
+    if (["pricing_settings", "competitor_save", "competitor_delete", "competitor_import", "airport_settings", "airport_offer_save", "airport_offer_delete"].includes(b.action)) {
+      const bust = () => db.from("price_cache").delete().like("id", "pub1:%");
+      await bust();
+      // deno-lint-ignore no-explicit-any
+      const er = (globalThis as any).EdgeRuntime; if (er?.waitUntil) er.waitUntil(new Promise((ok) => setTimeout(ok, 2500)).then(bust));
+    }
     const now = new Date().toISOString();
 
     /* ---------- Lounge & Fast Track ---------- */

@@ -95,7 +95,8 @@ Prüfen: GitHub-Workflow `check-secrets.yml` (nur Namen) – `gh workflow run ch
 - Push auf main → `gh run watch` → Jobs: Seite bauen, GitHub Pages, Supabase (Migrationen + Funktionen).
 - Lokal: `.claude/launch.json` „passport“ (node server.js, Port 5173). Lokale Seite nutzt Live-Supabase.
 - Syntaxcheck TS: Datei nach `$TEMP/x.mts` kopieren, `node --check`.
-- Caches: `prices` nutzt price_cache-IDs `current10`, `cat:esimaccess6` (eSIM Go `cat:esimgo11-<tier>` ungenutzt) – bei Formatänderungen Nummer erhöhen.
+- **Ladezeit (12/2026):** `prices` speichert die fertige Liste je Währung (Speicher 60 s, price_cache `pub1:<CUR>` 5 min, danach sofort alter Stand + Neuberechnung im Hintergrund via EdgeRuntime.waitUntil; Roh-Katalog `current10` nach 15 min ebenfalls im Hintergrund). Admin-Aktionen pricing_settings/competitor_*/airport_settings/airport_offer_* löschen `pub1:*`. Seite: Preise werden parallel zu den Inhalten angefragt; letzte Liste je Währung in localStorage `pp_prices_<CUR>` (bis 15 min sofort gezeigt + im Hintergrund aufgefrischt, bei Ausfall bis 2 h als Ersatz).
+- Caches: `prices` nutzt price_cache-IDs `current10`, `pub1:<CUR>`, `cat:esimaccess6` (eSIM Go `cat:esimgo11-<tier>` ungenutzt) – bei Formatänderungen Nummer erhöhen.
 - **Fallen:** In Node-`String.replace` wird `$$` zu `$` → Ersatz als Funktion übergeben. Backslashes in Regex gehen in Bash-Heredocs/Template-Strings verloren → `[.]`, `[/]` statt `\.`/`\/` verwenden oder Edit-Tool nutzen.
 
 ## Offen

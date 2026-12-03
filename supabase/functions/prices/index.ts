@@ -37,6 +37,17 @@ const currencies = () => (Deno.env.get("CURRENCIES") ?? "EUR,USD,GBP,TRY,CHF").s
 const env = (k: string) => Deno.env.get(k) ?? "";
 const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"));
 
+/* ---------- Schnell-Speicher der fertigen Antwort (12/2026) ----------
+   Die fertige öffentliche Preisliste je Währung liegt im Speicher der Funktion (60 s) und in
+   price_cache „pub1:<Währung>“ (5 min). Ist sie älter, bekommt der Kunde sofort den letzten Stand
+   und die neue Liste wird im Hintergrund gerechnet (stale-while-revalidate). Panel-Änderungen an
+   Preisregel, Wettbewerbspreisen oder Lounge-Preisen löschen „pub1:*“ (admin). */
+const PUB_TTL = 5 * 60, PUB_MAX = 24 * 60 * 60, MEM_TTL = 60;
+const MEM = new Map<string, { t: number; s: string }>();
+const BUSY = new Set<string>();
+// deno-lint-ignore no-explicit-any
+const later = (p: Promise<unknown>) => { const er = (globalThis as any).EdgeRuntime; p.catch((e) => console.error(e)); if (er?.waitUntil) er.waitUntil(p); };
+
 type Plan = { id: string; gb: number; days: number; price: number; popular?: boolean; name?: string; countries?: number; unlimited?: boolean };
 type Esim = { countries: Record<string, { plans: Plan[] }>; regions: Record<string, { plans: Plan[] }>; global: { plans: Plan[] } };
 const EMPTY_ESIM: Esim = { countries: {}, regions: {}, global: { plans: [] } };
@@ -165,33 +176,33 @@ Deno.serve(async (req) => {
     return json({ enabled: r.settings.enabled, currency: r.currency, offers: r.offers });
   }
 
-  // deno-lint-ignore no-explicit-any
-  let body: any = null;
-  if (!providerConfigured()) {
-    // Noch kein Anbieter angebunden → Testdaten (auf der Seite als „Testdaten“ gekennzeichnet)
-    body = { ...structuredClone(MOCK), source: "mock" };
-  } else {
-    const { data: row } = await db.from("price_cache").select("body, updated_at").eq("id", "current10").maybeSingle();
-    body = row?.body ?? null;
+  const params = new URL(req.url).searchParams;
+  const want0 = (params.get("currency") ?? "").toUpperCase();
+  const isMain = !params.get("item") && params.get("networks") !== "1";
+  const key = currencies().includes(want0) ? want0 : "BASE";
+  const send = (txt: string, extra: Record<string, string> = {}) => new Response(txt, { headers: { ...headers, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=60, stale-while-revalidate=600", ...extra } });
+
+  if (isMain && providerConfigured()) {
+    const m = MEM.get(key);
+    if (m && Date.now() - m.t < MEM_TTL * 1000) return send(m.s, { "X-Cache": "mem" });
+    const { data: row } = await db.from("price_cache").select("body, updated_at").eq("id", `pub1:${key}`).maybeSingle();
     const age = row ? (Date.now() - new Date(row.updated_at).getTime()) / 1000 : Infinity;
-    // Leerer Katalog (z. B. Schlüssel falsch) → nach 60 s erneut versuchen statt 15 min warten
-    const empty = !Object.keys(body?.esim?.countries ?? {}).length;
-    // Neu eingetragener oder zuletzt fehlerhafter Anbieter → sofort neu laden (höchstens alle 60 s)
-    const pv = body?.providers ?? {};
-    const pending = accessOn() && !String(pv.esimaccess ?? "").startsWith("ok");
-    if (!body || age > CACHE_SECONDS || ((empty || pending) && age > 60)) {
-      try {
-        body = await fetchAll(body);
-        await db.from("price_cache").upsert({ id: "current10", body, updated_at: new Date().toISOString() });
-      } catch (err) {
-        console.error(err);
-        if (!body) return json({ error: "prices_unavailable" }, 503);
-      }
+    if (row?.body?.txt && age < PUB_MAX) {
+      MEM.set(key, { t: Date.now(), s: row.body.txt });
+      if (age > PUB_TTL && !BUSY.has(key)) { BUSY.add(key); later(build(want0, key).finally(() => BUSY.delete(key))); }
+      return send(row.body.txt, { "X-Cache": age > PUB_TTL ? "stale" : "db" });
     }
   }
+  if (isMain) {
+    const r = await build(want0, key);
+    return r.error ? json(r, 503) : send(r.txt, { "X-Cache": "miss" });
+  }
 
+  // Details (?item=) und Netz-Laufband (?networks=1) aus dem Roh-Katalog
+  const loaded = await loadRaw();
+  if ("error" in loaded) return json(loaded, 503);
+  const body = loaded.body;
   // Tarif-Details eines Landes/einer Region (?item=country:de) – ohne Preise, nur Anbieterinformationen
-  const params = new URL(req.url).searchParams;
   const item = params.get("item");
   if (item && /^(country:[a-z]{2}|region:[a-z0-9-]+|global)$/.test(item)) {
     const [type, id] = item.split(":");
@@ -208,6 +219,54 @@ Deno.serve(async (req) => {
     });
   }
 
+  return json({ error: "not_found" }, 404);
+});
+
+/* Roh-Katalog der Anbieter (price_cache „current10“, Anbieter höchstens alle 15 min) */
+// deno-lint-ignore no-explicit-any
+async function loadRaw(): Promise<{ body: any } | { error: string }> {
+  const json = (b: { error: string }) => b;
+  // deno-lint-ignore no-explicit-any
+  let body: any = null;
+  if (!providerConfigured()) {
+    // Noch kein Anbieter angebunden → Testdaten (auf der Seite als „Testdaten“ gekennzeichnet)
+    body = { ...structuredClone(MOCK), source: "mock" };
+  } else {
+    const { data: row } = await db.from("price_cache").select("body, updated_at").eq("id", "current10").maybeSingle();
+    body = row?.body ?? null;
+    const age = row ? (Date.now() - new Date(row.updated_at).getTime()) / 1000 : Infinity;
+    // Leerer Katalog (z. B. Schlüssel falsch) → nach 60 s erneut versuchen statt 15 min warten
+    const empty = !Object.keys(body?.esim?.countries ?? {}).length;
+    // Neu eingetragener oder zuletzt fehlerhafter Anbieter → sofort neu laden (höchstens alle 60 s)
+    const pv = body?.providers ?? {};
+    const pending = accessOn() && !String(pv.esimaccess ?? "").startsWith("ok");
+    if (!body || age > CACHE_SECONDS || ((empty || pending) && age > 60)) {
+      const refresh = async () => {
+        const fresh = await fetchAll(body);
+        await db.from("price_cache").upsert({ id: "current10", body: fresh, updated_at: new Date().toISOString() });
+        return fresh;
+      };
+      if (body && !empty && !BUSY.has("raw")) {
+        // Letzter Stand sofort, Anbieter im Hintergrund neu abfragen (danach fertige Listen neu rechnen)
+        BUSY.add("raw");
+        later(refresh().then(() => db.from("price_cache").delete().like("id", "pub1:%")).finally(() => BUSY.delete("raw")));
+      } else if (!body || empty) {
+        try { body = await refresh(); } catch (err) { console.error(err); if (!body) return json({ error: "prices_unavailable" }, 503); }
+      }
+    }
+  }
+
+  return { body };
+}
+
+/* Fertige öffentliche Preisliste für eine Währung rechnen und speichern */
+// deno-lint-ignore no-explicit-any
+async function build(wantRaw: string, key: string): Promise<{ txt: string; error?: undefined } | { error: string }> {
+  const loaded = await loadRaw();
+  if ("error" in loaded) return loaded;
+  // deno-lint-ignore no-explicit-any
+  let body: any = structuredClone(loaded.body);
+  const req = { url: `https://x/?currency=${encodeURIComponent(wantRaw)}` };
   // Preisregel anwenden (Einkauf → Verkaufspreis); Einkaufspreise verlassen die Funktion nie
   {
     const base0 = body.currency ?? "EUR";
@@ -263,7 +322,10 @@ Deno.serve(async (req) => {
 
   // Anbieter-Namen und -Fehlermeldungen bleiben intern (nur für den Zwischenspeicher/Panel)
   const { providers: _providers, ...pub } = body;
-  return new Response(JSON.stringify(pub), {
-    headers: { ...headers, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=60" },
-  });
-});
+  const txt = JSON.stringify(pub);
+  if (body.source !== "mock") {
+    MEM.set(key, { t: Date.now(), s: txt });
+    await db.from("price_cache").upsert({ id: `pub1:${key}`, body: { txt }, updated_at: new Date().toISOString() });
+  }
+  return { txt };
+}
