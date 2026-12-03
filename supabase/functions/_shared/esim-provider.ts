@@ -30,7 +30,8 @@ export type PlanMeta = {
   tier?: string;                                  // Unlimited-Stufe (lite / essential / plus)
 };
 export type CatalogPlan = { id: string; gb: number; days: number; price: number; unlimited?: boolean; daily?: number; name?: string; countries?: number; popular?: boolean; meta?: PlanMeta };
-export type Catalog = { countries: Record<string, { plans: CatalogPlan[] }>; regions: Record<string, { plans: CatalogPlan[] }>; global: { plans: CatalogPlan[] } };
+export type MultiInfo = { n: number; locs: string[]; region: string | null; plans: number; daily: number };
+export type Catalog = { countries: Record<string, { plans: CatalogPlan[] }>; regions: Record<string, { plans: CatalogPlan[] }>; global: { plans: CatalogPlan[] }; multi?: Record<string, MultiInfo> };
 export type Provisioned = {
   iccid: string | null; lpa: string | null; smdp_address: string | null; activation_code: string | null;
   data_total_mb: number | null; validity_days: number; provider_ref: string; provider: string; test: boolean; unlimited: boolean; status: string;
@@ -141,6 +142,14 @@ export async function esimAccessCatalog(toEur: (n: number, cur: string) => numbe
     const plans: CatalogPlan[] = isDaily
       ? DAILY_DAYS.map((d) => ({ id: `ead:${p.packageCode}:${d}`, gb: 0, days: d, daily: gb, unlimited: true, price: Math.round(perDay * d * 100) / 100, meta }))
       : [{ id: `ea:${p.packageCode}`, gb, days, price: Math.round(cost * 100) / 100, meta }];
+    // Übersicht aller Mehr-Länder-Pakete des Anbieters (Name ohne Volumen/Laufzeit) – zeigt, welche Regionen es gibt
+    if (locs.length > 1) {
+      const group = String(p.name ?? "").replace(/[0-9]+(?:[.][0-9]+)?[ ]*(?:GB|MB)(?:[/][ ]*Day)?/gi, "").replace(/[0-9]+[ ]*Days?/gi, "").replace(/[ ]{2,}/g, " ").trim() || "?";
+      const m = ((cat.multi ??= {})[group] ??= { n: 0, locs: [], region: regionOf(`${p.name} ${p.description ?? ""}`), plans: 0, daily: 0 });
+      const iso = [...new Set(locs.map((x) => x.toUpperCase()).filter((x) => ISO2.test(x)))].sort();
+      if (iso.length > m.n) { m.n = iso.length; m.locs = iso; }
+      if (isDaily) m.daily++; else m.plans++;
+    }
     for (const plan of plans) {
       if (locs.length === 1 && ISO2.test(locs[0])) add(cat, "country", locs[0].toLowerCase(), plan);
       else {
@@ -280,6 +289,7 @@ export function mergeCatalogs(...cats: (Catalog | null)[]): Catalog {
     for (const [k, v] of Object.entries(c.countries)) (out.countries[k] ??= { plans: [] }).plans.push(...v.plans);
     for (const [k, v] of Object.entries(c.regions)) (out.regions[k] ??= { plans: [] }).plans.push(...v.plans);
     out.global.plans.push(...c.global.plans);
+    if (c.multi) out.multi = { ...(out.multi ?? {}), ...c.multi };
   }
   const mark = (plans: CatalogPlan[]) => {
     plans.sort((a, b) => Number(!!a.unlimited) - Number(!!b.unlimited) || a.gb - b.gb || a.days - b.days);

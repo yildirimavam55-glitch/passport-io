@@ -104,7 +104,7 @@ async function esim(): Promise<Esim | null> {
   const toEur = (n: number, cur: string) => { cur = (cur || "EUR").toUpperCase(); if (cur === "EUR") return n; const r = fx?.rates?.[cur]; return r ? n / r : null; };
   // Seit 11/2026 nur eSIM Access: Datenpakete + Tagespässe (Unlimited). eSIM Go ist aus dem Shop genommen
   // (Einkauf lag über den Verkaufspreisen der Konkurrenz); bestehende eSIM-Go-eSIMs laufen über provision/refresh weiter.
-  const a = await cachedCatalog("cat:esimaccess6", 3600, () => esimAccessCatalog(toEur));
+  const a = await cachedCatalog("cat:esimaccess7", 3600, () => esimAccessCatalog(toEur));
   if (!a) throw new Error("Kein eSIM-Katalog verfügbar");
   return mergeCatalogs(a) as Esim;
 }
@@ -178,7 +178,7 @@ Deno.serve(async (req) => {
 
   const params = new URL(req.url).searchParams;
   const want0 = (params.get("currency") ?? "").toUpperCase();
-  const isMain = !params.get("item") && params.get("networks") !== "1";
+  const isMain = !params.get("item") && params.get("networks") !== "1" && params.get("catalog") !== "1";
   const key = currencies().includes(want0) ? want0 : "BASE";
   const send = (txt: string, extra: Record<string, string> = {}) => new Response(txt, { headers: { ...headers, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=60, stale-while-revalidate=600", ...extra } });
 
@@ -219,6 +219,13 @@ Deno.serve(async (req) => {
     });
   }
 
+  // Übersicht der Mehr-Länder-Pakete des Anbieters (?catalog=1): Gruppen, Länderzahl, Ländercodes, unsere Region (ohne Preise)
+  if (params.get("catalog") === "1") {
+    const multi = body.esim?.multi ?? {};
+    const groups = Object.entries(multi).map(([name, m]: [string, any]) => ({ name, countries: m.n, region: m.region, plans: m.plans, daily: m.daily, codes: m.locs })).sort((a, b) => b.countries - a.countries);
+    const single = Object.keys(body.esim?.countries ?? {}).length;
+    return new Response(JSON.stringify({ countries: single, regions: Object.keys(body.esim?.regions ?? {}), groups }), { headers: { ...headers, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=600" } });
+  }
   return json({ error: "not_found" }, 404);
 });
 
