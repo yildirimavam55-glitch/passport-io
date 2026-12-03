@@ -311,12 +311,13 @@
   // Tagespass (daily = GB pro Tag): „2 GB/Tag“; altes Unlimited ohne Tagesvolumen: „Unbegrenzt“
   const vol = (p) => (p.daily ? t("perDay", { gb: String(p.daily).replace(".", ",") }) : p.unlimited ? t("unlimited") : `${p.gb} GB`);
   const volDays = (p) => (p.daily ? t("perDayDays", { gb: String(p.daily).replace(".", ","), days: p.days }) : p.unlimited ? t("unlimitedDays", { days: p.days }) : t("gbDays", { gb: p.gb, days: p.days }));
-  /* Länderzahl live aus der Anbieter-API (auf 10 abgerundet, z. B. 213 → „210“); ohne API bleibt die Zahl aus dem Text */
+  /* Länderzahl live und genau aus der Anbieter-API (z. B. 202, Entscheidung Emre 12/2026); ohne API bleibt die Zahl aus dem Text.
+     Ein „+“ hinter der Zahl entfällt, weil die Zahl dann exakt ist („190+“ → „202“). */
   const liveCountries = () => {
     const n = Object.values(PRICES?.esim?.countries || {}).filter((c) => (c.plans || []).length).length;
-    return n >= 50 ? Math.floor(n / 10) * 10 : null;
+    return n >= 50 ? n : null;
   };
-  const ccount = (html) => String(html).replace(/(?<![#0-9])[0-9]{2,3}(?![0-9;])/, (m) => `<data data-ccount>${liveCountries() ?? m}</data>`);
+  const ccount = (html) => String(html).replace(/(?<![#0-9])([0-9]{2,3})(\+?)(?![0-9;])/, (m, num, plus) => { const n = liveCountries(); return `<data data-ccount>${n ?? num}</data>${n ? "" : plus}`; });
   function refreshPrices() {
     const n = liveCountries();
     if (n) $$("[data-ccount]").forEach((s) => { s.textContent = n; });
