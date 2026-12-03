@@ -8655,6 +8655,62 @@
    "pl": "e44dbfdcc78b",
    "ja": "e44dbfdcc78b",
    "ko": "e44dbfdcc78b"
+  },
+  "payRedirect": {
+   "en": "8837f6da15fe",
+   "de": "8837f6da15fe",
+   "ar": "8837f6da15fe",
+   "ru": "8837f6da15fe",
+   "fr": "8837f6da15fe",
+   "es": "8837f6da15fe",
+   "it": "8837f6da15fe",
+   "pt": "8837f6da15fe",
+   "nl": "8837f6da15fe",
+   "pl": "8837f6da15fe",
+   "ja": "8837f6da15fe",
+   "ko": "8837f6da15fe"
+  },
+  "payWait": {
+   "en": "2af2c3fbe074",
+   "de": "2af2c3fbe074",
+   "ar": "2af2c3fbe074",
+   "ru": "2af2c3fbe074",
+   "fr": "2af2c3fbe074",
+   "es": "2af2c3fbe074",
+   "it": "2af2c3fbe074",
+   "pt": "2af2c3fbe074",
+   "nl": "2af2c3fbe074",
+   "pl": "2af2c3fbe074",
+   "ja": "2af2c3fbe074",
+   "ko": "2af2c3fbe074"
+  },
+  "payDone": {
+   "en": "77e054108494",
+   "de": "77e054108494",
+   "ar": "77e054108494",
+   "ru": "77e054108494",
+   "fr": "77e054108494",
+   "es": "77e054108494",
+   "it": "77e054108494",
+   "pt": "77e054108494",
+   "nl": "77e054108494",
+   "pl": "77e054108494",
+   "ja": "77e054108494",
+   "ko": "77e054108494"
+  },
+  "payCancelled": {
+   "en": "4501d1a17f30",
+   "de": "4501d1a17f30",
+   "ar": "4501d1a17f30",
+   "ru": "4501d1a17f30",
+   "fr": "4501d1a17f30",
+   "es": "4501d1a17f30",
+   "it": "4501d1a17f30",
+   "pt": "4501d1a17f30",
+   "nl": "4501d1a17f30",
+   "pl": "4501d1a17f30",
+   "ja": "4501d1a17f30",
+   "ko": "4501d1a17f30"
   }
  },
  "content/install.json": {
