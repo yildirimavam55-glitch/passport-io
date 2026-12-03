@@ -1454,7 +1454,7 @@
         "note": "Jamaika, Dominik Cumhuriyeti, Barbados ve daha fazlası",
         "countries": 25,
         "data": "1–20 GB",
-        "image": "https://images.unsplash.com/photo-1698678961604-c69847eb5a90?auto=format&fit=crop&q=80&w=1600",
+        "image": "img/photos/photo-1698678961604-c69847eb5a90.webp",
         "mapCodes": [
           "028",
           "660",
@@ -1496,7 +1496,7 @@
         "note": "Üç bölge, tek eSIM",
         "countries": 3,
         "data": "1–20 GB",
-        "image": "https://images.unsplash.com/photo-1506158669146-619067262a00?auto=format&fit=crop&q=80&w=1600",
+        "image": "img/photos/photo-1506158669146-619067262a00.webp",
         "mapCodes": [
           "156",
           "344",
@@ -1509,7 +1509,7 @@
         "note": "Singapur, Tayland, Endonezya, Malezya, Vietnam ve daha fazlası",
         "countries": 7,
         "data": "1–20 GB",
-        "image": "https://images.unsplash.com/photo-1483070472046-4defb528eff3?auto=format&fit=crop&q=80&w=1600",
+        "image": "img/photos/photo-1483070472046-4defb528eff3.webp",
         "mapCodes": [
           "360",
           "116",
@@ -1526,7 +1526,7 @@
         "note": "Yunanistan, Hırvatistan, Arnavutluk, Karadağ, Sırbistan ve daha fazlası",
         "countries": 7,
         "data": "1–20 GB",
-        "image": "https://images.unsplash.com/photo-1590147175614-b5df7b440985?auto=format&fit=crop&q=80&w=1600",
+        "image": "img/photos/photo-1590147175614-b5df7b440985.webp",
         "mapCodes": [
           "008",
           "100",
@@ -1555,7 +1555,7 @@
         "note": "Avustralya, Yeni Zelanda, Fiji ve daha fazlası",
         "countries": 8,
         "data": "1–20 GB",
-        "image": "https://images.unsplash.com/photo-1662569091662-81e4ccc6f5b7?auto=format&fit=crop&q=80&w=1600",
+        "image": "img/photos/photo-1662569091662-81e4ccc6f5b7.webp",
         "mapCodes": [
           "036",
           "242",
@@ -1584,7 +1584,7 @@
         "note": "Özbekistan, Kazakistan, Kırgızistan ve daha fazlası",
         "countries": 5,
         "data": "1–20 GB",
-        "image": "https://images.unsplash.com/photo-1713892218644-5339fd495d58?auto=format&fit=crop&q=80&w=1600",
+        "image": "img/photos/photo-1713892218644-5339fd495d58.webp",
         "mapCodes": [
           "398",
           "417",
