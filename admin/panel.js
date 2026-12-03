@@ -426,6 +426,14 @@
           <button class="pl-btn pl-btn--green" type="submit">Kaydet</button>
         </form>
       </div>
+      <div class="pl-card" style="margin-bottom:14px"><h2>Yükleme (veri ekleme) indirimi <small>müşteriyi geri getirmek için</small></h2>
+        <p class="pl-help">Müşteri hesabında mevcut eSIM'ine <b>yeni QR kodu olmadan</b> veri ekleyebilir. Fiyat = aynı GB/gün için sitedeki normal fiyat <b>− bu indirim</b>, ,99'a yuvarlanır; hiçbir zaman alış + asgari kâr marjının altına inmez. <b>İndirim kodu, arkadaş indirimi ve Pasaport Para ile ödeme yüklemede geçerli değildir</b> (cashback verilir). Yükleme yalnızca ödeme sağlayıcısı (Stripe) açıkken satın alınabilir.</p>
+        <form class="pl-form" data-topup>
+          <label class="pl-field">Yükleme indirimi (%)<input name="discount_pct" type="number" step="0.5" min="0" max="60" value="${esc(d.topup?.discount_pct ?? 15)}"></label>
+          <label class="pl-field">Aktif<select name="enabled"><option value="1" ${d.topup?.enabled !== false ? "selected" : ""}>Evet</option><option value="0" ${d.topup?.enabled === false ? "selected" : ""}>Hayır</option></select></label>
+          <button class="pl-btn pl-btn--green" type="submit">Kaydet</button>
+        </form>
+      </div>
       <div class="pl-card" style="margin-bottom:14px"><h2>Rakip fiyatları <small>${d.competitors.length} kayıt</small></h2>
         <p class="pl-help">Ürün anahtarı: <b>country:jp</b>, <b>region:europe</b>, <b>global</b>, <b>lounge</b>, <b>fasttrack</b>. GB/gün boş = tüm varyantlar için geçerli; <b>GB = 0 sınırsız paket</b> demektir. Fiyatlar değişir – <b>düzenli olarak kontrol et</b> (“Kontrol” sütunu).</p>
         <form class="pl-form pl-form--comp" data-comp>
@@ -1223,6 +1231,7 @@
     const d = Object.fromEntries(new FormData(f));
     const btn = $("button[type=submit]", f); if (btn) btn.disabled = true;
     try {
+      if (f.matches("[data-topup]")) { await api("POST", "", { action: "topup_settings", settings: { discount_pct: Number(d.discount_pct), enabled: d.enabled === "1" } }); toast("Yükleme indirimi kaydedildi."); return pricing(); }
       if (f.matches("[data-settings]")) { await api("POST", "", { action: "pricing_settings", ...d, round_99: d.round_99 === "1" }); toast("Fiyat kuralı kaydedildi – sitede hemen geçerli."); return pricing(); }
       if (f.matches("[data-comp]")) { await api("POST", "", { action: "competitor_save", ...d }); toast("Rakip fiyatı kaydedildi."); return pricing(); }
       const rows = String(d.csv || "").split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !/^(ürün|urun|produkt)/i.test(l)).map((l) => {

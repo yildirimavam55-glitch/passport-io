@@ -401,6 +401,8 @@ export async function refresh(providerRef: string): Promise<Refresh | null> {
     return {
       ...(prov === "ea-order" || e.ac ? eaProfile(e) : {}),
       data_used_mb: Math.round(Number(e.orderUsage || 0) / MB), status: eaStatus(e),
+      // Gesamtvolumen (wächst mit jedem Nachladen)
+      ...(Number(e.totalVolume) > 0 && Number(e.totalVolume) < 900 * GB ? { data_total_mb: Math.round(Number(e.totalVolume) / MB) } : {}),
       activated_at: e.activateTime ?? null, expires_at: e.expiredTime ?? null,
     };
   }
@@ -416,6 +418,27 @@ export async function refresh(providerRef: string): Promise<Refresh | null> {
 /** Abwärtskompatibel */
 export const usage = refresh;
 
+/* ---------- Nachladen (Top-up) bei eSIM Access ----------
+   Paketliste mit type "TOPUP" + ICCID (Codes mit Präfix TOPUP_), dann /esim/topup mit ICCID + Paketcode.
+   Nur Datenpakete (Volumen in GB, Laufzeit in Tagen). */
+export type TopupPack = { code: string; gb: number; days: number; costEur: number; name: string };
+export async function topupPackages(iccid: string, toEur: (n: number, cur: string) => number | null): Promise<TopupPack[]> {
+  if (!accessOn() || !iccid) return [];
+  const obj = await ea("/package/list", { locationCode: "", type: "TOPUP", packageCode: "", iccid });
+  const out: TopupPack[] = [];
+  for (const p of (obj?.packageList ?? []) as any[]) {
+    if (!p?.packageCode || (p.dataType != null && Number(p.dataType) !== 1) || (p.durationUnit ?? "DAY") !== "DAY") continue;
+    const gb = Math.round((Number(p.volume) / GB) * 100) / 100, days = Number(p.duration);
+    const cost = toEur(Number(p.price) / 10000, p.currencyCode || "USD");
+    if (!(gb >= 1) || gb > 200 || !(days > 0) || !cost) continue;
+    out.push({ code: String(p.packageCode), gb, days, costEur: Math.round(cost * 100) / 100, name: String(p.name ?? "") });
+  }
+  return out;
+}
+export async function topupEsim(iccid: string, packageCode: string, ref: string) {
+  return await ea("/esim/topup", { iccid, packageCode, transactionId: ref });
+}
+
 /** Storniert eine unbenutzte eSIM beim Anbieter (Rückerstattung des Einkaufs). false = nur manuell möglich. */
 export async function cancel(providerRef: string): Promise<boolean> {
   const [prov, a] = String(providerRef || "").split(":");
@@ -430,6 +453,24 @@ export async function cancel(providerRef: string): Promise<boolean> {
 export async function fulfillOrder(db: any, orderId: string, opts: { test?: boolean } = {}) {
   const { data: order } = await db.from("orders").select("*").eq("id", orderId).maybeSingle();
   if (!order) throw new Error("order_not_found");
+  // Nachladen auf eine vorhandene eSIM (Tarif-ID eat:<TOPUP_…>)
+  if (String(order.plan_id).startsWith("eat:")) {
+    if (order.status === "fulfilled") return { order, esim: null, already: true };
+    const meta = order.plan_meta ?? {};
+    const { data: es } = await db.from("esims").select("*").eq("id", meta.esim_id).eq("user_id", order.user_id).maybeSingle();
+    if (!es?.iccid) throw new Error("topup_esim_missing");
+    const test = !!(opts.test || order.test || es.test);
+    let patch: Record<string, unknown> = {};
+    if (!test) {
+      await topupEsim(es.iccid, String(order.plan_id).slice(4), order.id);
+      patch = (await refresh(es.provider_ref).catch(() => null)) ?? {};
+    }
+    if (patch.data_total_mb == null) patch.data_total_mb = Number(es.data_total_mb || 0) + Math.round(Number(meta.gb || 0) * 1024);
+    if (es.status === "depleted") patch.status = "active";
+    await db.from("esims").update({ ...patch, usage_checked_at: new Date().toISOString() }).eq("id", es.id);
+    await db.from("orders").update({ status: "fulfilled", test: test || order.test, updated_at: new Date().toISOString() }).eq("id", order.id);
+    return { order: { ...order, status: "fulfilled" }, esim: { ...es, ...patch }, already: false, topup: true };
+  }
   const { data: existing } = await db.from("esims").select("id").eq("order_id", orderId).limit(1);
   if (existing?.length) return { order, esim: null, already: true };
   const planMeta = order.plan_meta ?? {};

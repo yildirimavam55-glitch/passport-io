@@ -205,7 +205,13 @@
     "payRedirect": "Güvenli ödeme sayfasına yönlendiriliyorsun …",
     "payWait": "Ödeme alındı – eSIM'in hazırlanıyor …",
     "payDone": "Ödendi! QR kodun hesabında.",
-    "payCancelled": "Ödeme iptal edildi. Sepetin duruyor."
+    "payCancelled": "Ödeme iptal edildi. Sepetin duruyor.",
+    "topupBtn": "Veri ekle",
+    "topupTitle": "Veri ekle",
+    "topupNote": "Aynı eSIM'e eklenir – yeni QR kod gerekmez. Sadık müşteri fiyatı: %{pct} daha ucuz.",
+    "topupNone": "Bu eSIM için şu an yükleme paketi yok.",
+    "topupNoPay": "Online ödeme yakında aktif olacak – yükleme şu an satın alınamıyor.",
+    "topupLoading": "Paketler yükleniyor…"
   },
   "en": {
     "title": "My account",
@@ -413,7 +419,13 @@
     "payRedirect": "Taking you to secure checkout …",
     "payWait": "Payment received – preparing your eSIM …",
     "payDone": "Paid! Your QR code is in your account.",
-    "payCancelled": "Payment cancelled. Your cart is still there."
+    "payCancelled": "Payment cancelled. Your cart is still there.",
+    "topupBtn": "Add data",
+    "topupTitle": "Add data",
+    "topupNote": "Added to the same eSIM – no new QR code needed. Loyalty price: {pct}% cheaper.",
+    "topupNone": "No top-up packages are available for this eSIM right now.",
+    "topupNoPay": "Online payment is coming soon – top-ups can't be bought yet.",
+    "topupLoading": "Loading packages…"
   },
   "de": {
     "title": "Mein Konto",
@@ -621,7 +633,13 @@
     "payRedirect": "Weiter zur sicheren Zahlung …",
     "payWait": "Zahlung erhalten – deine eSIM wird erstellt …",
     "payDone": "Bezahlt! Dein QR-Code ist in deinem Konto.",
-    "payCancelled": "Zahlung abgebrochen. Dein Warenkorb ist noch da."
+    "payCancelled": "Zahlung abgebrochen. Dein Warenkorb ist noch da.",
+    "topupBtn": "Daten nachladen",
+    "topupTitle": "Daten nachladen",
+    "topupNote": "Wird auf dieselbe eSIM geladen – kein neuer QR-Code nötig. Treuepreis: {pct} % günstiger.",
+    "topupNone": "Für diese eSIM gibt es gerade keine Nachlade-Pakete.",
+    "topupNoPay": "Online-Zahlung kommt in Kürze – Nachladen ist noch nicht möglich.",
+    "topupLoading": "Pakete werden geladen…"
   },
   "ar": {
     "title": "حسابي",
@@ -829,7 +847,13 @@
     "payRedirect": "جارٍ تحويلك إلى صفحة الدفع الآمن …",
     "payWait": "تم استلام الدفع – جارٍ تجهيز الـ eSIM …",
     "payDone": "تم الدفع! رمز QR في حسابك.",
-    "payCancelled": "تم إلغاء الدفع. سلتك ما زالت محفوظة."
+    "payCancelled": "تم إلغاء الدفع. سلتك ما زالت محفوظة.",
+    "topupBtn": "إضافة بيانات",
+    "topupTitle": "إضافة بيانات",
+    "topupNote": "تُضاف إلى نفس الشريحة – لا حاجة لرمز QR جديد. سعر الولاء: أرخص بنسبة {pct}٪.",
+    "topupNone": "لا توجد باقات شحن لهذه الشريحة حاليًا.",
+    "topupNoPay": "الدفع الإلكتروني متاح قريبًا – لا يمكن شراء الشحن بعد.",
+    "topupLoading": "جارٍ تحميل الباقات…"
   },
   "ru": {
     "title": "Мой аккаунт",
@@ -1037,7 +1061,13 @@
     "payRedirect": "Переходим к безопасной оплате …",
     "payWait": "Оплата получена – готовим вашу eSIM …",
     "payDone": "Оплачено! QR-код в вашем аккаунте.",
-    "payCancelled": "Оплата отменена. Корзина сохранена."
+    "payCancelled": "Оплата отменена. Корзина сохранена.",
+    "topupBtn": "Докупить трафик",
+    "topupTitle": "Докупить трафик",
+    "topupNote": "Добавляется на ту же eSIM – новый QR-код не нужен. Цена для постоянных клиентов: на {pct}% дешевле.",
+    "topupNone": "Для этой eSIM сейчас нет пакетов пополнения.",
+    "topupNoPay": "Онлайн-оплата скоро появится – пополнение пока недоступно.",
+    "topupLoading": "Загружаем пакеты…"
   },
   "fr": {
     "title": "Mon compte",
@@ -1245,7 +1275,13 @@
     "payRedirect": "Redirection vers le paiement sécurisé …",
     "payWait": "Paiement reçu – ton eSIM est en préparation …",
     "payDone": "Payé ! Ton QR code est dans ton compte.",
-    "payCancelled": "Paiement annulé. Ton panier est toujours là."
+    "payCancelled": "Paiement annulé. Ton panier est toujours là.",
+    "topupBtn": "Recharger",
+    "topupTitle": "Recharger des données",
+    "topupNote": "Ajouté à la même eSIM – pas besoin de nouveau QR code. Prix fidélité : {pct} % moins cher.",
+    "topupNone": "Aucune recharge disponible pour cette eSIM pour le moment.",
+    "topupNoPay": "Le paiement en ligne arrive bientôt – les recharges ne sont pas encore disponibles.",
+    "topupLoading": "Chargement des forfaits…"
   },
   "es": {
     "title": "Mi cuenta",
@@ -1453,7 +1489,13 @@
     "payRedirect": "Te llevamos al pago seguro …",
     "payWait": "Pago recibido – estamos preparando tu eSIM …",
     "payDone": "¡Pagado! Tu código QR está en tu cuenta.",
-    "payCancelled": "Pago cancelado. Tu carrito sigue ahí."
+    "payCancelled": "Pago cancelado. Tu carrito sigue ahí.",
+    "topupBtn": "Recargar datos",
+    "topupTitle": "Recargar datos",
+    "topupNote": "Se añade a la misma eSIM, sin nuevo código QR. Precio de fidelidad: {pct} % más barato.",
+    "topupNone": "Ahora mismo no hay recargas para esta eSIM.",
+    "topupNoPay": "El pago online llegará pronto; aún no se pueden comprar recargas.",
+    "topupLoading": "Cargando paquetes…"
   },
   "it": {
     "title": "Il mio account",
@@ -1661,7 +1703,13 @@
     "payRedirect": "Ti portiamo al pagamento sicuro …",
     "payWait": "Pagamento ricevuto – stiamo preparando la tua eSIM …",
     "payDone": "Pagato! Il tuo codice QR è nel tuo account.",
-    "payCancelled": "Pagamento annullato. Il carrello è ancora lì."
+    "payCancelled": "Pagamento annullato. Il carrello è ancora lì.",
+    "topupBtn": "Ricarica dati",
+    "topupTitle": "Ricarica dati",
+    "topupNote": "Si aggiunge alla stessa eSIM, senza nuovo codice QR. Prezzo fedeltà: {pct}% in meno.",
+    "topupNone": "Al momento non ci sono ricariche per questa eSIM.",
+    "topupNoPay": "Il pagamento online arriverà a breve: le ricariche non sono ancora acquistabili.",
+    "topupLoading": "Caricamento pacchetti…"
   },
   "pt": {
     "title": "Minha conta",
@@ -1869,7 +1917,13 @@
     "payRedirect": "Levando você ao pagamento seguro …",
     "payWait": "Pagamento recebido – preparando sua eSIM …",
     "payDone": "Pago! Seu QR code está na sua conta.",
-    "payCancelled": "Pagamento cancelado. Seu carrinho continua salvo."
+    "payCancelled": "Pagamento cancelado. Seu carrinho continua salvo.",
+    "topupBtn": "Recarregar dados",
+    "topupTitle": "Recarregar dados",
+    "topupNote": "É adicionado ao mesmo eSIM, sem novo QR code. Preço de fidelidade: {pct}% mais barato.",
+    "topupNone": "No momento não há recargas para este eSIM.",
+    "topupNoPay": "O pagamento online chega em breve – ainda não é possível comprar recargas.",
+    "topupLoading": "Carregando pacotes…"
   },
   "nl": {
     "title": "Mijn account",
@@ -2077,7 +2131,13 @@
     "payRedirect": "We sturen je door naar de veilige betaling …",
     "payWait": "Betaling ontvangen – je eSIM wordt aangemaakt …",
     "payDone": "Betaald! Je QR-code staat in je account.",
-    "payCancelled": "Betaling geannuleerd. Je winkelwagen staat er nog."
+    "payCancelled": "Betaling geannuleerd. Je winkelwagen staat er nog.",
+    "topupBtn": "Data bijkopen",
+    "topupTitle": "Data bijkopen",
+    "topupNote": "Wordt aan dezelfde eSIM toegevoegd – geen nieuwe QR-code nodig. Loyaliteitsprijs: {pct}% goedkoper.",
+    "topupNone": "Voor deze eSIM zijn er nu geen opwaardeerpakketten.",
+    "topupNoPay": "Online betalen komt binnenkort – opwaarderen kan nog niet.",
+    "topupLoading": "Pakketten laden…"
   },
   "pl": {
     "title": "Moje konto",
@@ -2285,7 +2345,13 @@
     "payRedirect": "Przekierowujemy do bezpiecznej płatności …",
     "payWait": "Płatność otrzymana – przygotowujemy Twoją eSIM …",
     "payDone": "Opłacone! Kod QR jest na Twoim koncie.",
-    "payCancelled": "Płatność anulowana. Koszyk nadal czeka."
+    "payCancelled": "Płatność anulowana. Koszyk nadal czeka.",
+    "topupBtn": "Doładuj dane",
+    "topupTitle": "Doładuj dane",
+    "topupNote": "Dodawane do tej samej eSIM – bez nowego kodu QR. Cena dla stałych klientów: {pct}% taniej.",
+    "topupNone": "Dla tej eSIM nie ma teraz pakietów doładowania.",
+    "topupNoPay": "Płatność online już wkrótce – doładowania nie są jeszcze dostępne.",
+    "topupLoading": "Ładowanie pakietów…"
   },
   "ja": {
     "title": "マイアカウント",
@@ -2493,7 +2559,13 @@
     "payRedirect": "安全な決済ページへ移動しています …",
     "payWait": "お支払いを確認しました – eSIMを準備中 …",
     "payDone": "お支払い完了！QRコードはアカウントにあります。",
-    "payCancelled": "お支払いはキャンセルされました。カートはそのままです。"
+    "payCancelled": "お支払いはキャンセルされました。カートはそのままです。",
+    "topupBtn": "データ追加",
+    "topupTitle": "データを追加",
+    "topupNote": "同じeSIMに追加され、新しいQRコードは不要です。リピーター価格：{pct}%お得。",
+    "topupNone": "このeSIMで利用できるチャージプランは現在ありません。",
+    "topupNoPay": "オンライン決済はまもなく開始します。現在チャージは購入できません。",
+    "topupLoading": "プランを読み込み中…"
   },
   "ko": {
     "title": "내 계정",
@@ -2701,6 +2773,12 @@
     "payRedirect": "안전한 결제 페이지로 이동 중 …",
     "payWait": "결제 완료 – eSIM을 준비하고 있어요 …",
     "payDone": "결제 완료! QR 코드는 계정에 있어요.",
-    "payCancelled": "결제가 취소되었어요. 장바구니는 그대로예요."
+    "payCancelled": "결제가 취소되었어요. 장바구니는 그대로예요.",
+    "topupBtn": "데이터 충전",
+    "topupTitle": "데이터 충전",
+    "topupNote": "같은 eSIM에 추가되며 새 QR 코드가 필요 없습니다. 재구매 고객가: {pct}% 할인.",
+    "topupNone": "현재 이 eSIM에 사용할 수 있는 충전 상품이 없습니다.",
+    "topupNoPay": "온라인 결제가 곧 시작됩니다. 아직 충전을 구매할 수 없습니다.",
+    "topupLoading": "상품 불러오는 중…"
   }
 }

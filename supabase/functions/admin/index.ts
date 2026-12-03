@@ -14,6 +14,7 @@ import { applyPricing, DEFAULTS, loadAllRows, loadCompetitors, loadSettings } fr
 import MOCK from "../_shared/mock.json" with { type: "json" };
 import { cleanWallet, loadWallet, onOrderPaid, onOrderRefunded } from "../_shared/wallet.ts";
 import { stripeOn, stripeRefund } from "../_shared/stripe.ts";
+import { cleanTopup, loadTopup } from "../_shared/topup.ts";
 import { accessOn, cancel, esimAccessDaily, esimGoAllTiers, fulfillOrder, goOn, providerConfigured } from "../_shared/esim-provider.ts";
 import { cleanPopup, loadPopup, publicPopup } from "../_shared/popup.ts";
 import { AIRPORT_DEFAULTS, cleanAirportSettings, deliver, dispatch, dispatchForOrder, loadAirportSettings, logItem, offerList, orderNo, dueTs, partnerMessage, portalLink, removeFile, signedFiles, siteUrl, storeFile } from "../_shared/airport.ts";
@@ -326,7 +327,8 @@ Deno.serve(async (req) => {
         const [settings, { data: comps }, preview] = await Promise.all([
           loadSettings(db), loadAllRows(db, "competitor_prices").then((data) => ({ data: data.sort((a: any, b: any) => String(a.item_key).localeCompare(String(b.item_key))) })), pricingPreview(),
         ]);
-        return json({ settings, defaults: DEFAULTS, competitors: comps ?? [], preview }, 200, headers);
+        const topup = await loadTopup(db);
+        return json({ settings, defaults: DEFAULTS, competitors: comps ?? [], preview, topup }, 200, headers);
       }
       if (view === "airport") {
         // Lounge & Fast Track: Buchungen, Partner, Preisliste (mit Einkauf – nur fürs Panel), Einstellungen
@@ -523,6 +525,13 @@ Deno.serve(async (req) => {
       return fail("unknown_action");
     }
 
+    if (b.action === "topup_settings") {
+      const value = cleanTopup(b.settings);
+      const { error } = await db.from("site_settings").upsert({ key: "topup", value, updated_at: now });
+      if (error) throw error;
+      await audit("topup_settings", "topup", value);
+      return json({ ok: true, settings: value }, 200, headers);
+    }
     if (b.action === "wallet_settings") {
       const value = cleanWallet(b.settings);
       const { error } = await db.from("site_settings").upsert({ key: "wallet", value, updated_at: now });

@@ -20,6 +20,7 @@ import { cors, env, json } from "../_shared/http.ts";
 import { fulfillOrder, refresh } from "../_shared/esim-provider.ts";
 import { dispatchForOrder, logItem, offerList, signedFiles, siteUrl } from "../_shared/airport.ts";
 import { checkoutSession, stripeOn } from "../_shared/stripe.ts";
+import { topupOffers } from "../_shared/topup.ts";
 import { balance, eurRate, friendDiscountPct, loadWallet, onOrderPaid, publicWallet, referralCode } from "../_shared/wallet.ts";
 
 const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"));
@@ -242,6 +243,33 @@ Deno.serve(async (req) => {
       // Testmodus: als bezahlt behandeln → an den Partner nur, wenn im Panel „Testbestellungen senden“ an ist
       const sent = await dispatchForOrder(db, order.id, "kunde (test)");
       return json({ order, booking: { ...booking, status: sent ? "sent" : booking.status }, coupon: disc.state }, 200, headers);
+    }
+
+    if (body.action === "topup_options" || body.action === "topup_order") {
+      // Nachladen auf eine vorhandene eSIM (gleiche eSIM, kein neuer QR-Code). Treuepreis aus _shared/topup.ts.
+      // Kein Rabattcode, kein Freundesrabatt, kein Einlösen von Pasaport Para (Entscheidung Emre 12/2026).
+      const esimId = String(body.esim_id ?? "").slice(0, 60);
+      const { data: esim } = await db.from("esims").select("*").eq("id", esimId).eq("user_id", user.id).maybeSingle();
+      if (!esim || !esim.iccid || ["expired", "cancelled", "failed"].includes(esim.status)) return json({ error: "not_found" }, 404, headers);
+      const { data: src } = esim.order_id ? await db.from("orders").select("item_key").eq("id", esim.order_id).maybeSingle() : { data: null };
+      if (!src?.item_key || /^(topup|airport):/.test(src.item_key)) return json({ offers: [], pct: 0 }, 200, headers);
+      const currency = CURS.includes(body.currency) ? body.currency : "EUR";
+      const r = await topupOffers(db, esim, src.item_key, currency);
+      if (body.action === "topup_options") return json({ offers: r.offers, pct: r.settings.discount_pct, currency: r.currency, pay: stripeOn() }, 200, headers);
+
+      const o = r.offers.find((x: any) => x.code === String(body.code ?? ""));
+      if (!o) return json({ error: "plan_not_found" }, 400, headers);
+      if (!stripeOn()) return json({ error: "provider_missing" }, 409, headers);
+      const since = new Date(Date.now() - 3600 * 1000).toISOString();
+      const { count } = await db.from("orders").select("id", { count: "exact", head: true }).eq("user_id", user.id).gte("created_at", since);
+      if ((count ?? 0) >= 10) return json({ error: "rate_limited" }, 429, headers);
+      const { data: order, error } = await db.from("orders").insert({
+        user_id: user.id, customer_email: user.email, product: "esim", item_key: `topup:${esim.id}`, plan_id: `eat:${o.code}`,
+        title: `+${o.gb} GB · ${o.days}`, amount: o.price, currency: r.currency,
+        plan_meta: { gb: o.gb, days: o.days, esim_id: esim.id, topup: true, was: o.was },
+      }).select().single();
+      if (error) throw error;
+      return json({ order, payment: { status: "pending" } }, 200, headers);
     }
 
     if (body.action === "order") {

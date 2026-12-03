@@ -174,6 +174,8 @@ window.PP_ACCOUNT = function (ctx) {
 
   /* ---------- Ansicht: Profil ---------- */
   const statusLabel = (s) => A("status_" + s);
+  // Nachladen: nur echte eSIMs mit ICCID, die noch laufen (nicht abgelaufen/storniert, keine Tagespässe)
+  const canTopup = (e) => e.iccid && !e.test && !e.unlimited && ["ready", "installed", "active", "depleted"].includes(e.status);
   function esimCard(e) {
     const total = Number(e.data_total_mb || 0), used = Math.min(total || Infinity, Number(e.data_used_mb || 0));
     const pct = total ? Math.round((used / total) * 100) : 0;
@@ -204,6 +206,7 @@ window.PP_ACCOUNT = function (ctx) {
         </dl>
         <div class="esim__actions">
           ${e.lpa && !["expired", "cancelled"].includes(e.status) ? `<button type="button" class="btn btn--green btn--sm" data-qr="${esc(e.id)}">${icon("qr")} ${esc(A("showQr"))}</button>` : ""}
+          ${canTopup(e) ? `<button type="button" class="btn btn--line btn--sm" data-topup="${esc(e.id)}">${icon("plus")} ${esc(A("topupBtn"))}</button>` : ""}
           <a class="btn btn--line btn--sm" href="install.html">${esc(A("install"))}</a>
         </div>
         ${e.usage_checked_at && live ? `<p class="esim__upd">${esc(A("updated", { time: fmtTime(e.usage_checked_at) }))}</p>` : ""}
@@ -427,6 +430,52 @@ window.PP_ACCOUNT = function (ctx) {
     document.addEventListener("keydown", function k(ev) { if (ev.key === "Escape") { close(); document.removeEventListener("keydown", k); } });
   }
 
+  /* ---------- Daten nachladen (gleiche eSIM, Treuepreis) ---------- */
+  async function openTopup(e) {
+    const m = document.createElement("div");
+    m.className = "modal";
+    m.innerHTML = `
+      <div class="modal__backdrop" data-close></div>
+      <div class="modal__panel topup-panel" role="dialog" aria-modal="true" aria-label="${esc(A("topupTitle"))}">
+        <button class="modal__close icon-btn" type="button" data-close aria-label="${esc(A("close"))}">${icon("x")}</button>
+        <h3 class="h3">${esc(A("topupTitle"))}</h3>
+        <p class="modal__lead">${esc(countryName(e.country))}${e.iccid ? ` · …${esc(String(e.iccid).slice(-4))}` : ""}</p>
+        <div class="topup-list" data-tl><p class="acct-hint">${esc(A("topupLoading"))}</p></div>
+      </div>`;
+    document.body.appendChild(m);
+    document.body.style.overflow = "hidden";
+    const close = () => { m.remove(); document.body.style.overflow = ""; };
+    const box = m.querySelector("[data-tl]");
+    let r;
+    try { r = await api("POST", { action: "topup_options", esim_id: e.id, currency: CUR }); }
+    catch (err) { box.innerHTML = `<p class="acct-hint">${esc(errText(err))}</p>`; }
+    if (r) {
+      const offers = r.offers || [];
+      box.innerHTML = !offers.length ? `<p class="acct-hint">${esc(A("topupNone"))}</p>` : `
+        <p class="topup-note">${icon("check")} ${esc(A("topupNote", { pct: r.pct }))}</p>
+        ${!r.pay ? `<p class="esim__test">${esc(A("topupNoPay"))}</p>` : ""}
+        ${offers.map((o) => `
+          <button type="button" class="topup-opt" data-tcode="${esc(o.code)}" ${r.pay ? "" : "disabled"}>
+            <span class="topup-opt__gb">+${esc(o.gb)} GB</span>
+            <span class="topup-opt__d">${esc(A("days", { n: o.days }))}</span>
+            <span class="topup-opt__p"><s>${esc(money(o.was, r.currency))}</s><b>${esc(money(o.price, r.currency))}</b></span>
+            <span class="topup-opt__badge">−${esc(r.pct)} %</span>
+          </button>`).join("")}`;
+    }
+    m.addEventListener("click", async (ev) => {
+      if (ev.target.closest("[data-close]")) return close();
+      const b = ev.target.closest("[data-tcode]");
+      if (!b || b.disabled) return;
+      m.querySelectorAll("[data-tcode]").forEach((x) => (x.disabled = true));
+      try {
+        const o = await api("POST", { action: "topup_order", esim_id: e.id, code: b.dataset.tcode, currency: CUR });
+        if (!o.order) throw new Error(o.error || "server");
+        await goPay([o.order.id], [], false);
+      } catch (err) { toast(err.message === "provider_missing" ? A("topupNoPay") : errText(err)); m.querySelectorAll("[data-tcode]").forEach((x) => (x.disabled = false)); }
+    });
+    document.addEventListener("keydown", function k(ev) { if (ev.key === "Escape") { close(); document.removeEventListener("keydown", k); } });
+  }
+
   /* ---------- Server: Konto-Funktion ---------- */
   async function api(method, body) {
     const { data: { session } } = await sb.auth.getSession();
@@ -552,6 +601,8 @@ window.PP_ACCOUNT = function (ctx) {
     if (rc) { try { await navigator.clipboard.writeText(rc.dataset.refCopy); toast(A("refCopied")); } catch (_) {} return; }
     const qr = e.target.closest("[data-qr]");
     if (qr) { const es = state.account.esims.find((x) => x.id === qr.dataset.qr); if (es) openQr(es); return; }
+    const tp = e.target.closest("[data-topup]");
+    if (tp) { const es = state.account.esims.find((x) => x.id === tp.dataset.topup); if (es) openTopup(es); return; }
     if (e.target.closest("[data-logout]")) { await sb.auth.signOut(); state.account = null; go("login"); }
   });
 
