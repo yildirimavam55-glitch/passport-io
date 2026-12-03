@@ -61,6 +61,12 @@ Reise-Shop: eSIM (live), Lounge/Fast Track (noch ohne Anbieter), Vignette (spät
 - **Google-/Apple-Anmeldung:** im Code fertig (account.js zeigt die Knöpfe, sobald der Anbieter in Supabase → Authentication → Providers aktiv ist). Callback: `https://sbzwibctxezprpefwxzn.supabase.co/auth/v1/callback`. Apple braucht Apple Developer Program; Apple-Secret läuft alle 6 Monate ab.
 - **Supabase-Token für den Deploy:** GitHub-Secret `SUPABASE_ACCESS_TOKEN` muss ein Legacy-Token (voller Zugriff) des Kontos yildirim.avam55@gmail.com sein (Owner der Organisation „pasaport.io“). Neue „scoped“ Tokens ohne Rechte → Fehler „does not have the necessary privileges“ (01.12.2026).
 
+## Zahlung (Stripe, 12/2026)
+- `_shared/stripe.ts` (REST ohne Bibliothek: `checkoutSession`, `stripeRefund`, `verifyWebhook` HMAC, 5 min Toleranz), aktiv nur mit `PAYMENT_PROVIDER=stripe` + `STRIPE_SECRET_KEY` (`stripeOn()`), sonst alter Ablauf.
+- Kasse: account.js legt je Artikel eine Bestellung an (`order` → `payment.status: "pending"`, Guthaben bleibt gesperrt) → `account` POST `{action:"pay", orders, lang}` → EINE Stripe-Checkout-Sitzung (Zeilen „pasaport.io · 5 GB · 30 Tage“, Hinweis über dem Bezahlknopf zu sofortiger Bereitstellung + Geld zurück, 31 min gültig, Spalte `orders.payment_session`) → Weiterleitung. Rückkehr `account.html?paid=<Sitzung>` → `pay_status` pollen → bezahlte Artikel aus `pp_cart` (gemerkt in sessionStorage `pp_paying`), Reiter eSIMs; `?paycancel=1` → Hinweis, Warenkorb bleibt.
+- Webhook `supabase/functions/stripe-webhook` (ohne JWT, nur Signatur): `checkout.session.completed`/`async_payment_succeeded` → Bestellung `paid` (`payment_ref` = PaymentIntent) → eSIM `fulfillOrder` bzw. Lounge `dispatchForOrder` → `onOrderPaid`; Fehler beim Ausstellen → Mail ans Team. `expired`/`async_payment_failed` → `cancelled` + `wallet_restore`. Stripe-Testmodus (livemode=false) → Bestellung `test`, Test-eSIM nur mit ALLOW_TEST_ORDERS=true.
+- Erstattung im Panel (refund_decide) zahlt bei Stripe automatisch zurück (`stripeRefund`, schlägt es fehl, bleibt der Antrag offen).
+
 ## Preis- und Sortimentslogik
 - Wettbewerbspreise in Tabelle `competitor_prices` (gb=0 = Unlimited). Aktiv: Airalo (EUR, neu abgelesen 29.11.2026 von airalo.com/de: Länder, Regionen nur Regionspaket ohne „Discover“, Global = Discover ohne Sprache) + Saily (EUR, 24.11.). Nomad abgeschaltet (active=false; Aktionspreise schwanken zu stark). Abgleich nur bei exakt gleichem GB + Tagen. Laden seitenweise (Supabase max 1000 Zeilen).
 - Regel: Wettbewerber vorhanden → nächster ,99-Preis darunter; sonst Einkauf × 2 auf ,99; min 2,99 €; Verlustschutz Einkauf + min_margin_pct (Panel → Fiyatlar).
@@ -79,6 +85,7 @@ Reise-Shop: eSIM (live), Lounge/Fast Track (noch ohne Anbieter), Vignette (spät
 ## Secrets (Supabase, gesetzt)
 ADMIN_MAIL (Alias ADMIN_EMAILS), ALLOWED_ORIGINS, ESIMACCESS_ACCESS_CODE, ESIMACCESS_SECRETS (ungenutzt), ESIMGO_API_KEY, GITHUB_CONTENT_TOKEN.
 Optional (Lounge/Fast Track): VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT (per Workflow), RESEND_API_KEY, MAIL_FROM, WHATSAPP_TOKEN, WHATSAPP_PHONE_ID, WHATSAPP_TEMPLATE, WHATSAPP_TEMPLATE_LANG.
+Zahlung (vom Inhaber einzutragen): PAYMENT_PROVIDER=stripe, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET.
 Optional: ESIMGO_UNLIMITED_TIER (lite|essential|plus, Std essential), ESIMGO_CURRENCY (Std USD), REFUND_DAYS, ALLOW_TEST_ORDERS, PAYMENT_PROVIDER.
 Prüfen: GitHub-Workflow `check-secrets.yml` (nur Namen) – `gh workflow run check-secrets.yml`.
 
@@ -92,7 +99,7 @@ Prüfen: GitHub-Workflow `check-secrets.yml` (nur Namen) – `gh workflow run ch
 - **Fallen:** In Node-`String.replace` wird `$$` zu `$` → Ersatz als Funktion übergeben. Backslashes in Regex gehen in Bash-Heredocs/Template-Strings verloren → `[.]`, `[/]` statt `\.`/`\/` verwenden oder Edit-Tool nutzen.
 
 ## Offen
-- Zahlungsanbieter (iyzico/PayTR vs. Stripe) – Entscheidung des Nutzers fehlt; Rabattnutzung zählt derzeit bei Bestellanlage.
+- Stripe einschalten (Entscheidung Emre 03.12.2026, Code fertig): Secrets `PAYMENT_PROVIDER=stripe`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` + Webhook in Stripe anlegen; Datenschutz: Stripe als Zahlungsdienstleister nennen. Rabattnutzung zählt weiterhin bei Bestellanlage.
 - Lounge/Fast Track: Partner + Preisliste im Panel eintragen, Mail (Resend) einrichten, dann „Sitede rezervasyon“ einschalten; Vereinbarung mit dem Partner (Preise, Lieferzeit, Erstattung). Newsletter-Versand (Export nach Brevo/Mailchimp).
 - Lina-FAQ „payment“ nennt Apple Pay/Klarna usw. – an den echten Zahlungsanbieter anpassen; FAQ „invoice“ verweist vorerst aufs Support-Formular (e-Fatura offen).
 - Rechtliches: BTK-Klärung, ETBİS, e-Fatura, KVKK, Rechtstexte (siehe YAYINA-HAZIRLIK.md, ANLEITUNG.md).

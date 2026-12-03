@@ -13,6 +13,7 @@ import { cors, env, json } from "../_shared/http.ts";
 import { applyPricing, DEFAULTS, loadAllRows, loadCompetitors, loadSettings } from "../_shared/pricing.ts";
 import MOCK from "../_shared/mock.json" with { type: "json" };
 import { cleanWallet, loadWallet, onOrderPaid, onOrderRefunded } from "../_shared/wallet.ts";
+import { stripeOn, stripeRefund } from "../_shared/stripe.ts";
 import { accessOn, cancel, esimAccessDaily, esimGoAllTiers, fulfillOrder, goOn, providerConfigured } from "../_shared/esim-provider.ts";
 import { cleanPopup, loadPopup, publicPopup } from "../_shared/popup.ts";
 import { AIRPORT_DEFAULTS, cleanAirportSettings, deliver, dispatch, dispatchForOrder, loadAirportSettings, logItem, offerList, orderNo, dueTs, partnerMessage, portalLink, removeFile, signedFiles, siteUrl, storeFile } from "../_shared/airport.ts";
@@ -595,7 +596,14 @@ Deno.serve(async (req) => {
       await db.from("refund_requests").update({ status: decision, admin_note: txt(b.note, 1000) || null, decided_by: user.email, decided_at: now }).eq("id", rr.id);
       const providerCancel: string[] = [];
       if (decision === "approved") {
-        const { data: o } = await db.from("orders").select("amount").eq("id", rr.order_id).maybeSingle();
+        const { data: o } = await db.from("orders").select("amount, payment_provider, payment_ref, test").eq("id", rr.order_id).maybeSingle();
+        // Stripe: Geld automatisch zurück (nur der bezahlte Betrag; Pasaport Para kommt über onOrderRefunded zurück)
+        let moneyBack = "manual";
+        if (o?.payment_provider === "stripe" && o.payment_ref && Number(o.amount) > 0 && stripeOn()) {
+          try { await stripeRefund(o.payment_ref, Number(o.amount), rr.order_id); moneyBack = "stripe"; }
+          catch (err) { console.error(err); await db.from("refund_requests").update({ status: "open", decided_by: null, decided_at: null }).eq("id", rr.id); return json({ error: "refund_failed", message: (err as Error).message }, 502, headers); }
+        }
+        providerCancel.push("money:" + moneyBack);
         await db.from("orders").update({ status: "refunded", refunded_amount: o?.amount ?? 0, updated_at: now }).eq("id", rr.order_id);
         // Unbenutzte eSIM beim Anbieter stornieren (eSIM Access erstattet den Einkauf aufs Guthaben)
         const { data: es } = await db.from("esims").select("id, provider_ref, test").eq("order_id", rr.order_id);

@@ -18,7 +18,8 @@ import { dailyQuote } from "../_shared/daily-quote.js";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { cors, env, json } from "../_shared/http.ts";
 import { fulfillOrder, refresh } from "../_shared/esim-provider.ts";
-import { dispatchForOrder, logItem, offerList, signedFiles } from "../_shared/airport.ts";
+import { dispatchForOrder, logItem, offerList, signedFiles, siteUrl } from "../_shared/airport.ts";
+import { checkoutSession, stripeOn } from "../_shared/stripe.ts";
 import { balance, eurRate, friendDiscountPct, loadWallet, onOrderPaid, publicWallet, referralCode } from "../_shared/wallet.ts";
 
 const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"));
@@ -232,10 +233,11 @@ Deno.serve(async (req) => {
         log: [logItem("kunde", "Buchung angelegt")],
       }).select("id, status").single();
       if (bErr) throw bErr;
-      if (env("PAYMENT_PROVIDER")) {
-        // TODO Zahlung: Zahlungssitzung erzeugen; nach erfolgreicher Zahlung (Webhook) status "paid" → dispatchForOrder()
-        return json({ order, booking, coupon: disc.state, payment: { status: "not_implemented" } }, 501, headers);
+      if (stripeOn()) {
+        // Bezahlt wird gesammelt über {action:"pay"} (Stripe-Kasse); der Webhook schickt die Buchung dann an den Partner
+        return json({ order, booking, coupon: disc.state, payment: { status: "pending" } }, 200, headers);
       }
+      if (env("PAYMENT_PROVIDER")) return json({ order, booking, coupon: disc.state, payment: { status: "not_implemented" } }, 501, headers);
       if (!testMode) return json({ order, booking, coupon: disc.state, payment: { status: "provider_missing" } }, 409, headers);
       // Testmodus: als bezahlt behandeln → an den Partner nur, wenn im Panel „Testbestellungen senden“ an ist
       const sent = await dispatchForOrder(db, order.id, "kunde (test)");
@@ -291,11 +293,11 @@ Deno.serve(async (req) => {
         return json({ order: done.order, coupon: disc.state, esim: done.esim ? view(done.esim) : null, wallet: walletUsed }, 200, headers);
       }
 
-      if (env("PAYMENT_PROVIDER")) {
-        // TODO Zahlung: hier die Zahlungssitzung beim Anbieter erzeugen und die Weiterleitungsadresse zurückgeben.
-        // Nach erfolgreicher Zahlung (Webhook) → status "paid" → provision() → eSIM speichern.
-        return json({ order, coupon: disc.state, payment: { status: "not_implemented" } }, 501, headers);
+      if (stripeOn()) {
+        // Bezahlt wird gesammelt über {action:"pay"}; eingelöstes Guthaben bleibt gesperrt, bis die Kasse bezahlt oder abläuft
+        return json({ order, coupon: disc.state, payment: { status: "pending" }, wallet: walletUsed }, 200, headers);
       }
+      if (env("PAYMENT_PROVIDER")) return json({ order, coupon: disc.state, payment: { status: "not_implemented" } }, 501, headers);
       if (env("ALLOW_TEST_ORDERS") !== "true") {
         // ohne Zahlungsanbieter bleibt die Bestellung offen → eingelöstes Guthaben sofort zurückgeben
         if (walletUsed > 0) { await db.rpc("wallet_restore", { p_order: order.id }); await db.from("orders").update({ amount: amount + walletUsed, wallet_used: 0, wallet_used_eur: 0 }).eq("id", order.id); }
@@ -305,6 +307,31 @@ Deno.serve(async (req) => {
       // Testmodus: ohne Zahlung sofort eine Test-eSIM ausstellen – NIE eine echte (kostenpflichtige) eSIM
       const done = await fulfillOrder(db, order.id, { test: true });
       return json({ order: { ...done.order, test: true }, coupon: disc.state, esim: done.esim ? view(done.esim) : null, wallet: walletUsed }, 200, headers);
+    }
+
+    if (body.action === "pay") {
+      // Stripe-Kasse für die eben angelegten, offenen Bestellungen dieses Kontos (gleiche Währung)
+      if (!stripeOn()) return json({ error: "provider_missing" }, 409, headers);
+      const ids = (Array.isArray(body.orders) ? body.orders : []).map((x: unknown) => String(x).slice(0, 60)).slice(0, 10);
+      if (!ids.length) return json({ error: "invalid" }, 400, headers);
+      const { data: list } = await db.from("orders").select("id, title, amount, currency, status, created_at").eq("user_id", user.id).in("id", ids);
+      const open = (list ?? []).filter((o) => o.status === "pending" && Number(o.amount) > 0 && Date.now() - new Date(o.created_at).getTime() < 3600e3);
+      if (!open.length || new Set(open.map((o) => o.currency)).size > 1) return json({ error: "invalid" }, 400, headers);
+      const lang = LANGS.includes(body.lang) ? body.lang : "en";
+      // „5 GB · 30“ → „5 GB · 30 Tage“, „2 GB/day“ → „2 GB/Tag“ (Name auf der Stripe-Kasse und Quittung)
+      const DW: Record<string, [string, string]> = { tr: ["gün", "gün"], en: ["days", "day"], de: ["Tage", "Tag"], ar: ["يوم", "يوم"], ru: ["дн.", "день"], fr: ["jours", "jour"], es: ["días", "día"], it: ["giorni", "giorno"], pt: ["dias", "dia"], nl: ["dagen", "dag"], pl: ["dni", "dzień"], ja: ["日", "日"], ko: ["일", "일"] };
+      const [dw, d1] = DW[LANGS.includes(body.lang) ? body.lang : "en"];
+      const nice = (t: string) => String(t).replace("GB/day", `GB/${d1}`).replace(/· (\d{1,3})$/, `· $1 ${dw}`);
+      const s = await checkoutSession({ lines: open.map((o) => ({ id: o.id, title: nice(o.title), amount: Number(o.amount) })), currency: open[0].currency, email: user.email, userId: user.id, lang, site: siteUrl(), refundDays: refundDays() });
+      await db.from("orders").update({ payment_provider: "stripe", payment_session: s.id }).in("id", open.map((o) => o.id));
+      return json({ url: s.url, session: s.id }, 200, headers);
+    }
+
+    if (body.action === "pay_status") {
+      // Rückkehr von der Stripe-Kasse: Stand der Bestellungen dieser Sitzung (der Webhook stellt aus)
+      const sid = String(body.session ?? "").slice(0, 120);
+      const { data: rows } = await db.from("orders").select("id, status").eq("user_id", user.id).eq("payment_session", sid);
+      return json({ orders: rows ?? [], paid: (rows ?? []).length > 0 && (rows ?? []).every((o: any) => ["paid", "fulfilled"].includes(o.status)) }, 200, headers);
     }
 
     if (body.action === "refund_request") {

@@ -55,6 +55,29 @@ window.PP_ACCOUNT = function (ctx) {
     history.replaceState(null, "", location.pathname + location.hash);
   }
   const pendingBuy = () => { try { return JSON.parse(sessionStorage.getItem("pp_buy") || "null"); } catch (_) { return null; } };
+  // Rückkehr von der Stripe-Kasse: ?paid=<Sitzung> bzw. ?paycancel=1
+  const paidSession = params.get("paid"), payCancel = params.has("paycancel");
+  if (paidSession || payCancel) history.replaceState(null, "", location.pathname + location.hash);
+  // Bezahlte Artikel aus dem Warenkorb nehmen (Liste wurde vor der Weiterleitung gemerkt)
+  const dropPaidFromCart = () => {
+    try {
+      const pay = JSON.parse(sessionStorage.getItem("pp_paying") || "null"); if (!pay) return;
+      const left = readLS("pp_cart") || [];
+      for (const it of pay.items || []) { const at = left.findIndex((x) => x.item === it.item && x.plan === it.plan); if (at >= 0) left.splice(at, 1); }
+      localStorage.setItem("pp_cart", JSON.stringify(left));
+      if (pay.coupon) localStorage.removeItem("pp_cart_coupon");
+      sessionStorage.removeItem("pp_paying");
+    } catch (_) {}
+  };
+  // Offene Bestellungen gesammelt bei Stripe bezahlen → Weiterleitung zur Kasse
+  async function goPay(orderIds, items, coupon) {
+    toast(A("payRedirect"));
+    const r = await api("POST", { action: "pay", orders: orderIds, lang: LANG });
+    if (!r.url) throw new Error(r.error || "server");
+    try { sessionStorage.setItem("pp_paying", JSON.stringify({ items, coupon: !!coupon, session: r.session })); } catch (_) {}
+    location.href = r.url;
+    return true;
+  }
 
   /* ---------- Fehlertexte ---------- */
   const errText = (e) => {
@@ -434,6 +457,7 @@ window.PP_ACCOUNT = function (ctx) {
       if (b.airport) {
         try {
           const r = await api("POST", { action: "order", item: "airport:" + b.airport.offer, currency: CUR, booking: b.airport.booking });
+          if (r.payment?.status === "pending" && r.order?.id) { await goPay([r.order.id], [], false); return; }
           if (r.status === 409) toast(A(r.error === "unavailable" ? "bookingUnavailable" : "payMissing"));
           else { toast(A("bookingDone")); state.tab = "orders"; }
           state.account = await api("GET");
@@ -442,15 +466,18 @@ window.PP_ACCOUNT = function (ctx) {
       }
       // Ein Artikel (alter Weg) oder der ganze Warenkorb – je Artikel eine Bestellung, Rabattcode nur für den gewählten Artikel
       const list = b.cart || [{ item: b.item, plan: b.plan }];
-      let couponLeft = b.coupon, done = 0; const okIdx = [];
+      let couponLeft = b.coupon, done = 0; const okIdx = [], payIds = [], payItems = [];
       try {
         for (const [k, it] of list.entries()) {
           const useCoupon = couponLeft && (!b.cart || !b.couponFor || it.plan === b.couponFor);
           const r = await api("POST", { action: "order", item: it.item, planId: it.plan, currency: CUR, coupon: useCoupon ? couponLeft : undefined, useWallet: b.useWallet !== false });
           if (useCoupon) { couponLeft = undefined; if (r.coupon === "invalid") toast(A("couponInvalid")); if (r.coupon === "replaced") toast(A("couponReplaced")); }
           if (r.status === 409) { toast(A("payMissing")); break; }
+          if (r.payment?.status === "pending" && r.order?.id) { payIds.push(r.order.id); payItems.push(list[k]); continue; }
           if (r.esim) { done++; okIdx.push(k); }
         }
+        // Stripe: alle offenen Bestellungen in EINER Kasse bezahlen
+        if (payIds.length) { await goPay(payIds, payItems, b.coupon && !couponLeft); return; }
         if (done) {
           toast(A("buyDone")); state.account = await api("GET");
           // Bestellte Artikel aus dem Warenkorb nehmen (der Rest bleibt für später)
@@ -465,8 +492,23 @@ window.PP_ACCOUNT = function (ctx) {
         }
       } catch (e) { toast(errText(e)); }
     }
+    if (paidSession) await waitPaid(paidSession);
+    else if (payCancel) toast(A("payCancelled"));
     state.view = "profile";
     render();
+  }
+
+  // Nach der Zahlung: kurz warten, bis der Stripe-Webhook die Bestellung als bezahlt markiert und die eSIM ausgestellt hat
+  async function waitPaid(sid) {
+    toast(A("payWait"));
+    for (let i = 0; i < 15; i++) {
+      try { const r = await api("POST", { action: "pay_status", session: sid }); if (r.paid) break; } catch (_) {}
+      await new Promise((ok) => setTimeout(ok, 2000));
+    }
+    let esim = true; try { esim = (JSON.parse(sessionStorage.getItem("pp_paying") || "null")?.items || [1]).length > 0; } catch (_) {}
+    dropPaidFromCart();
+    try { state.account = await api("GET"); } catch (_) {}
+    state.tab = esim ? "esims" : "orders"; toast(A(esim ? "payDone" : "bookingDone"));
   }
 
   /* ---------- Darstellung und Ereignisse ---------- */

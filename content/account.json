@@ -201,7 +201,11 @@
     "helpInstallTitle": "eSIM'ini 2 dakikada kur",
     "helpInstallText": "QR kodu tara, hattı seç, varınca veri roamingini aç – telefonuna göre adım adım ekran görüntüleriyle.",
     "helpInstallBtn": "Kurulum rehberini aç",
-    "orderNo": "Sipariş no"
+    "orderNo": "Sipariş no",
+    "payRedirect": "Güvenli ödeme sayfasına yönlendiriliyorsun …",
+    "payWait": "Ödeme alındı – eSIM'in hazırlanıyor …",
+    "payDone": "Ödendi! QR kodun hesabında.",
+    "payCancelled": "Ödeme iptal edildi. Sepetin duruyor."
   },
   "en": {
     "title": "My account",
@@ -405,7 +409,11 @@
     "helpInstallTitle": "Install your eSIM in 2 minutes",
     "helpInstallText": "Scan the QR code, choose the line, turn on data roaming when you land – step by step with screenshots for your phone.",
     "helpInstallBtn": "Open the installation guide",
-    "orderNo": "Order no."
+    "orderNo": "Order no.",
+    "payRedirect": "Taking you to secure checkout …",
+    "payWait": "Payment received – preparing your eSIM …",
+    "payDone": "Paid! Your QR code is in your account.",
+    "payCancelled": "Payment cancelled. Your cart is still there."
   },
   "de": {
     "title": "Mein Konto",
@@ -609,7 +617,11 @@
     "helpInstallTitle": "So installierst du deine eSIM in 2 Minuten",
     "helpInstallText": "QR-Code scannen, Leitung wählen, im Reiseland Datenroaming an – Schritt für Schritt mit Bildern für dein Handy.",
     "helpInstallBtn": "Zur Installationsanleitung",
-    "orderNo": "Bestellnr."
+    "orderNo": "Bestellnr.",
+    "payRedirect": "Weiter zur sicheren Zahlung …",
+    "payWait": "Zahlung erhalten – deine eSIM wird erstellt …",
+    "payDone": "Bezahlt! Dein QR-Code ist in deinem Konto.",
+    "payCancelled": "Zahlung abgebrochen. Dein Warenkorb ist noch da."
   },
   "ar": {
     "title": "حسابي",
@@ -813,7 +825,11 @@
     "helpInstallTitle": "ثبّت شريحة eSIM خلال دقيقتين",
     "helpInstallText": "امسح رمز QR، اختر الخط، وفعّل تجوال البيانات عند الوصول – خطوة بخطوة مع صور لهاتفك.",
     "helpInstallBtn": "افتح دليل التثبيت",
-    "orderNo": "رقم الطلب"
+    "orderNo": "رقم الطلب",
+    "payRedirect": "جارٍ تحويلك إلى صفحة الدفع الآمن …",
+    "payWait": "تم استلام الدفع – جارٍ تجهيز الـ eSIM …",
+    "payDone": "تم الدفع! رمز QR في حسابك.",
+    "payCancelled": "تم إلغاء الدفع. سلتك ما زالت محفوظة."
   },
   "ru": {
     "title": "Мой аккаунт",
@@ -1017,7 +1033,11 @@
     "helpInstallTitle": "Установите eSIM за 2 минуты",
     "helpInstallText": "Отсканируйте QR-код, выберите линию, по прилёте включите роуминг данных – пошагово со скриншотами для вашего телефона.",
     "helpInstallBtn": "Открыть инструкцию по установке",
-    "orderNo": "Номер заказа"
+    "orderNo": "Номер заказа",
+    "payRedirect": "Переходим к безопасной оплате …",
+    "payWait": "Оплата получена – готовим вашу eSIM …",
+    "payDone": "Оплачено! QR-код в вашем аккаунте.",
+    "payCancelled": "Оплата отменена. Корзина сохранена."
   },
   "fr": {
     "title": "Mon compte",
@@ -1221,7 +1241,11 @@
     "helpInstallTitle": "Installe ton eSIM en 2 minutes",
     "helpInstallText": "Scanne le QR code, choisis la ligne, active l'itinérance à l'arrivée – étape par étape avec des captures pour ton téléphone.",
     "helpInstallBtn": "Ouvrir le guide d'installation",
-    "orderNo": "N° de commande"
+    "orderNo": "N° de commande",
+    "payRedirect": "Redirection vers le paiement sécurisé …",
+    "payWait": "Paiement reçu – ton eSIM est en préparation …",
+    "payDone": "Payé ! Ton QR code est dans ton compte.",
+    "payCancelled": "Paiement annulé. Ton panier est toujours là."
   },
   "es": {
     "title": "Mi cuenta",
@@ -1425,7 +1449,11 @@
     "helpInstallTitle": "Instala tu eSIM en 2 minutos",
     "helpInstallText": "Escanea el código QR, elige la línea y activa la itinerancia al llegar: paso a paso con capturas para tu móvil.",
     "helpInstallBtn": "Abrir la guía de instalación",
-    "orderNo": "N.º de pedido"
+    "orderNo": "N.º de pedido",
+    "payRedirect": "Te llevamos al pago seguro …",
+    "payWait": "Pago recibido – estamos preparando tu eSIM …",
+    "payDone": "¡Pagado! Tu código QR está en tu cuenta.",
+    "payCancelled": "Pago cancelado. Tu carrito sigue ahí."
   },
   "it": {
     "title": "Il mio account",
@@ -1629,7 +1657,11 @@
     "helpInstallTitle": "Installa la tua eSIM in 2 minuti",
     "helpInstallText": "Scansiona il codice QR, scegli la linea, attiva il roaming all'arrivo: passo dopo passo con immagini per il tuo telefono.",
     "helpInstallBtn": "Apri la guida all'installazione",
-    "orderNo": "N. ordine"
+    "orderNo": "N. ordine",
+    "payRedirect": "Ti portiamo al pagamento sicuro …",
+    "payWait": "Pagamento ricevuto – stiamo preparando la tua eSIM …",
+    "payDone": "Pagato! Il tuo codice QR è nel tuo account.",
+    "payCancelled": "Pagamento annullato. Il carrello è ancora lì."
   },
   "pt": {
     "title": "Minha conta",
@@ -1833,7 +1865,11 @@
     "helpInstallTitle": "Instale seu eSIM em 2 minutos",
     "helpInstallText": "Escaneie o QR code, escolha a linha e ative o roaming ao chegar – passo a passo com imagens para o seu celular.",
     "helpInstallBtn": "Abrir o guia de instalação",
-    "orderNo": "Nº do pedido"
+    "orderNo": "Nº do pedido",
+    "payRedirect": "Levando você ao pagamento seguro …",
+    "payWait": "Pagamento recebido – preparando sua eSIM …",
+    "payDone": "Pago! Seu QR code está na sua conta.",
+    "payCancelled": "Pagamento cancelado. Seu carrinho continua salvo."
   },
   "nl": {
     "title": "Mijn account",
@@ -2037,7 +2073,11 @@
     "helpInstallTitle": "Installeer je eSIM in 2 minuten",
     "helpInstallText": "Scan de QR-code, kies de lijn, zet bij aankomst dataroaming aan – stap voor stap met schermafbeeldingen voor jouw telefoon.",
     "helpInstallBtn": "Naar de installatiehandleiding",
-    "orderNo": "Bestelnr."
+    "orderNo": "Bestelnr.",
+    "payRedirect": "We sturen je door naar de veilige betaling …",
+    "payWait": "Betaling ontvangen – je eSIM wordt aangemaakt …",
+    "payDone": "Betaald! Je QR-code staat in je account.",
+    "payCancelled": "Betaling geannuleerd. Je winkelwagen staat er nog."
   },
   "pl": {
     "title": "Moje konto",
@@ -2241,7 +2281,11 @@
     "helpInstallTitle": "Zainstaluj eSIM w 2 minuty",
     "helpInstallText": "Zeskanuj kod QR, wybierz linię, po przylocie włącz roaming danych – krok po kroku z obrazkami dla Twojego telefonu.",
     "helpInstallBtn": "Otwórz instrukcję instalacji",
-    "orderNo": "Nr zamówienia"
+    "orderNo": "Nr zamówienia",
+    "payRedirect": "Przekierowujemy do bezpiecznej płatności …",
+    "payWait": "Płatność otrzymana – przygotowujemy Twoją eSIM …",
+    "payDone": "Opłacone! Kod QR jest na Twoim koncie.",
+    "payCancelled": "Płatność anulowana. Koszyk nadal czeka."
   },
   "ja": {
     "title": "マイアカウント",
@@ -2445,7 +2489,11 @@
     "helpInstallTitle": "eSIMは2分でインストールできます",
     "helpInstallText": "QRコードを読み取り、回線を選び、到着したらデータローミングをオン。お使いのスマホに合わせた画面付きで一つずつ案内します。",
     "helpInstallBtn": "インストールガイドを開く",
-    "orderNo": "注文番号"
+    "orderNo": "注文番号",
+    "payRedirect": "安全な決済ページへ移動しています …",
+    "payWait": "お支払いを確認しました – eSIMを準備中 …",
+    "payDone": "お支払い完了！QRコードはアカウントにあります。",
+    "payCancelled": "お支払いはキャンセルされました。カートはそのままです。"
   },
   "ko": {
     "title": "내 계정",
@@ -2649,6 +2697,10 @@
     "helpInstallTitle": "2분 만에 eSIM 설치하기",
     "helpInstallText": "QR 코드를 스캔하고 회선을 고른 뒤 도착하면 데이터 로밍을 켜세요. 내 휴대폰에 맞는 화면과 함께 단계별로 안내해요.",
     "helpInstallBtn": "설치 가이드 열기",
-    "orderNo": "주문 번호"
+    "orderNo": "주문 번호",
+    "payRedirect": "안전한 결제 페이지로 이동 중 …",
+    "payWait": "결제 완료 – eSIM을 준비하고 있어요 …",
+    "payDone": "결제 완료! QR 코드는 계정에 있어요.",
+    "payCancelled": "결제가 취소되었어요. 장바구니는 그대로예요."
   }
 }

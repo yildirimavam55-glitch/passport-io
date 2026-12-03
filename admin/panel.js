@@ -1088,7 +1088,7 @@
       const note = rf.dataset.decision === "reject" ? (prompt("Ret gerekçesi (müşteriye iletmek için not):") ?? null) : "";
       if (note === null) return;
       rf.disabled = true;
-      await api("POST", "", { action: "refund_decide", id: rf.dataset.refund, decision: rf.dataset.decision, note }).then(() => toast("Kaydedildi."), () => toast("Kaydedilemedi."));
+      await api("POST", "", { action: "refund_decide", id: rf.dataset.refund, decision: rf.dataset.decision, note }).then((r) => toast((r?.providerCancel || []).includes("money:stripe") ? "Kaydedildi – para Stripe ile iade edildi." : "Kaydedildi."), () => toast("Kaydedilemedi – Stripe iadesi başarısız olabilir."));
       return refunds();
     }
     const ff = e.target.closest("[data-fulfill]");
