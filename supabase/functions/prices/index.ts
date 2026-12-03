@@ -221,7 +221,14 @@ Deno.serve(async (req) => {
 
   // Übersicht der Mehr-Länder-Pakete des Anbieters (?catalog=1): Gruppen, Länderzahl, Ländercodes, unsere Region (ohne Preise)
   if (params.get("catalog") === "1") {
-    const multi = body.esim?.multi ?? {};
+    let multi = body.esim?.multi;
+    if (!multi && accessOn()) {
+      // Noch kein Stand im Zwischenspeicher → Paketliste direkt beim Anbieter holen (ohne Preise nach außen)
+      const fx = await rates("EUR");
+      const toEur = (n: number, cur: string) => { cur = (cur || "EUR").toUpperCase(); if (cur === "EUR") return n; const r = fx?.rates?.[cur]; return r ? n / r : null; };
+      multi = (await esimAccessCatalog(toEur).catch((e) => { console.error(e); return null; }))?.multi;
+    }
+    multi ??= {};
     const groups = Object.entries(multi).map(([name, m]: [string, any]) => ({ name, countries: m.n, region: m.region, plans: m.plans, daily: m.daily, codes: m.locs })).sort((a, b) => b.countries - a.countries);
     const single = Object.keys(body.esim?.countries ?? {}).length;
     return new Response(JSON.stringify({ countries: single, regions: Object.keys(body.esim?.regions ?? {}), groups }), { headers: { ...headers, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=600" } });
