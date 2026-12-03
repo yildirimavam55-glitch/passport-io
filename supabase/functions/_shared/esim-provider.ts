@@ -65,11 +65,15 @@ async function eg(path: string, init: RequestInit = {}) {
   return r.json();
 }
 
-/* ---------- Region aus dem Tarifnamen (unsere Regionen: eu, asia, na, me, latam, af, global) ---------- */
+/* ---------- Region aus dem Tarifnamen (unsere Regionen: eu, asia, na, me, latam, af, carib, gcc, cn, sea, balkans, jpkr, oce, ukie, cas, global) ---------- */
 const REGION_WORDS: [RegExp, string][] = [
-  [/global|world|worldwide/i, "global"], [/middle east|mena|gulf/i, "me"], [/europe|\beu\b|euro/i, "eu"],
+  [/global|world|worldwide/i, "global"],
+  // Kleine Regionen zuerst (12/2026) – sonst landen sie in „Asien“/„Naher Osten“ und werden dort verdrängt
+  [/balkan/i, "balkans"], [/\bGCC\b/i, "gcc"], [/^China \(mainland/i, "cn"], [/^Asia \(7 areas\)|^Singapore & Malaysia/i, "sea"],
+  [/^Japan & South Korea/i, "jpkr"], [/oceania|australia & new zealand/i, "oce"], [/ireland & uk/i, "ukie"], [/central asia/i, "cas"],
+  [/middle east|mena|gulf/i, "me"], [/europe|\beu\b|euro/i, "eu"],
   [/north america|usa? ?(&|and|\+) ?canada/i, "na"], [/latin|south america|central america|cenam|americas/i, "latam"],
-  // Karibik-Pakete decken nur Inseln ab (kein Brasilien, Argentinien …) – eigene Region, nicht als „Lateinamerika“ verkaufen
+  // Karibik-Pakete: eigene Region (Länderliste kommt je Paket aus der API – enthält auch einige Länder Südamerikas)
   [/caribbean/i, "carib"],
   [/africa/i, "af"], [/asia|apac/i, "asia"],
 ];

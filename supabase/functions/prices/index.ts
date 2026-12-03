@@ -104,7 +104,7 @@ async function esim(): Promise<Esim | null> {
   const toEur = (n: number, cur: string) => { cur = (cur || "EUR").toUpperCase(); if (cur === "EUR") return n; const r = fx?.rates?.[cur]; return r ? n / r : null; };
   // Seit 11/2026 nur eSIM Access: Datenpakete + Tagespässe (Unlimited). eSIM Go ist aus dem Shop genommen
   // (Einkauf lag über den Verkaufspreisen der Konkurrenz); bestehende eSIM-Go-eSIMs laufen über provision/refresh weiter.
-  const a = await cachedCatalog("cat:esimaccess7", 3600, () => esimAccessCatalog(toEur));
+  const a = await cachedCatalog("cat:esimaccess8", 3600, () => esimAccessCatalog(toEur));
   if (!a) throw new Error("Kein eSIM-Katalog verfügbar");
   return mergeCatalogs(a) as Esim;
 }

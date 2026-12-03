@@ -1447,6 +1447,150 @@
           "231",
           "716"
         ]
+      },
+      {
+        "id": "carib",
+        "name": "Karayipler",
+        "note": "Jamaika, Dominik Cumhuriyeti, Barbados ve daha fazlası",
+        "countries": 25,
+        "data": "1–20 GB",
+        "image": "https://images.unsplash.com/photo-1698678961604-c69847eb5a90?auto=format&fit=crop&q=80&w=1600",
+        "mapCodes": [
+          "028",
+          "660",
+          "052",
+          "212",
+          "214",
+          "308",
+          "312",
+          "388",
+          "659",
+          "136",
+          "662",
+          "500",
+          "630",
+          "796",
+          "670",
+          "092"
+        ]
+      },
+      {
+        "id": "gcc",
+        "name": "Körfez Ülkeleri",
+        "note": "Suudi Arabistan, BAE, Katar, Kuveyt, Bahreyn, Umman",
+        "countries": 6,
+        "data": "1–20 GB",
+        "image": "img/photos/photo-1512453979798-5ea266f8880c.webp",
+        "mapCodes": [
+          "784",
+          "048",
+          "414",
+          "512",
+          "634",
+          "682"
+        ]
+      },
+      {
+        "id": "cn",
+        "name": "Çin, Hong Kong & Makao",
+        "note": "Üç bölge, tek eSIM",
+        "countries": 3,
+        "data": "1–20 GB",
+        "image": "https://images.unsplash.com/photo-1506158669146-619067262a00?auto=format&fit=crop&q=80&w=1600",
+        "mapCodes": [
+          "156",
+          "344",
+          "446"
+        ]
+      },
+      {
+        "id": "sea",
+        "name": "Güneydoğu Asya",
+        "note": "Singapur, Tayland, Endonezya, Malezya, Vietnam ve daha fazlası",
+        "countries": 7,
+        "data": "1–20 GB",
+        "image": "https://images.unsplash.com/photo-1483070472046-4defb528eff3?auto=format&fit=crop&q=80&w=1600",
+        "mapCodes": [
+          "360",
+          "116",
+          "458",
+          "608",
+          "702",
+          "764",
+          "704"
+        ]
+      },
+      {
+        "id": "balkans",
+        "name": "Balkanlar",
+        "note": "Yunanistan, Hırvatistan, Arnavutluk, Karadağ, Sırbistan ve daha fazlası",
+        "countries": 7,
+        "data": "1–20 GB",
+        "image": "https://images.unsplash.com/photo-1590147175614-b5df7b440985?auto=format&fit=crop&q=80&w=1600",
+        "mapCodes": [
+          "008",
+          "100",
+          "300",
+          "191",
+          "499",
+          "807",
+          "688"
+        ]
+      },
+      {
+        "id": "jpkr",
+        "name": "Japonya & Güney Kore",
+        "note": "İki ülke, tek eSIM",
+        "countries": 2,
+        "data": "1–20 GB",
+        "image": "img/photos/photo-1540959733332-eab4deabeeaf.webp",
+        "mapCodes": [
+          "392",
+          "410"
+        ]
+      },
+      {
+        "id": "oce",
+        "name": "Avustralya & Okyanusya",
+        "note": "Avustralya, Yeni Zelanda, Fiji ve daha fazlası",
+        "countries": 8,
+        "data": "1–20 GB",
+        "image": "https://images.unsplash.com/photo-1662569091662-81e4ccc6f5b7?auto=format&fit=crop&q=80&w=1600",
+        "mapCodes": [
+          "036",
+          "242",
+          "554",
+          "598",
+          "776",
+          "548",
+          "882"
+        ]
+      },
+      {
+        "id": "ukie",
+        "name": "İngiltere & İrlanda",
+        "note": "Birleşik Krallık ve İrlanda tek eSIM ile",
+        "countries": 2,
+        "data": "1–20 GB",
+        "image": "img/photos/photo-1513635269975-59663e0ac1ad.webp",
+        "mapCodes": [
+          "826",
+          "372"
+        ]
+      },
+      {
+        "id": "cas",
+        "name": "Orta Asya",
+        "note": "Özbekistan, Kazakistan, Kırgızistan ve daha fazlası",
+        "countries": 5,
+        "data": "1–20 GB",
+        "image": "https://images.unsplash.com/photo-1713892218644-5339fd495d58?auto=format&fit=crop&q=80&w=1600",
+        "mapCodes": [
+          "398",
+          "417",
+          "860",
+          "762"
+        ]
       }
     ]
   },
@@ -1495,6 +1639,51 @@
         "id": "af",
         "name": "Africa",
         "note": "Egypt, Morocco, South Africa and more"
+      },
+      {
+        "id": "carib",
+        "name": "Caribbean",
+        "note": "Jamaica, Dominican Republic, Barbados & more"
+      },
+      {
+        "id": "gcc",
+        "name": "Gulf States",
+        "note": "Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman"
+      },
+      {
+        "id": "cn",
+        "name": "China, Hong Kong & Macau",
+        "note": "Three destinations, one eSIM"
+      },
+      {
+        "id": "sea",
+        "name": "Southeast Asia",
+        "note": "Singapore, Thailand, Indonesia, Malaysia, Vietnam & more"
+      },
+      {
+        "id": "balkans",
+        "name": "Balkans",
+        "note": "Greece, Croatia, Albania, Montenegro, Serbia & more"
+      },
+      {
+        "id": "jpkr",
+        "name": "Japan & South Korea",
+        "note": "Two countries, one eSIM"
+      },
+      {
+        "id": "oce",
+        "name": "Australia & Oceania",
+        "note": "Australia, New Zealand, Fiji & more"
+      },
+      {
+        "id": "ukie",
+        "name": "UK & Ireland",
+        "note": "United Kingdom and Ireland on one eSIM"
+      },
+      {
+        "id": "cas",
+        "name": "Central Asia",
+        "note": "Uzbekistan, Kazakhstan, Kyrgyzstan & more"
       }
     ]
   },
@@ -1542,6 +1731,51 @@
         "id": "af",
         "name": "Afrika",
         "note": "Ägypten, Marokko, Südafrika u. v. m."
+      },
+      {
+        "id": "carib",
+        "name": "Karibik",
+        "note": "Jamaika, Dom. Republik, Barbados u. v. m."
+      },
+      {
+        "id": "gcc",
+        "name": "Golfstaaten",
+        "note": "Saudi-Arabien, VAE, Katar, Kuwait, Bahrain, Oman"
+      },
+      {
+        "id": "cn",
+        "name": "China, Hongkong & Macau",
+        "note": "Drei Ziele, eine eSIM"
+      },
+      {
+        "id": "sea",
+        "name": "Südostasien",
+        "note": "Singapur, Thailand, Indonesien, Malaysia, Vietnam u. v. m."
+      },
+      {
+        "id": "balkans",
+        "name": "Balkan",
+        "note": "Griechenland, Kroatien, Albanien, Montenegro, Serbien u. v. m."
+      },
+      {
+        "id": "jpkr",
+        "name": "Japan & Südkorea",
+        "note": "Zwei Länder, eine eSIM"
+      },
+      {
+        "id": "oce",
+        "name": "Australien & Ozeanien",
+        "note": "Australien, Neuseeland, Fidschi u. v. m."
+      },
+      {
+        "id": "ukie",
+        "name": "UK & Irland",
+        "note": "Großbritannien und Irland mit einer eSIM"
+      },
+      {
+        "id": "cas",
+        "name": "Zentralasien",
+        "note": "Usbekistan, Kasachstan, Kirgisistan u. v. m."
       }
     ]
   },
@@ -1590,6 +1824,51 @@
         "id": "af",
         "name": "أفريقيا",
         "note": "مصر والمغرب وجنوب أفريقيا وغيرها"
+      },
+      {
+        "id": "carib",
+        "name": "منطقة الكاريبي",
+        "note": "جامايكا، الدومينيكان، باربادوس والمزيد"
+      },
+      {
+        "id": "gcc",
+        "name": "دول الخليج",
+        "note": "السعودية، الإمارات، قطر، الكويت، البحرين، عُمان"
+      },
+      {
+        "id": "cn",
+        "name": "الصين وهونغ كونغ وماكاو",
+        "note": "ثلاث وجهات بشريحة واحدة"
+      },
+      {
+        "id": "sea",
+        "name": "جنوب شرق آسيا",
+        "note": "سنغافورة، تايلاند، إندونيسيا، ماليزيا، فيتنام والمزيد"
+      },
+      {
+        "id": "balkans",
+        "name": "البلقان",
+        "note": "اليونان، كرواتيا، ألبانيا، الجبل الأسود، صربيا والمزيد"
+      },
+      {
+        "id": "jpkr",
+        "name": "اليابان وكوريا الجنوبية",
+        "note": "بلدان بشريحة واحدة"
+      },
+      {
+        "id": "oce",
+        "name": "أستراليا وأوقيانوسيا",
+        "note": "أستراليا، نيوزيلندا، فيجي والمزيد"
+      },
+      {
+        "id": "ukie",
+        "name": "المملكة المتحدة وأيرلندا",
+        "note": "المملكة المتحدة وأيرلندا بشريحة واحدة"
+      },
+      {
+        "id": "cas",
+        "name": "آسيا الوسطى",
+        "note": "أوزبكستان، كازاخستان، قيرغيزستان والمزيد"
       }
     ]
   },
@@ -1638,6 +1917,51 @@
         "id": "af",
         "name": "Африка",
         "note": "Египет, Марокко, ЮАР и другие"
+      },
+      {
+        "id": "carib",
+        "name": "Карибы",
+        "note": "Ямайка, Доминикана, Барбадос и др."
+      },
+      {
+        "id": "gcc",
+        "name": "Страны Персидского залива",
+        "note": "Саудовская Аравия, ОАЭ, Катар, Кувейт, Бахрейн, Оман"
+      },
+      {
+        "id": "cn",
+        "name": "Китай, Гонконг и Макао",
+        "note": "Три направления — одна eSIM"
+      },
+      {
+        "id": "sea",
+        "name": "Юго-Восточная Азия",
+        "note": "Сингапур, Таиланд, Индонезия, Малайзия, Вьетнам и др."
+      },
+      {
+        "id": "balkans",
+        "name": "Балканы",
+        "note": "Греция, Хорватия, Албания, Черногория, Сербия и др."
+      },
+      {
+        "id": "jpkr",
+        "name": "Япония и Южная Корея",
+        "note": "Две страны — одна eSIM"
+      },
+      {
+        "id": "oce",
+        "name": "Австралия и Океания",
+        "note": "Австралия, Новая Зеландия, Фиджи и др."
+      },
+      {
+        "id": "ukie",
+        "name": "Великобритания и Ирландия",
+        "note": "Две страны — одна eSIM"
+      },
+      {
+        "id": "cas",
+        "name": "Центральная Азия",
+        "note": "Узбекистан, Казахстан, Киргизия и др."
       }
     ]
   },
@@ -1686,6 +2010,51 @@
         "id": "af",
         "name": "Afrique",
         "note": "Égypte, Maroc, Afrique du Sud et plus"
+      },
+      {
+        "id": "carib",
+        "name": "Caraïbes",
+        "note": "Jamaïque, République dominicaine, Barbade et plus"
+      },
+      {
+        "id": "gcc",
+        "name": "Pays du Golfe",
+        "note": "Arabie saoudite, EAU, Qatar, Koweït, Bahreïn, Oman"
+      },
+      {
+        "id": "cn",
+        "name": "Chine, Hong Kong et Macao",
+        "note": "Trois destinations, une eSIM"
+      },
+      {
+        "id": "sea",
+        "name": "Asie du Sud-Est",
+        "note": "Singapour, Thaïlande, Indonésie, Malaisie, Vietnam et plus"
+      },
+      {
+        "id": "balkans",
+        "name": "Balkans",
+        "note": "Grèce, Croatie, Albanie, Monténégro, Serbie et plus"
+      },
+      {
+        "id": "jpkr",
+        "name": "Japon et Corée du Sud",
+        "note": "Deux pays, une eSIM"
+      },
+      {
+        "id": "oce",
+        "name": "Australie et Océanie",
+        "note": "Australie, Nouvelle-Zélande, Fidji et plus"
+      },
+      {
+        "id": "ukie",
+        "name": "Royaume-Uni et Irlande",
+        "note": "Royaume-Uni et Irlande sur une eSIM"
+      },
+      {
+        "id": "cas",
+        "name": "Asie centrale",
+        "note": "Ouzbékistan, Kazakhstan, Kirghizistan et plus"
       }
     ]
   },
@@ -1734,6 +2103,51 @@
         "id": "af",
         "name": "África",
         "note": "Egipto, Marruecos, Sudáfrica y más"
+      },
+      {
+        "id": "carib",
+        "name": "Caribe",
+        "note": "Jamaica, República Dominicana, Barbados y más"
+      },
+      {
+        "id": "gcc",
+        "name": "Países del Golfo",
+        "note": "Arabia Saudí, EAU, Catar, Kuwait, Baréin, Omán"
+      },
+      {
+        "id": "cn",
+        "name": "China, Hong Kong y Macao",
+        "note": "Tres destinos, una eSIM"
+      },
+      {
+        "id": "sea",
+        "name": "Sudeste Asiático",
+        "note": "Singapur, Tailandia, Indonesia, Malasia, Vietnam y más"
+      },
+      {
+        "id": "balkans",
+        "name": "Balcanes",
+        "note": "Grecia, Croacia, Albania, Montenegro, Serbia y más"
+      },
+      {
+        "id": "jpkr",
+        "name": "Japón y Corea del Sur",
+        "note": "Dos países, una eSIM"
+      },
+      {
+        "id": "oce",
+        "name": "Australia y Oceanía",
+        "note": "Australia, Nueva Zelanda, Fiyi y más"
+      },
+      {
+        "id": "ukie",
+        "name": "Reino Unido e Irlanda",
+        "note": "Reino Unido e Irlanda en una eSIM"
+      },
+      {
+        "id": "cas",
+        "name": "Asia Central",
+        "note": "Uzbekistán, Kazajistán, Kirguistán y más"
       }
     ]
   },
@@ -1782,6 +2196,51 @@
         "id": "af",
         "name": "Africa",
         "note": "Egitto, Marocco, Sudafrica e altri"
+      },
+      {
+        "id": "carib",
+        "name": "Caraibi",
+        "note": "Giamaica, Rep. Dominicana, Barbados e altri"
+      },
+      {
+        "id": "gcc",
+        "name": "Paesi del Golfo",
+        "note": "Arabia Saudita, EAU, Qatar, Kuwait, Bahrein, Oman"
+      },
+      {
+        "id": "cn",
+        "name": "Cina, Hong Kong e Macao",
+        "note": "Tre destinazioni, una eSIM"
+      },
+      {
+        "id": "sea",
+        "name": "Sud-est asiatico",
+        "note": "Singapore, Thailandia, Indonesia, Malesia, Vietnam e altri"
+      },
+      {
+        "id": "balkans",
+        "name": "Balcani",
+        "note": "Grecia, Croazia, Albania, Montenegro, Serbia e altri"
+      },
+      {
+        "id": "jpkr",
+        "name": "Giappone e Corea del Sud",
+        "note": "Due paesi, una eSIM"
+      },
+      {
+        "id": "oce",
+        "name": "Australia e Oceania",
+        "note": "Australia, Nuova Zelanda, Figi e altri"
+      },
+      {
+        "id": "ukie",
+        "name": "Regno Unito e Irlanda",
+        "note": "Regno Unito e Irlanda con una eSIM"
+      },
+      {
+        "id": "cas",
+        "name": "Asia centrale",
+        "note": "Uzbekistan, Kazakistan, Kirghizistan e altri"
       }
     ]
   },
@@ -1830,6 +2289,51 @@
         "id": "af",
         "name": "África",
         "note": "Egito, Marrocos, África do Sul e outros"
+      },
+      {
+        "id": "carib",
+        "name": "Caribe",
+        "note": "Jamaica, República Dominicana, Barbados e mais"
+      },
+      {
+        "id": "gcc",
+        "name": "Países do Golfo",
+        "note": "Arábia Saudita, EAU, Catar, Kuwait, Bahrein, Omã"
+      },
+      {
+        "id": "cn",
+        "name": "China, Hong Kong e Macau",
+        "note": "Três destinos, um eSIM"
+      },
+      {
+        "id": "sea",
+        "name": "Sudeste Asiático",
+        "note": "Singapura, Tailândia, Indonésia, Malásia, Vietnã e mais"
+      },
+      {
+        "id": "balkans",
+        "name": "Bálcãs",
+        "note": "Grécia, Croácia, Albânia, Montenegro, Sérvia e mais"
+      },
+      {
+        "id": "jpkr",
+        "name": "Japão e Coreia do Sul",
+        "note": "Dois países, um eSIM"
+      },
+      {
+        "id": "oce",
+        "name": "Austrália e Oceania",
+        "note": "Austrália, Nova Zelândia, Fiji e mais"
+      },
+      {
+        "id": "ukie",
+        "name": "Reino Unido e Irlanda",
+        "note": "Reino Unido e Irlanda em um eSIM"
+      },
+      {
+        "id": "cas",
+        "name": "Ásia Central",
+        "note": "Uzbequistão, Cazaquistão, Quirguistão e mais"
       }
     ]
   },
@@ -1877,6 +2381,51 @@
         "id": "af",
         "name": "Afrika",
         "note": "Egypte, Marokko, Zuid-Afrika en meer"
+      },
+      {
+        "id": "carib",
+        "name": "Caribisch gebied",
+        "note": "Jamaica, Dominicaanse Rep., Barbados en meer"
+      },
+      {
+        "id": "gcc",
+        "name": "Golfstaten",
+        "note": "Saoedi-Arabië, VAE, Qatar, Koeweit, Bahrein, Oman"
+      },
+      {
+        "id": "cn",
+        "name": "China, Hongkong & Macau",
+        "note": "Drie bestemmingen, één eSIM"
+      },
+      {
+        "id": "sea",
+        "name": "Zuidoost-Azië",
+        "note": "Singapore, Thailand, Indonesië, Maleisië, Vietnam en meer"
+      },
+      {
+        "id": "balkans",
+        "name": "Balkan",
+        "note": "Griekenland, Kroatië, Albanië, Montenegro, Servië en meer"
+      },
+      {
+        "id": "jpkr",
+        "name": "Japan & Zuid-Korea",
+        "note": "Twee landen, één eSIM"
+      },
+      {
+        "id": "oce",
+        "name": "Australië & Oceanië",
+        "note": "Australië, Nieuw-Zeeland, Fiji en meer"
+      },
+      {
+        "id": "ukie",
+        "name": "VK & Ierland",
+        "note": "Verenigd Koninkrijk en Ierland met één eSIM"
+      },
+      {
+        "id": "cas",
+        "name": "Centraal-Azië",
+        "note": "Oezbekistan, Kazachstan, Kirgizië en meer"
       }
     ]
   },
@@ -1924,6 +2473,51 @@
         "id": "af",
         "name": "Afryka",
         "note": "Egipt, Maroko, RPA i inne"
+      },
+      {
+        "id": "carib",
+        "name": "Karaiby",
+        "note": "Jamajka, Dominikana, Barbados i inne"
+      },
+      {
+        "id": "gcc",
+        "name": "Państwa Zatoki Perskiej",
+        "note": "Arabia Saudyjska, ZEA, Katar, Kuwejt, Bahrajn, Oman"
+      },
+      {
+        "id": "cn",
+        "name": "Chiny, Hongkong i Makau",
+        "note": "Trzy kierunki, jedna eSIM"
+      },
+      {
+        "id": "sea",
+        "name": "Azja Południowo-Wschodnia",
+        "note": "Singapur, Tajlandia, Indonezja, Malezja, Wietnam i inne"
+      },
+      {
+        "id": "balkans",
+        "name": "Bałkany",
+        "note": "Grecja, Chorwacja, Albania, Czarnogóra, Serbia i inne"
+      },
+      {
+        "id": "jpkr",
+        "name": "Japonia i Korea Południowa",
+        "note": "Dwa kraje, jedna eSIM"
+      },
+      {
+        "id": "oce",
+        "name": "Australia i Oceania",
+        "note": "Australia, Nowa Zelandia, Fidżi i inne"
+      },
+      {
+        "id": "ukie",
+        "name": "Wielka Brytania i Irlandia",
+        "note": "Dwa kraje, jedna eSIM"
+      },
+      {
+        "id": "cas",
+        "name": "Azja Środkowa",
+        "note": "Uzbekistan, Kazachstan, Kirgistan i inne"
       }
     ]
   },
@@ -1972,6 +2566,51 @@
         "id": "af",
         "name": "アフリカ",
         "note": "エジプト、モロッコ、南アフリカなど"
+      },
+      {
+        "id": "carib",
+        "name": "カリブ海",
+        "note": "ジャマイカ、ドミニカ共和国、バルバドスなど"
+      },
+      {
+        "id": "gcc",
+        "name": "湾岸諸国",
+        "note": "サウジアラビア、UAE、カタール、クウェート、バーレーン、オマーン"
+      },
+      {
+        "id": "cn",
+        "name": "中国・香港・マカオ",
+        "note": "3つの地域を1つのeSIMで"
+      },
+      {
+        "id": "sea",
+        "name": "東南アジア",
+        "note": "シンガポール、タイ、インドネシア、マレーシア、ベトナムなど"
+      },
+      {
+        "id": "balkans",
+        "name": "バルカン半島",
+        "note": "ギリシャ、クロアチア、アルバニア、モンテネグロ、セルビアなど"
+      },
+      {
+        "id": "jpkr",
+        "name": "日本・韓国",
+        "note": "2か国を1つのeSIMで"
+      },
+      {
+        "id": "oce",
+        "name": "オーストラリア・オセアニア",
+        "note": "オーストラリア、ニュージーランド、フィジーなど"
+      },
+      {
+        "id": "ukie",
+        "name": "イギリス・アイルランド",
+        "note": "2か国を1つのeSIMで"
+      },
+      {
+        "id": "cas",
+        "name": "中央アジア",
+        "note": "ウズベキスタン、カザフスタン、キルギスなど"
       }
     ]
   },
@@ -2020,6 +2659,51 @@
         "id": "af",
         "name": "아프리카",
         "note": "이집트, 모로코, 남아프리카공화국 등"
+      },
+      {
+        "id": "carib",
+        "name": "카리브해",
+        "note": "자메이카, 도미니카 공화국, 바베이도스 등"
+      },
+      {
+        "id": "gcc",
+        "name": "걸프 국가",
+        "note": "사우디아라비아, UAE, 카타르, 쿠웨이트, 바레인, 오만"
+      },
+      {
+        "id": "cn",
+        "name": "중국·홍콩·마카오",
+        "note": "eSIM 하나로 세 지역"
+      },
+      {
+        "id": "sea",
+        "name": "동남아시아",
+        "note": "싱가포르, 태국, 인도네시아, 말레이시아, 베트남 등"
+      },
+      {
+        "id": "balkans",
+        "name": "발칸 반도",
+        "note": "그리스, 크로아티아, 알바니아, 몬테네그로, 세르비아 등"
+      },
+      {
+        "id": "jpkr",
+        "name": "일본·한국",
+        "note": "eSIM 하나로 두 나라"
+      },
+      {
+        "id": "oce",
+        "name": "호주·오세아니아",
+        "note": "호주, 뉴질랜드, 피지 등"
+      },
+      {
+        "id": "ukie",
+        "name": "영국·아일랜드",
+        "note": "eSIM 하나로 두 나라"
+      },
+      {
+        "id": "cas",
+        "name": "중앙아시아",
+        "note": "우즈베키스탄, 카자흐스탄, 키르기스스탄 등"
       }
     ]
   }
