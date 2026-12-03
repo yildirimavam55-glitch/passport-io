@@ -121,7 +121,7 @@
     app.innerHTML = `
       <div class="pl">
         <aside class="pl-side">
-          <div class="pl-brand"><span class="pl-logo">◉</span><span>pasaport<em>.io</em><small>Mağaza yönetimi</small></span></div>
+          <div class="pl-brand"><span class="pl-logo"><img src="../img/logo-mark.svg" alt="" width="22" height="22"></span><span>pasaport<em>.io</em><small>Mağaza yönetimi</small></span></div>
           ${NAV.map(([id, ic, label]) => !id ? `<div class="pl-group">${esc(label)}</div>` : `<a class="pl-nav ${id === view ? "is-active" : ""}" href="#${id}"><i>${ic}</i>${label}${counts[id] ? `<span class="pl-count">${counts[id]}</span>` : ""}</a>`).join("")}
           <div class="pl-sep"></div>
           <a class="pl-nav" href="../index.html" target="_blank" rel="noopener"><i>↗</i>Mağazayı gör</a>

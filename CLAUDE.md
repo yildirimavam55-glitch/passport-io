@@ -1,5 +1,6 @@
 # pasaport.io – Projektkontext (kurz)
 
+Logo (12/2026): SIM-Karte mit abgeschnittener Ecke + 3 Signalwellen (Symbol `#i-pass` in den 5 Seiten, Farben über CSS-Variablen `--logo-tile/--logo-ink/--logo-io`, dunkelgrün #0b5c4b nur auf hellem Grund), Schriftzug Poppins 600/„.io“ 400 (`fonts/poppins-*`), Einzeldatei `img/logo-mark.svg`, App-Symbole `img/app/` aus `icon.svg`.
 Reise-Shop: eSIM (live), Lounge/Fast Track (noch ohne Anbieter), Vignette (später). Hauptsprache Türkisch; Seite in 13 Sprachen (tr,en,de,ar,ru,fr,es,it,pt[-BR],nl,pl,ja,ko), Sprache = Gerät. Fehlende Texte: erst Englisch, dann Türkisch. Design: dunkel + Neongrün; Standard = Dunkel-Modus (Wahl in localStorage `pp_theme`, Schalter „Darstellung“ im Menü, Desktop: Knopf in der Leiste). Inline-Theme-Skript ist per CSP-Hash erlaubt → bei Änderung Hash in allen 5 HTML-Seiten neu setzen. Nutzer schreibt TR/DE.
 
 ## Links

@@ -85,9 +85,9 @@ p { margin: 0; }
 .nav--over { position: fixed; left: 0; right: 0; background: transparent; }
 .nav--over.is-scrolled, .nav.is-open { background: rgba(10, 13, 12, .92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
 .nav__inner { display: flex; align-items: center; gap: 36px; height: 68px; }
-.logo { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 22px; letter-spacing: -.03em; }
-.logo__mark { width: 26px; height: 26px; color: var(--green); }
-.logo em { font-style: normal; color: var(--green); }
+.logo { display: inline-flex; align-items: center; gap: 9px; font-family: 'Poppins', var(--font, sans-serif); font-weight: 600; font-size: 22px; letter-spacing: -.01em; }
+.logo__mark { width: 28px; height: 28px; flex: none; color: var(--logo-tile, var(--green)); fill: var(--logo-ink, #0a0d0c); stroke: var(--logo-ink, #0a0d0c); }
+.logo em { font-style: normal; font-weight: 400; color: var(--logo-io, var(--green)); }
 .nav__links { display: flex; gap: 28px; margin-right: auto; font-size: 15px; color: rgba(255,255,255,.78); }
 .nav__links a:hover { color: #fff; }
 .nav__links small { font-size: 12px; font-weight: 700; color: var(--green); margin-left: 3px; }
@@ -2543,3 +2543,8 @@ body { font-size: 16px; line-height: 1.6; }
   .plan-foot { position: sticky; bottom: 0; z-index: 3; margin: 14px -2px 0; padding: 12px 2px 4px; background: #fff; box-shadow: 0 -14px 16px 0 #fff; }
   [data-theme="dark"] .plan-foot { background: var(--surface); box-shadow: 0 -14px 16px 0 var(--surface); }
 }
+
+/* Logo (12/2026): SIM-Karte mit Signalwellen, Schriftzug Poppins; Hell-Modus dunkelgrün wie das Original */
+/* Dunkelgrün nur auf hellem Grund (helle Kopfleiste, Fußzeile, Konto) – über dem Startbild bleibt es neongrün/weiß */
+:is([data-theme="light"] .nav:not(.nav--over), [data-theme="light"] .nav--over.is-scrolled, [data-theme="light"] .nav.is-open, [data-theme="light"] .footer, [data-theme="light"] .acct-logo) { --logo-tile: #0b5c4b; --logo-ink: #ffffff; --logo-io: #0b5c4b; }
+:is([data-theme="light"] .nav:not(.nav--over), [data-theme="light"] .nav--over.is-scrolled, [data-theme="light"] .nav.is-open, [data-theme="light"] .footer) .logo span { color: #0b5c4b; }

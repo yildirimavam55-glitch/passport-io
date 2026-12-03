@@ -198,7 +198,7 @@
   const loadMe = async () => { try { V.me = await authed(null, "GET", "?me=1"); V.err = ""; } catch (e) { V.me = null; V.err = e.message; } };
 
   function topBar() {
-    top.innerHTML = `<span class="pp-logo">pasaport<em>.io</em></span>${V.session ? `<span class="pp-topr"><span class="pp-tag">Partner</span><button class="pp-link" data-logout>${esc(L.logout)}</button></span>` : `<span class="pp-tag">Partner</span>`}`;
+    top.innerHTML = `<span class="pp-logo"><img class="pp-mark" src="img/logo-mark.svg" alt="" width="24" height="24"><span>pasaport<em>.io</em></span></span>${V.session ? `<span class="pp-topr"><span class="pp-tag">Partner</span><button class="pp-link" data-logout>${esc(L.logout)}</button></span>` : `<span class="pp-tag">Partner</span>`}`;
   }
 
   async function pushState() {
