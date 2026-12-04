@@ -26,7 +26,7 @@
     qrOk: "QR kod bulundu ✓", qrNo: "Bu görselde QR kod bulunamadı – doğru dosya mı? Gerekirse kaldırıp yenisini yükle.", qrPdf: "PDF – QR kodu lütfen kendin kontrol et.",
     // Login
     loginTitle: "Partner girişi", loginText: "pasaport.io'nun sana gönderdiği davetteki e-posta ile giriş yap.", email: "E-posta", password: "Şifre", login: "Giriş yap", forgot: "Şifremi unuttum",
-    forgotSent: "Şifre belirleme bağlantısı e-postana gönderildi.", loginErr: "E-posta veya şifre hatalı.", setTitle: "Şifreni belirle", setText: "En az 8 karakter.", setBtn: "Kaydet ve devam et", setOk: "Şifre kaydedildi.",
+    forgotSent: "Şifre belirleme bağlantısı e-postana gönderildi.", linkExpired: "Bu davet bağlantısının süresi dolmuş veya daha önce açılmış. E-postanı yazıp „Şifremi unuttum“a bas – yeni bağlantı gelir.", pwWeak: "Şifre kabul edilmedi: en az 8 karakter, büyük ve küçük harf ile rakam kullan; çok bilinen şifreler olmaz.", pwSame: "Yeni şifre eskisiyle aynı olamaz.", loginErr: "E-posta veya şifre hatalı.", setTitle: "Şifreni belirle", setText: "En az 8 karakter.", setBtn: "Kaydet ve devam et", setOk: "Şifre kaydedildi.",
     logout: "Çıkış", notPartner: "Bu hesap partner olarak tanımlı değil. Lütfen pasaport.io ekibine yaz.", hello: "Merhaba",
     tabOpen: "Açık", tabDone: "Tamamlanan", tabMissed: "Kaçırılan", emptyOpen: "Şu an bekleyen rezervasyon yok 🎉", emptyDone: "Henüz tamamlanan yok.", emptyMissed: "Kaçırılan yok.",
     left: "kaldı", over: "Süre doldu", back: "← Tüm rezervasyonlar", deadlineInfo: (h) => `QR kodunu uçuştan en geç ${h} saat önce yükle.`,
@@ -320,7 +320,16 @@
       V.busy = true; render();
       const { error } = await sb.auth.updateUser({ password: pw });
       V.busy = false;
-      if (error) { V.msg = L.err; return render(); }
+      if (error) {
+        // echten Grund zeigen statt „Bir hata oldu“ (Supabase-Passwortregeln, abgelaufener Link …)
+        const m = String(error.message || "").toLowerCase();
+        console.warn("updateUser", error);
+        if (/session|jwt|expired|not authenticated/.test(m)) { await sb.auth.signOut().catch(() => {}); V.session = null; V.needPassword = false; V.msg = L.linkExpired; }
+        else if (/different from the old/.test(m)) V.msg = L.pwSame;
+        else if (/weak|pwned|leaked|known to be|should contain|characters|at least/.test(m)) V.msg = L.pwWeak + (error.message ? ` (${error.message})` : "");
+        else V.msg = `${L.err} (${error.message || error.code || error.status || "?"})`;
+        return render();
+      }
       V.needPassword = false; V.info = L.setOk; history.replaceState(null, "", location.pathname);
       await loadMe(); return render();
     }
@@ -328,6 +337,9 @@
 
   const { data } = await sb.auth.getSession();
   V.session = data.session;
+  // Link schon benutzt/abgelaufen (z. B. vom Mail-Scanner geöffnet) → Supabase hängt #error=…&error_code=otp_expired an
+  const urlErr = hash.get("error_code") || hash.get("error") || new URLSearchParams(location.search).get("error_code");
+  if (urlErr && !V.session) { V.needPassword = false; V.msg = L.linkExpired; history.replaceState(null, "", location.pathname); }
   sb.auth.onAuthStateChange((ev, s) => { V.session = s; if (ev === "PASSWORD_RECOVERY") { V.needPassword = true; render(); } });
   if (V.session) await loadMe();
   render();
