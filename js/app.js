@@ -1529,6 +1529,7 @@
         ${(SITE.nav || []).filter((n) => !offLink(n.url)).map((n) => `<a href="${esc(href(n.url))}">${esc(n.label)}${n.badge ? ` <small>${esc(n.badge)}</small>` : ""}</a>`).join("")}
         <a href="account.html" class="nav__account">${esc(t(signedIn ? "myAccount" : "login"))}</a>
         <button type="button" class="nav__app" data-app-install hidden>${icon("phone")}<span>${esc(t("appInstall"))}</span></button>
+        ${(() => { try { return localStorage.getItem("pp-partner-auth") ? `<a class="nav__app" href="partner.html">${icon("lock")}<span>Partner portalı</span></a>` : ""; } catch (_) { return ""; } })()}
         <div class="nav__theme" role="group" aria-label="${esc(t("themeMode"))}"><span>${esc(t("themeMode"))}</span>
           <div class="nav__seg"><button type="button" data-theme-set="dark">${esc(t("themeDarkShort"))}</button><button type="button" data-theme-set="light">${esc(t("themeLightShort"))}</button></div>
         </div>
