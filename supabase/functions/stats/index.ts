@@ -1,7 +1,7 @@
 /* ==========================================================================
    pasaport.io – Besucherstatistik ohne Cookies (Panel → Ziyaretçiler)
    --------------------------------------------------------------------------
-   POST (text/plain, sendBeacon) {k:"pv"|"ping", p:Pfad, r:Referrer-Domain, l:Sprache, d:"m"|"t"|"d", a:App}
+   POST (text/plain, sendBeacon) {k:"pv"|"ping", p:Pfad, r:Referrer-Domain, l:Sprache, d:"m"|"t"|"d", a:App, z:Zeitzone}
    - Besucher-Kennung = SHA-256(Tages-Salz + IP + User-Agent), gekürzt; IP/UA werden NICHT gespeichert,
      die Kennung wechselt jeden Tag (wie Plausible/Fathom) → keine Einwilligung für Cookies nötig.
    - "pv" = Seitenaufruf (analytics_events), "ping" alle 30 s = „gerade online“ (analytics_live).
@@ -9,6 +9,7 @@
    ========================================================================== */
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { cors, env } from "../_shared/http.ts";
+import { TZ_COUNTRY } from "../_shared/tz-country.ts";
 
 const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"));
 const BOT = /bot|crawl|spider|slurp|bing|google|yandex|baidu|duckduck|facebookexternalhit|preview|headless|lighthouse|pingdom|uptime|curl|wget|python|axios|node-fetch|go-http/i;
@@ -39,12 +40,14 @@ Deno.serve(async (req) => {
     const path = clip(b.p, 120).replace(/[?#].*$/, "") || "/";
     if (/^\/?admin\//.test(path) || /partner\.html$/.test(path)) return new Response(null, { status: 204, headers });
     const dev = ["m", "t", "d"].includes(b.d) ? b.d : null;
-    const country = clip(req.headers.get("cf-ipcountry") || req.headers.get("x-country") || "", 2).toUpperCase() || null;
+    // Land: Länder-Header (falls die Plattform einen liefert), sonst aus der Zeitzone des Browsers (keine IP-Ortung)
+    let country: string | null = clip(req.headers.get("cf-ipcountry") || req.headers.get("x-country") || "", 2).toUpperCase() || null;
+    if (!country || country === "XX") country = TZ_COUNTRY[clip(b.z, 40)] || null;
     const app = b.a === true || b.a === 1;
     if (b.k === "pv") {
       let ref = clip(b.r, 80).toLowerCase().replace(/^www\./, "");
       if (OWN.test(ref)) ref = "";
-      await db.from("analytics_events").insert({ vid, path, ref: ref || null, lang: clip(b.l, 5) || null, dev, app, country: country === "XX" ? null : country });
+      await db.from("analytics_events").insert({ vid, path, ref: ref || null, lang: clip(b.l, 5) || null, dev, app, country });
     }
     await db.from("analytics_live").upsert({ vid, path, dev, app, country, last_seen: new Date().toISOString() });
     // ab und zu aufräumen

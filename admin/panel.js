@@ -1059,6 +1059,36 @@
     shell("Lounge & Fast Track", `${head}${lastBox}${body}`, "Partner üzerinden teslimat");
   }
 
+  /* ---------- Weltkarte für Ziyaretçiler (d3 + topojson aus vendor/, einmal laden) ---------- */
+  let mapAssets = null;
+  const loadJs = (src) => new Promise((ok, fail) => { if (document.querySelector(`script[src="${src}"]`)) return ok(); const sc = document.createElement("script"); sc.src = src; sc.onload = ok; sc.onerror = fail; document.head.appendChild(sc); });
+  async function mapData() {
+    if (!mapAssets) mapAssets = (async () => {
+      for (const f of ["d3-array.min.js", "d3-geo.min.js", "topojson-client.min.js"]) await loadJs(`../vendor/js/${f}`);
+      const [world, iso] = await Promise.all([fetch("../vendor/data/countries-110m.json").then((r) => r.json()), fetch("iso2num.json").then((r) => r.json())]);
+      const feats = topojson.feature(world, world.objects.countries).features.filter((f) => f.id !== "010");
+      return { feats, iso };
+    })().catch((e) => { mapAssets = null; throw e; });
+    return mapAssets;
+  }
+  async function drawVisitorMap(box, countries, live) {
+    try {
+      const { feats, iso } = await mapData();
+      const byNum = {}, liveNum = {};
+      for (const c of countries || []) if (iso[c.country]) byNum[iso[c.country]] = c;
+      for (const [k, v] of Object.entries(live || {})) if (iso[k]) liveNum[iso[k]] = v;
+      const w = 960, h = 470, proj = d3.geoNaturalEarth1().fitExtent([[6, 6], [w - 6, h - 6]], { type: "FeatureCollection", features: feats }), path = d3.geoPath(proj);
+      const max = Math.max(1, ...Object.values(byNum).map((c) => c.v));
+      const name = (a2) => { try { return new Intl.DisplayNames(["tr"], { type: "region" }).of(a2); } catch (_) { return a2; } };
+      const a2of = Object.fromEntries(Object.entries(iso).map(([a, n]) => [n, a]));
+      const fill = (c) => (c ? `rgba(46,245,138,${(0.18 + 0.82 * Math.log(1 + c.v) / Math.log(1 + max)).toFixed(2)})` : "#16201c");
+      const shapes = feats.map((f) => { const c = byNum[f.id], a2 = a2of[f.id]; return `<path d="${path(f)}" fill="${fill(c)}" stroke="#0b0f0d" stroke-width=".5"><title>${esc(a2 ? name(a2) : "")}${c ? ` · ${c.v} ziyaretçi` : ""}${liveNum[f.id] ? ` · şu an ${liveNum[f.id]}` : ""}</title></path>`; }).join("");
+      const dots = feats.filter((f) => liveNum[f.id]).map((f) => { const [x, y] = path.centroid(f); return Number.isFinite(x) ? `<g class="pl-map__live" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><circle r="14" class="pl-map__ring"/><circle r="5"/><title>${esc(name(a2of[f.id]))}: şu an ${liveNum[f.id]}</title></g>` : ""; }).join("");
+      box.innerHTML = `<svg viewBox="0 0 ${w} ${h}" class="pl-map" role="img" aria-label="Ziyaretçi haritası">${shapes}${dots}</svg>
+        <div class="pl-legend"><span><i style="background:rgba(46,245,138,.25)"></i>az</span><span><i style="background:#2ef58a"></i>çok ziyaretçi</span><span><i class="pl-map__key"></i>şu an sitede</span></div>`;
+    } catch (_) { box.innerHTML = `<p class="pl-help">Harita yüklenemedi.</p>`; }
+  }
+
   /* ---------- Ziyaretçiler (Besucherstatistik ohne Cookies, Funktion „stats“) ---------- */
   let visTimer = null, visDays = 30;
   async function visitors() {
@@ -1135,17 +1165,19 @@
           </div>
         </div>
       </div>
+      <div class="pl-card"><h2>Dünya haritası <small>son ${d.days} gün · ülke, tarayıcının saat diliminden (IP kullanılmaz)</small></h2><div data-vmap><p class="pl-loading">Harita yükleniyor …</p></div></div>
       <div class="pl-card pl-chartcard"><h2>Günlük ziyaretçi <span class="pl-seg" data-vdays>${[7, 30, 90, 365].map((x) => `<button type="button" data-days="${x}" class="${x === visDays ? "is-active" : ""}">${x === 365 ? "1 yıl" : x + " gün"}</button>`).join("")}</span></h2>${dayChart()}</div>
       <div class="pl-grid3">
         ${list("En çok görüntülenen sayfalar", d.pages || [], (r) => pageName(r.path), (r) => r.pv, Math.max(0, ...(d.pages || []).map((r) => r.pv)))}
         ${list("Nereden geliyorlar?", d.refs || [], (r) => (r.ref === "direct" ? "Doğrudan / uygulama" : r.ref), (r) => r.v, Math.max(0, ...(d.refs || []).map((r) => r.v)))}
         ${list("Diller", d.langs || [], (r) => LANGN[r.lang] || r.lang, (r) => r.v, Math.max(0, ...(d.langs || []).map((r) => r.v)))}
         ${list("Cihazlar", d.devs || [], (r) => DEVN[r.dev] || r.dev, (r) => r.v, Math.max(0, ...(d.devs || []).map((r) => r.v)))}
-        ${(d.countries || []).length ? list("Ülkeler", d.countries, (r) => country(r.country), (r) => r.v, Math.max(0, ...d.countries.map((r) => r.v))) : ""}
+        ${(d.countries || []).length ? list("Ülkeler", d.countries.slice(0, 12), (r) => country(r.country), (r) => r.v, Math.max(0, ...d.countries.map((r) => r.v))) : ""}
       </div>
       <p class="pl-help">Çerezsiz, anonim sayım: IP adresi kaydedilmez, ziyaretçi kimliği her gün değişir. Kendi ziyaretlerini saymamak için bu cihazda bir kez <span class="mono">pasaport.io/?nostats=1</span> aç. Ziyaretçi = gün içindeki farklı kişi; dönemlerde aynı kişi farklı günlerde ayrı sayılabilir.</p>
       </div>`;
     shell("Ziyaretçiler", body, "Canlı ve günlük karşılaştırma");
+    const mb = $("[data-vmap]"); if (mb) drawVisitorMap(mb, d.countries, d.liveCountries);
     $("[data-vdays]")?.addEventListener("click", (e) => { const b = e.target.closest("[data-days]"); if (!b) return; visDays = Number(b.dataset.days); visitors(); });
     visTimer = setInterval(() => { if (view === "visitors" && !document.hidden) visitors().catch(() => {}); else if (view !== "visitors") clearInterval(visTimer); }, 15e3);
   }
