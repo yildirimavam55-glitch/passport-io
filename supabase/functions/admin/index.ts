@@ -260,6 +260,13 @@ Deno.serve(async (req) => {
           newCustomers30: Object.values(users).filter((u) => new Date(u.created_at).getTime() >= today - 29 * dayMs).length,
         }, 200, headers);
       }
+      if (view === "visitors") {
+        // Besucherstatistik (Tabelle analytics_events/analytics_live, Funktion „stats“)
+        const days = Math.min(365, Math.max(7, Number(new URL(req.url).searchParams.get("days")) || 30));
+        const { data, error } = await db.rpc("analytics_summary", { p_days: days, p_tz: "Europe/Berlin" });
+        if (error) throw error;
+        return json({ ...(data ?? {}), days }, 200, headers);
+      }
       if (view === "orders") {
         const st = new URL(req.url).searchParams.get("status");
         let q = db.from("orders").select("*").order("created_at", { ascending: false }).limit(500);

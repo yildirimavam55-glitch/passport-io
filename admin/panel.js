@@ -110,7 +110,7 @@
 
   /* ---------- İskelet ---------- */
   const NAV = [
-    ["", "", "Genel"], ["overview", "◧", "Genel bakış"],
+    ["", "", "Genel"], ["overview", "◧", "Genel bakış"], ["visitors", "👁", "Ziyaretçiler"],
     ["", "", "Satış"], ["orders", "🧾", "Siparişler"], ["payments", "💳", "Ödemeler"], ["refunds", "↩", "İade talepleri"], ["esims", "📶", "eSIM'ler"], ["airport", "🛋", "Lounge & Fast Track"], ["discounts", "🏷", "İndirim kodları"],
     ["", "", "Müşteriler"], ["customers", "👥", "Müşteriler"], ["newsletter", "📨", "Bülten"], ["popup", "🎁", "Pop-up & kampanya"], ["wallet", "🪙", "Pasaport Para & davet"], ["support", "✉", "Destek talepleri"], ["questions", "💬", "Lina soruları"],
     ["", "", "Online mağaza"], ["editor", "✎", "Mağaza editörü"], ["guides", "📖", "Rehberler"], ["translations", "🌐", "Diller & çeviri"], ["pricing", "₺", "Fiyatlar & rakipler"],
@@ -1059,7 +1059,98 @@
     shell("Lounge & Fast Track", `${head}${lastBox}${body}`, "Partner üzerinden teslimat");
   }
 
-  const VIEWS = { wallet, airport, overview, editor, newsletter, popup, guides, translations, discounts, orders, payments, refunds, support, questions, customers, esims, pricing, settings, audit, security };
+  /* ---------- Ziyaretçiler (Besucherstatistik ohne Cookies, Funktion „stats“) ---------- */
+  let visTimer = null, visDays = 30;
+  async function visitors() {
+    clearInterval(visTimer);
+    if (!$(".pl-vis")) loading("Ziyaretçiler");
+    const d = await api("GET", `?view=visitors&days=${visDays}`);
+    if (view !== "visitors") return;
+    const n = (x) => new Intl.NumberFormat("tr-TR").format(x || 0);
+    const pct = (a, b) => (b ? `${Math.round((a / b) * 1000) / 10} %` : "–");
+    const fmtDay = (iso) => new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short" }).format(new Date(iso + "T12:00:00Z"));
+    const LANGN = { tr: "Türkçe", en: "İngilizce", de: "Almanca", ar: "Arapça", ru: "Rusça", fr: "Fransızca", es: "İspanyolca", it: "İtalyanca", pt: "Portekizce", nl: "Felemenkçe", pl: "Lehçe", ja: "Japonca", ko: "Korece" };
+    const DEVN = { m: "📱 Telefon", t: "📟 Tablet", d: "💻 Bilgisayar", "?": "Bilinmiyor" };
+    const country = (c) => { try { return new Intl.DisplayNames(["tr"], { type: "region" }).of(c); } catch (_) { return c; } };
+    const pageName = (p) => ({ "/": "Ana sayfa", "/account.html": "Hesabım", "/install.html": "Kurulum", "/blog.html": "Blog", "/page.html": "Sayfa", "/offline.html": "Çevrimdışı" })[p] || p;
+    const kpi = (label, cur, prev, prevLabel) => `
+      <div class="pl-card pl-kpi">
+        <span class="pl-kpi__label">${esc(label)}</span><b class="pl-kpi__value">${n(cur?.v)} <small class="pl-note">ziyaretçi</small></b>
+        <div class="pl-kpi__meta">${delta(cur?.v || 0, prev?.v || 0)}<span>${esc(prevLabel)}</span></div>
+        <div class="pl-kpi__rows">
+          <div class="pl-kpi__row"><span>Sayfa görüntüleme</span><b>${n(cur?.pv)}</b><small>önceki ${n(prev?.pv)}</small></div>
+          <div class="pl-kpi__row"><span>Önceki dönem</span><b>${n(prev?.v)}</b></div>
+        </div>
+      </div>`;
+    const list = (title, rows, label, val, max) => `<div class="pl-card"><h2>${esc(title)}</h2>${rows.length ? `<div class="pl-bars">${rows.map((r) => `<div class="pl-bar"><span>${esc(label(r))}</span><b>${n(val(r))}</b><div class="pl-bar__track"><i style="width:${Math.round((val(r) / Math.max(1, max)) * 100)}%"></i></div></div>`).join("")}</div>` : `<p class="pl-help">Henüz veri yok.</p>`}</div>`;
+    // Tageskurve: Besucher (Linie/Fläche), Bestellungen (Punkte)
+    const series = d.series || [];
+    const dayChart = () => {
+      const w = 760, h = 220, pl = 8, pr = 8, pt = 14, pb = 26, iw = w - pl - pr, ih = h - pt - pb;
+      const maxV = Math.max(1, ...series.map((x) => x.pv)), step = iw / Math.max(1, series.length - 1);
+      const X = (i) => pl + i * step, Y = (v) => pt + ih - (v / maxV) * ih;
+      const path = (k) => series.map((x, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(x[k]).toFixed(1)}`).join("");
+      const area = `${path("v")}L${X(series.length - 1).toFixed(1)},${pt + ih}L${pl},${pt + ih}Z`;
+      const ticks = [0, Math.round(series.length / 3), Math.round((2 * series.length) / 3), series.length - 1].filter((v, i, a) => series[v] && a.indexOf(v) === i);
+      const hit = series.map((x, i) => `<rect x="${(X(i) - step / 2).toFixed(1)}" y="0" width="${Math.max(2, step).toFixed(1)}" height="${h}" fill="transparent"><title>${esc(fmtDay(x.day))}: ${n(x.v)} ziyaretçi · ${n(x.pv)} görüntüleme · ${n(x.orders)} sipariş</title></rect>`).join("");
+      return `<svg viewBox="0 0 ${w} ${h}" class="pl-chart" role="img" aria-label="Ziyaretçi grafiği">
+        <defs><linearGradient id="plv" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2ef58a" stop-opacity=".35"/><stop offset="1" stop-color="#2ef58a" stop-opacity="0"/></linearGradient></defs>
+        ${[0.25, 0.5, 0.75, 1].map((f) => `<line x1="${pl}" x2="${w - pr}" y1="${(pt + ih - f * ih).toFixed(1)}" y2="${(pt + ih - f * ih).toFixed(1)}" stroke="#1e2925" stroke-dasharray="3 5"/>`).join("")}
+        <path d="${path("pv")}" fill="none" stroke="#6aa8ff" stroke-width="1.6" stroke-opacity=".7"/>
+        <path d="${area}" fill="url(#plv)"/><path d="${path("v")}" fill="none" stroke="#2ef58a" stroke-width="2.2" stroke-linejoin="round"/>
+        ${series.map((x, i) => (x.orders ? `<circle cx="${X(i).toFixed(1)}" cy="${(pt + ih - 4).toFixed(1)}" r="4" fill="#ffb84d"/>` : "")).join("")}
+        ${ticks.map((i) => `<text x="${X(i).toFixed(1)}" y="${h - 6}" font-size="11" text-anchor="${i === 0 ? "start" : i === series.length - 1 ? "end" : "middle"}" fill="#7f8d87">${esc(fmtDay(series[i].day))}</text>`).join("")}
+        ${hit}</svg>
+        <div class="pl-legend"><span><i style="background:#2ef58a"></i>Ziyaretçi</span><span><i style="background:#6aa8ff"></i>Sayfa görüntüleme</span><span><i style="background:#ffb84d"></i>Sipariş olan gün</span></div>`;
+    };
+    // Stunden heute vs. gestern
+    const hours = d.hours || [], hMax = Math.max(1, ...hours.map((x) => Math.max(x.today, x.yest)));
+    const nowH = new Date().getHours();
+    const hourChart = `<div class="pl-hours">${hours.map((x) => `<div class="pl-hours__c" title="${x.h}:00 – bugün ${x.today}, dün ${x.yest}"><i class="y" style="height:${Math.round((x.yest / hMax) * 100)}%"></i><i class="t ${x.h > nowH ? "is-future" : ""}" style="height:${Math.round((x.today / hMax) * 100)}%"></i><small>${x.h % 3 ? "" : x.h}</small></div>`).join("")}</div>
+      <div class="pl-legend"><span><i style="background:#2ef58a"></i>Bugün</span><span><i style="background:#3a4a44"></i>Dün</span></div>`;
+    const dv = d.liveDev || {};
+    const body = `
+      <div class="pl-vis">
+      <div class="pl-two">
+        <div class="pl-card pl-live">
+          <span class="pl-kpi__label"><span class="pl-live__dot"></span> Şu an sitede</span>
+          <b class="pl-live__n">${n(d.live)}</b>
+          <p class="pl-help">${["m", "t", "d"].filter((k) => dv[k]).map((k) => `${DEVN[k]} ${dv[k]}`).join(" · ") || "Son 2 dakikada aktif ziyaretçi"}</p>
+          ${(d.livePages || []).length ? `<div class="pl-check">${d.livePages.map((p) => `<div><span>${esc(pageName(p.path))}</span><span class="pl-badge ok">${p.n}</span></div>`).join("")}</div>` : ""}
+          <small class="pl-kpi__foot">15 saniyede bir yenilenir</small>
+        </div>
+        <div class="pl-card"><h2>Bugün saat saat <small>dün ile karşılaştırma</small></h2>${hourChart}</div>
+      </div>
+      <div class="pl-kpis">
+        ${kpi("Bugün", d.today, d.yestSame, "dünün aynı saatine göre")}
+        ${kpi("Son 7 gün", d.week, d.prevWeek, "önceki 7 gün")}
+        ${kpi("Bu ay", d.month, d.prevMonth, "geçen ayın aynı dönemi")}
+        <div class="pl-card pl-kpi">
+          <span class="pl-kpi__label">Son ${d.days} gün</span><b class="pl-kpi__value">${n(d.rangeV)} <small class="pl-note">ziyaretçi</small></b>
+          <div class="pl-kpi__rows">
+            <div class="pl-kpi__row"><span>Sayfa görüntüleme</span><b>${n(d.rangePv)}</b></div>
+            <div class="pl-kpi__row"><span>Sipariş / dönüşüm</span><b>${n(d.orders)}</b><small>${pct(d.orders, d.rangeV)}</small></div>
+            <div class="pl-kpi__row"><span>Tek sayfa çıkış</span><b>${d.bounce == null ? "–" : d.bounce + " %"}</b></div>
+            <div class="pl-kpi__row"><span>Uygulamadan (Web-App)</span><b>${n(d.appV)}</b><small>${pct(d.appV, d.rangeV)}</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="pl-card pl-chartcard"><h2>Günlük ziyaretçi <span class="pl-seg" data-vdays>${[7, 30, 90, 365].map((x) => `<button type="button" data-days="${x}" class="${x === visDays ? "is-active" : ""}">${x === 365 ? "1 yıl" : x + " gün"}</button>`).join("")}</span></h2>${dayChart()}</div>
+      <div class="pl-grid3">
+        ${list("En çok görüntülenen sayfalar", d.pages || [], (r) => pageName(r.path), (r) => r.pv, Math.max(0, ...(d.pages || []).map((r) => r.pv)))}
+        ${list("Nereden geliyorlar?", d.refs || [], (r) => (r.ref === "direct" ? "Doğrudan / uygulama" : r.ref), (r) => r.v, Math.max(0, ...(d.refs || []).map((r) => r.v)))}
+        ${list("Diller", d.langs || [], (r) => LANGN[r.lang] || r.lang, (r) => r.v, Math.max(0, ...(d.langs || []).map((r) => r.v)))}
+        ${list("Cihazlar", d.devs || [], (r) => DEVN[r.dev] || r.dev, (r) => r.v, Math.max(0, ...(d.devs || []).map((r) => r.v)))}
+        ${(d.countries || []).length ? list("Ülkeler", d.countries, (r) => country(r.country), (r) => r.v, Math.max(0, ...d.countries.map((r) => r.v))) : ""}
+      </div>
+      <p class="pl-help">Çerezsiz, anonim sayım: IP adresi kaydedilmez, ziyaretçi kimliği her gün değişir. Kendi ziyaretlerini saymamak için bu cihazda bir kez <span class="mono">pasaport.io/?nostats=1</span> aç. Ziyaretçi = gün içindeki farklı kişi; dönemlerde aynı kişi farklı günlerde ayrı sayılabilir.</p>
+      </div>`;
+    shell("Ziyaretçiler", body, "Canlı ve günlük karşılaştırma");
+    $("[data-vdays]")?.addEventListener("click", (e) => { const b = e.target.closest("[data-days]"); if (!b) return; visDays = Number(b.dataset.days); visitors(); });
+    visTimer = setInterval(() => { if (view === "visitors" && !document.hidden) visitors().catch(() => {}); else if (view !== "visitors") clearInterval(visTimer); }, 15e3);
+  }
+
+  const VIEWS = { visitors, wallet, airport, overview, editor, newsletter, popup, guides, translations, discounts, orders, payments, refunds, support, questions, customers, esims, pricing, settings, audit, security };
   let lastCsv = null;
   async function show() {
     view = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "overview";

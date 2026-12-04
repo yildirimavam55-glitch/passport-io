@@ -294,3 +294,18 @@ details summary { color: var(--ink2); }
 .pl-due input[type="datetime-local"] { font: inherit; font-size: 13px; padding: 4px 6px; border-radius: 8px; border: 1px solid var(--line, #2a3530); background: transparent; color: inherit; max-width: 190px; }
 
 .pl-brand .pl-logo img { width: 22px; height: 22px; display: block; }
+
+/* Ziyaretçiler */
+.pl-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 16px 0; }
+@media (max-width: 1200px) { .pl-grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .pl-grid3 { grid-template-columns: 1fr; } }
+.pl-live__n { display: block; font-size: 56px; line-height: 1.05; font-weight: 800; margin: 6px 0 4px; letter-spacing: -.02em; }
+.pl-live__dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #2ef58a; margin-right: 6px; box-shadow: 0 0 0 0 rgba(46,245,138,.6); animation: plpulse 1.8s infinite; vertical-align: 1px; }
+@keyframes plpulse { 0% { box-shadow: 0 0 0 0 rgba(46,245,138,.55); } 70% { box-shadow: 0 0 0 10px rgba(46,245,138,0); } 100% { box-shadow: 0 0 0 0 rgba(46,245,138,0); } }
+.pl-hours { display: grid; grid-template-columns: repeat(24, 1fr); align-items: end; gap: 3px; height: 170px; padding-top: 8px; }
+.pl-hours__c { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.pl-hours__c i { position: absolute; bottom: 16px; width: 70%; border-radius: 3px 3px 0 0; max-height: calc(100% - 16px); }
+.pl-hours__c i.y { background: #3a4a44; width: 80%; }
+.pl-hours__c i.t { background: #2ef58a; width: 46%; }
+.pl-hours__c i.t.is-future { opacity: .25; }
+.pl-hours__c small { position: absolute; bottom: 0; font-size: 10px; color: #7f8d87; }

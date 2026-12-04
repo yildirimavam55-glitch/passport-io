@@ -2619,6 +2619,29 @@
     return api;
   }
 
+  /* ---------- Besucherstatistik (ohne Cookies, Panel → Ziyaretçiler) ----------
+     Seitenaufruf + alle 30 s „online“ (nur sichtbarer Tab). Keine Kennung im Browser, keine Cookies;
+     die Funktion „stats“ bildet einen täglich wechselnden Hash. Lokale Entwicklung und ?nostats=1 senden nichts. */
+  (() => {
+    try {
+      const base = SITE.api?.pricesUrl; if (!base || /^(localhost|127\.)/.test(location.hostname)) return;
+      if (new URLSearchParams(location.search).has("nostats")) localStorage.setItem("pp_nostats", "1");
+      if (localStorage.getItem("pp_nostats")) return; // eigene Besuche ausschließen
+      const url = base.replace(/\/prices$/, "/stats");
+      const appMode = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+      const dev = matchMedia("(max-width: 640px)").matches ? "m" : matchMedia("(max-width: 1024px)").matches ? "t" : "d";
+      let ref = ""; try { ref = document.referrer ? new URL(document.referrer).hostname : ""; } catch (_) {}
+      const path = location.pathname.replace(/\/index\.html$/, "/") + (PAGE === "blog" && POST_ID ? `/${POST_ID}` : "");
+      const send = (k) => {
+        const body = JSON.stringify({ k, p: path, r: k === "pv" ? ref : "", l: LANG, d: dev, a: appMode });
+        if (!(navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: "text/plain" })))) fetch(url, { method: "POST", body, keepalive: true, headers: { "Content-Type": "text/plain" } }).catch(() => {});
+      };
+      send("pv");
+      setInterval(() => { if (!document.hidden) send("ping"); }, 30e3);
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) send("ping"); });
+    } catch (_) {}
+  })();
+
   /* ---------- App-Leiste unten (nur installierte Web-App, Vorbild Instagram) ----------
      Nur im Standalone-Modus (vom Home-Bildschirm gestartet); Vorschau im Browser mit ?app=1.
      Start · Suche · Warenkorb · Lina · Konto. Ersetzt in der App den Lina-Kreis und den Warenkorb oben. */

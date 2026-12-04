@@ -107,3 +107,4 @@ jobs:
       # Partner-Portal für Lounge/Fast Track (Zugang nur über den geheimen Link) + Wächter (?tick=1)
       - run: supabase functions deploy partner --no-verify-jwt --project-ref "$PROJECT_REF"
       - run: supabase functions deploy stripe-webhook --no-verify-jwt --project-ref "$PROJECT_REF"
+      - run: supabase functions deploy stats --no-verify-jwt --project-ref "$PROJECT_REF"
