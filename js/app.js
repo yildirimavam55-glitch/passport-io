@@ -2619,6 +2619,15 @@
     return api;
   }
 
+  /* ---------- Startbild der App ausblenden (mind. 2,4 s sichtbar, damit die Animation einmal durchläuft) ---------- */
+  (() => {
+    const sp = document.getElementById("splash");
+    if (!sp || !document.documentElement.classList.contains("show-splash")) { sp?.remove(); return; }
+    const out = () => { sp.classList.add("is-out"); setTimeout(() => { sp.remove(); document.documentElement.classList.remove("show-splash"); }, 520); };
+    setTimeout(out, Math.max(0, 2400 - performance.now()));
+    sp.addEventListener("click", out, { once: true }); // Tippen überspringt
+  })();
+
   /* ---------- Besucherstatistik (ohne Cookies, Panel → Ziyaretçiler) ----------
      Seitenaufruf + alle 30 s „online“ (nur sichtbarer Tab). Keine Kennung im Browser, keine Cookies;
      die Funktion „stats“ bildet einen täglich wechselnden Hash. Lokale Entwicklung und ?nostats=1 senden nichts. */
