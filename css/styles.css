@@ -2567,3 +2567,27 @@ body { font-size: 16px; line-height: 1.6; }
 .acct-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .acct-captcha { min-height: 65px; margin: 4px 0 12px; }
 .acct-captcha:empty { display: none; }
+
+/* App-Leiste unten – nur installierte Web-App (html.is-app), Vorbild Instagram */
+.appbar { position: fixed; z-index: 70; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+  display: flex; align-items: center; justify-content: space-between; gap: 4px; width: min(440px, calc(100% - 24px)); padding: 6px;
+  border-radius: 999px; background: rgba(22, 26, 25, .82); border: 1px solid rgba(255, 255, 255, .08);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  transition: transform .25s ease, opacity .25s ease; }
+.appbar.is-hidden { opacity: 0; pointer-events: none; transform: translate(-50%, 20px); }
+.appbar__i { position: relative; flex: 1; display: grid; place-items: center; height: 50px; border: 0; border-radius: 999px; background: none;
+  color: rgba(255, 255, 255, .9); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background .2s, color .2s; }
+.appbar__i svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.appbar__i.is-on { background: rgba(255, 255, 255, .1); }
+.appbar__i.is-on svg { stroke-width: 2.3; }
+.appbar__i.is-on[data-tab="home"] svg path { fill: currentColor; }
+.appbar__i:active { transform: scale(.94); }
+.appbar__n { position: absolute; top: 8px; right: calc(50% - 22px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px;
+  background: var(--green, #2bf08f); color: #04140d; font-size: 11px; font-weight: 800; line-height: 18px; text-align: center; }
+html[data-theme="light"] .appbar { background: rgba(255, 255, 255, .86); border-color: rgba(0, 0, 0, .08); box-shadow: 0 10px 30px rgba(0, 0, 0, .12); }
+html[data-theme="light"] .appbar__i { color: #111; }
+html[data-theme="light"] .appbar__i.is-on { background: rgba(0, 0, 0, .07); }
+html.is-app body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+html.is-app .lina-fab, html.is-app .nav .cart-btn { display: none !important; }
+html.is-app .lina-chat { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+html.is-app .cart__panel { padding-bottom: calc(env(safe-area-inset-bottom, 0px)); }

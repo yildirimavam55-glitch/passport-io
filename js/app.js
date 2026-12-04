@@ -2619,6 +2619,71 @@
     return api;
   }
 
+  /* ---------- App-Leiste unten (nur installierte Web-App, Vorbild Instagram) ----------
+     Nur im Standalone-Modus (vom Home-Bildschirm gestartet); Vorschau im Browser mit ?app=1.
+     Start · Suche · Warenkorb · Lina · Konto. Ersetzt in der App den Lina-Kreis und den Warenkorb oben. */
+  (() => {
+    let preview = false;
+    try { preview = new URLSearchParams(location.search).get("app") === "1" || sessionStorage.getItem("pp_app_preview") === "1"; if (preview) sessionStorage.setItem("pp_app_preview", "1"); } catch (_) {}
+    const app = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true || preview;
+    if (!app || PAGE === "partner") return;
+    document.documentElement.classList.add("is-app");
+    const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+    const I = {
+      home: svg('<path d="M3.5 10.2 12 3.5l8.5 6.7V20a1 1 0 0 1-1 1h-5v-6.5h-5V21h-5a1 1 0 0 1-1-1z"/>'),
+      search: svg('<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/>'),
+      cart: svg('<path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>'),
+      lina: svg('<path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.1-4.2A8.5 8.5 0 1 1 20.5 12z"/>'),
+      user: svg('<circle cx="12" cy="8.5" r="4"/><path d="M4 20.5c1.2-3.6 4.3-5.5 8-5.5s6.8 1.9 8 5.5"/>'),
+    };
+    const home = PAGE === "home" ? "" : "index.html";
+    const bar = document.createElement("nav");
+    bar.className = "appbar";
+    bar.setAttribute("aria-label", "App");
+    bar.innerHTML = `
+      <a class="appbar__i ${PAGE === "home" ? "is-on" : ""}" href="${home || "#top"}" data-tab="home" aria-label="${esc(t("home"))}">${I.home}</a>
+      <button class="appbar__i" type="button" data-tab="search" aria-label="${esc(t("tabSearch"))}">${I.search}</button>
+      <button class="appbar__i" type="button" data-tab="cart" data-cart-open aria-label="${esc(t("cartTitle"))}">${I.cart}<b class="appbar__n" hidden>0</b></button>
+      <button class="appbar__i" type="button" data-tab="lina" aria-label="${esc(t("linaBubble"))}">${I.lina}</button>
+      <a class="appbar__i ${PAGE === "account" ? "is-on" : ""}" href="account.html" data-tab="user" aria-label="${esc(t("myAccount"))}">${I.user}</a>`;
+    document.body.appendChild(bar);
+    const findPackage = () => {
+      const input = $(".hero .search__input") || $(".search__input");
+      if (!input) return false;
+      input.closest("form").scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => input.focus({ preventScroll: true }), 450);
+      return true;
+    };
+    bar.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-tab]"); if (!b) return;
+      const tab = b.dataset.tab;
+      if (tab === "home" && PAGE === "home") { e.preventDefault(); scrollTo({ top: 0, behavior: "smooth" }); }
+      if (tab === "search") { if (!findPackage()) location.href = "index.html?find=1"; }
+      if (tab === "lina") window.PP_LINA?.toggle();
+    });
+    // Warenkorb-Zahl spiegeln, aktiven Reiter je nach offenem Fenster
+    const sync = () => {
+      const n = $(".cart-btn__n"), nb = $(".appbar__n", bar);
+      if (n && nb) { if (nb.textContent !== n.textContent) nb.textContent = n.textContent; if (nb.hidden !== n.hidden) nb.hidden = n.hidden; }
+      const cartOn = !!document.querySelector(".cart.is-open"), linaOn = !!document.querySelector(".lina-chat:not([hidden])");
+      bar.querySelectorAll("[data-tab]").forEach((x) => {
+        const k = x.dataset.tab;
+        x.classList.toggle("is-on", cartOn ? k === "cart" : linaOn ? k === "lina" : (k === "home" && PAGE === "home") || (k === "user" && PAGE === "account"));
+      });
+      bar.classList.toggle("is-hidden", !!document.querySelector(".modal:not([hidden]), .nav.is-open"));
+    };
+    // nur Klassen/hidden beobachten (keine Endlosschleife durch eigene Änderungen) + die Warenkorb-Zahl oben
+    let q = 0; const later = () => { if (!q) q = requestAnimationFrame(() => { q = 0; sync(); }); };
+    new MutationObserver(later).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["class", "hidden"] });
+    const cn = $(".cart-btn__n"); if (cn) new MutationObserver(later).observe(cn, { childList: true, characterData: true, subtree: true });
+    sync();
+    if (PAGE === "home" && new URLSearchParams(location.search).get("find") === "1") {
+      history.replaceState(null, "", location.pathname);
+      const tryFind = (k = 0) => { if (!findPackage() && k < 20) setTimeout(() => tryFind(k + 1), 250); };
+      tryFind();
+    }
+  })();
+
   /* ---------- Lina als Chat-Fenster in der Ecke (Konto + Startseite): window.PP_LINA.open(faqId?) ---------- */
   let linaChat = null;
   window.PP_LINA = {

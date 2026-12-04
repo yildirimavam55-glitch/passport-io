@@ -291,7 +291,8 @@
     "ppP1": "Sonraki siparişte %100'e kadar kullanılabilir, {days} gün geçerli",
     "ppP2": "Otomatik – kod yok, ekstra adım yok",
     "ppP3": "Arkadaşını davet et: o %{fp} indirim, sen {re} kazanırsın",
-    "ppCta": "Pasaport Para'ma git"
+    "ppCta": "Pasaport Para'ma git",
+    "tabSearch": "eSIM ara"
   },
   "en": {
     "metaTitle": "pasaport.io – eSIM, lounge and Fast Track for your trip",
@@ -585,7 +586,8 @@
     "ppP1": "Use up to 100 % on your next order, valid for {days} days",
     "ppP2": "Automatic – no code, no extra steps",
     "ppP3": "Invite a friend: they get {fp} % off, you get {re}",
-    "ppCta": "Go to my Pasaport Para"
+    "ppCta": "Go to my Pasaport Para",
+    "tabSearch": "Find eSIM"
   },
   "de": {
     "metaTitle": "pasaport.io – eSIM, Lounge & Fast Track für deine Reise",
@@ -879,7 +881,8 @@
     "ppP1": "Bei der nächsten Bestellung bis 100 % einlösbar, {days} Tage gültig",
     "ppP2": "Automatisch – ohne Code, ohne Extra-Schritt",
     "ppP3": "Freunde einladen: dein Freund bekommt {fp} %, du {re}",
-    "ppCta": "Zu meinem Pasaport Para"
+    "ppCta": "Zu meinem Pasaport Para",
+    "tabSearch": "eSIM suchen"
   },
   "ar": {
     "metaTitle": "pasaport.io – شريحة eSIM وصالات المطار والمسار السريع لرحلتك",
@@ -1173,7 +1176,8 @@
     "ppP1": "يمكن استخدامه حتى 100٪ في طلبك القادم، صالح لمدة {days} يومًا",
     "ppP2": "تلقائي – بلا رمز ولا خطوات إضافية",
     "ppP3": "ادعُ صديقًا: يحصل على خصم {fp}٪ وتحصل أنت على {re}",
-    "ppCta": "إلى رصيد Pasaport Para"
+    "ppCta": "إلى رصيد Pasaport Para",
+    "tabSearch": "ابحث عن eSIM"
   },
   "ru": {
     "metaTitle": "pasaport.io – eSIM, бизнес-залы и Fast Track для вашей поездки",
@@ -1467,7 +1471,8 @@
     "ppP1": "Можно оплатить до 100 % следующего заказа, действует {days} дней",
     "ppP2": "Автоматически – без кода и лишних шагов",
     "ppP3": "Пригласите друга: ему скидка {fp} %, вам {re}",
-    "ppCta": "К моим Pasaport Para"
+    "ppCta": "К моим Pasaport Para",
+    "tabSearch": "Найти eSIM"
   },
   "fr": {
     "metaTitle": "pasaport.io – eSIM, salons et Fast Track pour votre voyage",
@@ -1761,7 +1766,8 @@
     "ppP1": "Utilisable jusqu'à 100 % sur la prochaine commande, valable {days} jours",
     "ppP2": "Automatique – sans code, sans étape en plus",
     "ppP3": "Parrainez un ami : il obtient {fp} %, vous {re}",
-    "ppCta": "Voir mes Pasaport Para"
+    "ppCta": "Voir mes Pasaport Para",
+    "tabSearch": "Trouver une eSIM"
   },
   "es": {
     "metaTitle": "pasaport.io – eSIM, salas VIP y Fast Track para tu viaje",
@@ -2055,7 +2061,8 @@
     "ppP1": "Canjeable hasta el 100 % en tu próximo pedido, válido {days} días",
     "ppP2": "Automático: sin código ni pasos extra",
     "ppP3": "Invita a un amigo: él obtiene un {fp} % y tú {re}",
-    "ppCta": "Ir a mi Pasaport Para"
+    "ppCta": "Ir a mi Pasaport Para",
+    "tabSearch": "Buscar eSIM"
   },
   "it": {
     "metaTitle": "pasaport.io – eSIM, lounge e Fast Track per il tuo viaggio",
@@ -2349,7 +2356,8 @@
     "ppP1": "Utilizzabile fino al 100 % sul prossimo ordine, valido {days} giorni",
     "ppP2": "Automatico: nessun codice, nessun passaggio in più",
     "ppP3": "Invita un amico: lui ottiene il {fp} %, tu {re}",
-    "ppCta": "Vai ai miei Pasaport Para"
+    "ppCta": "Vai ai miei Pasaport Para",
+    "tabSearch": "Cerca eSIM"
   },
   "pt": {
     "metaTitle": "pasaport.io – eSIM, sala VIP e Fast Track para sua viagem",
@@ -2643,7 +2651,8 @@
     "ppP1": "Use até 100 % no próximo pedido, válido por {days} dias",
     "ppP2": "Automático – sem código, sem etapas extras",
     "ppP3": "Convide um amigo: ele ganha {fp} % e você {re}",
-    "ppCta": "Ir para meu Pasaport Para"
+    "ppCta": "Ir para meu Pasaport Para",
+    "tabSearch": "Buscar eSIM"
   },
   "nl": {
     "metaTitle": "pasaport.io – eSIM, lounge en Fast Track voor je reis",
@@ -2937,7 +2946,8 @@
     "ppP1": "Tot 100 % te gebruiken bij je volgende bestelling, {days} dagen geldig",
     "ppP2": "Automatisch – geen code, geen extra stap",
     "ppP3": "Nodig een vriend uit: hij krijgt {fp} %, jij {re}",
-    "ppCta": "Naar mijn Pasaport Para"
+    "ppCta": "Naar mijn Pasaport Para",
+    "tabSearch": "eSIM zoeken"
   },
   "pl": {
     "metaTitle": "pasaport.io – eSIM, saloniki i Fast Track na Twoją podróż",
@@ -3231,7 +3241,8 @@
     "ppP1": "Do 100 % przy następnym zamówieniu, ważne {days} dni",
     "ppP2": "Automatycznie – bez kodu i dodatkowych kroków",
     "ppP3": "Zaproś znajomego: on dostaje {fp} %, Ty {re}",
-    "ppCta": "Do moich Pasaport Para"
+    "ppCta": "Do moich Pasaport Para",
+    "tabSearch": "Szukaj eSIM"
   },
   "ja": {
     "metaTitle": "pasaport.io – 旅行のためのeSIM、ラウンジ、ファストトラック",
@@ -3525,7 +3536,8 @@
     "ppP1": "次回のご注文で最大100%利用可能、有効期限{days}日",
     "ppP2": "自動付与 – コード入力も手続きも不要",
     "ppP3": "友達を招待：友達は{fp}%オフ、あなたは{re}",
-    "ppCta": "Pasaport Paraを見る"
+    "ppCta": "Pasaport Paraを見る",
+    "tabSearch": "eSIMを探す"
   },
   "ko": {
     "metaTitle": "pasaport.io – 여행을 위한 eSIM, 라운지, 패스트트랙",
@@ -3819,6 +3831,7 @@
     "ppP1": "다음 주문에서 최대 100% 사용 가능, {days}일간 유효",
     "ppP2": "자동 적립 – 코드도 추가 단계도 없어요",
     "ppP3": "친구 초대: 친구는 {fp}% 할인, 나는 {re}",
-    "ppCta": "내 Pasaport Para 보기"
+    "ppCta": "내 Pasaport Para 보기",
+    "tabSearch": "eSIM 찾기"
   }
 }
