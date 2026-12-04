@@ -27,7 +27,7 @@
     // Login
     loginTitle: "Partner girişi", loginText: "pasaport.io'nun sana gönderdiği davetteki e-posta ile giriş yap.", email: "E-posta", password: "Şifre", login: "Giriş yap", forgot: "Şifremi unuttum",
     forgotSent: "Şifre belirleme bağlantısı e-postana gönderildi.", linkExpired: "Bu davet bağlantısının süresi dolmuş veya daha önce açılmış. E-postanı yazıp „Şifremi unuttum“a bas – yeni bağlantı gelir.", pwWeak: "Şifre kabul edilmedi: en az 8 karakter, büyük ve küçük harf ile rakam kullan; çok bilinen şifreler olmaz.", pwSame: "Yeni şifre eskisiyle aynı olamaz.", loginErr: "E-posta veya şifre hatalı.", setTitle: "Şifreni belirle", setText: "En az 8 karakter.", setBtn: "Kaydet ve devam et", setOk: "Şifre kaydedildi.",
-    logout: "Çıkış", notPartner: "Bu hesap partner olarak tanımlı değil. Lütfen pasaport.io ekibine yaz.", hello: "Merhaba",
+    logout: "Çıkış", toSite: "Siteye git", notPartner: "Bu hesap partner olarak tanımlı değil. Lütfen pasaport.io ekibine yaz.", hello: "Merhaba",
     tabOpen: "Açık", tabDone: "Tamamlanan", tabMissed: "Kaçırılan", emptyOpen: "Şu an bekleyen rezervasyon yok 🎉", emptyDone: "Henüz tamamlanan yok.", emptyMissed: "Kaçırılan yok.",
     left: "kaldı", over: "Süre doldu", back: "← Tüm rezervasyonlar", deadlineInfo: (h) => `QR kodunu uçuştan en geç ${h} saat önce yükle.`,
     pushTitle: "Anlık bildirimler", pushText: "Yeni rezervasyon ve hatırlatmalar telefonuna gelsin.", pushOn: "Bildirimleri aç", pushActive: "Bildirimler açık ✓", pushTest: "Test bildirimi gönder", pushTestOk: "Test bildirimi gönderildi.",
@@ -198,7 +198,8 @@
   const loadMe = async () => { try { V.me = await authed(null, "GET", "?me=1"); V.err = ""; } catch (e) { V.me = null; V.err = e.message; } };
 
   function topBar() {
-    top.innerHTML = `<span class="pp-logo"><img class="pp-mark" src="img/logo-mark.svg" alt="" width="24" height="24"><span>pasaport<em>.io</em></span></span>${V.session ? `<span class="pp-topr"><span class="pp-tag">Partner</span><button class="pp-link" data-logout>${esc(L.logout)}</button></span>` : `<span class="pp-tag">Partner</span>`}`;
+    // Logo + „Siteye git“ führen zur Webseite (gleiche App, Scope ./)
+    top.innerHTML = `<a class="pp-logo" href="./" aria-label="pasaport.io – ${esc(L.toSite)}"><img class="pp-mark" src="img/logo-mark.svg" alt="" width="24" height="24"><span>pasaport<em>.io</em></span></a><span class="pp-topr"><a class="pp-link pp-site" href="./">${esc(L.toSite)}</a>${V.session ? `<button class="pp-link" data-logout>${esc(L.logout)}</button>` : `<span class="pp-tag">Partner</span>`}</span>`;
   }
 
   async function pushState() {

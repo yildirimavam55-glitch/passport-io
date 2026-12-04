@@ -4,7 +4,7 @@
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
 .pp-top { display: flex; align-items: center; justify-content: space-between; max-width: 640px; margin: 0 auto; padding: 18px 18px 6px; }
-.pp-logo { display: inline-flex; align-items: center; gap: 8px; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 20px; letter-spacing: -.01em; } .pp-mark { width: 24px; height: 24px; flex: none; } .pp-logo em { font-weight: 400; } .pp-logo em { color: var(--green); font-style: normal; }
+.pp-logo { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 20px; letter-spacing: -.01em; } .pp-mark { width: 24px; height: 24px; flex: none; } .pp-logo em { font-weight: 400; } .pp-logo em { color: var(--green); font-style: normal; }
 .pp-tag { font-size: 13px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
 .pp-main { max-width: 640px; margin: 0 auto; padding: 8px 18px 48px; display: grid; gap: 14px; }
 .pp-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
@@ -74,3 +74,4 @@ details summary { cursor: pointer; color: var(--muted); }
 .pp-search { width: 100%; min-height: 48px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; padding: 0 18px; }
 .pp-search:focus { outline: 2px solid var(--green); outline-offset: 1px; }
 .pp-tabs[hidden] { display: none; }
+.pp-site { text-decoration: none; white-space: nowrap; }
