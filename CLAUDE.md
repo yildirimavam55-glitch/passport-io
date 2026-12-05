@@ -1,6 +1,6 @@
 # pasaport.io – Projektkontext (kurz)
 
-Logo (12/2026): SIM-Karte mit abgeschnittener Ecke + 3 Signalwellen (Symbol `#i-pass` in den 5 Seiten, Farben über CSS-Variablen `--logo-tile/--logo-ink/--logo-io`, dunkelgrün #0b5c4b nur auf hellem Grund), Schriftzug Poppins 600/„.io“ 400 (`fonts/poppins-*`), Einzeldatei `img/logo-mark.svg`, App-Symbole `img/app/` aus `icon.svg`.
+Logo (05.12.2026, Entwurf von Emre): „P“-Kachel mit Pass-Fenster, zwei schrägen Schnitten und Viertelbogen (Signal) im Fenster – EIN Pfad mit Aussparungen (fill-rule evenodd, aus Emres Bild nachgezeichnet mit shapely), Symbol `#i-pass` in den 5 Seiten (`fill="currentColor"`, Farbe über `--logo-tile`: Neongrün auf Dunkel, #0b5c4b auf hellem Grund), Schriftzug Poppins 600/„.io“ 400 (ohne Wellen), Einzeldatei `img/logo-mark.svg` (grün), App-Symbole `img/app/` aus `icon.svg` (dunkler Grund, grünes Zeichen; maskable 52 %), Favicon `?v=3`. Startbild: Zeichen leuchtet auf, wenn ein Signal ins Fenster fliegt (`.splash__mk`).
 Reise-Shop: eSIM (live), Lounge/Fast Track (noch ohne Anbieter), Vignette (später). Hauptsprache Türkisch; Seite in 13 Sprachen (tr,en,de,ar,ru,fr,es,it,pt[-BR],nl,pl,ja,ko), Sprache = Gerät. Fehlende Texte: erst Englisch, dann Türkisch. Design: dunkel + Neongrün; Standard = Dunkel-Modus (Wahl in localStorage `pp_theme`, Schalter „Darstellung“ im Menü, Desktop: Knopf in der Leiste). Inline-Theme-Skript ist per CSP-Hash erlaubt → bei Änderung Hash in allen 5 HTML-Seiten neu setzen. Nutzer schreibt TR/DE.
 
 ## Links

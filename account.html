@@ -11,8 +11,8 @@
   <meta name="theme-color" content="#0a0d0c" />
   <script>/* Hell/Dunkel vor dem ersten Zeichnen setzen: gespeicherte Wahl, sonst Dunkel · Startbild der App einmal pro Sitzung */try{document.documentElement.dataset.theme=localStorage.getItem("pp_theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}try{var q=location.search;if(/[?&]splash=1/.test(q)||((/[?&]source=app/.test(q)||matchMedia("(display-mode: standalone)").matches||navigator.standalone)&&!sessionStorage.getItem("pp_splash"))){document.documentElement.classList.add("show-splash");sessionStorage.setItem("pp_splash","1")}}catch(e){}</script>
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="icon" href="img/app/favicon-32.png?v=2" sizes="32x32" type="image/png" />
-  <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png?v=2" />
+  <link rel="icon" href="img/app/favicon-32.png?v=3" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png?v=3" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -23,7 +23,7 @@
 <body data-page="account">
   <!-- Kundenkonto: Texte in content/account.json, Logik in js/account.js, Anmeldung über Supabase Auth -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="i-pass" viewBox="0 0 100 100"><path d="M12 4H64Q67 4 69.5 6.2L93.8 30.5Q96 33 96 36V88Q96 96 88 96H12Q4 96 4 88V12Q4 4 12 4Z" fill="currentColor" stroke="none"/><circle cx="24" cy="76" r="6.5" stroke="none"/><path d="M24 56A20 20 0 0 1 44 76M24 40A36 36 0 0 1 60 76M24 24A52 52 0 0 1 76 76" fill="none" stroke-width="9" stroke-linecap="round"/></symbol>
+    <symbol id="i-pass" viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M15.02 6.05 13.10 6.43 11.29 7.18 9.66 8.27 8.93 8.93 7.69 10.44 7.18 11.29 6.43 13.10 6.19 14.05 6.00 16.00 6.00 62.47 31.80 36.67 31.80 22.80 75.20 22.80 75.20 65.20 57.33 65.20 44.53 78.00 63.86 78.00 65.81 77.81 67.68 77.24 68.57 76.82 69.41 76.31 70.93 75.07 91.07 54.93 92.31 53.41 93.24 51.68 93.57 50.76 93.81 49.81 94.00 47.86 93.95 15.02 93.81 14.05 93.24 12.17 92.31 10.44 91.07 8.93 89.56 7.69 87.83 6.76 86.90 6.43 84.98 6.05 84.00 6.00ZM6.00 88.00 6.19 89.95 6.76 91.83 7.69 93.56 8.27 94.34 9.66 95.73 11.29 96.82 12.17 97.24 14.05 97.81 16.00 98.00 24.00 98.00 25.95 97.81 27.83 97.24 29.56 96.31 31.07 95.07 31.73 94.34 32.31 93.56 33.24 91.83 33.81 89.95 34.00 88.00 34.01 80.00 36.01 78.01 35.74 77.74 52.00 61.47 52.00 48.00 51.86 46.28 51.46 44.60 50.99 43.39 50.60 42.63 49.90 41.53 49.36 40.86 48.14 39.64 47.47 39.10 46.37 38.40 45.21 37.84 43.99 37.41 42.72 37.14 41.86 37.03 38.20 37.00 38.20 37.20 39.26 38.26 38.20 39.33 38.20 44.00 33.53 44.00 6.00 71.53ZM57.50 48.00 57.50 55.97 57.74 55.74 60.80 58.80 68.80 58.80 68.80 29.20 38.20 29.20 38.20 31.50 41.65 31.51 42.94 31.61 44.22 31.82 46.10 32.31 47.91 33.02 49.62 33.93 51.22 35.04 52.67 36.33 53.96 37.78 54.72 38.83 55.70 40.51 56.24 41.69 56.69 42.90 57.18 44.78 57.45 46.71 57.50 48.00 52.00 48.00Z"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
