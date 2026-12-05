@@ -1511,7 +1511,7 @@
   }
 
   // Navigation
-  const brand = `<span>${esc(SITE.brand.name)}<em>${esc(SITE.brand.suffix)}</em></span>`;
+  const brand = `<span>${esc(SITE.brand.name)}<em>${esc(SITE.brand.suffix)}<svg class="logo__waves" aria-hidden="true"><use href="#i-waves"/></svg></em></span>`;
   // Angemeldet? (Supabase legt die Sitzung unter sb-<projekt>-auth-token ab – ohne die Bibliothek zu laden)
   const sbRef = (() => { try { return new URL(SITE.api?.pricesUrl || "").hostname.split(".")[0]; } catch (_) { return ""; } })();
   const signedIn = (() => { try { return !!(sbRef && localStorage.getItem(`sb-${sbRef}-auth-token`)); } catch (_) { return false; } })();

@@ -316,3 +316,4 @@ details summary { color: var(--ink2); }
 .pl-map__live .pl-map__ring { fill: none; stroke: #ffb84d; stroke-width: 2; animation: plring 1.8s ease-out infinite; transform-origin: center; transform-box: fill-box; }
 @keyframes plring { 0% { transform: scale(.3); opacity: .9; } 100% { transform: scale(1.4); opacity: 0; } }
 .pl-map__key { background: #ffb84d; border-radius: 50%; }
+.pl-brand em { position: relative; } .pl-brand .logo-waves { position: absolute; width: .78em; height: .66em; left: .6em; top: -.32em; }

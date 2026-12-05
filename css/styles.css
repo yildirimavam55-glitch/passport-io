@@ -86,7 +86,7 @@ p { margin: 0; }
 .nav--over.is-scrolled, .nav.is-open { background: rgba(10, 13, 12, .92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
 .nav__inner { display: flex; align-items: center; gap: 36px; height: 68px; }
 .logo { display: inline-flex; align-items: center; gap: 9px; font-family: 'Poppins', var(--font, sans-serif); font-weight: 600; font-size: 22px; letter-spacing: -.01em; }
-.logo__mark { width: 28px; height: 28px; flex: none; color: var(--logo-tile, var(--green)); }
+.logo__mark { width: 34px; height: 34px; flex: none; color: var(--logo-tile, var(--green)); }
 .logo em { font-style: normal; font-weight: 400; color: var(--logo-io, var(--green)); }
 .nav__links { display: flex; gap: 28px; margin-right: auto; font-size: 15px; color: rgba(255,255,255,.78); }
 .nav__links a:hover { color: #fff; }
@@ -1548,7 +1548,7 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 }
 @media (max-width: 360px) {
   .logo { font-size: 17px; gap: 6px; }
-  .logo__mark { width: 22px; height: 22px; }
+  .logo__mark { width: 28px; height: 28px; }
   .nav__actions { gap: 4px; }
   .theme-btn { width: 32px; height: 32px; }
   .nav__burger { width: 32px; }
@@ -2620,3 +2620,7 @@ html.show-splash body { overflow: hidden; }
 .splash__name tspan { fill: #2ef58a; font-weight: 400; }
 @keyframes spName { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .splash *, .splash { animation: none !important; } .splash__sig { display: none; } }
+/* Signalwellen über „.io“ (Logo-Entwurf Emre) */
+.logo em { position: relative; }
+.logo__waves { position: absolute; width: .78em; height: .66em; left: .6em; top: -.32em; color: inherit; fill: currentColor; pointer-events: none; }
+.splash__waves { animation: spName .6s .7s ease-out both; }

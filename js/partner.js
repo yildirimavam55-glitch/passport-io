@@ -199,7 +199,7 @@
 
   function topBar() {
     // Logo + „Siteye git“ führen zur Webseite (gleiche App, Scope ./)
-    top.innerHTML = `<a class="pp-logo" href="./" aria-label="pasaport.io – ${esc(L.toSite)}"><img class="pp-mark" src="img/logo-mark.svg" alt="" width="24" height="24"><span>pasaport<em>.io</em></span></a><span class="pp-topr"><a class="pp-link pp-site" href="./">${esc(L.toSite)}</a>${V.session ? `<button class="pp-link" data-logout>${esc(L.logout)}</button>` : `<span class="pp-tag">Partner</span>`}</span>`;
+    top.innerHTML = `<a class="pp-logo" href="./" aria-label="pasaport.io – ${esc(L.toSite)}"><img class="pp-mark" src="img/logo-mark.svg" alt="" width="24" height="24"><span>pasaport<em>.io<img class="logo-waves" src="img/logo-waves.svg" alt=""></em></span></a><span class="pp-topr"><a class="pp-link pp-site" href="./">${esc(L.toSite)}</a>${V.session ? `<button class="pp-link" data-logout>${esc(L.logout)}</button>` : `<span class="pp-tag">Partner</span>`}</span>`;
   }
 
   async function pushState() {
