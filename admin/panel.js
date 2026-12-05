@@ -1071,21 +1071,43 @@
     })().catch((e) => { mapAssets = null; throw e; });
     return mapAssets;
   }
-  async function drawVisitorMap(box, countries, live) {
+  // Plattformen: Desktop / Android / Apple (iPhone, iPad) – Filter bleibt beim 15-s-Aktualisieren erhalten
+  const OSN = { all: "Tümü", desktop: "💻 Masaüstü", android: "🤖 Android", ios: "🍎 Apple" };
+  const OSC = { desktop: "#6aa8ff", android: "#2ef58a", ios: "#e8e8ea" };
+  let visOs = "all";
+  async function drawVisitorMap(box, d) {
     try {
       const { feats, iso } = await mapData();
-      const byNum = {}, liveNum = {};
-      for (const c of countries || []) if (iso[c.country]) byNum[iso[c.country]] = c;
-      for (const [k, v] of Object.entries(live || {})) if (iso[k]) liveNum[iso[k]] = v;
-      const w = 960, h = 470, proj = d3.geoNaturalEarth1().fitExtent([[6, 6], [w - 6, h - 6]], { type: "FeatureCollection", features: feats }), path = d3.geoPath(proj);
-      const max = Math.max(1, ...Object.values(byNum).map((c) => c.v));
+      const n = (x) => new Intl.NumberFormat("tr-TR").format(x || 0);
       const name = (a2) => { try { return new Intl.DisplayNames(["tr"], { type: "region" }).of(a2); } catch (_) { return a2; } };
-      const a2of = Object.fromEntries(Object.entries(iso).map(([a, n]) => [n, a]));
-      const fill = (c) => (c ? `rgba(46,245,138,${(0.18 + 0.82 * Math.log(1 + c.v) / Math.log(1 + max)).toFixed(2)})` : "#16201c");
-      const shapes = feats.map((f) => { const c = byNum[f.id], a2 = a2of[f.id]; return `<path d="${path(f)}" fill="${fill(c)}" stroke="#0b0f0d" stroke-width=".5"><title>${esc(a2 ? name(a2) : "")}${c ? ` · ${c.v} ziyaretçi` : ""}${liveNum[f.id] ? ` · şu an ${liveNum[f.id]}` : ""}</title></path>`; }).join("");
-      const dots = feats.filter((f) => liveNum[f.id]).map((f) => { const [x, y] = path.centroid(f); return Number.isFinite(x) ? `<g class="pl-map__live" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><circle r="14" class="pl-map__ring"/><circle r="5"/><title>${esc(name(a2of[f.id]))}: şu an ${liveNum[f.id]}</title></g>` : ""; }).join("");
-      box.innerHTML = `<svg viewBox="0 0 ${w} ${h}" class="pl-map" role="img" aria-label="Ziyaretçi haritası">${shapes}${dots}</svg>
-        <div class="pl-legend"><span><i style="background:rgba(46,245,138,.25)"></i>az</span><span><i style="background:#2ef58a"></i>çok ziyaretçi</span><span><i class="pl-map__key"></i>şu an sitede</span></div>`;
+      // je Land: { desktop, android, ios, all, live:{…} }
+      const C = {};
+      const row = (c) => (C[c] ||= { desktop: 0, android: 0, ios: 0, other: 0, all: 0, live: { desktop: 0, android: 0, ios: 0, other: 0, all: 0 } });
+      const co = d.countryOs || [];
+      if (co.length) for (const r of co) { const x = row(r.country), k = OSC[r.os] ? r.os : "other"; x[k] += r.v; x.all += r.v; }
+      else for (const r of d.countries || []) { row(r.country).all += r.v; } // ältere Daten ohne Plattform
+      const lco = d.liveCountryOs || [];
+      if (lco.length) for (const r of lco) { const x = row(r.country), k = OSC[r.os] ? r.os : "other"; x.live[k] += r.n; x.live.all += r.n; }
+      else for (const [k, v] of Object.entries(d.liveCountries || {})) row(k).live.all += v;
+      const val = (x) => (x ? x[visOs] || 0 : 0), lval = (x) => (x ? x.live[visOs] || 0 : 0);
+      const byNum = {}; for (const [a2, x] of Object.entries(C)) if (iso[a2]) byNum[iso[a2]] = { a2, x };
+      const a2of = Object.fromEntries(Object.entries(iso).map(([a, num]) => [num, a]));
+      const max = Math.max(1, ...Object.values(C).map(val));
+      const rgb = { all: "46,245,138", desktop: "106,168,255", android: "46,245,138", ios: "232,232,234" }[visOs];
+      const fill = (v) => (v ? `rgba(${rgb},${(0.18 + 0.82 * Math.log(1 + v) / Math.log(1 + max)).toFixed(2)})` : "#16201c");
+      const tip = (a2, x) => `${name(a2)}${x ? ` · ${n(x.all)} ziyaretçi (💻 ${n(x.desktop)} · 🤖 ${n(x.android)} · 🍎 ${n(x.ios)})${x.live.all ? ` · şu an ${x.live.all}` : ""}` : ""}`;
+      const w = 960, h = 470, proj = d3.geoNaturalEarth1().fitExtent([[6, 6], [w - 6, h - 6]], { type: "FeatureCollection", features: feats }), path = d3.geoPath(proj);
+      const shapes = feats.map((f) => { const e = byNum[f.id], a2 = a2of[f.id]; return `<path d="${path(f)}" fill="${fill(val(e?.x))}" stroke="#0b0f0d" stroke-width=".5"><title>${esc(a2 ? tip(a2, e?.x) : "")}</title></path>`; }).join("");
+      const dots = feats.filter((f) => lval(byNum[f.id]?.x)).map((f) => { const [x, y] = path.centroid(f); return Number.isFinite(x) ? `<g class="pl-map__live" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><circle r="14" class="pl-map__ring"/><circle r="5"/><title>${esc(name(a2of[f.id]))}: şu an ${lval(byNum[f.id].x)}</title></g>` : ""; }).join("");
+      const tot = (k) => Object.values(C).reduce((a, x) => a + x[k], 0);
+      const seg = `<div class="pl-seg pl-osseg" data-os>${Object.keys(OSN).map((k) => `<button type="button" data-o="${k}" class="${k === visOs ? "is-active" : ""}">${OSN[k]} <small>${n(tot(k))}</small></button>`).join("")}</div>`;
+      const list = Object.entries(C).filter(([, x]) => x.all || x.live.all).sort((p, q) => val(q[1]) - val(p[1]) || q[1].all - p[1].all).slice(0, 20);
+      const bar = (x) => { const t = Math.max(1, x.desktop + x.android + x.ios + x.other); return `<div class="pl-osbar">${["desktop", "android", "ios"].map((k) => `<i style="width:${(x[k] / t * 100).toFixed(1)}%;background:${OSC[k]}"></i>`).join("")}</div>`; };
+      const table = list.length ? `<table class="pl-table pl-ostable"><thead><tr><th>Ülke</th><th>💻 Masaüstü</th><th>🤖 Android</th><th>🍎 Apple</th><th>Toplam</th><th>Şu an</th><th></th></tr></thead><tbody>${list.map(([a2, x]) => `<tr><td>${esc(name(a2))}</td><td>${n(x.desktop)}</td><td>${n(x.android)}</td><td>${n(x.ios)}</td><td><b>${n(x.all)}</b></td><td>${x.live.all ? `<span class="pl-badge ok">${x.live.all}</span>` : "–"}</td><td>${bar(x)}</td></tr>`).join("")}</tbody></table>` : `<p class="pl-help">Henüz ülke verisi yok.</p>`;
+      box.innerHTML = `${seg}<svg viewBox="0 0 ${w} ${h}" class="pl-map" role="img" aria-label="Ziyaretçi haritası">${shapes}${dots}</svg>
+        <div class="pl-legend"><span><i style="background:rgba(${rgb},.25)"></i>az</span><span><i style="background:rgb(${rgb})"></i>çok ziyaretçi${visOs === "all" ? "" : ` (${OSN[visOs]})`}</span><span><i class="pl-map__key"></i>şu an sitede</span><span style="margin-left:auto">Çubuk: <i style="background:#6aa8ff"></i>Masaüstü <i style="background:#2ef58a"></i>Android <i style="background:#e8e8ea"></i>Apple</span></div>
+        <div class="pl-tablewrap">${table}</div>`;
+      box.querySelector("[data-os]")?.addEventListener("click", (e) => { const b = e.target.closest("[data-o]"); if (!b) return; visOs = b.dataset.o; drawVisitorMap(box, d); });
     } catch (_) { box.innerHTML = `<p class="pl-help">Harita yüklenemedi.</p>`; }
   }
 
@@ -1165,7 +1187,7 @@
           </div>
         </div>
       </div>
-      <div class="pl-card"><h2>Dünya haritası <small>son ${d.days} gün · ülke, tarayıcının saat diliminden (IP kullanılmaz)</small></h2><div data-vmap><p class="pl-loading">Harita yükleniyor …</p></div></div>
+      <div class="pl-card"><h2>Dünya haritası <small>son ${d.days} gün · Masaüstü / Android / Apple ayrı · ülke tarayıcının saat diliminden (IP kullanılmaz)</small></h2><div data-vmap><p class="pl-loading">Harita yükleniyor …</p></div></div>
       <div class="pl-card pl-chartcard"><h2>Günlük ziyaretçi <span class="pl-seg" data-vdays>${[7, 30, 90, 365].map((x) => `<button type="button" data-days="${x}" class="${x === visDays ? "is-active" : ""}">${x === 365 ? "1 yıl" : x + " gün"}</button>`).join("")}</span></h2>${dayChart()}</div>
       <div class="pl-grid3">
         ${list("En çok görüntülenen sayfalar", d.pages || [], (r) => pageName(r.path), (r) => r.pv, Math.max(0, ...(d.pages || []).map((r) => r.pv)))}
@@ -1177,7 +1199,7 @@
       <p class="pl-help">Çerezsiz, anonim sayım: IP adresi kaydedilmez, ziyaretçi kimliği her gün değişir. Kendi ziyaretlerini saymamak için bu cihazda bir kez <span class="mono">pasaport.io/?nostats=1</span> aç. Ziyaretçi = gün içindeki farklı kişi; dönemlerde aynı kişi farklı günlerde ayrı sayılabilir.</p>
       </div>`;
     shell("Ziyaretçiler", body, "Canlı ve günlük karşılaştırma");
-    const mb = $("[data-vmap]"); if (mb) drawVisitorMap(mb, d.countries, d.liveCountries);
+    const mb = $("[data-vmap]"); if (mb) drawVisitorMap(mb, d);
     $("[data-vdays]")?.addEventListener("click", (e) => { const b = e.target.closest("[data-days]"); if (!b) return; visDays = Number(b.dataset.days); visitors(); });
     visTimer = setInterval(() => { if (view === "visitors" && !document.hidden) visitors().catch(() => {}); else if (view !== "visitors") clearInterval(visTimer); }, 15e3);
   }

@@ -2639,11 +2639,12 @@
       const url = base.replace(/\/prices$/, "/stats");
       const appMode = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
       const dev = matchMedia("(max-width: 640px)").matches ? "m" : matchMedia("(max-width: 1024px)").matches ? "t" : "d";
+      const iosDesk = /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1; // iPad meldet sich als Mac
       let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (_) {}
       let ref = ""; try { ref = document.referrer ? new URL(document.referrer).hostname : ""; } catch (_) {}
       const path = location.pathname.replace(/\/index\.html$/, "/") + (PAGE === "blog" && POST_ID ? `/${POST_ID}` : "");
       const send = (k) => {
-        const body = JSON.stringify({ k, p: path, r: k === "pv" ? ref : "", l: LANG, d: dev, a: appMode, z: tz });
+        const body = JSON.stringify({ k, p: path, r: k === "pv" ? ref : "", l: LANG, d: dev, a: appMode, z: tz, o: iosDesk ? "ios" : "" });
         if (!(navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: "text/plain" })))) fetch(url, { method: "POST", body, keepalive: true, headers: { "Content-Type": "text/plain" } }).catch(() => {});
       };
       send("pv");

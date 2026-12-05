@@ -317,3 +317,10 @@ details summary { color: var(--ink2); }
 @keyframes plring { 0% { transform: scale(.3); opacity: .9; } 100% { transform: scale(1.4); opacity: 0; } }
 .pl-map__key { background: #ffb84d; border-radius: 50%; }
 .pl-brand em { position: relative; } .pl-brand .logo-waves { position: absolute; width: .78em; height: .66em; left: .6em; top: -.32em; }
+.pl-osseg { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.pl-osseg small { opacity: .65; margin-left: 4px; }
+.pl-ostable td:nth-child(n+2), .pl-ostable th:nth-child(n+2) { text-align: right; white-space: nowrap; }
+.pl-ostable td:last-child { width: 120px; }
+.pl-osbar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: #1c2421; min-width: 90px; }
+.pl-osbar i { display: block; height: 100%; }
+.pl-tablewrap { overflow-x: auto; margin-top: 12px; }

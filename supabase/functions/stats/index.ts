@@ -40,6 +40,8 @@ Deno.serve(async (req) => {
     const path = clip(b.p, 120).replace(/[?#].*$/, "") || "/";
     if (/^\/?admin\//.test(path) || /partner\.html$/.test(path)) return new Response(null, { status: 204, headers });
     const dev = ["m", "t", "d"].includes(b.d) ? b.d : null;
+    // Plattform (nur die Kategorie wird gespeichert, nie der User-Agent): Apple = iPhone/iPad, Android, sonst Desktop
+    const os = /android/i.test(ua) ? "android" : (/iphone|ipad|ipod/i.test(ua) || b.o === "ios") ? "ios" : /mobile|kaios|silk|opera mini/i.test(ua) ? "other" : "desktop";
     // Land: Länder-Header (falls die Plattform einen liefert), sonst aus der Zeitzone des Browsers (keine IP-Ortung)
     let country: string | null = clip(req.headers.get("cf-ipcountry") || req.headers.get("x-country") || "", 2).toUpperCase() || null;
     if (!country || country === "XX") country = TZ_COUNTRY[clip(b.z, 40)] || null;
@@ -47,9 +49,9 @@ Deno.serve(async (req) => {
     if (b.k === "pv") {
       let ref = clip(b.r, 80).toLowerCase().replace(/^www\./, "");
       if (OWN.test(ref)) ref = "";
-      await db.from("analytics_events").insert({ vid, path, ref: ref || null, lang: clip(b.l, 5) || null, dev, app, country });
+      await db.from("analytics_events").insert({ vid, path, ref: ref || null, lang: clip(b.l, 5) || null, dev, os, app, country });
     }
-    await db.from("analytics_live").upsert({ vid, path, dev, app, country, last_seen: new Date().toISOString() });
+    await db.from("analytics_live").upsert({ vid, path, dev, os, app, country, last_seen: new Date().toISOString() });
     // ab und zu aufräumen
     if (Date.now() - lastClean > 6 * 3600e3) {
       lastClean = Date.now();
