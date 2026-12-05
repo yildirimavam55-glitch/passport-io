@@ -2619,12 +2619,12 @@
     return api;
   }
 
-  /* ---------- Startbild der App ausblenden (mind. 2,4 s sichtbar, damit die Animation einmal durchläuft) ---------- */
+  /* ---------- Startbild der App ausblenden (mind. 2,2 s sichtbar: Logo, Schreibmaschine, Wellen) ---------- */
   (() => {
     const sp = document.getElementById("splash");
     if (!sp || !document.documentElement.classList.contains("show-splash")) { sp?.remove(); return; }
     const out = () => { sp.classList.add("is-out"); setTimeout(() => { sp.remove(); document.documentElement.classList.remove("show-splash"); }, 520); };
-    setTimeout(out, Math.max(0, 2400 - performance.now()));
+    setTimeout(out, Math.max(0, 2200 - performance.now()));
     sp.addEventListener("click", out, { once: true }); // Tippen überspringt
   })();
 
