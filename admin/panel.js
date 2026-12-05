@@ -1073,7 +1073,7 @@
   }
   // Plattformen: Desktop / Android / Apple (iPhone, iPad) – Filter bleibt beim 15-s-Aktualisieren erhalten
   const OSN = { all: "Tümü", desktop: "💻 Masaüstü", android: "🤖 Android", ios: "🍎 Apple" };
-  const OSC = { desktop: "#6aa8ff", android: "#2ef58a", ios: "#e8e8ea" };
+  const OSC = { desktop: "#6aa8ff", android: "#2ef58a", ios: "#e8e8ea", other: "#4a5550" };
   let visOs = "all";
   async function drawVisitorMap(box, d) {
     try {
@@ -1084,10 +1084,10 @@
       const C = {};
       const row = (c) => (C[c] ||= { desktop: 0, android: 0, ios: 0, other: 0, all: 0, live: { desktop: 0, android: 0, ios: 0, other: 0, all: 0 } });
       const co = d.countryOs || [];
-      if (co.length) for (const r of co) { const x = row(r.country), k = OSC[r.os] ? r.os : "other"; x[k] += r.v; x.all += r.v; }
+      if (co.length) for (const r of co) { const x = row(r.country), k = ["desktop", "android", "ios"].includes(r.os) ? r.os : "other"; x[k] += r.v; x.all += r.v; }
       else for (const r of d.countries || []) { row(r.country).all += r.v; } // ältere Daten ohne Plattform
       const lco = d.liveCountryOs || [];
-      if (lco.length) for (const r of lco) { const x = row(r.country), k = OSC[r.os] ? r.os : "other"; x.live[k] += r.n; x.live.all += r.n; }
+      if (lco.length) for (const r of lco) { const x = row(r.country), k = ["desktop", "android", "ios"].includes(r.os) ? r.os : "other"; x.live[k] += r.n; x.live.all += r.n; }
       else for (const [k, v] of Object.entries(d.liveCountries || {})) row(k).live.all += v;
       const val = (x) => (x ? x[visOs] || 0 : 0), lval = (x) => (x ? x.live[visOs] || 0 : 0);
       const byNum = {}; for (const [a2, x] of Object.entries(C)) if (iso[a2]) byNum[iso[a2]] = { a2, x };
@@ -1102,8 +1102,11 @@
       const tot = (k) => Object.values(C).reduce((a, x) => a + x[k], 0);
       const seg = `<div class="pl-seg pl-osseg" data-os>${Object.keys(OSN).map((k) => `<button type="button" data-o="${k}" class="${k === visOs ? "is-active" : ""}">${OSN[k]} <small>${n(tot(k))}</small></button>`).join("")}</div>`;
       const list = Object.entries(C).filter(([, x]) => x.all || x.live.all).sort((p, q) => val(q[1]) - val(p[1]) || q[1].all - p[1].all).slice(0, 20);
-      const bar = (x) => { const t = Math.max(1, x.desktop + x.android + x.ios + x.other); return `<div class="pl-osbar">${["desktop", "android", "ios"].map((k) => `<i style="width:${(x[k] / t * 100).toFixed(1)}%;background:${OSC[k]}"></i>`).join("")}</div>`; };
-      const table = list.length ? `<table class="pl-table pl-ostable"><thead><tr><th>Ülke</th><th>💻 Masaüstü</th><th>🤖 Android</th><th>🍎 Apple</th><th>Toplam</th><th>Şu an</th><th></th></tr></thead><tbody>${list.map(([a2, x]) => `<tr><td>${esc(name(a2))}</td><td>${n(x.desktop)}</td><td>${n(x.android)}</td><td>${n(x.ios)}</td><td><b>${n(x.all)}</b></td><td>${x.live.all ? `<span class="pl-badge ok">${x.live.all}</span>` : "–"}</td><td>${bar(x)}</td></tr>`).join("")}</tbody></table>` : `<p class="pl-help">Henüz ülke verisi yok.</p>`;
+      const bar = (x) => { const t = Math.max(1, x.desktop + x.android + x.ios + x.other); return `<div class="pl-osbar">${["desktop", "android", "ios", "other"].map((k) => `<i style="width:${(x[k] / t * 100).toFixed(1)}%;background:${OSC[k]}"></i>`).join("")}</div>`; };
+      // „Bilinmiyor“ = Besuche von vor der Geräteerfassung (05.12.2026) – Spalte nur, wenn es welche gibt
+      const hasOther = list.some(([, x]) => x.other);
+      const th = (ico, txt) => `<th><span class="pl-osico">${ico}</span><span class="pl-oslbl"> ${txt}</span></th>`;
+      const table = list.length ? `<table class="pl-table pl-ostable"><thead><tr><th>Ülke</th>${th("💻", "Masaüstü")}${th("🤖", "Android")}${th("🍎", "Apple")}${hasOther ? th("❔", "Bilinmiyor") : ""}<th>Toplam</th><th>Şu an</th><th class="pl-osbarcol"></th></tr></thead><tbody>${list.map(([a2, x]) => `<tr><td>${esc(name(a2))}</td><td>${n(x.desktop)}</td><td>${n(x.android)}</td><td>${n(x.ios)}</td>${hasOther ? `<td>${n(x.other)}</td>` : ""}<td><b>${n(x.all)}</b></td><td>${x.live.all ? `<span class="pl-badge ok">${x.live.all}</span>` : "–"}</td><td class="pl-osbarcol">${bar(x)}</td></tr>`).join("")}</tbody></table>${hasOther ? `<p class="pl-help">❔ Bilinmiyor = cihaz türü kaydedilmeden önceki ziyaretler (05.12.2026 öncesi). Yeni ziyaretler Masaüstü / Android / Apple olarak sayılır.</p>` : ""}` : `<p class="pl-help">Henüz ülke verisi yok.</p>`;
       box.innerHTML = `${seg}<svg viewBox="0 0 ${w} ${h}" class="pl-map" role="img" aria-label="Ziyaretçi haritası">${shapes}${dots}</svg>
         <div class="pl-legend"><span><i style="background:rgba(${rgb},.25)"></i>az</span><span><i style="background:rgb(${rgb})"></i>çok ziyaretçi${visOs === "all" ? "" : ` (${OSN[visOs]})`}</span><span><i class="pl-map__key"></i>şu an sitede</span><span style="margin-left:auto">Çubuk: <i style="background:#6aa8ff"></i>Masaüstü <i style="background:#2ef58a"></i>Android <i style="background:#e8e8ea"></i>Apple</span></div>
         <div class="pl-tablewrap">${table}</div>`;
