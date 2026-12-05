@@ -1859,7 +1859,7 @@
       const h = document.createElement("div");
       h.className = "app-hint"; h.setAttribute("role", "dialog"); h.setAttribute("aria-label", t("appInstall"));
       // Texte aus ui.json (eigene Inhalte, enthalten <b>)
-      h.innerHTML = `<img src="img/app/icon-192.png" alt="" width="48" height="48"><div><b>${esc(t("appInstall"))}</b><p>${t(isIOS ? "appIos" : "appOther")}</p></div><button type="button" class="icon-btn" data-app-close aria-label="${esc(t("close"))}">${icon("x")}</button>`;
+      h.innerHTML = `<img src="img/app/icon-192-v2.png" alt="" width="48" height="48"><div><b>${esc(t("appInstall"))}</b><p>${t(isIOS ? "appIos" : "appOther")}</p></div><button type="button" class="icon-btn" data-app-close aria-label="${esc(t("close"))}">${icon("x")}</button>`;
       h.addEventListener("click", (e) => { if (e.target.closest("[data-app-close]")) h.remove(); });
       document.body.append(h);
     };

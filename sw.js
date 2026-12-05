@@ -5,7 +5,7 @@
    - Fremde Adressen (Supabase = Preise/Konto, Unsplash) werden NICHT angefasst.
    Ohne Netz und ohne gespeicherte Seite: offline.html. */
 const VERSION = "pp-v1";
-const CORE = ["./", "index.html", "offline.html", "manifest.webmanifest", "img/app/icon-192.png", "img/lina-avatar.webp"];
+const CORE = ["./", "index.html", "offline.html", "manifest.webmanifest", "img/app/icon-192-v2.png", "img/lina-avatar.webp"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -37,7 +37,7 @@ self.addEventListener("push", (e) => {
   try { m = e.data ? e.data.json() : {}; } catch (_) { m = { body: e.data ? e.data.text() : "" }; }
   e.waitUntil(self.registration.showNotification(m.title || "pasaport.io Partner", {
     body: m.body || "", tag: m.tag || undefined, renotify: !!m.tag, requireInteraction: !!m.urgent,
-    icon: "img/app/icon-192.png", badge: "img/app/icon-192.png", data: { url: m.url || "partner.html" },
+    icon: "img/app/icon-192-v2.png", badge: "img/app/icon-192-v2.png", data: { url: m.url || "partner.html" },
   }));
 });
 self.addEventListener("notificationclick", (e) => {
